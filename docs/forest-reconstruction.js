@@ -52,3 +52,32 @@ fetch("data/bonitet_bakatrakning_scenarier.json",{cache:"no-store"})
  $("recon-scenario-status").textContent="Scenarier kunde inte visas: "+e.message;
 });
 })();
+// Source-verified real SKS harvested areas; only display if a real, validated
+// aggregate file was published. Never silently substitute scenario or zeroes.
+(async()=>{
+ const status=document.getElementById("recon-real-harvest-status");
+ const summary=document.getElementById("recon-real-harvest-summary");
+ const table=document.getElementById("recon-real-harvest-table");
+ if(!status||!summary||!table)return;
+ try{
+  const response=await fetch("data/utford_avverkning_lulea_2003_2018.json",{cache:"no-store"});
+  if(!response.ok)throw Error("Källverifierad sammanställning är ännu inte publicerad.");
+  const d=await response.json();
+  if(d.status!=="SOURCE_VERIFIED_REGISTERED_HARVEST_NOT_ALL_ACTUAL_HARVEST"||
+     d.area_calculation_crs!=="EPSG:3006"||!Array.isArray(d.annual)||d.annual.length!==16||
+     !(d.total_distinct_covered_area_ha>0)||!d.annual.every((x,i)=>x.year===2003+i&&x.union_area_ha>=0))
+    throw Error("Källdata kunde inte kvalitetskontrolleras.");
+  const n=(v,dig=0)=>Number(v).toLocaleString("sv-SE",{maximumFractionDigits:dig});
+  const total=d.annual.reduce((s,x)=>s+x.recorded_polygons,0);
+  status.textContent="Källa: Skogsstyrelsen, utförda avverkningar. Bearbetade geografiska uppgifter, inte officiell totalstatistik.";
+  summary.innerHTML=
+   '<div class="recon-metric"><span>Registrerade polygoner 2003–2018</span><strong>'+n(total)+'</strong></div>'+
+   '<div class="recon-metric"><span>Unik registrerad yta</span><strong>'+n(d.total_distinct_covered_area_ha,1)+' ha</strong></div>'+
+   '<div class="recon-metric"><span>Polygoner utan användbart datum</span><strong>'+n(d.intersecting_undated_polygons)+'</strong></div>';
+  summary.hidden=false;
+  table.innerHTML='<table class="recon-table"><caption>Årliga registrerade avverkningar i Luleå, 2003–2018</caption>'+
+   '<thead><tr><th>År</th><th>Antal polygoner</th><th>Registrerad yta (ha)</th></tr></thead><tbody>'+
+    d.annual.map(x=>'<tr><td>'+x.year+'</td><td>'+n(x.recorded_polygons)+'</td><td>'+n(x.union_area_ha,1)+'</td></tr>').join('')+
+    '</tbody></table>';
+ }catch(error){status.textContent=error.message+" Vi visar inga uppskattade ersättningsvärden."}
+})();
