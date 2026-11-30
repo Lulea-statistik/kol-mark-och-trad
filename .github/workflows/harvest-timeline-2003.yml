@@ -1,0 +1,88 @@
+name: Verify 2003-2018 recorded harvest timeline and backward route screening
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_harvest_timeline_2003_2018.py'
+      - '.github/workflows/harvest-timeline-2003.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_harvest_timeline_2003_2018.py'
+      - '.github/workflows/harvest-timeline-2003.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local-only geodata stack
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Test date semantics, geometry, event bitmask, and exclusion classes
+        run: |
+          python -m py_compile scripts/build_harvest_timeline_2003_2018.py
+          python - <<'PY'
+          import json,subprocess,sys,tempfile
+          from pathlib import Path
+          import numpy as np,fiona,rasterio
+          from rasterio.transform import from_origin
+          from shapely.geometry import box,mapping
+          from shapely.ops import transform
+          from pyproj import Transformer
+          with tempfile.TemporaryDirectory() as td:
+              root=Path(td)
+              grid=root/'grid.tif'
+              x0,y0=520000,7340000
+              transform_grid=from_origin(x0,y0,25,25)
+              with rasterio.open(grid,'w',driver='GTiff',width=4,height=4,
+                                  count=1,dtype='uint8',crs='EPSG:3006',
+                                  transform=transform_grid) as dst:
+                  dst.write(np.ones((4,4),dtype='uint8'),1)
+              area=box(x0,y0-100,x0+100,y0)
+              to4326=Transformer.from_crs(3006,4326,always_xy=True).transform
+              bound=root/'boundary.geojson'
+              bound.write_text(json.dumps({'type':'FeatureCollection',
+                 'features':[{'type':'Feature','geometry':mapping(transform(to4326,area)),
+                              'properties':{}}]}))
+              gpkg=root/'harvest.gpkg'
+              schema={'geometry':'Polygon','properties':{'Avvdatum':'str:32','Arendear':'int','Kalladatum':'str:32'}}
+              with fiona.open(gpkg,'w',driver='GPKG',layer='Events',crs='EPSG:3006',schema=schema) as dst:
+                  records=[
+                    (box(x0,y0-50,x0+50,y0),'2003-08-01',2000,'satellit'),
+                    (box(x0,y0-50,x0+50,y0),'2015-09-10',2002,'satellit'),
+                    (box(x0+50,y0-50,x0+100,y0),'',2004,'unknown'),
+                    (box(x0,y0-100,x0+50,y0-50),'2019-10-10',2011,'satellit')]
+                  for geom,date,caseyear,src in records:
+                      dst.write({'geometry':mapping(geom),'properties':{
+                          'Avvdatum':date,'Arendear':caseyear,'Kalladatum':src}})
+              out=root/'events.tif';report=root/'events.json'
+              args=[sys.executable,'scripts/build_harvest_timeline_2003_2018.py',
+                    '--harvest',str(gpkg),'--grid',str(grid),
+                    '--boundary',str(bound),'--output',str(out),'--report',str(report)]
+              subprocess.run(args,check=True)
+              r=json.loads(report.read_text())
+              assert r['status']=='REGISTERED_HARVEST_EVENT_TIMELINE_NOT_GROUND_TRUTH'
+              assert r['polygon_counts']['2003']==1 and r['polygon_counts']['2015']==1
+              assert r['polygon_counts']['undated']==1 and r['polygon_counts']['after_2018']==1
+              assert len(r['backcast_route_screening'])==27
+              assert r['inside_boundary_cells']==16
+              assert r['cells_in_more_than_one_recorded_year']==4
+              assert r['cells_in_undated_harvest_polygon']==4
+              with rasterio.open(out) as src:
+                  assert src.crs.to_epsg()==3006 and src.res==(25.,25.)
+                  bits=src.read(1);unknown=src.read(2);inside=src.read(3);count=src.read(4)
+                  assert np.all(bits[:2,:2]==((1<<0)|(1<<(2015-2003))))
+                  assert np.all(count[:2,:2]==2)
+                  assert np.all(unknown[:2,2:4]==1)
+                  assert np.all(bits[2:4,:2]==0) # 2019 is excluded
+                  assert np.all(inside==1)
+              route=[x for x in r['backcast_route_screening']
+                     if x['target_year']==2003 and x['anchor_year']==2018][0]
+              assert route['dated_harvest_between_target_and_anchor_cells']==4
+              assert route['undated_polygon_cells']==4
+              assert route['no_recorded_event_and_no_undated_cells']==8
+              print('HARVEST_YEAR_AND_2003_BACKCAST_ROUTE_QA_PASSED')
+          PY
