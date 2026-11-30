@@ -1,0 +1,44 @@
+name: Fetch real Skogsstyrelsen detected harvest aggregates 2003-2018
+on:
+  pull_request:
+    paths:
+      - 'scripts/fetch_real_lulea_harvest_2003_2018.py'
+      - '.github/workflows/real-lulea-harvest-2003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source retrieval dependencies
+        run: python -m pip install numpy rasterio shapely pyproj
+      - name: Fetch real 2003-2018 spatial harvest data from SKS REST
+        run: python scripts/fetch_real_lulea_harvest_2003_2018.py --output /tmp/utford_avverkning_lulea_2003_2018.json
+      - name: Verify source provenance and data completeness
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/utford_avverkning_lulea_2003_2018.json')
+          d=json.loads(p.read_text())
+          assert d['status']=='SOURCE_VERIFIED_REGISTERED_HARVEST_NOT_ALL_ACTUAL_HARVEST'
+          assert d['area_calculation_crs']=='EPSG:3006'
+          assert len(d['annual'])==16
+          assert d['fetched_features']==d['candidate_feature_ids']
+          assert sum(a['recorded_polygons'] for a in d['annual'])>0
+          assert d['total_distinct_covered_area_ha']>0
+          assert d['annual_sum_area_ha']+0.1>=d['total_distinct_covered_area_ha']
+          print('VERIFIED_REAL_HARVEST_SUMMARY',sum(a['recorded_polygons'] for a in d['annual']),d['total_distinct_covered_area_ha'])
+          PY
+      - name: Upload source-verified public aggregate report (not source geometries)
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-harvest-2003-2018
+          path: /tmp/utford_avverkning_lulea_2003_2018.json
+          retention-days: 30
