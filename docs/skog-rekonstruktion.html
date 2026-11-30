@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skogens utveckling 2003–2018 – Luleå kommun</title>
+<meta name="description" content="Öppen metod och uppföljning för rekonstruktion av virkesvolym och biomassa i Luleå 2003–2018.">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script defer src="forest-reconstruction.js"></script>
+<style>
+.recon-page{--pine:#276b55;--amber:#a16c30;--muted:#586a72;max-width:1160px;margin:0 auto;padding:1.6rem 1rem 5rem}
+.recon-hero{background:linear-gradient(115deg,#113e38,#285f55);color:white;border-radius:20px;padding:clamp(1.3rem,4vw,2.7rem);margin-bottom:1.4rem}
+.recon-hero h2{color:white;font-size:clamp(1.65rem,3vw,2.7rem);line-height:1.2;margin:.2rem 0 1rem}
+.recon-hero p{color:#e2eeeb;max-width:760px;font-size:1.06rem}
+.recon-eyebrow{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#c5e0d9}
+.recon-status{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:100px;padding:.4rem .8rem;font-weight:650;font-size:.86rem}
+.recon-section{border:1px solid #dfe7e5;background:#fff;border-radius:16px;padding:clamp(1rem,3vw,1.8rem);margin:1rem 0;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.recon-section h2{font-size:1.45rem;color:#173c36;margin:0 0 .75rem}.recon-section h3{font-size:1.07rem}
+.recon-intro{color:#425b60;max-width:900px}
+.recon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.recon-metric{border-radius:12px;background:#edf5f2;padding:1.15rem;min-height:110px}
+.recon-metric span{display:block;color:#42635c;font-size:.9rem}
+.recon-metric strong{display:block;color:#163f36;font-size:1.65rem;margin-top:.35rem}
+.recon-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.recon-step{border-left:4px solid #307665;background:#f2f7f5;padding:1rem;border-radius:8px}
+.recon-step strong{display:block;margin-bottom:.4rem}.recon-step p{font-size:.92rem;margin:0}
+.recon-chart{height:310px;position:relative}
+.recon-tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin:1rem 0}
+.recon-tools label{font-weight:650}.recon-tools select{display:block;margin-top:.35rem;border:1px solid #8caaa2;background:white;border-radius:8px;padding:.6rem;min-width:180px}
+.recon-table-wrap{overflow-x:auto}.recon-table{border-collapse:collapse;width:100%;font-size:.94rem}.recon-table td,.recon-table th{border-bottom:1px solid #dbe5e1;padding:.72rem .8rem;text-align:right}.recon-table th:first-child,.recon-table td:first-child{text-align:left}.recon-table th{background:#edf4f1}
+.recon-fine{color:#5d6e72;font-size:.89rem}.recon-columns{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.recon-callout{padding:1.05rem 1.2rem;border-left:4px solid #bd8c47;background:#fff8ec;border-radius:6px}
+.recon-links{display:flex;gap:1rem;flex-wrap:wrap}.recon-links a{font-weight:650}
+.recon-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.recon-steps{grid-template-columns:repeat(2,1fr)}.recon-grid{grid-template-columns:1fr}.recon-columns{grid-template-columns:1fr}}
+@media(max-width:530px){.recon-steps{grid-template-columns:1fr}.recon-chart{height:270px}}
+</style></head>
+<body>
+<header><h1>Kolförråd i mark och träd</h1><p>Luleå kommun · öppna analyser av skogens utveckling</p></header>
+<nav class="site-nav" aria-label="Sidnavigation"><a href="index.html">Karta</a><a href="biomass-trend.html">Trend biomassa</a><a href="skog-rekonstruktion.html" aria-current="page">Rekonstruktion 2003–2018</a><a href="modelled-biomass-2000.html">Historiska modeller</a><a href="statistics.html">Diagram och tabeller</a></nav>
+<main class="recon-page">
+<section class="recon-hero">
+<div class="recon-eyebrow">Skogens förändring över tid</div>
+<h2>Hur mycket virke och biomassa fanns i Luleås skogar?</h2>
+<p>Vi utvecklar en rekonstruktion av skogens virkesvolym och biomassa tillbaka till 2003 med hjälp av senare skogskartor, beståndens tillväxtförutsättningar och historiska avverkningar.</p>
+<div class="recon-status">Utvecklingsprojekt – resultaten är ännu inte en färdig historisk serie</div>
+</section>
+<section class="recon-section" aria-labelledby="status-title">
+<h2 id="status-title">Vad vet vi i dag?</h2>
+<p class="recon-intro">Våra mest jämförbara beräkningar använder samma geografiska celler för de tre skogsmodellerna 2010, 2015 och 2018. De visar hur <em>modellerna</em> skiljer sig, inte hur mycket skogen bevisligen har vuxit eller avverkats.</p>
+<div class="recon-grid" id="recon-metrics">
+<div class="recon-metric"><span>Gemensam jämförelseareal</span><strong id="recon-area">Laddar …</strong></div>
+<div class="recon-metric"><span>Modellerad biomassa 2010</span><strong id="recon-2010">Laddar …</strong></div>
+<div class="recon-metric"><span>Modellerad biomassa 2018</span><strong id="recon-2018">Laddar …</strong></div>
+</div>
+<p class="recon-fine">Urvalet omfattar endast celler med giltiga värden i alla jämförelseår, skog enligt NMD2018, modellerad ålder minst 20 år och utan registrerad avverkning 2011–2018. Det omfattar inte hela kommunens skogsmark.</p>
+</section>
+<section class="recon-section" aria-labelledby="flow-title">
+<h2 id="flow-title">Så byggs rekonstruktionen</h2>
+<div class="recon-steps">
+<div class="recon-step"><strong>1. Referenser</strong><p>Virkesvolym och biomassa från skogsmodellerna 2015 och 2018.</p></div>
+<div class="recon-step"><strong>2. Faktiska observationsdatum</strong><p>Flygfototidpunkter och laserskanning per plats, inte enbart modellens namnår.</p></div>
+<div class="recon-step"><strong>3. Historisk utveckling</strong><p>Bonitet, trädslag, ålder, tillväxt, avgång och registrerade avverkningar.</p></div>
+<div class="recon-step"><strong>4. Rekonstruktion och kontroll</strong><p>Två beräkningar bakåt till 2003. Skillnader och osäkerhet granskas innan publicering.</p></div>
+</div>
+</section>
+<section class="recon-section" aria-labelledby="scenarios-title">
+<h2 id="scenarios-title">Första kontrollen: bakåträkning till 2010</h2>
+<p>Detta är ett <strong>illustrativt test</strong> av vad bonitet och antagen nettotillväxt skulle innebära. Det är inte en kalibrerad tillväxtmodell och resultaten ska inte användas som officiella kolförråd.</p>
+<div class="recon-tools"><label for="recon-scenario">Tillväxtantagande<select id="recon-scenario"><option value="low">Låg</option><option value="central" selected>Bas</option><option value="high">Hög</option></select></label></div>
+<p id="recon-scenario-status" role="status" class="recon-fine">Laddar publicerade scenariodata …</p>
+<div class="recon-chart"><canvas id="recon-scenario-chart" aria-label="Illustrativa bakåträkningar av biomassa 2010 utifrån 2015 och 2018, jämfört med ursprungsmodellen"></canvas></div>
+<div class="recon-table-wrap" id="recon-scenario-table"></div>
+<p class="recon-fine">Beräkningen använder antagna produktionsnivåer för tall/gran och ett antaget samband mellan virkesvolym och biomassa. Den kommande modellen ska använda platsens verkliga ståndortsindex och dokumenterade åldersberoende tillväxtfunktioner.</p>
+</section>
+<section class="recon-section" aria-labelledby="dates-title">
+<h2 id="dates-title">Avverkning före eller efter fotograferingen?</h2>
+<div class="recon-columns"><div><h3>SLU Skogskarta 2015</h3><p>Skattningarna representerar flygfototidpunkten, som varierar geografiskt. Metadata finns per 2,5 km-ruta och kan innehålla flera fotograferingstidpunkter. Därför används ett tidsintervall när datumet är osäkert.</p></div>
+<div><h3>Skogliga grunddata, omdrev 2</h3><p>Skogen beskrivs huvudsakligen vid laserskanningen. Datum finns som <code>UnixDay</code> i band 8. Vi kontrollerar därför datum för varje cell, snarare än att förutsätta att allt är skannat under 2018.</p></div></div>
+<div class="recon-callout"><strong>Princip:</strong> Avverkningar som skett före observationen ska behandlas annorlunda än avverkningar efter observationen. Saknade eller tidsmässigt osäkra datum får en separat osäkerhetsklass. En polygon berättar inte hur många kubikmeter som avverkats.</div>
+<p class="recon-fine">Datumkopplingen är implementerad som källgranskad metod. Statistik över Luleås faktiska före-/efter-avverkningar redovisas först när de fullständiga observations- och avverkningsunderlagen har bearbetats.</p>
+</section>
+<section class="recon-section" aria-labelledby="quality-title">
+<h2 id="quality-title">Vad krävs innan den historiska serien kan användas?</h2>
+<div class="recon-columns"><div>
+<h3>Verifierat eller förberett</h3><ul><li>Gemensam 25-metersgrid i EPSG:3006</li><li>Jämförbara modellresultat för utvalda skogsceller</li><li>Import av ståndortsindex för tall och gran</li><li>Tidsindelning för registrerade avverkningar sedan 2003</li><li>Metod för lokala observationsdatum</li></ul></div><div>
+<h3>Återstår före full rekonstruktion</h3><ul><li>Faktiska källdata för observationsdatum och avverkningar</li><li>Verifierad lokal bonitet</li><li>Åldersberoende tillväxt, gallring och avgång</li><li>Beräkning av volym först, därefter biomassa</li><li>Oberoende validering och osäkerhetsintervall</li></ul></div></div>
+<p>En framtida rekonstruerad tidsserie kommer att publiceras <strong>separat från originalmodellerna</strong>. Först efter kvalitetsgranskning kan den väljas som huvudalternativ.</p>
+</section>
+<section class="recon-section">
+<h2>Data och metod</h2>
+<p>Bakgrunden är att olika årgångar av skogsmodeller kan skilja sig genom både verkliga skogliga förändringar och olika indata/metoder. Vi redovisar därför alltid observation, modellskattning och rekonstruktion var för sig.</p>
+<div class="recon-links"><a href="rekonstruktion-volym-biomassa-2003-2018-metod.md">Metod för rekonstruktion 2003–2018</a><a href="bonitet-bakatrakning-metod-2010.md">Bonitetsantaganden</a><a href="biomass-trend.html">Fördjupad biomassaanalys</a><a href="https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/slu-skogskarta/">SLU Skogskarta</a><a href="https://www.skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/skogliga-grunddata/">Skogliga grunddata</a></div>
+</section>
+</main><footer>Luleå kommun · Metodutveckling för skogens kolförråd · Uppgifter avser modellskattningar där inget annat uttryckligen anges.</footer>
+</body></html>
