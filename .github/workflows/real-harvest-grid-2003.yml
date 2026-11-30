@@ -1,0 +1,79 @@
+name: Build real Lulea recorded-harvest 25m timeline 2003-2018
+on:
+  pull_request:
+    paths:
+      - 'scripts/fetch_real_harvest_grid_2003_2018.py'
+      - '.github/workflows/real-harvest-grid-2003.yml'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_real_harvest_grid_2003_2018.py'
+      - '.github/workflows/real-harvest-grid-2003.yml'
+permissions:
+  contents: write
+jobs:
+  real-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geospatial stack without geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Download verified real geometries into private temporary local files
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_lulea_private.gpkg \
+            --grid /tmp/lulea_25m_grid_epsg3006.tif \
+            --report /tmp/harvest_local_import_qa.json
+      - name: Rasterize every recorded harvest year to the real 25m Lulea grid
+        run: |
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_lulea_private.gpkg \
+            --layer Harvest \
+            --grid /tmp/lulea_25m_grid_epsg3006.tif \
+            --boundary docs/data/lulea_boundary.geojson \
+            --output /tmp/harvest_timeline_private_2003_2018.tif \
+            --report /tmp/harvest_lulea_cellwise_2003_2018.json
+      - name: Validate source, area and 2003-2018 screening
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          a=json.loads(Path('/tmp/harvest_local_import_qa.json').read_text())
+          d=json.loads(Path('/tmp/harvest_lulea_cellwise_2003_2018.json').read_text())
+          assert a['status']=='REAL_SKS_SOURCE_GPKG_EPHEMERAL'
+          assert a['examined']==a['id_count'] and a['local_spatial_features']>0
+          assert a['geometry_output_crs']=='EPSG:3006'
+          assert d['status']=='REGISTERED_HARVEST_EVENT_TIMELINE_NOT_GROUND_TRUTH'
+          assert d['crs']=='EPSG:3006' and d['cell_size_m']==25
+          assert d['cells_with_recorded_harvest']>0
+          assert len(d['backcast_route_screening'])==27
+          assert d['cells_with_recorded_harvest']<=d['inside_boundary_cells']
+          assert sum(d['rasterized_area_ha_by_year'].values())>0
+          assert all(math.isfinite(x) for x in d['rasterized_area_ha_by_year'].values())
+          print('VERIFIED_REAL_LULEA_HARVEST_GRID',d['inside_boundary_cells'],
+                d['cells_with_recorded_harvest'])
+          PY
+      - name: Preserve only public aggregate QA (never source GPKG / raster)
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-harvest-25m-2003-2018-qa
+          path: |
+            /tmp/harvest_local_import_qa.json
+            /tmp/harvest_lulea_cellwise_2003_2018.json
+          retention-days: 30
+      - name: Publish only safe aggregate coverage on main after source verified
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp /tmp/harvest_lulea_cellwise_2003_2018.json docs/data/avverkning_rutnatsanalys_2003_2018.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/avverkning_rutnatsanalys_2003_2018.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish real harvest 25m coverage summary 2003-2018"
+            git push
+          fi
