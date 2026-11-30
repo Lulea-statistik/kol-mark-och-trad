@@ -1,0 +1,46 @@
+name: Publish verified real harvest cell-screening 2003-2018
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/publish-real-harvest-grid.yml'
+      - 'scripts/validate_real_harvest_cell_screening.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-real-harvest-grid.yml'
+      - 'scripts/validate_real_harvest_cell_screening.py'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch successful source-verified grid report (PR 141)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/harvest141
+          gh run download 46451175224 --repo "${{ github.repository }}" \
+            --name real-lulea-harvest-25m-2003-2018-qa --dir /tmp/harvest141
+          test -s /tmp/harvest141/harvest_lulea_cellwise_2003_2018.json
+          test -s /tmp/harvest141/harvest_local_import_qa.json
+      - name: Independently verify grid results and their original source
+        run: |
+          python scripts/validate_real_harvest_cell_screening.py \
+            --source /tmp/harvest141/harvest_lulea_cellwise_2003_2018.json \
+            --import-qa /tmp/harvest141/harvest_local_import_qa.json \
+            --output /tmp/harvest141/verified-harvest-grid.json
+      - name: Publish only aggregated cell counts after verification
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          cp /tmp/harvest141/verified-harvest-grid.json docs/data/avverkning_rutnatsanalys_2003_2018.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/avverkning_rutnatsanalys_2003_2018.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish independently verified real harvest 25m screening 2003-2018"
+            git push
+          fi
