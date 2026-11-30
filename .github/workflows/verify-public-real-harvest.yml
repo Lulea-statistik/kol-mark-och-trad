@@ -1,0 +1,60 @@
+name: Verify public real Lulea harvest aggregates 2003-2018
+on:
+  pull_request:
+    paths:
+      - 'docs/data/utford_avverkning_lulea_2003_2018.json'
+      - 'docs/skog-rekonstruktion.html'
+      - 'docs/forest-reconstruction.js'
+      - '.github/workflows/verify-public-real-harvest.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/data/utford_avverkning_lulea_2003_2018.json'
+      - 'docs/skog-rekonstruktion.html'
+      - 'docs/forest-reconstruction.js'
+      - '.github/workflows/verify-public-real-harvest.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source provenance, area, yearly counts and date logic
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          p=Path('docs/data/utford_avverkning_lulea_2003_2018.json')
+          d=json.loads(p.read_text(encoding='utf-8'))
+          assert d['status']=='SOURCE_VERIFIED_REGISTERED_HARVEST_NOT_ALL_ACTUAL_HARVEST'
+          assert d['date_field']=='Avvdatum' and d['not_date_field']=='Arendear'
+          assert d['area_calculation_crs']=='EPSG:3006'
+          assert d['candidate_feature_ids']==d['fetched_features']==21043
+          assert d['provenance_artifact']['workflow_run_id']==46445126992
+          assert d['provenance_artifact']['artifact_id']==15391393779
+          annual=d['annual']
+          assert [x['year'] for x in annual]==list(range(2003,2019))
+          assert all(isinstance(x['recorded_polygons'],int) and x['recorded_polygons']>=0 for x in annual)
+          assert all(math.isfinite(x['union_area_ha']) and x['union_area_ha']>=0 for x in annual)
+          assert sum(x['recorded_polygons'] for x in annual)==3679
+          assert abs(sum(x['union_area_ha'] for x in annual)-14842.159)<1e-6
+          assert d['total_distinct_covered_area_ha']==14788.75
+          assert sum(d['excluded_features'].values())+3679==d['fetched_features']
+          assert d['intersecting_undated_polygons']==6
+          assert sum(d['date_source_counts'].values())==d['fetched_features']-d['excluded_features']['outside_boundary']
+          print('VERIFIED_SOURCE_HARVEST_PUBLICATION',sum(x['recorded_polygons'] for x in annual),'polygons')
+          PY
+      - name: Validate JavaScript and page reference
+        run: |
+          node --check docs/forest-reconstruction.js
+          python - <<'PY'
+          from pathlib import Path
+          html=Path('docs/skog-rekonstruktion.html').read_text(encoding='utf-8')
+          js=Path('docs/forest-reconstruction.js').read_text(encoding='utf-8')
+          assert 'recon-real-harvest-chart' in html
+          assert 'data/utford_avverkning_lulea_2003_2018.json' in js
+          assert 'SOURCE_VERIFIED_REGISTERED_HARVEST_NOT_ALL_ACTUAL_HARVEST' in js
+          assert 'recorded_polygons' in js
+          print('SOURCE_GATED_PUBLIC_UI_OK')
+          PY

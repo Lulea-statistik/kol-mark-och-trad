@@ -114,5 +114,10 @@
   ],
   "total_distinct_covered_area_ha": 14788.75,
   "annual_sum_area_ha": 14842.159,
-  "note": "Do not sum annually unioned area as distinct footprint: repeated cuts can overlap. No per-cell observation dates or biomass/volume reconstruction performed here."
+  "note": "Do not sum annually unioned area as distinct footprint: repeated cuts can overlap. No per-cell observation dates or biomass/volume reconstruction performed here.",
+  "provenance_artifact": {
+    "workflow_run_id": 46445126992,
+    "artifact_id": 15391393779,
+    "artifact_digest": "sha256:20eb0b223858519125cc120a3dcb176d768f3811cae8ef4d386fffd17f12fd9f"
+  }
 }

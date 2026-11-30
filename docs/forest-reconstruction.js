@@ -75,6 +75,22 @@ fetch("data/bonitet_bakatrakning_scenarier.json",{cache:"no-store"})
    '<div class="recon-metric"><span>Unik registrerad yta</span><strong>'+n(d.total_distinct_covered_area_ha,1)+' ha</strong></div>'+
    '<div class="recon-metric"><span>Polygoner utan användbart datum</span><strong>'+n(d.intersecting_undated_polygons)+'</strong></div>';
   summary.hidden=false;
+  const chartWrap=document.getElementById("recon-real-harvest-chart-wrap");
+  const chartCanvas=document.getElementById("recon-real-harvest-chart");
+  if(chartWrap&&chartCanvas&&typeof Chart!=="undefined"){
+    chartWrap.hidden=false;
+    new Chart(chartCanvas,{type:"bar",
+      data:{labels:d.annual.map(x=>String(x.year)),datasets:[{
+        label:"Registrerad avverkningsareal (ha)",
+        data:d.annual.map(x=>x.union_area_ha),backgroundColor:"#397969",borderRadius:3
+      }]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+          label:ctx=>n(ctx.parsed.y,1)+" ha registrerad avverkningsareal"
+        }}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:"Hektar (ha)"}},
+          x:{title:{display:true,text:"Avverkningsår enligt Skogsstyrelsen"}}}}});
+  }
   table.innerHTML='<table class="recon-table"><caption>Årliga registrerade avverkningar i Luleå, 2003–2018</caption>'+
    '<thead><tr><th>År</th><th>Antal polygoner</th><th>Registrerad yta (ha)</th></tr></thead><tbody>'+
     d.annual.map(x=>'<tr><td>'+x.year+'</td><td>'+n(x.recorded_polygons)+'</td><td>'+n(x.union_area_ha,1)+'</td></tr>').join('')+
