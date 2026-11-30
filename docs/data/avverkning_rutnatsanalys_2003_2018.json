@@ -1,0 +1,293 @@
+{
+  "status": "REGISTERED_HARVEST_EVENT_TIMELINE_NOT_GROUND_TRUTH",
+  "crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "first_year": 2003,
+  "last_year": 2018,
+  "source_layer": "Harvest",
+  "date_field": "Avvdatum",
+  "not_a_date_field": "Arendear",
+  "date_source_counts": {
+    "Förändringsanalys": 4386,
+    "Bildanalys": 1851,
+    "Uppgift saknas": 139,
+    "Extern uppgift": 6,
+    "SKS annan uppgift": 26,
+    "Bildbakgrund": 3
+  },
+  "backcast_route_screening": [
+    {
+      "target_year": 2003,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7745712,
+      "dated_harvest_between_target_and_anchor_cells": 180009,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2004,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7759925,
+      "dated_harvest_between_target_and_anchor_cells": 165796,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2005,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7770422,
+      "dated_harvest_between_target_and_anchor_cells": 155299,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2006,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7786776,
+      "dated_harvest_between_target_and_anchor_cells": 138945,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2007,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7800860,
+      "dated_harvest_between_target_and_anchor_cells": 124861,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2008,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7816627,
+      "dated_harvest_between_target_and_anchor_cells": 109094,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2009,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7830559,
+      "dated_harvest_between_target_and_anchor_cells": 95162,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2010,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7848706,
+      "dated_harvest_between_target_and_anchor_cells": 77015,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2011,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7874004,
+      "dated_harvest_between_target_and_anchor_cells": 51717,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2012,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7884107,
+      "dated_harvest_between_target_and_anchor_cells": 41614,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2013,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7899762,
+      "dated_harvest_between_target_and_anchor_cells": 25959,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2014,
+      "anchor_year": 2015,
+      "no_recorded_event_and_no_undated_cells": 7912642,
+      "dated_harvest_between_target_and_anchor_cells": 13079,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2003,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7706843,
+      "dated_harvest_between_target_and_anchor_cells": 218878,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2004,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7721049,
+      "dated_harvest_between_target_and_anchor_cells": 204672,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2005,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7731546,
+      "dated_harvest_between_target_and_anchor_cells": 194175,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2006,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7747897,
+      "dated_harvest_between_target_and_anchor_cells": 177824,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2007,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7761978,
+      "dated_harvest_between_target_and_anchor_cells": 163743,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2008,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7777739,
+      "dated_harvest_between_target_and_anchor_cells": 147982,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2009,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7791638,
+      "dated_harvest_between_target_and_anchor_cells": 134083,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2010,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7809774,
+      "dated_harvest_between_target_and_anchor_cells": 115947,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2011,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7835050,
+      "dated_harvest_between_target_and_anchor_cells": 90671,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2012,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7845153,
+      "dated_harvest_between_target_and_anchor_cells": 80568,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2013,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7860807,
+      "dated_harvest_between_target_and_anchor_cells": 64914,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2014,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7873687,
+      "dated_harvest_between_target_and_anchor_cells": 52034,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2015,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7886746,
+      "dated_harvest_between_target_and_anchor_cells": 38975,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2016,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7898751,
+      "dated_harvest_between_target_and_anchor_cells": 26970,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    },
+    {
+      "target_year": 2017,
+      "anchor_year": 2018,
+      "no_recorded_event_and_no_undated_cells": 7912267,
+      "dated_harvest_between_target_and_anchor_cells": 13454,
+      "undated_polygon_cells": 659,
+      "note": "Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+    }
+  ],
+  "polygon_counts": {
+    "2015": 185,
+    "2014": 121,
+    "2007": 240,
+    "after_2018": 2206,
+    "2004": 253,
+    "2013": 189,
+    "2008": 311,
+    "before_2003": 520,
+    "2003": 271,
+    "2018": 265,
+    "2011": 325,
+    "2016": 196,
+    "2005": 222,
+    "2017": 228,
+    "2009": 190,
+    "2010": 248,
+    "2006": 273,
+    "2012": 162,
+    "undated": 6
+  },
+  "rasterized_area_ha_by_year": {
+    "2003": 1134.1875,
+    "2004": 894.3125,
+    "2005": 658.8125,
+    "2006": 1026.9375,
+    "2007": 883.0,
+    "2008": 989.4375,
+    "2009": 872.75,
+    "2010": 1136.625,
+    "2011": 1582.875,
+    "2012": 631.9375,
+    "2013": 978.75,
+    "2014": 805.0,
+    "2015": 817.875,
+    "2016": 751.0625,
+    "2017": 844.75,
+    "2018": 840.875
+  },
+  "inside_boundary_cells": 7926380,
+  "cells_with_recorded_harvest": 236775,
+  "cells_in_more_than_one_recorded_year": 812,
+  "cells_in_undated_harvest_polygon": 659,
+  "uncertainty": "Source observations since 2003; no registered harvest does not prove no cut. Missing small/unreported cuts and temporally uncertain detection; polygon is not measured felled volume.",
+  "raster_bands": {
+    "1": "16-bit annual event presence bitmask 2003 at bit0 through 2018 at bit15",
+    "2": "overlap with undated polygons",
+    "3": "Lulea boundary inside 1/outside 0",
+    "4": "number of distinct years with registered harvest"
+  },
+  "provenance": {
+    "source": "Skogsstyrelsen Utförd avverkning ArcGIS REST MapServer/6",
+    "verified_source_run_id": 46451175224,
+    "verified_artifact_id": 15394613393,
+    "source_geometry_epsg": 3006,
+    "publication_note": "Annual polygons and cells are source-derived; not exhaustive harvest, not estimated felled volume or biomass."
+  }
+}
