@@ -1,0 +1,66 @@
+name: Verify source-specific observation-date provenance gates
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify_observation_anchor_provenance.py'
+      - '.github/workflows/verify-observation-provenance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/verify_observation_anchor_provenance.py'
+      - '.github/workflows/verify-observation-provenance.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-gates-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rasterio numpy for synthetic source-lineage tests
+        run: python -m pip install numpy rasterio
+      - name: Reject crossed products, bad CRS, and invalid observation intervals
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys,tempfile
+          from pathlib import Path
+          import numpy as np,rasterio
+          from rasterio.transform import from_origin
+          with tempfile.TemporaryDirectory() as td:
+            p=Path(td)
+            transform=from_origin(520000,7340000,25,25)
+            dates=p/'dates.tif';model=p/'model.tif';ev=p/'source.json';report=p/'report.json'
+            with rasterio.open(model,'w',driver='GTiff',width=4,height=4,
+                count=1,dtype='float32',crs='EPSG:3006',transform=transform) as dst:
+              dst.write(np.ones((4,4),dtype='float32'),1)
+            def write_dates(product='sgd2',invalid=False):
+              with rasterio.open(dates,'w',driver='GTiff',width=4,height=4,
+                 count=2,dtype='int32',crs='EPSG:3006',transform=transform,nodata=0) as dst:
+                 lo=np.full((4,4),17500,dtype='int32')
+                 hi=np.full((4,4),17550,dtype='int32')
+                 if invalid:hi[0,0]=17000
+                 dst.write(lo,1);dst.write(hi,2)
+                 dst.update_tags(product=product,source_crs='EPSG:3006')
+            evidence={'product':'sgd2','model_product':'SKS_SGD_OMDREV2',
+              'source_is_real':True,'date_source':'SGD2 band 8 UnixDay',
+              'source_uri_or_filename':'synthetic-sgd2.tif',
+              'source_origin_description':'Synthetic fixture for gate testing only',
+              'mosaic_omdrev':2}
+            def check(ok):
+              ev.write_text(json.dumps(evidence))
+              cmd=[sys.executable,'scripts/verify_observation_anchor_provenance.py',
+                '--model-product',evidence['model_product'],'--model',str(model),
+                '--dates',str(dates),'--source-evidence',str(ev),'--output',str(report)]
+              x=subprocess.run(cmd,capture_output=True,text=True)
+              assert (x.returncode==0)==ok,(x.returncode,x.stdout,x.stderr)
+            write_dates();check(True)
+            evidence['model_product']='SLU_SKOGSKARTA_2015';check(False)
+            evidence['model_product']='SKS_SGD_OMDREV2'
+            evidence['mosaic_omdrev']=1;check(False)
+            evidence['mosaic_omdrev']=2
+            write_dates(invalid=True);check(False)
+            write_dates();evidence['source_is_real']=False;check(False)
+            print('PASS: product identity, omdrev, date sanity and source provenance gates')
+          PY
