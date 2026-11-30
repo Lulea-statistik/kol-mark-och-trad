@@ -124,7 +124,7 @@ def analyze(args):
         for i in range(LAST-FIRST+1):
             distinct+=((bits>>np.uint32(i)) & np.uint32(1)).astype("uint8")
         profile.update(driver="GTiff",dtype="uint32",count=4,nodata=None,
-                       compress="deflate",tiled=True)
+                       compress="deflate",tiled=(grid.width>=16 and grid.height>=16))
         args.output.parent.mkdir(parents=True,exist_ok=True)
         with rasterio.open(args.output,"w",**profile) as dst:
             for index,band in enumerate((bits,unknown.astype("uint32"),
