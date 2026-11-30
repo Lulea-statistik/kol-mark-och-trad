@@ -5,8 +5,13 @@ on:
       - 'scripts/fetch_real_lulea_harvest_2003_2018.py'
       - '.github/workflows/real-lulea-harvest-2003.yml'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_real_lulea_harvest_2003_2018.py'
+      - '.github/workflows/real-lulea-harvest-2003.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -42,3 +47,14 @@ jobs:
           name: real-lulea-harvest-2003-2018
           path: /tmp/utford_avverkning_lulea_2003_2018.json
           retention-days: 30
+      - name: Publish real aggregates only after successful validated run on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp /tmp/utford_avverkning_lulea_2003_2018.json docs/data/utford_avverkning_lulea_2003_2018.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/utford_avverkning_lulea_2003_2018.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish verified actual Lulea harvest aggregates 2003-2018"
+            git push
+          fi
