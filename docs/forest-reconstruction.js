@@ -97,3 +97,52 @@ fetch("data/bonitet_bakatrakning_scenarier.json",{cache:"no-store"})
     '</tbody></table>';
  }catch(error){status.textContent=error.message+" Vi visar inga uppskattade ersättningsvärden."}
 })();
+
+// Real 25-metre SKS rasterized coverage; no fabricated data or per-cell
+// observed biomass. Source-verified JSON is published only on successful main run.
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const status=$("recon-cell-harvest-status"),summary=$("recon-cell-harvest-summary");
+ const table=$("recon-cell-harvest-table"),year=$("recon-target-year"),anchor=$("recon-anchor-year");
+ if(!status||!summary||!table||!year||!anchor)return;
+ const fmt=v=>Number(v).toLocaleString("sv-SE",{maximumFractionDigits:0});
+ try{
+   const response=await fetch("data/avverkning_rutnatsanalys_2003_2018.json",{cache:"no-store"});
+   if(!response.ok)throw Error("Den cellbaserade analysen har ännu inte publicerats.");
+   const d=await response.json();
+   if(d.status!=="REGISTERED_HARVEST_EVENT_TIMELINE_NOT_GROUND_TRUTH"||
+       d.crs!=="EPSG:3006"||d.cell_size_m!==25||
+       !Array.isArray(d.backcast_route_screening)||d.backcast_route_screening.length!==27||
+       !(d.inside_boundary_cells>0))
+     throw Error("Den cellbaserade analysen klarade inte källkontrollen.");
+   status.textContent="Verifierad analys av registrerade avverkningspolygoner, 25-metersceller i EPSG:3006.";
+   summary.innerHTML='<div class="recon-metric"><span>Rutor inom kommungränsen</span><strong>'+fmt(d.inside_boundary_cells)+'</strong></div>'+
+     '<div class="recon-metric"><span>Rutor med registrerad avverkning 2003–2018</span><strong>'+fmt(d.cells_with_recorded_harvest)+'</strong></div>'+
+     '<div class="recon-metric"><span>Rutor med flera avverkningsår</span><strong>'+fmt(d.cells_in_more_than_one_recorded_year)+'</strong></div>';
+   summary.hidden=false;
+   for(let y=2003;y<2018;y++){
+     const opt=document.createElement("option");opt.value=String(y);opt.textContent=String(y);
+     year.appendChild(opt);
+   }
+   year.value="2010";
+   const render=()=>{
+      const a=Number(anchor.value),target=Number(year.value);
+      for(const opt of year.options)opt.disabled=Number(opt.value)>=a;
+      if(target>=a){year.value=String(a-1);}
+      const r=d.backcast_route_screening.find(x=>x.anchor_year===a&&x.target_year===Number(year.value));
+      if(!r){table.textContent="Ingen verifierad klassning för detta årspar.";return}
+      const count=d.inside_boundary_cells;
+      const rows=[
+       ["Inga registrerade händelser och inga odaterade polygoner",r.no_recorded_event_and_no_undated_cells],
+       ["Registrerad avverkning mellan mål- och referensår",r.dated_harvest_between_target_and_anchor_cells],
+       ["Polygon med okänt avverkningsdatum",r.undated_polygon_cells]
+      ];
+      table.innerHTML='<table class="recon-table"><caption>Rutnätsklasser för '+r.target_year+' till '+a+'</caption>'+
+       '<thead><tr><th>Typ av ruta</th><th>Antal 25-metersrutor</th><th>Andel (%)</th></tr></thead><tbody>'+
+        rows.map(([l,n])=>'<tr><td>'+l+'</td><td>'+fmt(n)+'</td><td>'+
+           (100*n/count).toLocaleString("sv-SE",{maximumFractionDigits:1})+'</td></tr>').join('')+
+        '</tbody></table>';
+   };
+   anchor.addEventListener("change",render);year.addEventListener("change",render);render();
+ }catch(e){status.textContent=e.message+" Underlag från syntetiska tester visas inte som faktiska rutor."}
+})();
