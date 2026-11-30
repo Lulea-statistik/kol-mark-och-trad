@@ -79,10 +79,10 @@ def analyze(a):
             dst.set_band_description(2,"anchor_observation_date_known")
             dst.update_tags(mask_flags="1 before; 2 after; 4 overlaps observation interval; 8 undated",
                  only_harvest_date_field="Avvdatum")
-        counts={key:int(np.count_nonzero(valid&(flags&bit)!=0)) for key,bit in
+        counts={key:int(np.count_nonzero(valid & ((flags & bit) != 0))) for key,bit in
              (("before",1),("after",2),("uncertain_near_observation",4),("undated",8))}
         counts["no_recorded_polygon_overlap"]=int((valid&(flags==0)).sum())
-        counts["mixed_before_and_after"]=int((valid&(flags&3)==3).sum())
+        counts["mixed_before_and_after"]=int((valid & ((flags & 3) == 3)).sum())
         counts["unknown_date"]=int((~valid).sum())
         r={"status":"DATE_AWARE_HARVEST_SCREEN_NOT_RECONSTRUCTED_BIOMASSA",
            "analysis_crs":"EPSG:3006","cell_size_m":25,
