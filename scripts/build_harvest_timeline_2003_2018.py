@@ -137,6 +137,22 @@ def analyze(args):
             dst.update_tags(SOURCE="Skogsstyrelsen Utförd avverkning; local authorized GeoPackage",
                 YEAR_FIELD="Avvdatum (NOT Arendear)",YEAR_ZERO=FIRST,
                 QUALIFIER="Detected polygons only; incomplete for some harvests")
+        # Classify backward routes without pretending polygons measure harvested mass.
+        route_summary=[]
+        for anchor in (2015,2018):
+            for target in range(FIRST,anchor):
+                maskbits=sum(1 << (y-FIRST) for y in range(target+1,anchor+1))
+                has_event=(bits & np.uint32(maskbits)) != 0
+                unknown_here=(unknown>0)&inside
+                undisturbed=inside&~has_event&~unknown_here
+                known_only=inside&has_event&~unknown_here
+                route_summary.append({
+                   "target_year":target,"anchor_year":anchor,
+                   "no_recorded_event_and_no_undated_cells":int(undisturbed.sum()),
+                   "dated_harvest_between_target_and_anchor_cells":int(known_only.sum()),
+                   "undated_polygon_cells":int(unknown_here.sum()),
+                   "note":"Dated harvest year equals calendar year; satellite timing may differ from actual operation. Undated polygons have priority. All 2015/2018 anchor cell validity to be intersected separately."
+                })
         # No event is NOT equivalent to no true harvest.
         coverage={
           "status":"REGISTERED_HARVEST_EVENT_TIMELINE_NOT_GROUND_TRUTH",
@@ -144,6 +160,7 @@ def analyze(args):
           "source_file":args.harvest.name,"source_layer":layers[0],
           "date_field":"Avvdatum","not_a_date_field":"Arendear",
           "date_source_counts":dict(source_types),
+          "backcast_route_screening":route_summary,
           "polygon_counts":dict(counts),
           "rasterized_area_ha_by_year":year_areas,
           "inside_boundary_cells":int(inside.sum()),
