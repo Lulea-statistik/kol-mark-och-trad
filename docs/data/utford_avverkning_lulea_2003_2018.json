@@ -1,0 +1,123 @@
+{
+  "status": "SOURCE_VERIFIED_REGISTERED_HARVEST_NOT_ALL_ACTUAL_HARVEST",
+  "source": "Skogsstyrelsen Utförd avverkning ArcGIS REST MapServer/6",
+  "source_query": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogsbruk/MapServer/6/query",
+  "date_field": "Avvdatum",
+  "not_date_field": "Arendear",
+  "date_source_field": "Kalladatum",
+  "source_output_geometry_crs": "EPSG:4326",
+  "area_calculation_crs": "EPSG:3006",
+  "time_range": [
+    2003,
+    2018
+  ],
+  "source_caveat": "Satellite-detected registered harvests, spatial/temporal gaps, minimum detection size and missing unreported/small cuts. Date is a registered detection and not necessarily exact actual logging day.",
+  "generated_utc": "2026-11-30T15:08:31.798641+00:00",
+  "candidate_feature_ids": 21043,
+  "fetched_features": 21043,
+  "excluded_features": {
+    "outside_boundary": 14632,
+    "after_2018": 2206,
+    "before_2003": 520,
+    "missing_or_unreadable_Avvdatum": 6
+  },
+  "intersecting_undated_polygons": 6,
+  "date_source_counts": {
+    "Förändringsanalys": 4386,
+    "Bildanalys": 1851,
+    "Uppgift saknas": 139,
+    "Extern uppgift": 6,
+    "SKS annan uppgift": 26,
+    "Bildbakgrund": 3
+  },
+  "annual": [
+    {
+      "year": 2003,
+      "recorded_polygons": 271,
+      "union_area_ha": 1134.791
+    },
+    {
+      "year": 2004,
+      "recorded_polygons": 253,
+      "union_area_ha": 893.85
+    },
+    {
+      "year": 2005,
+      "recorded_polygons": 222,
+      "union_area_ha": 658.191
+    },
+    {
+      "year": 2006,
+      "recorded_polygons": 273,
+      "union_area_ha": 1027.634
+    },
+    {
+      "year": 2007,
+      "recorded_polygons": 240,
+      "union_area_ha": 881.86
+    },
+    {
+      "year": 2008,
+      "recorded_polygons": 311,
+      "union_area_ha": 986.102
+    },
+    {
+      "year": 2009,
+      "recorded_polygons": 190,
+      "union_area_ha": 871.19
+    },
+    {
+      "year": 2010,
+      "recorded_polygons": 248,
+      "union_area_ha": 1139.205
+    },
+    {
+      "year": 2011,
+      "recorded_polygons": 325,
+      "union_area_ha": 1579.317
+    },
+    {
+      "year": 2012,
+      "recorded_polygons": 162,
+      "union_area_ha": 631.087
+    },
+    {
+      "year": 2013,
+      "recorded_polygons": 189,
+      "union_area_ha": 978.972
+    },
+    {
+      "year": 2014,
+      "recorded_polygons": 121,
+      "union_area_ha": 807.508
+    },
+    {
+      "year": 2015,
+      "recorded_polygons": 185,
+      "union_area_ha": 818.72
+    },
+    {
+      "year": 2016,
+      "recorded_polygons": 196,
+      "union_area_ha": 750.823
+    },
+    {
+      "year": 2017,
+      "recorded_polygons": 228,
+      "union_area_ha": 843.485
+    },
+    {
+      "year": 2018,
+      "recorded_polygons": 265,
+      "union_area_ha": 839.424
+    }
+  ],
+  "total_distinct_covered_area_ha": 14788.75,
+  "annual_sum_area_ha": 14842.159,
+  "note": "Do not sum annually unioned area as distinct footprint: repeated cuts can overlap. No per-cell observation dates or biomass/volume reconstruction performed here.",
+  "provenance_artifact": {
+    "workflow_run_id": 46445126992,
+    "artifact_id": 15391393779,
+    "artifact_digest": "sha256:20eb0b223858519125cc120a3dcb176d768f3811cae8ef4d386fffd17f12fd9f"
+  }
+}
