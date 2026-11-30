@@ -80,6 +80,18 @@
 <div class="recon-table-wrap" id="recon-real-harvest-table"></div>
 <p class="recon-fine">Areal avser årlig union av polygoner klippta till Luleås gräns. Polygoner som överlappar samma år dubbelräknas inte. Flera avverkningsår på samma plats kan förekomma, och summan per år är inte samma sak som unik avverkad yta.</p>
 </section>
+<section class="recon-section" aria-labelledby="cell-summary-title">
+<h2 id="cell-summary-title">Geografisk täckning för bakåträkning 2003–2018</h2>
+<p>Avverkningspolygonerna behöver kopplas till samma geografiska celler som skogsmodellerna. Här visar vi hur stor del av Luleås 25-metersrutor som berörs av registrerade avverkningar under den relevanta bakåträkningsperioden.</p>
+<p id="recon-cell-harvest-status" role="status">Kontrollerar geografisk täckning …</p>
+<div id="recon-cell-harvest-summary" class="recon-grid" hidden></div>
+<div class="recon-tools"><label for="recon-target-year">Beräkna bakåt till år
+<select id="recon-target-year"></select></label>
+<label for="recon-anchor-year">Referensmodell
+<select id="recon-anchor-year"><option value="2015">2015</option><option value="2018" selected>2018</option></select></label></div>
+<div class="recon-table-wrap" id="recon-cell-harvest-table"></div>
+<p class="recon-fine">Rutnätsklasserna bygger på Skogsstyrelsens registrerade avverkningsdatum och är ett första urval. De är <strong>inte</strong> ännu kopplade till insamlingsdatum i de enskilda 2015-/2018-rutorna; sådana datum krävs före en faktisk biomassarekonstruktion. Celler utan registrerad avverkning kan ändå ha avverkats.</p>
+</section>
 <section class="recon-section" aria-labelledby="dates-title">
 <h2 id="dates-title">Avverkning före eller efter fotograferingen?</h2>
 <div class="recon-columns"><div><h3>SLU Skogskarta 2015</h3><p>Skattningarna representerar flygfototidpunkten, som varierar geografiskt. Metadata finns per 2,5 km-ruta och kan innehålla flera fotograferingstidpunkter. Därför används ett tidsintervall när datumet är osäkert.</p></div>
