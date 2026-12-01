@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <script defer src="forest-reconstruction.js"></script>
+<script defer src="forest-eligibility.js"></script>
 <style>
 .recon-page{--pine:#276b55;--amber:#a16c30;--muted:#586a72;max-width:1160px;margin:0 auto;padding:1.6rem 1rem 5rem}
 .recon-hero{background:linear-gradient(115deg,#113e38,#285f55);color:white;border-radius:20px;padding:clamp(1.3rem,4vw,2.7rem);margin-bottom:1.4rem}
@@ -67,6 +68,18 @@
 <div class="recon-metric"><span>Modellerad biomassa 2018</span><strong id="recon-2018">Laddar …</strong></div>
 </div>
 <p class="recon-fine">Urvalet omfattar endast celler med giltiga värden i alla jämförelseår, skog enligt NMD2018, modellerad ålder minst 20 år och utan registrerad avverkning 2011–2018. Det omfattar inte hela kommunens skogsmark.</p>
+</section>
+<section class="recon-section" aria-labelledby="eligibility-2010-2003-title">
+<h2 id="eligibility-2010-2003-title">Kan beståndet rekonstrueras för 2010 eller 2003?</h2>
+<p>Här visas en <strong>källverifierad identifierbarhetsprövning</strong> från verkliga rastermodeller 2015 och 2018 samt registrerade avverkningar 2003–2018 (PR #149). En cell med ett möjligt modellankare har inte automatiskt en säker rekonstruktion av historiskt bestånd.</p>
+<div class="recon-tools"><label for="recon-eligibility-year">År som ska rekonstrueras
+<select id="recon-eligibility-year"><option value="2010" selected>2010</option><option value="2003">2003</option></select></label></div>
+<p id="recon-eligibility-status" class="recon-fine" role="status">Läser klassindelning från verifierad körning …</p>
+<div id="recon-eligibility-summary" class="recon-grid" aria-live="polite"></div>
+<div class="recon-chart"><canvas id="recon-eligibility-chart" role="img" aria-label="Antal 25-metersceller i sex klasser för potentiell historisk rekonstruktion"></canvas></div>
+<div class="recon-table-wrap" id="recon-eligibility-table"></div>
+<p class="recon-fine"><strong>Viktigt:</strong> Alla siffror avser <strong>hela kommunens analyserade 25-metersrutnät</strong>, inklusive potentiell vatten- och annan icke-skogsmark. Rutytan i hektar är inte verifierad skogsareal och inte mängd biomassa. Ingen skogsmask, fältkalibrering eller faktisk historisk biomassarekonstruktion är här genomförd. Källornas modellår är inte verifierade observationsdatum. Ingen beräkning utgår från 2010 års äldre biomassa.</p>
+<p><a href="rekonstruktion-kallinventering-2015-2018.md">Källinventering och metod</a> · <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46608175203">GitHub Actions: källkörning #149</a></p>
 </section>
 <section class="recon-section" aria-labelledby="flow-title">
 <h2 id="flow-title">Så byggs rekonstruktionen</h2>

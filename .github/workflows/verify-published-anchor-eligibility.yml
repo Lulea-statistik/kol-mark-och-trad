@@ -1,0 +1,47 @@
+name: Verify published historical biomass anchor eligibility
+on:
+  pull_request:
+    paths:
+      - "docs/data/rekonstruktion_identifierbarhet_2003_2010.json"
+      - "docs/forest-eligibility.js"
+      - "docs/skog-rekonstruktion.html"
+      - ".github/workflows/verify-published-anchor-eligibility.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate published genuine run-derived counts and strict caution labels
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          o=json.loads(Path("docs/data/rekonstruktion_identifierbarhet_2003_2010.json").read_text())
+          assert o["status"]=="REAL_2010_2003_ANCHOR_ELIGIBILITY_SCREEN_NOT_BIOMASS_RECONSTRUCTION"
+          assert o["source_run"].endswith("/46608175203")
+          assert o["crs"]=="EPSG:3006" and o["cell_size_m"]==25
+          assert o["verified_qa"]["inside_boundary_cells"]==7926380
+          assert o["forest_mask_applied"] is False
+          assert o["biomass_reconstructed"] is False
+          assert o["use_2010_as_truth"] is False
+          expected={
+            "2010":[4575102,38012,699461,78835,2534311,659],
+            "2003":[4478877,37950,692755,181828,2534311,659]}
+          keys=list(o["class_labels"])
+          for year,counts in expected.items():
+            assert [o["targets"][year][k] for k in keys]==counts
+            assert sum(o["targets"][year].values())==7926380
+          h=Path("docs/skog-rekonstruktion.html").read_text()
+          j=Path("docs/forest-eligibility.js").read_text()
+          assert "forest-eligibility.js" in h
+          for elt in ("recon-eligibility-chart","recon-eligibility-table","recon-eligibility-year"):
+            assert elt in h and elt in j
+          assert "inte verifierad skogsareal" in h
+          assert "hela kommunens" in h.lower()
+          assert "biomass_reconstructed!==false" in j
+          print("VALIDATED_HISTORICAL_STAND_ELIGIBILITY_PUBLICATION")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check docs/forest-eligibility.js
