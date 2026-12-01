@@ -1,0 +1,50 @@
+name: Guard 2010 non-ground-truth historical reconstruction policy
+on:
+  pull_request:
+    paths:
+      - 'docs/skog-rekonstruktion.html'
+      - 'docs/rekonstruktion-blind-validering-2010.md'
+      - 'docs/data/rekonstruktion_kallhierarki_2010_2003.json'
+      - '.github/workflows/guard-2010-reference-policy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/skog-rekonstruktion.html'
+      - 'docs/rekonstruktion-blind-validering-2010.md'
+      - 'docs/data/rekonstruktion_kallhierarki_2010_2003.json'
+      - '.github/workflows/guard-2010-reference-policy.yml'
+permissions:
+  contents: read
+jobs:
+  guard-historical-source-role:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require 2010 historical model is only uncertain reference, not truth
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('docs/data/rekonstruktion_kallhierarki_2010_2003.json').read_text())
+          assert p['status']=='SOURCE_HIERARCHY_METHOD_NOT_CALIBRATED'
+          assert p['target_years']==[2010,2003]
+          assert p['analysis_crs']=='EPSG:3006' and p['cell_size_m']==25
+          models=p['reference_products']
+          old=next(x for x in models if x['source']=='2010 older biomass model')
+          assert old['role']=='UNCERTAIN_DIAGNOSTIC_ONLY'
+          assert old['can_train'] is False
+          assert old['can_select_hyperparameters'] is False
+          assert old['can_establish_ground_truth'] is False
+          assert p['evaluation_policy']['prediction_use_of_2010_model'] is False
+          assert any('MAE' in x for x in p['evaluation_policy']['forbidden_as_accuracy_proof'])
+          assert all(x['role']!='GROUND_TRUTH' for x in models)
+          assert 'NoData' in p['no_data_policy']
+          assert 'residual' in p['harvest_policy']
+          assert '2003' in p['uncertainty_policy']
+          site=Path('docs/skog-rekonstruktion.html').read_text()
+          methodology=Path('docs/rekonstruktion-blind-validering-2010.md').read_text()
+          assert '2010 års biomassa är ingen facitmodell' in site
+          assert '2010-modellen är inte facit' in methodology
+          assert 'rekonstruktion-blind-validering-2010.md' in site
+          print('VERIFIED_2010_UNCERTAIN_HISTORICAL_REFERENCE_NOT_TRUTH')
+          PY
