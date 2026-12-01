@@ -1,0 +1,85 @@
+name: Match SKS basal-area pixel pairs to official scan years
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_matched_basal_area_scan_years.py"
+      - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
+      - "docs/rekonstruktion-grundyta-datum-parning-172.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio shapely pyproj
+      - name: Syntax and mutually exclusive zero-positive groups
+        run: |
+          python -m py_compile scripts/pilot_matched_basal_area_scan_years.py
+          python - <<'PY'
+          import sys
+          import numpy as np
+          from affine import Affine
+          from shapely.geometry import box
+          sys.path.insert(0,"scripts")
+          from pilot_matched_basal_area_scan_years import classify, scan_year_raster
+          a=np.array([0.,0.,4.,5.,-1.])
+          b=np.array([0.,3.,0.,6.,2.])
+          g=classify(a,b)
+          assert [int(g[k].sum()) for k in (
+            "positive_both","positive_first_only","positive_second_only",
+            "zero_both","negative_either")]==[1,1,1,1,1]
+          yy,cc=scan_year_raster([(box(0,0,20,20),2018)],None,
+              Affine(10,0,0,0,-10,20),(2,2))
+          assert np.all(yy==2018) and np.all(cc==1)
+          print("PASS_BASAL_DATE_SPATIAL_QA")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio shapely pyproj
+      - name: Build temporary municipal mask with verified CRS
+        run: |
+          python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_mask_basal_172.tif --report /tmp/lulea_mask_basal_172_qa.json
+      - name: Query actual scan polygons and match to actual paired basal-area pixels
+        run: |
+          python scripts/pilot_matched_basal_area_scan_years.py --mask /tmp/lulea_mask_basal_172.tif --output /tmp/basal_date_matches_qa.json --max-windows 8
+      - name: Validate same-pixel joins and prevent inferred biological growth
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/basal_date_matches_qa.json").read_text())
+          assert o["status"]=="REAL_SAME_CELL_BASAL_AREA_AND_SCAN_YEAR_QA_NOT_GROWTH"
+          n=o["counts"]["same_cell_valid_basals_and_both_dates"]
+          assert n>=1000
+          assert o["windows_with_dated_metadata"]>=2
+          assert o["windows_with_positive_basal_area_both"]>=2
+          assert sum(o["transition_groups"].values())==n
+          assert sum(o["scan_year_intervals_of_true_matched_basals"].values())==n
+          assert o["positive_both_raw_difference"]["count"]==o["transition_groups"]["positive_both"]
+          assert o["source_units_physically_verified"] is False
+          assert o["exact_pixel_acquisition_date_verified"] is False
+          assert o["biological_growth_per_year_calculated"] is False
+          assert o["historic_stock_2003_2010_calculated"] is False
+          assert o["harvest_history_used"] is False
+          print("PASS_REAL_SAME_CELL_BASAL_AREA_AND_SCAN_YEAR_MATCH")
+          PY
+      - name: Save QA aggregates only; do not upload source geodata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lulea-real-basal-area-scan-year-same-cell-qa
+          path: |
+            /tmp/basal_date_matches_qa.json
+            /tmp/lulea_mask_basal_172_qa.json
+          retention-days: 30
