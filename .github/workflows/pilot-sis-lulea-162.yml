@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "scripts/pilot_sis_lulea_pixel_values.py"
+      - "scripts/build_lulea_sis_working_mask.py"
       - ".github/workflows/pilot-sis-lulea-162.yml"
       - "docs/rekonstruktion-sis-pixelpilot-162.md"
   workflow_dispatch:
@@ -19,7 +20,7 @@ jobs:
       - run: python -m pip install numpy rasterio pyproj shapely
       - name: Syntax and genuine descriptive statistics tests
         run: |
-          python -m py_compile scripts/pilot_sis_lulea_pixel_values.py
+          python -m py_compile scripts/pilot_sis_lulea_pixel_values.py scripts/build_lulea_sis_working_mask.py
           python - <<'PY'
           import sys,numpy as np
           sys.path.insert(0,"scripts")
@@ -42,12 +43,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio fiona shapely pyproj
-      - name: Rebuild documented municipality and harvest grid in EPSG3006
+      - name: Build temporary municipal mask from explicitly tagged GeoJSON without harvest web service
         run: |
-          python scripts/fetch_real_harvest_grid_2003_2018.py --gpkg /tmp/harvest_private.gpkg --grid /tmp/lulea_25m_grid.tif --report /tmp/harvest_source_qa.json
+          python scripts/build_lulea_sis_working_mask.py --boundary docs/data/lulea_boundary.geojson --grid /tmp/lulea_sis_working_mask_25m.tif --report /tmp/lulea_sis_mask_qa.json
       - name: Sample actual SIS pine spruce GeoTIFF values in Lulea without full archive download
         run: |
-          python scripts/pilot_sis_lulea_pixel_values.py --grid /tmp/lulea_25m_grid.tif --output /tmp/sis_lulea_qa.json --max-windows 8
+          python scripts/pilot_sis_lulea_pixel_values.py --grid /tmp/lulea_sis_working_mask_25m.tif --output /tmp/sis_lulea_qa.json --max-windows 8
       - name: Require actual raw raster samples and prohibit historical reinterpretation
         run: |
           python - <<'PY'
@@ -63,6 +64,11 @@ jobs:
           assert o["2010_old_biomass_used"] is False
           assert o["2025_age_used"] is False
           assert o["sampling_not_territory_estimate"] is True
+          assert o["harvest_service_used"] is False
+          assert o["working_geometry_not_official_boundary"] is True
+          mask=json.loads(Path("/tmp/lulea_sis_mask_qa.json").read_text())
+          assert mask["source_crs"]=="EPSG:4326" and mask["raster_crs"]=="EPSG:3006"
+          assert mask["harvest_service_used"] is False and mask["masked_inside_cells"]>1000
           for name,d in o["datasets"].items():
               assert d["status"]=="REAL_SAMPLED_RAW_VALUES_NOT_YET_SI_UNIT_VERIFIED", (name,d)
               assert d["valid_cells_sampled"]>0,(name,d)
@@ -76,5 +82,5 @@ jobs:
           name: lulea-real-sis-raw-value-qa
           path: |
             /tmp/sis_lulea_qa.json
-            /tmp/harvest_source_qa.json
+            /tmp/lulea_sis_mask_qa.json
           retention-days: 30
