@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "scripts/pilot_matched_basal_area_scan_years.py"
+      - "scripts/audit_nmd2018_forest_basal_differences.py"
+      - "docs/rekonstruktion-grundyta-nmd-skog-174.md"
       - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
       - "docs/rekonstruktion-grundyta-datum-parning-172.md"
@@ -20,7 +22,7 @@ jobs:
       - run: python -m pip install numpy rasterio shapely pyproj
       - name: Syntax and mutually exclusive zero-positive groups
         run: |
-          python -m py_compile scripts/pilot_matched_basal_area_scan_years.py
+          python -m py_compile scripts/pilot_matched_basal_area_scan_years.py scripts/audit_nmd2018_forest_basal_differences.py
           python - <<'PY'
           import sys
           import numpy as np
@@ -92,6 +94,25 @@ jobs:
           assert o["nmd2018_positive_both_by_class"]["forest_tree_cover_2018"]>0
           print("PASS_REAL_SAME_CELL_BASAL_AREA_AND_SCAN_YEAR_MATCH")
           PY
+      - name: Derive and verify forest-only positive basal area differences
+        run: |
+          python scripts/audit_nmd2018_forest_basal_differences.py --input /tmp/basal_date_matches_qa.json --output /tmp/nmd_forest_basal_qa.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/nmd_forest_basal_qa.json").read_text())
+          assert o["status"]=="NMD2018_FOREST_FOCUSED_BASAL_AREA_QA_NOT_GROWTH"
+          assert o["sample_total"]>=1000
+          assert o["forest_tree_cover_sample_cells"]>0
+          assert o["forest_tree_cover_positive_in_both"]>0
+          assert sum(d["dated_paired_cells"] for d in o["nmd2018_class_results"].values())==o["sample_total"]
+          assert o["nmd2018_does_not_identify_2009_landcover"] is True
+          assert o["true_growth_rate_estimated"] is False
+          assert o["basal_area_physical_units_verified"] is False
+          assert o["registered_intervening_harvests_matched"] is False
+          assert o["sample_is_area_representative"] is False
+          print("PASS_NMD2018_FOREST_ONLY_BASAL_STRATUM_QA")
+          PY
       - name: Save QA aggregates only; do not upload source geodata
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,5 +120,6 @@ jobs:
           name: lulea-real-basal-area-scan-year-same-cell-qa
           path: |
             /tmp/basal_date_matches_qa.json
+            /tmp/nmd_forest_basal_qa.json
             /tmp/lulea_mask_basal_172_qa.json
           retention-days: 30
