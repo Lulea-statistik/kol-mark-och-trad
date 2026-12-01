@@ -1,0 +1,73 @@
+name: Compare real SIS and SLU 2015 species volume on matching cells
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_sis_2015_species_volume_pairs.py"
+      - ".github/workflows/pilot-sis-species-pairs-163.yml"
+      - "docs/rekonstruktion-sis-tradslag-163.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Compile and test paired summaries
+        run: |
+          python -m py_compile scripts/pilot_sis_2015_species_volume_pairs.py
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_sis_2015_species_volume_pairs import describe
+          assert describe([])=={"cells":0}
+          p=describe([np.array([[10.,.8],[20.,.9],[30.,.7]])])
+          assert p["cells"]==3 and p["sis_median_raw"]==20
+          print("PASS_PAIRED_STATISTICS")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Rebuild independent temporary municipal mask
+        run: |
+          python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_sis_mask_25m.tif --report /tmp/lulea_sis_mask_qa.json
+      - name: Pair SI tall gran with true SLU2015 volume components
+        run: |
+          python scripts/pilot_sis_2015_species_volume_pairs.py --mask /tmp/lulea_sis_mask_25m.tif --output /tmp/sis_2015_pairs_qa.json --max-windows 8
+      - name: Require actual paired observations and prohibit reconstructed biomass
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/sis_2015_pairs_qa.json").read_text())
+          assert o["status"]=="PAIRED_REAL_SIS_2015_SPECIES_VOLUME_DIAGNOSTIC"
+          assert o["analysis_crs"]=="EPSG:3006" and o["analysis_grid_m"]==25
+          assert o["paired_valid_cells"]>1000
+          assert o["historical_2003_2010_stock_estimated"] is False
+          assert o["2010_old_biomass_used"] is False and o["2025_age_used"] is False
+          assert o["raw_SIS_unit_verified"] is False
+          assert o["sample_not_official_municipal_estimate"] is True
+          assert set(o["strata"])=={"pine","spruce"}
+          assert all(sum(x["cells"] for x in groups.values())==o["paired_valid_cells"]
+             for groups in o["strata"].values())
+          print("PASS_REAL_SIS_AND_2015_PAIRED_PIXELS")
+          PY
+      - name: Export only aggregate QA and temporary-boundary caveat
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-lulea-sis-2015-species-volume-paired-qa
+          path: |
+            /tmp/sis_2015_pairs_qa.json
+            /tmp/lulea_sis_mask_qa.json
+          retention-days: 30
