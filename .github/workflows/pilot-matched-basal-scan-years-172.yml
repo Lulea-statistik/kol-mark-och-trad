@@ -53,7 +53,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy rasterio shapely pyproj
+      - run: python -m pip install numpy rasterio shapely pyproj fiona
       - name: Build temporary municipal mask with verified CRS
         run: |
           python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_mask_basal_172.tif --report /tmp/lulea_mask_basal_172_qa.json
