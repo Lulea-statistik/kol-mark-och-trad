@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "scripts/pilot_basal_area_lulea_omdrev_pixels.py"
+      - "docs/rekonstruktion-grundyta-nollpositiv-169.md"
       - ".github/workflows/pilot-basal-area-real-pixels-168.yml"
       - "docs/rekonstruktion-grundyta-pixelpilot-168.md"
   workflow_dispatch:
@@ -56,6 +57,16 @@ jobs:
           assert o["analysis_crs"]=="EPSG:3006" and o["analysis_cell_m"]==25
           assert o["paired_valid_cells"]>=1000
           assert o["blocks_containing_pairs"]>=2
+          groups=o["paired_transition_groups"]
+          assert set(groups)=={"positive_both","positive_first_only",
+             "positive_second_only","zero_both","negative_in_either"}
+          assert sum(groups.values())==o["paired_valid_cells"]
+          assert groups["positive_both"]>0, "No positive area shared by omdrev"
+          assert o["strict_positive_pair_summary"]["omdrev1"]["count"]==groups["positive_both"]
+          assert o["strict_positive_pair_summary"]["omdrev2"]["count"]==groups["positive_both"]
+          assert o["strict_positive_pair_summary"]["omdrev2_minus_omdrev1"]["count"]==groups["positive_both"]
+          assert o["matched_zero_never_called_nodata_or_absence_of_forest"] is True
+          assert o["positive_pair_difference_not_called_biological_growth"] is True
           assert o["source_physical_units_verified"] is False
           assert o["lulea_scan_dates_verified"] is False
           assert o["source_methods_directly_comparable_verified"] is False
