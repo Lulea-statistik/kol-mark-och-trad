@@ -90,7 +90,8 @@ def analyze(a):
             qc["inside_boundary_cells"]+=int(inside.sum())
             qc["undated_polygon_cells"]+=int(np.count_nonzero(inside&undated))
             qc["registered_2003_2018_cells"]+=int(np.count_nonzero(inside&(bits>0)))
-            if np.any(bits & np.uint32((~ANNUAL_MASK) & 0xFFFFFFFF)):\n                raise ValueError("Unsupported event year bits")
+            if np.any(bits & np.uint32((~ANNUAL_MASK) & 0xFFFFFFFF)):
+                raise ValueError("Unsupported event year bits")
             valid=inside & ~undated
             for y0,y1,window_mask,name in (
                  ("2010","2015",sum(1<<(yr-FIRST) for yr in range(2011,2016)),"2010_2015"),
