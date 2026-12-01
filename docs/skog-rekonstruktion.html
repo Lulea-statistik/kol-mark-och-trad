@@ -43,9 +43,24 @@
 <p>Vi utvecklar en rekonstruktion av skogens virkesvolym och biomassa tillbaka till 2003 med hjälp av senare skogskartor, beståndens tillväxtförutsättningar och historiska avverkningar.</p>
 <div class="recon-status">Utvecklingsprojekt – resultaten är ännu inte en färdig historisk serie</div>
 </section>
+<section class="recon-section" aria-labelledby="reference-2010-title">
+<h2 id="reference-2010-title">2010 års biomassa är ingen facitmodell</h2>
+<p><strong>Viktig metodisk korrigering:</strong> 2010 års skogsmodell är behäftad med bristande dokumentation och äldre biomassaberäkningsmetodik. Den får inte behandlas som observerad sann biomassa eller vara det värde som en ny rekonstruktion måste efterlikna.</p>
+<div class="recon-columns">
+<div><h3>Rekonstruktionen ska bygga på</h3><ul>
+<li>Verifierad modell- och observationsinformation för 2015 respektive 2018, var för sig.</li>
+<li>Registrerade avverkningar och en modell för återväxt, trädslag, ålder och bonitet.</li>
+<li>Individuellt skattad eller osäker restbiomassa efter avverkning, inte ett automatiskt nollvärde.</li></ul></div>
+<div><h3>2010 får endast användas till</h3><ul>
+<li>Separata produktjämförelser där samma celler verkligen är jämförbara.</li>
+<li>Att identifiera misstänkta modellavvikelser, särskilt i vatten och annan icke-skogsmark.</li>
+<li>Rimlighetskontroller, inte kalibrering eller val av ”bästa” modell utifrån lägst fel mot 2010.</li></ul></div></div>
+<p class="recon-fine">Även 2015/2018 har produkt- och observationsosäkerhet. En jämförelse mot 2010 är inte fältvalidering och måtten MAE/RMSE är endast avvikelser gentemot den äldre modellen. Rekonstruktion 2003 ska redovisa större osäkerhet där tidigare avverkade bestånd inte går att identifiera.</p>
+<p><a href="rekonstruktion-blind-validering-2010.md">Metod: källprioritering och 2010 som osäker kontroll</a></p>
+</section>
 <section class="recon-section" aria-labelledby="status-title">
 <h2 id="status-title">Vad vet vi i dag?</h2>
-<p class="recon-intro">Våra mest jämförbara beräkningar använder samma geografiska celler för de tre skogsmodellerna 2010, 2015 och 2018. De visar hur <em>modellerna</em> skiljer sig, inte hur mycket skogen bevisligen har vuxit eller avverkats.</p>
+<p class="recon-intro">De historiska rastren från 2010, 2015 och 2018 bygger delvis på olika indata och beräkningsmetoder. Diagrammen visar skillnader mellan <em>modeller</em>; 2010 års äldre modell är särskilt osäker och får inte fungera som facit för rekonstruktionen.</p>
 <div class="recon-grid" id="recon-metrics">
 <div class="recon-metric"><span>Gemensam jämförelseareal</span><strong id="recon-area">Laddar …</strong></div>
 <div class="recon-metric"><span>Modellerad biomassa 2010</span><strong id="recon-2010">Laddar …</strong></div>
@@ -63,8 +78,8 @@
 </div>
 </section>
 <section class="recon-section" aria-labelledby="scenarios-title">
-<h2 id="scenarios-title">Första kontrollen: bakåträkning till 2010</h2>
-<p>Detta är ett <strong>illustrativt test</strong> av vad bonitet och antagen nettotillväxt skulle innebära. Det är inte en kalibrerad tillväxtmodell och resultaten ska inte användas som officiella kolförråd.</p>
+<h2 id="scenarios-title">Illustrativ metodjämförelse för 2010 – inte validering mot facit</h2>
+<p>Detta är ett <strong>illustrativt test</strong> av vad bonitet och antagen nettotillväxt skulle innebära. Den äldre 2010-modellen visas endast för att illustrera avvikelser mellan produkter och är <strong>inte facit</strong>. Det är inte en kalibrerad tillväxtmodell och resultaten ska inte användas som officiella kolförråd.</p>
 <div class="recon-tools"><label for="recon-scenario">Tillväxtantagande<select id="recon-scenario"><option value="low">Låg</option><option value="central" selected>Bas</option><option value="high">Hög</option></select></label></div>
 <p id="recon-scenario-status" role="status" class="recon-fine">Laddar publicerade scenariodata …</p>
 <div class="recon-chart"><canvas id="recon-scenario-chart" aria-label="Illustrativa bakåträkningar av biomassa 2010 utifrån 2015 och 2018, jämfört med ursprungsmodellen"></canvas></div>
