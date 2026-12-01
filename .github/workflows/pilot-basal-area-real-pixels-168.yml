@@ -1,0 +1,78 @@
+name: Compare real basal-area values omdrev 1 and 2 in Lulea
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_basal_area_lulea_omdrev_pixels.py"
+      - ".github/workflows/pilot-basal-area-real-pixels-168.yml"
+      - "docs/rekonstruktion-grundyta-pixelpilot-168.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Syntax and statistical QA
+        run: |
+          python -m py_compile scripts/pilot_basal_area_lulea_omdrev_pixels.py
+          python - <<'PY'
+          import sys
+          import numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_basal_area_lulea_omdrev_pixels import summary
+          assert summary([])=={"count":0}
+          x=summary([np.array([0.,10.,20.,30.])])
+          assert x["count"]==4 and x["median_raw"]==15.
+          assert x["zero_share"]==.25
+          print("PASS_BASAL_AREA_RAW_PIXEL_STATS")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Build temporary municipal mask without harvest-service dependency
+        run: |
+          python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_mask_basal_25m.tif --report /tmp/lulea_basal_mask_qa.json
+      - name: Read paired real basal-area pixels from both official Norrbotten raster files
+        run: |
+          python scripts/pilot_basal_area_lulea_omdrev_pixels.py --mask /tmp/lulea_mask_basal_25m.tif --output /tmp/basal_lulea_real_values_qa.json --max-windows 8
+      - name: Require 1000+ true paired cells and explicit limits on interpretation
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/basal_lulea_real_values_qa.json").read_text())
+          assert o["status"]=="REAL_BASAL_AREA_RAW_PIXEL_PILOT_NOT_HISTORICAL_GROWTH"
+          assert o["analysis_crs"]=="EPSG:3006" and o["analysis_cell_m"]==25
+          assert o["paired_valid_cells"]>=1000
+          assert o["blocks_containing_pairs"]>=2
+          assert o["source_physical_units_verified"] is False
+          assert o["lulea_scan_dates_verified"] is False
+          assert o["source_methods_directly_comparable_verified"] is False
+          assert o["direct_difference_is_growth"] is False
+          assert o["historical_2003_2010_stock_estimated"] is False
+          assert o["working_boundary_not_official"] is True
+          assert o["sampling_not_representative"] is True
+          assert set(o["datasets"])=={"omdrev1","omdrev2"}
+          assert all(d["valid_cells_sampled"]>=1000 for d in o["datasets"].values())
+          print("PASS_REAL_PAIRED_BASAL_AREA_PIXELS_WITH_SOURCE_GATES")
+          PY
+      - name: Export only aggregate QA, never source GeoTIFFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lulea-real-basal-area-omdrev1-2-raw-pixel-qa
+          path: |
+            /tmp/basal_lulea_real_values_qa.json
+            /tmp/lulea_basal_mask_qa.json
+          retention-days: 30
