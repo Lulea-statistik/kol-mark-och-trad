@@ -89,7 +89,16 @@ jobs:
               shutil.copyfileobj(src,dst,1024*1024)
           import rasterio
           with rasterio.open('/tmp/nmd/bd_nmd2018_source.tif') as r:
-            assert r.crs.to_epsg()==3006 and r.res==(10.,10.) and r.count==1
+            print('ACTUAL_REAL_NMD2018_BD_SOURCE',r.width,r.height,
+                  'CRS',r.crs,'EPSG',r.crs.to_epsg() if r.crs else None,
+                  'RES',r.res,'COUNT',r.count,'NODATA',r.nodata,
+                  'DTYPE',r.dtypes,'BOUNDS',r.bounds,flush=True)
+            if r.crs is None or r.crs.to_epsg()!=3006:
+              raise ValueError(f'Unexpected official NMD source CRS {r.crs}')
+            if tuple(round(float(x),3) for x in r.res)!=(10.,10.):
+              raise ValueError(f'Unexpected official NMD source resolution {r.res}')
+            if r.count!=1:
+              raise ValueError(f'Unexpected official NMD source band count {r.count}')
             print('VERIFIED_REAL_NMD2018_BD_SOURCE',r.width,r.height,r.crs,r.nodata)
           PY
       - name: Fractional NMD tree / temporary treeless / other by historical anchor eligibility
