@@ -63,7 +63,7 @@ jobs:
             for cl in ('recorded_within_period','no_recorded_within_period'):
               v=r['pairwise_comparison'][y][cl]
               assert v['cells']>0
-              assert math.isfinite(v['mean_change_tTS_ha'])
+              assert math.isfinite(v['mean_change_source_raw'])
               assert 0<=v['share_modelled_decrease_pct']<=100
               assert v['eligible_positive_baseline_cells']<=v['cells']
           print('VERIFIED_REAL_BIOMASSA_DROP',r['pairwise_comparison'])
