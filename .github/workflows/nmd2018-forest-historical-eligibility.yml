@@ -74,13 +74,15 @@ jobs:
             with z.open(member) as src,open('/tmp/nmd/bd_nmd2018_source.tif','wb') as dst:
               import shutil
               shutil.copyfileobj(src,dst,1024*1024)
-          import rasterio
+          import rasterio,sys
+          sys.path.insert(0,'scripts')
+          from fetch_and_compare_biomass_native import matches_expected_crs
           with rasterio.open('/tmp/nmd/bd_nmd2018_source.tif') as r:
             print('ACTUAL_REAL_NMD2018_BD_SOURCE',r.width,r.height,
                   'CRS',r.crs,'EPSG',r.crs.to_epsg() if r.crs else None,
                   'RES',r.res,'COUNT',r.count,'NODATA',r.nodata,
                   'DTYPE',r.dtypes,'BOUNDS',r.bounds,flush=True)
-            if r.crs is None or r.crs.to_epsg()!=3006:
+            if not matches_expected_crs(r.crs,3006):
               raise ValueError(f'Unexpected official NMD source CRS {r.crs}')
             if tuple(round(float(x),3) for x in r.res)!=(10.,10.):
               raise ValueError(f'Unexpected official NMD source resolution {r.res}')
