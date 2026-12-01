@@ -1,0 +1,80 @@
+name: Real harvest-linked biomass trough test 2010-2018
+on:
+  pull_request:
+    paths:
+      - 'scripts/test_real_harvest_biomass_troughs.py'
+      - '.github/workflows/test-real-harvest-biomass-troughs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geospatial dependencies without geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Download archived real Lulea model source clips (not mock values)
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster --output /tmp/biomass_source_validation.json
+      - name: Retrieve registered harvest polygons, real dates, and exact 25m EPSG3006 reference
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa.json
+      - name: Rasterize real 2003-2018 harvest events on the reference grid
+        run: |
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa.json
+      - name: Analyze observed modelled biomass drop and trough by harvest age
+        run: |
+          python scripts/test_real_harvest_biomass_troughs.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --output /tmp/harvest_modelled_biomass_troughs.json
+      - name: Reject fabricated loss rates or incomplete real model results
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          r=json.loads(Path('/tmp/harvest_modelled_biomass_troughs.json').read_text())
+          assert r['status']=='REAL_MODELED_BIOMASSA_HARVEST_EVENT_STUDY_DESCRIPTIVE_ONLY'
+          assert r['source_crs_by_year']=={'2010':'EPSG:3021','2015':'EPSG:3006','2018':'EPSG:3006'}
+          assert r['analysis_crs']=='EPSG:3006' and r['analysis_cell_m']==25
+          assert r['inside_and_valid_counts']['valid_three_year_cells']>1000
+          assert r['inside_and_valid_counts']['registered_2003_2018_cells']>10000
+          assert set(r['pairwise_comparison'])=={'2010_2015','2015_2018'}
+          for y in ('2010_2015','2015_2018'):
+            for cl in ('recorded_within_period','no_recorded_within_period'):
+              v=r['pairwise_comparison'][y][cl]
+              assert v['cells']>0
+              assert math.isfinite(v['mean_change_tTS_ha'])
+              assert 0<=v['share_modelled_decrease_pct']<=100
+              assert v['eligible_positive_baseline_cells']<=v['cells']
+          print('VERIFIED_REAL_BIOMASSA_DROP',r['pairwise_comparison'])
+          PY
+      - name: Preserve only verified descriptive aggregates; never harvest geometry or source raster
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-harvest-biomass-troughs-qa
+          path: |
+            /tmp/biomass_source_validation.json
+            /tmp/harvest_source_qa.json
+            /tmp/harvest_event_raster_qa.json
+            /tmp/harvest_modelled_biomass_troughs.json
+          retention-days: 30
