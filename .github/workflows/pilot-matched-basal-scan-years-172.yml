@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "scripts/pilot_matched_basal_area_scan_years.py"
+      - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
       - "docs/rekonstruktion-grundyta-datum-parning-172.md"
   workflow_dispatch:
@@ -50,9 +51,20 @@ jobs:
       - name: Build temporary municipal mask with verified CRS
         run: |
           python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_mask_basal_172.tif --report /tmp/lulea_mask_basal_172_qa.json
+      - name: Download original official NMD2018 Norrbotten 10m source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,"scripts")
+          from run_nmd2018_lulea_qa import download_nmd
+          p=download_nmd(Path("/tmp/nmd2018_norrbotten"))
+          Path("/tmp/nmd2018_source_path.txt").write_text(str(p))
+          print("REAL_NMD2018_SOURCE_READY",p.name)
+          PY
       - name: Query actual scan polygons and match to actual paired basal-area pixels
         run: |
-          python scripts/pilot_matched_basal_area_scan_years.py --mask /tmp/lulea_mask_basal_172.tif --output /tmp/basal_date_matches_qa.json --max-windows 8
+          python scripts/pilot_matched_basal_area_scan_years.py --mask /tmp/lulea_mask_basal_172.tif --output /tmp/basal_date_matches_qa.json --max-windows 8 --nmd "$(cat /tmp/nmd2018_source_path.txt)" --nmd-native-indicators /tmp/nmd2018_native_indicators.tif
       - name: Validate same-pixel joins and prevent inferred biological growth
         run: |
           python - <<'PY'
@@ -72,6 +84,12 @@ jobs:
           assert o["biological_growth_per_year_calculated"] is False
           assert o["historic_stock_2003_2010_calculated"] is False
           assert o["harvest_history_used"] is False
+          assert o["nmd2018_forest_mask_used"] is True
+          assert o["nmd2018_is_2018_not_historical_2009_landcover"] is True
+          assert o["nmd_classification_method"].startswith("10m source class")
+          assert sum(o["nmd2018_landcover_class_counts"].values())==n
+          assert sum(o["nmd2018_positive_both_by_class"].values())==o["transition_groups"]["positive_both"]
+          assert o["nmd2018_positive_both_by_class"]["forest_tree_cover_2018"]>0
           print("PASS_REAL_SAME_CELL_BASAL_AREA_AND_SCAN_YEAR_MATCH")
           PY
       - name: Save QA aggregates only; do not upload source geodata
