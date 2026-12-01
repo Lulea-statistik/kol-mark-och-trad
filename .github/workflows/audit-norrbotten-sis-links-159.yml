@@ -1,0 +1,62 @@
+name: Audit Norrbotten pine spruce SIS download links
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_norrbotten_sis_download_links.py"
+      - ".github/workflows/audit-norrbotten-sis-links-159.yml"
+      - "docs/rekonstruktion-sis-norrbotten-159.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate code and expected source filenames
+        run: |
+          python -m py_compile scripts/audit_norrbotten_sis_download_links.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_norrbotten_sis_download_links import EXPECTED,FEEDS,extract_links
+          assert EXPECTED=={"pine":"sks_SISTall25.zip","spruce":"sks_SISGran25.zip"}
+          fake=b'<feed xmlns="http://www.w3.org/2005/Atom"><link href="https://example.test/sks_SISTall25.zip" type="application/zip"/></feed>'
+          assert extract_links(fake)[0]["href"].endswith("sks_SISTall25.zip")
+          assert set(FEEDS)==set(EXPECTED)
+          print("PASS_NORRBOTTEN_FILENAME_AND_XML_PARSER")
+          PY
+      - name: Run actual official source links and HEAD audit
+        run: |
+          python scripts/audit_norrbotten_sis_download_links.py --output /tmp/sis_norrbotten_links_qa.json
+      - name: Check that metadata is not promoted to historical observations
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/sis_norrbotten_links_qa.json").read_text())
+          assert set(o["datasets"])=={"pine","spruce"}
+          assert o["raster_crs_verified"] is False
+          assert o["raster_unit_verified"] is False
+          assert o["source_observation_year_verified"] is False
+          assert o["site_index_used_for_historical_model"] is False
+          assert o["redistribution_permitted_assumed"] is False
+          assert o["old_2010_biomass_used"] is False
+          assert o["historical_stock_estimated"] is False
+          assert all(x["status"] in (
+            "NORRBOTTEN_DOWNLOAD_LINK_IDENTIFIED_NOT_RASTER_VERIFIED",
+            "MISSING_OR_AMBIGUOUS_NORRBOTTEN_LINK",
+            "ATOM_ACCESS_OR_PARSE_FAILURE") for x in o["datasets"].values())
+          assert any(x["status"]=="NORRBOTTEN_DOWNLOAD_LINK_IDENTIFIED_NOT_RASTER_VERIFIED"
+            for x in o["datasets"].values()), "Neither official Norrbotten SIS link found"
+          print("PASS_SIS_SOURCE_IDENTIFICATION_NOT_HISTORICAL_GROWTH")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-sis-norrbotten-download-link-qa
+          path: /tmp/sis_norrbotten_links_qa.json
+          retention-days: 30
