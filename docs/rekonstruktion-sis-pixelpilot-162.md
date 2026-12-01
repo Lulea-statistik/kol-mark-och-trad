@@ -6,7 +6,7 @@ PR #161, GitHub Actions https://github.com/Lulea-statistik/kol-mark-och-trad/act
 
 ## Vad piloten gör
 
-- Använder det befintliga projektflödet för Luleå kommuns 25 m EPSG:3006-rutnät och mask. Denna kommungeometri bygger på tidigare projekts verifierade källa och ska kontrolleras mot aktuell officiell kommungräns före totalskattning.
+- Bygger en **tillfällig 1-bands kommunmask** från `docs/data/lulea_boundary.geojson`, vars deklarerade EPSG:4326 granskas och vars polygon transformeras till 25 m EPSG:3006 med riktig rasterisering per fönster. Källan är uttryckligen en **arbetsgeometri**, inte en juridiskt verifierad kommungräns. Ingen hämtning av SKS avverkningsdata utförs i SIS-piloten.
 - Hämtar URL:er till rätt officiella Norrbottensarkiv via Atom och väljer exakt GeoTIFF-medlem per trädslag.
 - Läser verkliga rastervärden genom GDAL `/vsizip//vsicurl/`; inga fullständiga ZIP-filer eller originalraster publiceras.
 - Kontrollerar källans CRS, band och NoData. Reprojicerar med WarpedVRT till **faktiskt 25 m EPSG:3006-grid** före sampling. Eftersom SIS är en modellbaserad cellvariabel används nearest i denna diagnostiska pilot, inte en outtalad interpolerad biologisk skattning.
@@ -26,3 +26,7 @@ CI innehåller snabbtest på syntetiska sammanfattningsvärden och realdatakörn
 4. Redovisa ej rekonstruerbara skogsbestånd separat; ingen historisk 2010-modell används som facit.
 
 **Denna PR beräknar inte historisk volym, biomassa eller kolförråd 2003/2010.**
+
+## Felrättning efter första körningen
+
+Den första Actions-körningen https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46638741150 misslyckades **innan SIS-rastren lästes**. Orsaken var att det tidigare arbetsflödet i onödan anropade Skogsstyrelsens avverkningstjänst vid byggandet av kommunrutnätet. Tjänsten stängde anslutningen utan svar. Nytt script `scripts/build_lulea_sis_working_mask.py` bygger rastermasken enbart från projektets lokala GeoJSON, och `pilot_sis_lulea_pixel_values.py` kräver nu ett enbands EPSG:3006-maskraster. Utan SIS-värden för båda trädslagen ska realjobbet fortfarande misslyckas. Det föreligger ingen SIS-observation från den första misslyckade körningen.
