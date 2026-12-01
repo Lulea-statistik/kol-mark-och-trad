@@ -1,0 +1,70 @@
+name: Audit real Lulea laser scan years for SKS omdrev 1 and 2
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_lulea_sks_scan_dates.py"
+      - ".github/workflows/audit-sks-scan-dates-170.yml"
+      - "docs/rekonstruktion-skanningsdatum-170.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install shapely pyproj
+      - name: Validate source fields and ISO date parsing
+        run: |
+          python -m py_compile scripts/audit_lulea_sks_scan_dates.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_lulea_sks_scan_dates import FIELDS,date_year,extent
+          from pathlib import Path
+          assert "Datum" in FIELDS and "Omdrev" in FIELDS
+          assert date_year("2018-06-07")==2018
+          assert date_year("not-known") is None
+          assert len(extent(Path("docs/data/lulea_boundary.geojson")))==4
+          print("PASS_SCAN_METADATA_FIELDS_DATE_PARSER_AND_DECLARED_CRS")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install shapely pyproj
+      - name: Query actual SKS scanning metadata 2.5km polygons for Lulea extent
+        run: |
+          python scripts/audit_lulea_sks_scan_dates.py --output /tmp/scan_dates_qa.json
+      - name: Require real dated metadata from both omdrev and block historical growth
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scan_dates_qa.json").read_text())
+          assert d["status"]=="REAL_SKS_SCAN_DATES_GRID_METADATA_NOT_PIXEL_SCAN_YEAR"
+          assert d["source_crs"]=="EPSG:3006"
+          assert set(d["rounds"])=={"Omdrev 1","Omdrev 2"}
+          assert d["true_pixel_date_verified"] is False
+          assert d["basal_area_units_verified"] is False
+          assert d["basal_area_growth_estimated"] is False
+          assert d["historical_2003_2010_stock_estimated"] is False
+          for name,r in d["rounds"].items():
+              assert r["grid_polygons_intersecting_working_bbox"]>0,(name,r)
+              assert r["scan_dates_validated"]>0,(name,r)
+              assert r["earliest_scan_year"] is not None
+          print("PASS_BOTH_OFFICIAL_SCAN_DATE_OMDREV")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-sks-lulea-scan-dates-omdrev1-2
+          path: /tmp/scan_dates_qa.json
+          retention-days: 30
