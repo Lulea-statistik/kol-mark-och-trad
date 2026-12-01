@@ -1,0 +1,59 @@
+name: Audit official Norrbotten basal area omdrev 1 and 2
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_basal_area_norrbotten_atom.py"
+      - ".github/workflows/audit-basal-area-atom-166.yml"
+      - "docs/rekonstruktion-grundyta-atom-166.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Atom parser and source URLs
+        run: |
+          python -m py_compile scripts/audit_basal_area_norrbotten_atom.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_basal_area_norrbotten_atom import FEEDS,parse_entries,county_link
+          assert set(FEEDS)=={"omdrev1","omdrev2"}
+          sample=b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Grundyta Norrbottens lan</title><link href="https://example.test/sgd_grundyta_omdrev2_25.zip" type="application/zip"/></entry></feed>'
+          found=county_link(parse_entries(sample))
+          assert len(found)==1
+          print("PASS_NORRBOTTEN_COUNTY_MATCH")
+          PY
+      - name: Read actual official omdrev 1 and 2 Atom feeds
+        run: |
+          python scripts/audit_basal_area_norrbotten_atom.py --output /tmp/basal_area_norrbotten_qa.json
+      - name: Verify source findings cannot be mistaken for real forest growth
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/basal_area_norrbotten_qa.json").read_text())
+          assert set(o["datasets"])=={"omdrev1","omdrev2"}
+          assert o["actual_raster_crs_verified"] is False
+          assert o["actual_raster_units_verified"] is False
+          assert o["actual_acquisition_date_verified"] is False
+          assert o["actual_raster_values_read"] is False
+          assert o["historical_2003_2010_stock_estimated"] is False
+          assert all(x["status"] in ("IDENTIFIED_FROM_OFFICIAL_ATOM_NOT_RASTER_VERIFIED",
+                                     "ATOM_OR_MATCH_FAILURE") for x in o["datasets"].values())
+          if not any(x["status"]=="IDENTIFIED_FROM_OFFICIAL_ATOM_NOT_RASTER_VERIFIED"
+                     for x in o["datasets"].values()):
+              raise ValueError("No official Norrbotten basal-area ZIP identified")
+          print("BASAL_AREA_SOURCE_DISCOVERY_COMPLETED_WITH_EXPLICIT_FAILURES")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-norrbotten-basal-area-atom-qa
+          path: /tmp/basal_area_norrbotten_qa.json
+          retention-days: 30
