@@ -22,6 +22,17 @@
 
 Filerna inventeras med `scripts/audit_historical_age_covariate_sources.py`, som läser fjärr-GeoTIFFs faktiska metadatarader via byte-range och anger **VERIFIED_GEOMETRY_AND_NODATA** bara om källraster verkligen öppnas och uppfyller kontrollerna. Exakta observationsdatum och fysiska enheter är fortfarande ej slutligt styrkta.
 
+## Verifierat utfall av faktisk rastermetadatakörning
+
+**GitHub Actions #46621718253: 6 av 8 officiella raster har verifierat CRS, cellstorlek, band och NoData.**
+
+- **Verifierade:** 2015 HGV och DGV, SGD2 HGV och DGV samt separat SLU skogsålder 2025 för **tall** och **gran**.
+- **Ej GIS-åtkomstverifierade:** SGD2s egna filer med 2025-ålder för tall och gran (HTTP 404 vid fjärr-GIS-öppning). Detta verifierar inte att de saknas i katalogen.
+- **Viktig tidsavgränsning:** Den fungerande åldersprodukten är **SLU skogsålder 2025**, inte observerad ålder 2018. Ingen ålder från den produkten har använts för att skapa en historisk skattning.
+- Den separata åldersprodukten har egen [produktbeskrivning hos SLU](https://gis.slu.se/data/skogsdatalabbet/SLU_skogsalder_2025/dokument/). Metod- och årtalskoppling måste läsas och granskas innan modellen används.
+
+Verifieringsrapport: https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46621718253 ; artefakt `real-lulea-age-covariate-source-audit`.
+
 ## Vad vi inte får göra
 
 1. **2025 års ålder minus sju år är inte automatiskt ålder 2018.** En avverkning och föryngring under 2018–2025 bryter dessutom en sådan förenklad relation.
