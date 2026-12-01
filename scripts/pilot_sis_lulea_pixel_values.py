@@ -2,7 +2,7 @@
 """Read real SIS tall/gran pixels in a bounded Lulea diagnostic sample.
 
 Values are raw model output; neither physical SI units nor history are inferred.
-Municipal mask comes from the same verified 25m EPSG:3006 harvest-grid pipeline.
+Municipal mask is built independently from the explicitly EPSG:4326 working GeoJSON; it does not depend on Skogsstyrelsen harvest services.
 """
 from __future__ import annotations
 import argparse,contextlib,json
@@ -42,6 +42,8 @@ def main():
        "historical_2003_2010_stock_estimated":False,
        "2010_old_biomass_used":False,"2025_age_used":False,
        "nmd2018_forest_used":False,
+       "harvest_service_used":False,
+       "working_geometry_not_official_boundary":True,
        "sampling_not_territory_estimate":True,
        "datasets":{}}
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
@@ -50,7 +52,7 @@ def main():
              GDAL_CACHEMAX=128):
       with contextlib.ExitStack() as stack:
         grid=stack.enter_context(rasterio.open(args.grid))
-        if not matches_expected_crs(grid.crs,3006) or grid.res!=(25.,25.) or grid.count<3:
+        if not matches_expected_crs(grid.crs,3006) or grid.res!=(25.,25.) or grid.count!=1:
             raise ValueError("Municipality grid must be 25m EPSG:3006 3 band")
         report["analysis_crs"]="EPSG:3006"
         report["grid_resolution_m"]=25
@@ -60,7 +62,7 @@ def main():
         for row in range(0,grid.height,step):
             for col in range(0,grid.width,step):
                 w=Window(col,row,min(128,grid.width-col),min(128,grid.height-row))
-                inside=grid.read(3,window=w)!=0
+                inside=grid.read(1,window=w)==1
                 if inside.sum()>=100:candidates.append((w,inside))
         if not candidates:raise ValueError("No municipal sampling windows")
         pick=np.unique(np.linspace(0,len(candidates)-1,
