@@ -1,0 +1,114 @@
+name: Blind 2010 biomass reconstruction benchmark with actual Lulea sources
+on:
+  pull_request:
+    paths:
+      - 'scripts/benchmark_2010_blind_backcast.py'
+      - '.github/workflows/benchmark-2010-blind-backcast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fast-method-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy rasterio pyproj shapely
+        run: python -m pip install numpy rasterio pyproj shapely
+      - name: Test held-out 2010 design, harvest classes and zero/NoData semantics
+        run: |
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from benchmark_2010_blind_backcast import predict,test_mask,eval_stats
+          a=np.array([20.,50.,0.,100.])
+          b=np.array([26.,44.,6.,100.])
+          pred=predict(a,b)
+          assert np.allclose(pred['unchanged_2015'],a)
+          assert np.allclose(pred['linear_extrapolation_2015_2018'],
+             [10.,60.,0.,100.])
+          # The reference value is passed ONLY to eval_stats, never predict.
+          assert eval_stats(np.array([10.,30.]),np.array([10.,45.]))[:3] == (2,15.,225.)
+          b=np.array([0,(1<<8),(1<<13),(1<<8)|(1<<13)],dtype=np.uint32)
+          masks=test_mask(b,np.zeros(4,dtype=bool),np.ones(4,dtype=bool))
+          assert [int(m.sum()) for m in masks.values()]==[1,1,1,1],masks
+          assert np.count_nonzero(np.array([np.nan,1.])>=0)==1
+          print("PASS 2010 BLIND MODEL BENCHMARK method-only tests")
+          PY
+  real-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geospatial stack without geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify all archived real source model raster bytes and original CRSs
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation.json
+      - name: Fetch real registered harvest events and construct 25m EPSG3006 grid
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa.json
+      - name: Build actual year-coded harvest timeline in EXACT model target grid
+        run: |
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa.json
+      - name: Blind 2010 reference benchmark with true model values
+        run: |
+          python scripts/benchmark_2010_blind_backcast.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --report /tmp/lulea_2010_blind_benchmark.json
+      - name: Quality gate - no 2010 prediction leakage or invented biomass mass
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          r=json.loads(Path('/tmp/lulea_2010_blind_benchmark.json').read_text())
+          assert r['status']=='REAL_2010_BLIND_REFERENCE_BENCHMARK_NOT_VERIFIED_RECONSTRUCTION'
+          assert r['reference_2010_used_for_prediction'] is False
+          assert r['analysis_crs']=='EPSG:3006' and r['cell_size_m']==25
+          assert r['model_source_crs']=={'2010':'EPSG:3021','2015':'EPSG:3006','2018':'EPSG:3006'}
+          assert r['comparison_counts']['valid_all_three_excluding_undated']>100000
+          c=r['exclusive_harvest_class_counts']
+          assert sum(c.values())==r['comparison_counts']['valid_all_three_excluding_undated']
+          assert c['no_registered_2011_2018']>100000
+          assert c['recorded_2011_2015_only']>0
+          assert c['recorded_2016_2018_only']>0
+          for group,methods in r['errors_against_2010_model'].items():
+            for method,m in methods.items():
+              assert m['comparable_cells']>0
+              assert math.isfinite(m['mae_source_raw']) and m['mae_source_raw']>=0
+              assert math.isfinite(m['rmse_source_raw']) and m['rmse_source_raw']>=0
+              assert m['share_underestimated_pct']>=0 and m['share_underestimated_pct']<=100
+              assert 'ton' not in json.dumps(m).lower()
+          print('VERIFIED_REAL_2010_BLIND_BENCHMARK',c)
+          PY
+      - name: Upload source-derived aggregate QA only (no raster or GPKG)
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-2010-blind-reconstruction-benchmark
+          path: |
+            /tmp/biomass_source_validation.json
+            /tmp/harvest_source_qa.json
+            /tmp/harvest_event_raster_qa.json
+            /tmp/lulea_2010_blind_benchmark.json
+          retention-days: 30
