@@ -25,6 +25,15 @@ De offentliga filkatalogerna innehaller (enskilda filers headers verifieras i Gi
 - SIS: https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/
 - Skogsstyrelsens aktuella produktbeskrivningar: https://www.skogsstyrelsen.se/laddanergeodata
 
+## Faktiskt utfall fran kallkontroll, GitHub Actions #46620835974
+
+**Metadatafragan lyckades for 5 av 9 kallfiler:** `VolTot_leaf.tif`, `TallVol_leaf.tif`, `GranVol_leaf.tif`, `LovVol_leaf.tif` (alla 12,5 m), samt `SGD2_VOL.tif` (10 m). Dessa fem har tillganglig metadata for CRS, rasterupplosning, band och NoData. Detta verifierar **inte** fysiska enheter eller produktens observationsdatum.
+
+**Fyra kallor gav HTTP 404 vid GDAL-rasteroppning:** `SGD2_alder_2025_tall.tif`, `SGD2_alder_2025_gran.tif`, `SGD2_SIS_tall.tif` och `SGD2_SIS_gran.tif`. Filnamnen ar fortfarande listade i SLU:s katalog, men filernas **direkta HTTP-range-atskomst och faktiska rastermetadata har inte verifierats**. Detta betyder inte att filerna har forsvunnit eller saknar relevans. Vi ska inte anta deras faktiska upplosning, pixelenheter eller tidsbas innan byte-atkomst fungerar.
+
+Kallkontroll: https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46620835974
+Artifakt: `real-sgd2-and-2015-growth-input-source-audit`.
+
 ## Viktiga metodskillnader
 
 - **SGD2 VOL** beskriver i arkivet total volym. Det finns ingen direkt omdrev-2-skattning uppdelad pa tall och gran i den identifierade filuppsattningen. 2015 ars tall/gran/lov kan anvandas som provisorisk tradslagsinformation, men att arter/andelar ar stabila 2003-2018 maste provas och avverkningar hanteras.
