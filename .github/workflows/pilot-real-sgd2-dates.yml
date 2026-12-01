@@ -1,15 +1,6 @@
 name: Sample verified real SGD2 scan dates in Lulea
 on:
-  pull_request:
-    paths:
-      - 'scripts/pilot_real_sgd2_scan_dates.py'
-      - '.github/workflows/pilot-real-sgd2-dates.yml'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/pilot_real_sgd2_scan_dates.py'
-      - '.github/workflows/pilot-real-sgd2-dates.yml'
 permissions:
   contents: read
 jobs:
