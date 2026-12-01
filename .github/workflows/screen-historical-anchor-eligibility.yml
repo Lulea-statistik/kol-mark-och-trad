@@ -25,7 +25,7 @@ jobs:
           sys.path.insert(0,"scripts")
           from screen_2010_2003_anchor_eligibility import classify
           # 5 cells: both OK, 2015 only, 2018 only, both with cuts, no valid model.
-          events=np.array([0,(1<<13),0,(1<<13),0],dtype=np.uint32)
+          events=np.array([0,(1<<13),0,(1<<11)|(1<<13),0],dtype=np.uint32)
           valid15=np.array([1,1,0,1,0],dtype=bool)
           valid18=np.array([1,1,1,1,0],dtype=bool)
           result=classify(events,valid15,valid18,2010)
