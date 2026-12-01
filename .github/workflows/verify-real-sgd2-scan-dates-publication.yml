@@ -1,0 +1,59 @@
+name: Verify published 2018 SGD2 scan-date metadata coverage
+on:
+  pull_request:
+    paths:
+      - 'docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json'
+      - 'docs/skog-rekonstruktion.html'
+      - 'docs/forest-reconstruction.js'
+      - '.github/workflows/verify-real-sgd2-scan-dates-publication.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json'
+      - 'docs/skog-rekonstruktion.html'
+      - 'docs/forest-reconstruction.js'
+      - '.github/workflows/verify-real-sgd2-scan-dates-publication.yml'
+permissions:
+  contents: read
+jobs:
+  verify-source-provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate published SOURCE real scan dates and complete 25m partition
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path('docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json').read_text())
+          assert d['status']=='REAL_SKS_SGD2_OMDREV2_VECTOR_DATES_COVERAGE_NOT_MODEL_ANCHOR'
+          assert d['source_crs']==d['target_crs']=='EPSG:3006'
+          assert d['grid_cell_size_m']==25
+          assert d['source_ids']==3775
+          assert d['source_omdrev_counts']=={'Omdrev 1':1512,'Omdrev 2':1508,'Omdrev 3':755}
+          assert d['dated_omdrev2_tiles_intersecting_lulea']==614
+          assert d['distinct_omdrev2_scan_dates']==13
+          assert d['omdrev2_scan_years_tile_count']=={'2018':614}
+          assert d['inside_boundary_25m_cells']==7926380
+          assert d['dated_25m_cells']==5391169
+          assert d['overlap_ambiguous_25m_cells']==0
+          assert d['undated_or_uncovered_25m_cells']==2535211
+          assert sum(d['dated_25m_cells_by_scan_year'].values())==5391169
+          assert d['earliest_scan_date']=='2018-07-12'
+          assert d['latest_scan_date']=='2018-09-01'
+          assert d['provenance']['verified_source_workflow_run_id']==46597401600
+          assert d['provenance']['verified_artifact_id']==15462890297
+          print('VERIFIED_REAL_SOURCE_SCAN_DATE_PUBLICATION',d['dated_25m_cells'])
+          PY
+      - name: Check page and scripts
+        run: |
+          node --check docs/forest-reconstruction.js
+          python - <<'PY'
+          from pathlib import Path
+          h=Path('docs/skog-rekonstruktion.html').read_text()
+          j=Path('docs/forest-reconstruction.js').read_text()
+          assert 'recon-sgd2-dates-summary' in h
+          assert 'data/sgd2_omdrev2_skanningsdatum_2018_qa.json' in j
+          assert 'REAL_SKS_SGD2_OMDREV2_VECTOR_DATES_COVERAGE_NOT_MODEL_ANCHOR' in j
+          print('SOURCE_GATE_AND_VIEW_OK')
+          PY
