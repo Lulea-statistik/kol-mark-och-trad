@@ -146,3 +146,45 @@ fetch("data/bonitet_bakatrakning_scenarier.json",{cache:"no-store"})
    anchor.addEventListener("change",render);year.addEventListener("change",render);render();
  }catch(e){status.textContent=e.message+" Underlag från syntetiska tester visas inte som faktiska rutor."}
 })();
+
+// Source-verifiable REAL Skogsstyrelsen Omdrev2 scan metadata, not SLU forest
+// mapping dates or a verified original SGD2 ImageServer band8 export.
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const status=$("recon-sgd2-dates-status"),summary=$("recon-sgd2-dates-summary"),
+       chartWrap=$("recon-sgd2-scan-coverage-chart"),canvas=$("recon-sgd2-scan-chart");
+ if(!status||!summary)return;
+ const fmt=n=>Number(n).toLocaleString("sv-SE",{maximumFractionDigits:0});
+ try{
+   const res=await fetch("data/sgd2_omdrev2_skanningsdatum_2018_qa.json",{cache:"no-store"});
+   if(!res.ok)throw Error("Verifierade skanningsdatum är ännu inte publicerade.");
+   const d=await res.json();
+   if(d.status!=="REAL_SKS_SGD2_OMDREV2_VECTOR_DATES_COVERAGE_NOT_MODEL_ANCHOR"||
+     d.source_crs!=="EPSG:3006"||d.target_crs!=="EPSG:3006"||
+     d.grid_cell_size_m!==25||d.inside_boundary_25m_cells!==7926380||
+     !(d.dated_25m_cells>0)||d.dated_25m_cells+
+        d.overlap_ambiguous_25m_cells+d.undated_or_uncovered_25m_cells!==d.inside_boundary_25m_cells)
+     throw Error("Skanningsdatumen klarade inte källkontrollen.");
+   const percent=100*d.dated_25m_cells/d.inside_boundary_25m_cells;
+   status.textContent="Källa: Skogsstyrelsens faktiska metadataindex, Omdrev 2; 25-metersanalys i EPSG:3006.";
+   summary.innerHTML=
+     '<div class="recon-metric"><span>Indexrutor med verifierat omdrev 2</span><strong>'+fmt(d.dated_omdrev2_tiles_intersecting_lulea)+'</strong></div>'+
+     '<div class="recon-metric"><span>Skanningsperiod</span><strong>'+d.earliest_scan_date+' – '+d.latest_scan_date+'</strong></div>'+
+     '<div class="recon-metric"><span>Analyserade rutor med skanningsdatum</span><strong>'+fmt(d.dated_25m_cells)+'</strong><span>'+percent.toLocaleString("sv-SE",{maximumFractionDigits:1})+' % av kommunrutorna</span></div>'+
+     '<div class="recon-metric"><span>Rutor utan daterat omdrev 2-underlag</span><strong>'+fmt(d.undated_or_uncovered_25m_cells)+'</strong></div>'+
+     '<div class="recon-metric"><span>Rutor med överlappande indexdatum</span><strong>'+fmt(d.overlap_ambiguous_25m_cells)+'</strong></div>';
+   summary.hidden=false;
+   if(chartWrap&&canvas&&typeof Chart!=="undefined"){
+      chartWrap.hidden=false;
+      new Chart(canvas,{type:"bar",
+        data:{labels:["Med omdrev 2-datum","Utan datum","Överlappande datum"],
+          datasets:[{label:"Antal 25-metersrutor",
+           data:[d.dated_25m_cells,d.undated_or_uncovered_25m_cells,d.overlap_ambiguous_25m_cells],
+           backgroundColor:["#286b55","#8b9895","#d9a153"],borderRadius:3}]},
+        options:{responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false},tooltip:{callbacks:{
+            label:context=>fmt(context.parsed.y)+" rutor"
+          }}},scales:{y:{beginAtZero:true,title:{display:true,text:"Antal 25-metersrutor"}}}}});
+   }
+ }catch(e){status.textContent=e.message+" Inga antagna skanningsdatum visas."}
+})();
