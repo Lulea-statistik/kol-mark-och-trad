@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse,collections,contextlib,json,math
 from pathlib import Path
 import numpy as np,rasterio
+from fetch_and_compare_biomass_native import matches_expected_crs
 from rasterio.enums import Resampling
 from rasterio.vrt import WarpedVRT
 from rasterio.windows import Window,from_bounds,transform as window_transform
@@ -27,7 +28,7 @@ LAND_CLASSES=["forest_tree_cover_2018","temporarily_nonforest_2018",
               "nmd_missing_or_partial_2018"]
 
 def make_indicators(src,output,bounds):
-    if not src.crs or src.crs.to_epsg()!=3006:raise ValueError("NMD source must EPSG3006")
+    if not matches_expected_crs(src.crs,3006):raise ValueError("NMD source must be verified EPSG3006 including WKT1 authority")
     if src.count!=1 or tuple(round(x,3) for x in src.res)!=(10.,10.):
         raise ValueError(f"NMD must be native 10m one-band raster, got {src.res}")
     raw=from_bounds(*bounds,transform=src.transform)
@@ -86,14 +87,13 @@ def land_class(frac):
 
 def produce(a):
     from screen_2010_2003_anchor_eligibility import classify
-    from fetch_and_compare_biomass_native import matches_expected_crs
     with contextlib.ExitStack() as st:
         target=st.enter_context(rasterio.open(a.timeline))
         if not target.crs or target.crs.to_epsg()!=3006 or target.res!=(25.,25.) or target.count<3:
             raise ValueError("Expected real registered 25m EPSG3006 target grid")
         if str(target.tags().get("YEAR_ZERO",""))!="2003":raise ValueError("Incorrect harvest bit base")
         nmd=st.enter_context(rasterio.open(a.nmd))
-        if not nmd.crs or nmd.crs.to_epsg()!=3006:raise ValueError("Wrong official NMD CRS")
+        if not matches_expected_crs(nmd.crs,3006):raise ValueError("Wrong official NMD CRS including WKT1 authority")
         src15=st.enter_context(rasterio.open(a.biomass2015))
         src18=st.enter_context(rasterio.open(a.biomass2018))
         for src in (src15,src18):
