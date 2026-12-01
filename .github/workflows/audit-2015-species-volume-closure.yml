@@ -1,0 +1,98 @@
+name: Real 2015 pine spruce deciduous volume closure on shared forest grid
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_2015_species_volume_closure.py"
+      - ".github/workflows/audit-2015-species-volume-closure.yml"
+      - "docs/rekonstruktion-tradslag-2015-volym-157.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Test correctly paired closure, mismatch and species dominance on synthetic data
+        run: |
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from audit_2015_species_volume_closure import summarize
+          total=np.array([100.,60.,20.])
+          parts=np.array([[80.,10.,0.],[15.,40.,1.],[5.,10.,0.]])
+          x=summarize(total,parts)
+          assert x["paired_cells"]==3
+          assert x["large_mismatch_gt_5pct_and_gt_1raw"]==1
+          assert x["dominant_species_among_positive"]=={"pine":1,"spruce":2,"deciduous":0}
+          assert x["share_within_max_1raw_or_5pct"]==2/3
+          print("PASS_SPECIES_CLOSURE_AND_GATING")
+          PY
+      - run: python -m py_compile scripts/audit_2015_species_volume_closure.py
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Download official NMD2018 Norrbotten and verify original raster
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 --output /tmp/nmd/source.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import sys,shutil,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile("/tmp/nmd/source.zip") as z:
+              files=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              assert len(files)==1
+              with z.open(files[0]) as src,open("/tmp/nmd/source.tif","wb") as dst:
+                  shutil.copyfileobj(src,dst)
+          with rasterio.open("/tmp/nmd/source.tif") as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.)
+          PY
+      - name: Rebuild documented registered harvest 25 m timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py --gpkg /tmp/harvest_private.gpkg --grid /tmp/lulea_25m_grid.tif --report /tmp/harvest_source_qa.json
+          python scripts/build_harvest_timeline_2003_2018.py --harvest /tmp/harvest_private.gpkg --layer Harvest --grid /tmp/lulea_25m_grid.tif --output /tmp/harvest_timeline_private.tif --report /tmp/harvest_event_raster_qa.json
+      - name: Compare real SLU 2015 total and tree-species volume components on same cells
+        run: |
+          python scripts/audit_2015_species_volume_closure.py --timeline /tmp/harvest_timeline_private.tif --nmd /tmp/nmd/source.tif --workdir /tmp/species-qa --stride 3 --report /tmp/real_2015_species_volume_closure.json
+      - name: Block false historical inference and require real paired data
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          r=json.loads(Path("/tmp/real_2015_species_volume_closure.json").read_text())
+          assert r["status"]=="REAL_2015_SPECIES_VOLUME_CLOSURE_DIAGNOSTIC_NOT_GROWTH"
+          assert r["crs"]=="EPSG:3006" and r["grid_m"]==25
+          assert r["forest2018"]["paired_cells"]>1000
+          assert r["physical_units_independently_verified"] is False
+          assert r["age_2025_used"] is False and r["site_index_used"] is False
+          assert r["old_2010_biomass_used"] is False
+          assert r["historical_2003_2010_estimated"] is False
+          print("PASS_REAL_2015_VOLUME_COMPONENTS_NOT_HISTORICAL_GROWTH")
+          PY
+      - name: Save aggregates only, not source geodata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-2015-species-volume-closure
+          path: |
+            /tmp/real_2015_species_volume_closure.json
+            /tmp/harvest_source_qa.json
+            /tmp/harvest_event_raster_qa.json
+          retention-days: 30
