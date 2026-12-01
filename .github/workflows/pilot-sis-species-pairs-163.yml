@@ -5,6 +5,7 @@ on:
       - "scripts/pilot_sis_2015_species_volume_pairs.py"
       - "scripts/audit_sis_species_sample_balance.py"
       - "docs/rekonstruktion-sis-strata-164.md"
+      - "docs/rekonstruktion-sis-stratifierat-urval-165.md"
       - ".github/workflows/pilot-sis-species-pairs-163.yml"
       - "docs/rekonstruktion-sis-tradslag-163.md"
   workflow_dispatch:
@@ -45,7 +46,7 @@ jobs:
           python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_sis_mask_25m.tif --report /tmp/lulea_sis_mask_qa.json
       - name: Pair SI tall gran with true SLU2015 volume components
         run: |
-          python scripts/pilot_sis_2015_species_volume_pairs.py --mask /tmp/lulea_sis_mask_25m.tif --output /tmp/sis_2015_pairs_qa.json --max-windows 8
+          python scripts/pilot_sis_2015_species_volume_pairs.py --mask /tmp/lulea_sis_mask_25m.tif --output /tmp/sis_2015_pairs_qa.json --max-windows 16 --sampling species-stratified
       - name: Require actual paired observations and prohibit reconstructed biomass
         run: |
           python - <<'PY'
@@ -55,6 +56,10 @@ jobs:
           assert o["status"]=="PAIRED_REAL_SIS_2015_SPECIES_VOLUME_DIAGNOSTIC"
           assert o["analysis_crs"]=="EPSG:3006" and o["analysis_grid_m"]==25
           assert o["paired_valid_cells"]>1000
+          assert o["sampling_design"]=="species-stratified"
+          assert o["sampled_windows"]>=8
+          assert o["blocks_containing_each_group"]["dominant_spruce"]>=2, "Need at least two separate spruce-containing blocks"
+          assert o["screening"]["screened_with_modelled_vegetation"]>=8
           assert o["historical_2003_2010_stock_estimated"] is False
           assert o["2010_old_biomass_used"] is False and o["2025_age_used"] is False
           assert o["raw_SIS_unit_verified"] is False

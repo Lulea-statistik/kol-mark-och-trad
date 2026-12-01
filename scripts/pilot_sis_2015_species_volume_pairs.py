@@ -32,7 +32,58 @@ def describe(pair):
     else:result["raw_sis_species_share_pearson"]=None
     return result
 
-def run(mask_path,output,max_windows):
+
+def stratified_window_indices(candidates, views, max_windows, screen_limit=96):
+    """Select geographically distinct windows by observed 2015 volume dominance.
+
+    Screen only central 32x32 cells per candidate, from pine/spruce/deciduous
+    volume surfaces. A window is labelled by how many screened cells are
+    spruce-dominant. This is purposive sampling, not area-probability sampling.
+    """
+    sampled=np.unique(np.linspace(0,len(candidates)-1,
+                     min(screen_limit,len(candidates)),dtype=int))
+    ranking=[]
+    for idx in sampled:
+        w,inside=candidates[int(idx)]
+        hh=min(32,int(w.height));ww=min(32,int(w.width))
+        sr=max(0,(int(w.height)-hh)//2);sc=max(0,(int(w.width)-ww)//2)
+        probe=Window(int(w.col_off)+sc,int(w.row_off)+sr,ww,hh)
+        in_probe=inside[sr:sr+hh,sc:sc+ww]
+        values=[np.ma.asarray(views["volume_"+s].read(1,window=probe,masked=True),
+                              dtype="float64").filled(np.nan)
+                for s in ("pine","spruce","deciduous")]
+        valid=in_probe.copy()
+        for v in values:valid &= np.isfinite(v)&(v>=0)
+        valid &= (values[0]+values[1]+values[2])>0
+        count=int(valid.sum())
+        if not count:continue
+        pin,sp,dec=values
+        spruce_count=int((valid&(sp>pin)&(sp>dec)).sum())
+        pine_count=int((valid&(pin>sp)&(pin>dec)).sum())
+        ranking.append({"index":int(idx),"sampled_valid":count,
+                        "spruce_dominant":spruce_count,"pine_dominant":pine_count,
+                        "spruce_share":spruce_count/count,"pine_share":pine_count/count})
+    if not ranking:raise ValueError("No valid screening windows for stratification")
+    take_spruce=max_windows//2
+    selected=[]
+    for r in sorted(ranking,key=lambda x:(-x["spruce_dominant"],-x["spruce_share"],x["index"])):
+        if len(selected)>=take_spruce:break
+        if r["spruce_dominant"]>0:selected.append(r)
+    for r in sorted(ranking,key=lambda x:(-x["pine_dominant"],-x["pine_share"],x["index"])):
+        if len(selected)>=max_windows:break
+        if r["index"] not in {i["index"] for i in selected}:selected.append(r)
+    if len(selected)<max_windows:
+        for r in sorted(ranking,key=lambda x:x["index"]):
+            if len(selected)>=max_windows:break
+            if r["index"] not in {i["index"] for i in selected}:selected.append(r)
+    if not selected:raise ValueError("No selected geographically distributed blocks")
+    return [x["index"] for x in selected], {
+        "screened_windows":len(sampled),"screened_with_modelled_vegetation":len(ranking),
+        "selected_window_screening":selected,
+        "max_spruce_dominant_probes":max(x["spruce_dominant"] for x in ranking),
+        "selection_rule":"PURPOSIVE_BALANCED_PINE_SPRUCE_SCREEN_NOT_AREA_ESTIMATE"}
+
+def run(mask_path,output,max_windows,sampling='uniform'):
     if not 1<=max_windows<=24:raise ValueError("Invalid sample limit")
     report={"status":"PAIRED_REAL_SIS_2015_SPECIES_VOLUME_DIAGNOSTIC",
       "study_years_are_not_identical":True,
@@ -78,10 +129,17 @@ def run(mask_path,output,max_windows):
                 inside=mask.read(1,window=w)==1
                 if inside.sum()>=100:candidates.append((w,inside))
         if not candidates:raise ValueError("No municipal sampling windows")
-        picks=np.unique(np.linspace(0,len(candidates)-1,min(max_windows,len(candidates)),dtype=int))
+        if sampling=="species-stratified":
+            picks,screen_qa=stratified_window_indices(candidates,views,max_windows)
+            report["screening"]=screen_qa
+        elif sampling=="uniform":
+            picks=np.unique(np.linspace(0,len(candidates)-1,min(max_windows,len(candidates)),dtype=int))
+        else:raise ValueError("Unknown sampling scheme")
+        report["sampling_design"]=sampling
         output_arrays={name:{group:[] for group in ("dominant_pine","dominant_spruce","other")}
                        for name in FEEDS}
         total_pairs=0
+        block_groups={"dominant_pine":0,"dominant_spruce":0,"other":0}
         for i in picks:
             w,inside=candidates[int(i)]
             vals={name:np.ma.asarray(vrt.read(1,window=w,masked=True),
@@ -99,6 +157,8 @@ def run(mask_path,output,max_windows):
               "dominant_pine":base&(vals["volume_pine"]==maximum)&(vals["volume_pine"]>vals["volume_spruce"]),
               "dominant_spruce":base&(vals["volume_spruce"]==maximum)&(vals["volume_spruce"]>vals["volume_pine"])}
             dominant["other"]=base&~(dominant["dominant_pine"]|dominant["dominant_spruce"])
+            for group,selector in dominant.items():
+                if selector.any():block_groups[group]+=1
             for name in FEEDS:
                 share=vals["volume_"+name]/np.maximum(volsum,1e-12)
                 for group,selector in dominant.items():
@@ -107,6 +167,8 @@ def run(mask_path,output,max_windows):
                           [vals["sis_"+name][selector],share[selector]]))
         report["analysis_crs"]="EPSG:3006";report["analysis_grid_m"]=25
         report["sampled_windows"]=len(picks);report["paired_valid_cells"]=total_pairs
+        report["blocks_containing_each_group"]=block_groups
+        report["selected_window_indices"]=[int(i) for i in picks]
         report["strata"]={name:{group:describe(output_arrays[name][group])
                  for group in ("dominant_pine","dominant_spruce","other")}
                  for name in FEEDS}
@@ -123,6 +185,7 @@ def main():
     p.add_argument("--mask",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--max-windows",type=int,default=8)
+    p.add_argument("--sampling",choices=("uniform","species-stratified"),default="uniform")
     a=p.parse_args()
-    run(a.mask,a.output,a.max_windows)
+    run(a.mask,a.output,a.max_windows,a.sampling)
 if __name__=="__main__":main()
