@@ -26,6 +26,7 @@ from audit_basal_area_norrbotten_raster_headers import FEEDS, FILENAMES, officia
 from audit_lulea_spatial_scan_year_join import ROUNDS, load_metadata
 from audit_sis_norrbotten_zip_structure import HTTPRangeFile
 from fetch_and_compare_biomass_native import matches_expected_crs
+from join_nmd2018_to_2010_2003_eligibility import make_indicators, land_class, LAND_CLASSES
 
 def summaries(parts):
     if not parts:
@@ -73,6 +74,8 @@ def main():
     parser.add_argument("--mask",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--max-windows",type=int,default=8)
+    parser.add_argument("--nmd",type=Path,default=None)
+    parser.add_argument("--nmd-native-indicators",type=Path,default=None)
     args=parser.parse_args()
     if not 1<=args.max_windows<=16:raise ValueError("Invalid sample limit")
     report={
@@ -85,7 +88,8 @@ def main():
         "biological_growth_per_year_calculated":False,
         "historic_stock_2003_2010_calculated":False,
         "harvest_history_used":False,
-        "nmd2018_forest_mask_used":False,
+        "nmd2018_forest_mask_used":bool(args.nmd),
+        "nmd2018_is_2018_not_historical_2009_landcover":True,
         "differences_are_unscaled_raw_values":True,
     }
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
@@ -118,6 +122,22 @@ def main():
                 width=mask.width,height=mask.height,
                 src_nodata=src.nodata,nodata=-9999.0,
                 dtype="float32",resampling=Resampling.average))
+        nmd_view=None
+        if args.nmd:
+            if args.nmd_native_indicators is None:
+                raise ValueError("Provide --nmd-native-indicators when using NMD")
+            nmd_source=stack.enter_context(rasterio.open(args.nmd))
+            native_qa=make_indicators(nmd_source,args.nmd_native_indicators,mask.bounds)
+            report["nmd_native_qa"]=native_qa
+            native=stack.enter_context(rasterio.open(args.nmd_native_indicators))
+            nmd_view=stack.enter_context(WarpedVRT(
+                native,crs=mask.crs,transform=mask.transform,
+                width=mask.width,height=mask.height,
+                resampling=Resampling.average,nodata=None,dtype="float32"))
+            report["nmd_classification_method"]="10m source class binary indicators; actual raster grid averaged to EPSG3006 25m"
+        nmd_counts=collections.Counter()
+        nmd_positive_counts=collections.Counter()
+        nmd_positive_differences=collections.defaultdict(list)
         candidates=[]
         for row in range(0,mask.height,512):
             for col in range(0,mask.width,512):
@@ -159,6 +179,28 @@ def main():
             totals["date_pairs_without_valid_basals"]+=int(valid_dates.sum())-n
             totals["mask_cells"]+=int(inside.sum())
             if not n:continue
+            if nmd_view is not None:
+                frac=nmd_view.read(window=window,masked=True)
+                # The NMD indicator has no nodata: source-code validity is
+                # explicit in band 4 and missing fractions remain unknown.
+                fdata=np.asarray(np.ma.filled(frac,np.nan),dtype=np.float64)
+                if fdata.shape[0]!=4:
+                    raise ValueError("Expected 4 native binary NMD indicators")
+                class_ids=np.full(shape,4,dtype=np.uint8)
+                for rr,cc in zip(*np.where(both)):
+                    cell=fdata[:,rr,cc]
+                    if np.all(np.isfinite(cell)):
+                        class_ids[rr,cc]=land_class(cell)
+                baseline=base["omdrev1"]
+                followup=base["omdrev2"]
+                for i,label in enumerate(LAND_CLASSES):
+                    m=both&(class_ids==i)
+                    nmd_counts[label]+=int(m.sum())
+                    positive=m&(baseline>0)&(followup>0)
+                    nmd_positive_counts[label]+=int(positive.sum())
+                    if np.any(positive):
+                        nmd_positive_differences[label].append(
+                           followup[positive]-baseline[positive])
             a=base["omdrev1"][both];b=base["omdrev2"][both]
             dt=(y2-y1)[both]
             g=classify(a,b)
@@ -180,6 +222,16 @@ def main():
         if sum(sum(x.values()) for x in group_by_interval.values())!=n:
             raise ValueError("Stratified groups do not sum to true matches")
         a=np.concatenate(paired_parts_a);b=np.concatenate(paired_parts_b)
+        if nmd_view is not None:
+            if sum(nmd_counts.values())!=n:
+                raise ValueError("NMD2018 classes must partition all dated basal-area pairs")
+            if sum(nmd_positive_counts.values())!=groups_total["positive_both"]:
+                raise ValueError("NMD2018 classes must partition all positive basal-area pairs")
+            report["nmd2018_landcover_class_counts"]=dict(nmd_counts)
+            report["nmd2018_positive_both_by_class"]=dict(nmd_positive_counts)
+            report["nmd2018_raw_positive_differences_by_class"]={
+                label:summaries(nmd_positive_differences[label])
+                for label in LAND_CLASSES}
         report.update({
             "sampled_windows":len(picks),
             "windows_with_dated_metadata":blocks_with_dates,
@@ -199,7 +251,8 @@ def main():
     print("SAME_CELL_BASAL_AND_SCAN_QA",json.dumps({
       "paired":n,"year_intervals":report["scan_year_intervals_of_true_matched_basals"],
       "groups":report["transition_groups"],
-      "positive_difference_median":report["positive_both_raw_difference"].get("median_raw")}))
+      "positive_difference_median":report["positive_both_raw_difference"].get("median_raw"),
+      "nmd2018_class_counts":report.get("nmd2018_landcover_class_counts")}))
 
 if __name__=="__main__":
     main()
