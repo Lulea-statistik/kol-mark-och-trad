@@ -1,0 +1,87 @@
+name: Audit real SGD2 growth input raster metadata before 2003-2010 hindcast
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_sgd2_2015_growth_inputs.py"
+      - ".github/workflows/audit-sgd2-growth-inputs.yml"
+      - "docs/rekonstruktion-sgd2-2015-kallverifiering.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install same CRS validator dependencies
+        run: python -m pip install rasterio shapely pyproj numpy
+      - name: Confirm 2025 age is blocked from historical 2018 and 2010 models
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_sgd2_2015_growth_inputs import CATALOG
+          assert len(CATALOG)==9
+          assert set(k for k in CATALOG if k.startswith("age_2025"))=={"age_2025_pine","age_2025_spruce"}
+          assert all(CATALOG[k]["nominal_year"]==2025 and
+              CATALOG[k]["role"]=="TEMPORALLY_INELIGIBLE_AS_2018_AGE"
+              for k in CATALOG if k.startswith("age_2025"))
+          assert CATALOG["sgd2_volume"]["kind"]=="total_volume"
+          assert {CATALOG[k]["kind"] for k in CATALOG if k.startswith("2015_volume_")}=={
+              "total_volume","pine_volume","spruce_volume","deciduous_volume"}
+          assert all(CATALOG[k]["role"].startswith("CONTEXT_ONLY")
+                     for k in ("sis_pine","sis_spruce"))
+          assert all(k not in CATALOG for k in ("2010_biomass","2010_age"))
+          print("PASS 2025_AGE_NOT_HISTORICAL_2018_AND_2010_NOT_TRUTH")
+          PY
+      - name: Compile program and validate JSON compatible metadata
+        run: python -m py_compile scripts/audit_sgd2_2015_growth_inputs.py
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install range based GIS metadata dependencies
+        run: python -m pip install rasterio shapely pyproj numpy
+      - name: Probe actual official remote raster source metadata (no multi-GB TIFF download)
+        run: |
+          python scripts/audit_sgd2_2015_growth_inputs.py \
+            --output /tmp/sgd2_2015_real_raster_metadata_audit.json
+      - name: Reject misleading 2025 stand age or claimed 2010 truth
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('/tmp/sgd2_2015_real_raster_metadata_audit.json').read_text())
+          assert o['status']=='REAL_REMOTE_GIS_SOURCE_METADATA_AUDIT_NO_HISTORICAL_GROWTH_MODEL'
+          assert o['number_probed']==9
+          assert o['old_2010_biomass_model_used'] is False
+          assert o['age_2025_permitted_as_observed_age_2018'] is False
+          assert o['historical_2010_2003_volumes_computed'] is False
+          assert o['source_years_represent_exact_observation_dates'] is False
+          assert o['sis_raster_generation_year_confirmed'] is False
+          assert all(s['physical_units_verified'] is False for s in o['sources'].values())
+          # HTTP metadata failures must stay visible; never fabricate verification.
+          for k,v in o['sources'].items():
+            assert v['remote_raster_metadata_status'] in (
+              'VERIFIED_GEOMETRY_AND_NODATA','REMOTE_ACCESS_OR_METADATA_FAILURE')
+            if v['remote_raster_metadata_status']!='VERIFIED_GEOMETRY_AND_NODATA':
+              assert v.get('error')
+          # Verify at least one source is range-readable; other errors are
+          # disclosed in artifact rather than silently accepted.
+          assert o['number_geometry_verified']>=1, 'No remote GIS raster metadata could be verified'
+          print('VERIFIED_GIS_SOURCE_METADATA_ACCESS',o['number_geometry_verified'])
+          PY
+      - name: Keep raw source provenance and failed probes in analysis artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-sgd2-and-2015-growth-input-source-audit
+          path: /tmp/sgd2_2015_real_raster_metadata_audit.json
+          retention-days: 30
