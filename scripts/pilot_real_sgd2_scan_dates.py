@@ -9,6 +9,7 @@ latest mosaic, which may contain third-rotation data in 2026.
 from __future__ import annotations
 import argparse,collections,datetime as dt,json,time,urllib.parse,urllib.request
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor,as_completed
 from shapely.geometry import Point,shape
 from shapely.ops import transform
 from pyproj import Transformer
@@ -29,9 +30,9 @@ def identify(x,y):
     req=urllib.request.Request(URL,data=encoded,headers={
       "User-Agent":"Lulea-statistik-SGD2-acquisition-date-pilot/1.0",
       "Accept":"application/json"})
-    for n in range(3):
+    for n in range(2):
       try:
-        with urllib.request.urlopen(req,timeout=35) as res:
+        with urllib.request.urlopen(req,timeout=16) as res:
           d=json.load(res)
         if "error" in d:raise RuntimeError("ImageServer: "+str(d["error"])[:350])
         if "value" not in d:raise ValueError("No pixel value field in ImageServer response")
@@ -46,7 +47,7 @@ def identify(x,y):
           raise ValueError(f"Omdrev2 value with unexpected scan year {obs}")
         return obs
       except (OSError,ValueError,RuntimeError) as e:
-        if n==2:raise
+        if n==1:raise
         time.sleep(2*(n+1))
 def run(a):
     boundary=json.loads(a.boundary.read_text(encoding="utf-8"))
@@ -64,13 +65,18 @@ def run(a):
     if len(pts)<8:raise ValueError("Too few points inside verified municipality")
     # Pilot limited by API costs; points and original pixel data not published.
     dates=collections.Counter();errors=[];no_data=0
-    for ix,(x,y) in enumerate(pts):
-      try:
-        d=identify(x,y)
-        if d is None:no_data+=1
-        else:dates[d.isoformat()]+=1
-      except Exception as e:
-        errors.append({"grid_index":ix,"type":type(e).__name__,"detail":str(e)[:160]})
+    # Bound total runtime; the ImageServer can take time per identify request.
+    # No more than 5 concurrent public source requests.
+    with ThreadPoolExecutor(max_workers=5) as pool:
+      futures={pool.submit(identify,x,y):ix for ix,(x,y) in enumerate(pts)}
+      for future in as_completed(futures):
+        ix=futures[future]
+        try:
+          d=future.result()
+          if d is None:no_data+=1
+          else:dates[d.isoformat()]+=1
+        except Exception as e:
+          errors.append({"grid_index":ix,"type":type(e).__name__,"detail":str(e)[:160]})
     found=sum(dates.values())
     if found==0:
       raise RuntimeError(f"No valid Omdrev2 UnixDay dates: {len(errors)} errors, {no_data} NoData; examples {errors[:2]}")
