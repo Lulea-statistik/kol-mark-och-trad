@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_HIERARCHY_METHOD_NOT_CALIBRATED",
+  "purpose": "historical forest biomass reconstruction in Lulea for 2010 and 2003",
+  "target_years": [
+    2010,
+    2003
+  ],
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "reference_products": [
+    {
+      "source": "2010 older biomass model",
+      "role": "UNCERTAIN_DIAGNOSTIC_ONLY",
+      "can_train": false,
+      "can_select_hyperparameters": false,
+      "can_establish_ground_truth": false,
+      "issues": [
+        "Older, incompletely documented model methodology",
+        "Potential model artefacts in water/nonforest cells",
+        "Native CRS EPSG:3021; full raster reprojection required"
+      ]
+    },
+    {
+      "source": "2015 SLU Skogskarta",
+      "role": "CANDIDATE_OBSERVATIONAL_ANCHOR_PENDING_SOURCE_DATE_AND_PRODUCT_CHECK",
+      "can_train": false,
+      "can_establish_ground_truth": false,
+      "issues": [
+        "Independent photo dates Datum_fran needed",
+        "Physical unit and observation dates must be verified"
+      ]
+    },
+    {
+      "source": "2018 SGD2 biomass",
+      "role": "CANDIDATE_OBSERVATIONAL_ANCHOR_PENDING_BAND8_AND_PRODUCT_MATCH",
+      "can_train": false,
+      "can_establish_ground_truth": false,
+      "issues": [
+        "Real Omdrev2 2.5km scan metadata is NOT independently verified band8 pixel date",
+        "Source model acquisition and physical units must be matched"
+      ]
+    },
+    {
+      "source": "2003-2018 registered harvest polygons",
+      "role": "RECORDED_EVENT_HISTORY_NOT_COMPLETE_GROUND_TRUTH",
+      "can_train": false,
+      "issues": [
+        "Avvdatum may represent detection not exact harvest timing",
+        "Registered harvests omit some events",
+        "No harvested volume quantified by the polygon"
+      ]
+    }
+  ],
+  "required_for_historical_estimate": [
+    "Verified model product and independently relevant observation date",
+    "Registered harvest history with undated and unregistered uncertainty",
+    "Tree species and stand age at valid observation",
+    "Site productivity and age-dependent growth model; no fixed percent from PR146",
+    "Stand history or independent pre-harvest observation for post-target-year harvest",
+    "Separate source-model comparability and forest/water mask QA",
+    "Uncertainty interval and no-identifiable-history class"
+  ],
+  "evaluation_policy": {
+    "forbidden_as_accuracy_proof": [
+      "MAE versus historical 2010 raster",
+      "RMSE versus historical 2010 raster",
+      "Visual closeness to historical 2010 raster"
+    ],
+    "allowed_diagnostic": [
+      "Model-to-model difference against 2010 (explicitly not truth)",
+      "Overlap and NoData comparability audit",
+      "Spatial diagnostics of water and land-cover artefacts"
+    ],
+    "independent_validation": [
+      "Field inventory or independent forest surveys when comparable",
+      "Age and growth bounds supported by forestry sources",
+      "Recorded harvest-event consistency and sensitivity",
+      "Separate 2015-2018 product comparison with acquisition checks"
+    ],
+    "prediction_use_of_2010_model": false
+  },
+  "no_data_policy": "NoData is unknown, never zero biomass",
+  "harvest_policy": "Unknown, estimable residual after harvest; do not assume 0 or fixed 85-90 percent reduction",
+  "uncertainty_policy": "Report identifiability/coverage flags and sensitivity; 2003 generally greater uncertainty than 2010 due to older timeline",
+  "provenance": [
+    "PR146 real harvest/model cross-products observational comparison",
+    "PR147 blind 2010 diagnostic, not independent validation"
+  ]
+}
