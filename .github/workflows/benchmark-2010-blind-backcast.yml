@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install numpy rasterio pyproj
-        run: python -m pip install numpy rasterio pyproj
+      - name: Install numpy rasterio pyproj shapely
+        run: python -m pip install numpy rasterio pyproj shapely
       - name: Test held-out 2010 design, harvest classes and zero/NoData semantics
         run: |
           python - <<'PY'
