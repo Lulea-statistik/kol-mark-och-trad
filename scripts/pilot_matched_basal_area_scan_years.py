@@ -13,6 +13,12 @@ import contextlib
 import json
 import zipfile
 from pathlib import Path
+import fiona
+from pyproj import CRS, Transformer
+from shapely.geometry import shape as shapely_shape
+from shapely.ops import transform as transform_geom
+from rasterio.windows import bounds as window_bounds
+from build_harvest_timeline_2003_2018 import year_from_date
 
 import numpy as np
 import rasterio
@@ -69,11 +75,63 @@ def scan_year_raster(metadata, window, transform, shape):
                      merge_alg=MergeAlg.add)
     return years,counts
 
+def registered_harvest_flags(source, win, grid_transform, target_crs):
+    """Classify SKS event dates without claiming absence proves no harvest.
+
+    Bits: 1=dated within 2010-2017, 2=boundary year 2009 or 2018,
+    4=undated polygon. No events is class 0, not proof of no logging.
+    """
+    shape=(int(win.height),int(win.width))
+    bounds=window_bounds(win,grid_transform)
+    source_crs=CRS.from_user_input(source.crs_wkt or source.crs)
+    target=CRS.from_user_input(target_crs)
+    to_source=Transformer.from_crs(target,source_crs,always_xy=True).transform
+    to_target=Transformer.from_crs(source_crs,target,always_xy=True).transform
+    query_box=transform_geom(to_source,box(*bounds))
+    prop_names={k.lower():k for k in source.schema["properties"]}
+    if "avvdatum" not in prop_names:raise ValueError("Missing real harvest field Avvdatum")
+    geoms={1:[],2:[],4:[]}
+    records=collections.Counter()
+    for feature in source.filter(bbox=query_box.bounds):
+        if not feature["geometry"]:
+            records["no_geometry"]+=1
+            continue
+        geom=transform_geom(to_target,shapely_shape(feature["geometry"]))
+        if geom.is_empty or not geom.is_valid:
+            records["invalid_geom"]+=1
+            continue
+        if not geom.intersects(box(*bounds)):continue
+        year=year_from_date(feature["properties"].get(prop_names["avvdatum"]))
+        if year is None:
+            bit=4
+            records["undated_features"]+=1
+        elif 2010<=year<=2017:
+            bit=1
+            records["interior_features"]+=1
+        elif year in (2009,2018):
+            bit=2
+            records["boundary_features"]+=1
+        else:
+            records["outside_2009_2018"]+=1
+            continue
+        geoms[bit].append((geom,1))
+    flags=np.zeros(shape,dtype=np.uint8)
+    from rasterio.windows import transform as window_transform_local
+    t=window_transform_local(win,grid_transform)
+    for bit,geom in geoms.items():
+        if geom:
+            present=rasterize(geom,out_shape=shape,transform=t,
+                              dtype="uint8",fill=0)
+            flags|=(present*bit).astype("uint8")
+    return flags,records
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--mask",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--max-windows",type=int,default=8)
+    parser.add_argument("--harvest",type=Path,default=None)
+    parser.add_argument("--harvest-layer",default="Harvest")
     parser.add_argument("--nmd",type=Path,default=None)
     parser.add_argument("--nmd-native-indicators",type=Path,default=None)
     args=parser.parse_args()
@@ -87,7 +145,9 @@ def main():
         "scan_polygons_may_contain_multiple_dates":True,
         "biological_growth_per_year_calculated":False,
         "historic_stock_2003_2010_calculated":False,
-        "harvest_history_used":False,
+        "harvest_history_used":bool(args.harvest),
+        "harvest_source_is_incomplete_register":True,
+        "without_registered_harvest_not_proof_of_no_harvest":True,
         "nmd2018_forest_mask_used":bool(args.nmd),
         "nmd2018_is_2018_not_historical_2009_landcover":True,
         "differences_are_unscaled_raw_values":True,
@@ -138,6 +198,21 @@ def main():
         nmd_counts=collections.Counter()
         nmd_positive_counts=collections.Counter()
         nmd_positive_differences=collections.defaultdict(list)
+        harvest_source=None
+        if args.harvest:
+            harvest_source=stack.enter_context(
+                fiona.open(args.harvest,layer=args.harvest_layer))
+            if not (harvest_source.crs_wkt or harvest_source.crs):
+                raise ValueError("Registered harvest source missing CRS")
+            report["harvest_source_field"]="Avvdatum"
+            report["harvest_Arendear_used_as_date"]=False
+            report["harvest_years_strict_interior"]=[2010,2017]
+            report["harvest_years_boundary_uncertain"]=[2009,2018]
+        harvest_group_counts=collections.Counter()
+        harvest_positive_counts=collections.Counter()
+        harvest_forest_positive_counts=collections.Counter()
+        harvest_forest_positive_diffs=collections.defaultdict(list)
+        harvest_polygon_metadata=collections.Counter()
         candidates=[]
         for row in range(0,mask.height,512):
             for col in range(0,mask.width,512):
@@ -201,6 +276,30 @@ def main():
                     if np.any(positive):
                         nmd_positive_differences[label].append(
                            followup[positive]-baseline[positive])
+            if harvest_source is not None:
+                flags,feature_counts=registered_harvest_flags(
+                    harvest_source,window,mask.transform,mask.crs)
+                harvest_polygon_metadata.update(feature_counts)
+                classes={
+                    "no_registered_polygon":flags==0,
+                    "dated_2010_2017_only":flags==1,
+                    "boundary_year_only":flags==2,
+                    "undated_only":flags==4,
+                    "mixed_or_ambiguous":(flags!=0)&~np.isin(flags,[1,2,4]),
+                }
+                if np.any(np.sum(np.stack(list(classes.values())),axis=0)!=1):
+                    raise ValueError("Harvest event categories overlap")
+                for name,selector in classes.items():
+                    matched=both&selector
+                    positive=matched&(base["omdrev1"]>0)&(base["omdrev2"]>0)
+                    harvest_group_counts[name]+=int(matched.sum())
+                    harvest_positive_counts[name]+=int(positive.sum())
+                    if nmd_view is not None:
+                        in_forest=positive&(class_ids==0)
+                        harvest_forest_positive_counts[name]+=int(in_forest.sum())
+                        if in_forest.any():
+                            harvest_forest_positive_diffs[name].append(
+                              base["omdrev2"][in_forest]-base["omdrev1"][in_forest])
             a=base["omdrev1"][both];b=base["omdrev2"][both]
             dt=(y2-y1)[both]
             g=classify(a,b)
@@ -232,6 +331,21 @@ def main():
             report["nmd2018_raw_positive_differences_by_class"]={
                 label:summaries(nmd_positive_differences[label])
                 for label in LAND_CLASSES}
+        if harvest_source is not None:
+            if sum(harvest_group_counts.values())!=n:
+                raise ValueError("Harvest flags do not partition dated basal pairs")
+            if sum(harvest_positive_counts.values())!=groups_total["positive_both"]:
+                raise ValueError("Harvest flags do not partition positive pairs")
+            if nmd_view is not None and sum(harvest_forest_positive_counts.values())!=nmd_positive_counts["forest_tree_cover_2018"]:
+                raise ValueError("Harvest flags do not partition 2018 forest positive pairs")
+            report["recorded_harvest_strata_dated_basals"]=dict(harvest_group_counts)
+            report["recorded_harvest_strata_positive_pairs"]=dict(harvest_positive_counts)
+            report["recorded_harvest_strata_2018_forest_positive_pairs"]=dict(harvest_forest_positive_counts)
+            report["recorded_harvest_strata_2018_forest_positive_raw_differences"]={
+                name:summaries(harvest_forest_positive_diffs[name])
+                for name in ("no_registered_polygon","dated_2010_2017_only",
+                 "boundary_year_only","undated_only","mixed_or_ambiguous")}
+            report["recorded_harvest_feature_window_queries"]=dict(harvest_polygon_metadata)
         report.update({
             "sampled_windows":len(picks),
             "windows_with_dated_metadata":blocks_with_dates,
@@ -252,7 +366,9 @@ def main():
       "paired":n,"year_intervals":report["scan_year_intervals_of_true_matched_basals"],
       "groups":report["transition_groups"],
       "positive_difference_median":report["positive_both_raw_difference"].get("median_raw"),
-      "nmd2018_class_counts":report.get("nmd2018_landcover_class_counts")}))
+      "nmd2018_class_counts":report.get("nmd2018_landcover_class_counts"),
+      "recorded_harvest_in_2018_forest_positive_pairs":report.get("recorded_harvest_strata_2018_forest_positive_pairs"),
+      "recorded_harvest_forest_positive_raw_medians":{k:x.get("median_raw") for k,x in report.get("recorded_harvest_strata_2018_forest_positive_raw_differences",{}).items()}}))
 
 if __name__=="__main__":
     main()
