@@ -1,0 +1,48 @@
+{
+  "status": "REAL_SKS_SGD2_OMDREV2_VECTOR_DATES_COVERAGE_NOT_MODEL_ANCHOR",
+  "source": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogligaGrunddataMetadata/MapServer/0/query",
+  "source_crs": "EPSG:3006",
+  "target_crs": "EPSG:3006",
+  "grid_cell_size_m": 25,
+  "source_ids": 3775,
+  "source_omdrev_counts": {
+    "Omdrev 1": 1512,
+    "Omdrev 2": 1508,
+    "Omdrev 3": 755
+  },
+  "dated_omdrev2_tiles_intersecting_lulea": 614,
+  "distinct_omdrev2_scan_dates": 13,
+  "omdrev2_scan_years_tile_count": {
+    "2018": 614
+  },
+  "inside_boundary_25m_cells": 7926380,
+  "dated_25m_cells": 5391169,
+  "overlap_ambiguous_25m_cells": 0,
+  "undated_or_uncovered_25m_cells": 2535211,
+  "dated_25m_cells_by_scan_year": {
+    "2018": 5391169
+  },
+  "earliest_scan_date": "2018-07-12",
+  "latest_scan_date": "2018-09-01",
+  "sample_source_index_ids": [
+    "72625_8225_25",
+    "72625_8250_25",
+    "72625_8275_25",
+    "72625_8400_25",
+    "72625_8425_25",
+    "72650_8200_25",
+    "72650_8225_25",
+    "72650_8250_25",
+    "72650_8275_25",
+    "72675_8225_25"
+  ],
+  "date_precision": "source 2.5km index polygon, NOT SGD2 band8 pixel or SLU product photo date",
+  "qa": "Rasterized actual source polygons in EPSG3006; overlapping polygons invalidated. Not a complete source-verified model anchor until match with original SGD2 raster tile IDs.",
+  "generated_utc": "2026-12-01T07:20:05.599318+00:00",
+  "provenance": {
+    "verified_source_workflow_run_id": 46597401600,
+    "verified_artifact_id": 15462890297,
+    "source": "Skogsstyrelsen 2.5km laserscan metadata MapServer/0; exact Omdrev attribute",
+    "generated_by": "scripts/build_real_sgd2_scan_date_coverage.py"
+  }
+}
