@@ -1,0 +1,52 @@
+name: Sample verified real SGD2 scan dates in Lulea
+on:
+  pull_request:
+    paths:
+      - 'scripts/pilot_real_sgd2_scan_dates.py'
+      - '.github/workflows/pilot-real-sgd2-dates.yml'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/pilot_real_sgd2_scan_dates.py'
+      - '.github/workflows/pilot-real-sgd2-dates.yml'
+permissions:
+  contents: read
+jobs:
+  sample-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geometry stack
+        run: python -m pip install shapely pyproj
+      - name: Pilot actual SGD2 Omdrev=2 laserscan acquisition dates
+        run: |
+          python scripts/pilot_real_sgd2_scan_dates.py \
+            --n 7 \
+            --output /tmp/real_sgd2_lulea_date_sample.json
+      - name: Source and schema quality gate
+        run: |
+          python - <<'PY'
+          import json,datetime
+          from pathlib import Path
+          d=json.loads(Path('/tmp/real_sgd2_lulea_date_sample.json').read_text())
+          assert d['status']=='REAL_SGD2_OMDREV2_POINT_SAMPLE_NOT_FULL_COVERAGE'
+          assert d['requested_mosaic_rule']=='Omdrev=2'
+          assert d['date_band'].startswith('UnixDay band 8')
+          assert d['source_geography_crs']=='EPSG:3006'
+          assert d['grid_rows_columns']==7
+          assert d['points_inside_boundary']==d['valid_dates']+d['no_data_points']+d['api_error_points']
+          assert d['valid_dates']>0
+          assert all(2018<=int(y)<=2025 for y in d['scan_years'])
+          assert sum(d['scan_years'].values())==d['valid_dates']
+          print('VERIFIED_REAL_SGD2_SCAN_DATES',d['scan_years'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-sgd2-lulea-date-pilot-qa
+          path: /tmp/real_sgd2_lulea_date_sample.json
+          retention-days: 30
