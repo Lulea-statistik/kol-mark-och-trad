@@ -32,14 +32,14 @@ def age_bucket(bitmask):
     return label_2018_year(2018-last)
 
 def summarize_pair(x,y):
-    # Input per cell is t TS per ha; no clipped or fabricated 'minimum'.
+    # Input per cell is unverified physical source unit; no fabricated 'minimum'.
     n=len(x)
     return {"cells":n,
        "area_ha":round(n*0.0625,4),
-       "mean_start_tTS_ha":round(float(np.mean(x)),3),
-       "mean_end_tTS_ha":round(float(np.mean(y)),3),
-       "mean_change_tTS_ha":round(float(np.mean(y-x)),3),
-       "median_change_tTS_ha":round(float(np.median(y-x)),3),
+       "mean_start_source_raw":round(float(np.mean(x)),3),
+       "mean_end_source_raw":round(float(np.mean(y)),3),
+       "mean_change_source_raw":round(float(np.mean(y-x)),3),
+       "median_change_source_raw":round(float(np.median(y-x)),3),
        "share_modelled_decrease_pct":round(100*float(np.mean(y<x)),2),
        "share_modelled_increase_pct":round(100*float(np.mean(y>x)),2),
        "share_modelled_same_pct":round(100*float(np.mean(y==x)),2),
@@ -142,7 +142,7 @@ def analyze(a):
     if qc["valid_three_year_cells"]<1000:
         raise ValueError("Insufficient real 3-year comparable cells")
     result={"status":"REAL_MODELED_BIOMASSA_HARVEST_EVENT_STUDY_DESCRIPTIVE_ONLY",
-      "source_years":[2010,2015,2018],"units":"ton TS/ha",
+      "source_years":[2010,2015,2018],"units":"unverified physical source raster unit; comparative raw model values only",
       "source_crs_by_year":{"2010":"EPSG:3021","2015":"EPSG:3006","2018":"EPSG:3006"},
       "analysis_crs":"EPSG:3006","analysis_cell_m":25,
       "methods":"Actual 2010/2015/2018 native source raster crops fully reprojected to 25m EPSG3006 using WarpedVRT.average; SKS real registered Avvdatum event-year bitmask; exclude undated event polygons; no zero imputation; no physical minima or causal attribution.",
@@ -157,7 +157,8 @@ def analyze(a):
        "Comparison excludes cells with absent or negative/nodata model values, not treating them as zero",
        "Harvest year groups do not identify tree species, intervention type or measured harvest biomass",
        "Chronological identification from coarse calendar years may disagree with within-year photo/laser survey dates",
-       "No biomass backcasting, zero-initialization, fixed percent reduction or calibrated growth curve"
+       "No biomass backcasting, zero-initialization, fixed percent reduction or calibrated growth curve",
+       "Physical units and content of release raster assets are not independently validated; no ton TS/ha claim"
       ]}
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
