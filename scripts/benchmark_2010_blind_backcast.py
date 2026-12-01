@@ -132,13 +132,8 @@ def analyze(a):
                 n=int(pick.sum())
                 by_group[group]=by_group.get(group,0)+n
                 if n==0:continue
-                if "recorded_2011" in group or "recorded_2016" in group or "recorded_both" in group:
-                    # Historical 2010 stand may be different generation.
-                    # Evaluate naive models diagnostically only; disallow
-                    # treating them as actual historical reconstructions.
-                    permissible=False
-                else:
-                    permissible=True
+                # Groups with post-2010 recorded cuts are evaluated solely
+                # as diagnostic errors, NOT accepted as reconstructed stands.
                 ref=values["2010"][pick]
                 for method,arr in pred.items():
                     accumulate(acc,(group,method),ref,arr[pick])
