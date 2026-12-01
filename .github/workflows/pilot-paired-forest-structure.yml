@@ -1,0 +1,125 @@
+name: Real 2015-SGD2 height diameter volume paired forest structure pilot
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_paired_2015_sgd2_structure.py"
+      - ".github/workflows/pilot-paired-forest-structure.yml"
+      - "docs/rekonstruktion-struktur-jamforelse-2015-sgd2.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GIS dependencies
+        run: python -m pip install numpy rasterio pyproj shapely
+      - name: Validate event categorization and NMD majority masking
+        run: |
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_paired_2015_sgd2_structure import group_events,land_group,stats,SOURCE
+          bits=np.array([0,1<<(2011-2003),1<<(2016-2003),
+                         (1<<(2012-2003))|(1<<(2017-2003))],dtype=np.uint32)
+          assert group_events(bits).tolist()==[0,1,2,3]
+          a=np.zeros((4,1,5),dtype="float64")
+          a[0,0]=[.8,.1,.4,.1,.9]
+          a[1,0]=[.1,.8,.35,.1,.1]
+          a[2,0]=[.1,.1,.25,.8,0]
+          a[3,0]=[1,1,1,1,.9]
+          assert land_group(a).tolist()==[[0,1,3,2,4]]
+          x=stats([np.array([[10.,12.],[20.,18.]])])
+          assert x['sample_cells']==2 and x['model_difference_raw_mean']==0
+          assert x['share_sgd2_gt_2015']==.5
+          assert all('2010' not in repr(x) for x in SOURCE.values())
+          print('VERIFIED_COHORT_NMD_AND_RAW_PRODUCT_DIFFERENCE_TEST')
+          PY
+      - name: Validate source script syntax
+        run: python -m py_compile scripts/pilot_paired_2015_sgd2_structure.py
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GIS dependencies without geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Fetch and verify official NMD2018 BD 10m source raster and WKT1 CRS
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import shutil,sys,rasterio
+          sys.path.insert(0,'scripts')
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+            names=[x for x in z.namelist() if x.lower().endswith(('.tif','.tiff'))]
+            if len(names)!=1:raise RuntimeError('Expected exactly one official NMD2018 BD raster')
+            with z.open(names[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+              shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+            assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+            print('VERIFIED_OFFICIAL_NMD2018_BD_10M',ds.width,ds.height,ds.nodata)
+          PY
+      - name: Fetch real recorded SKS 2003-18 harvests and align 25m EPSG3006 grid
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa.json
+      - name: Compare actual HGV DGV VOL raster pairs in systematic spatial subset
+        run: |
+          python scripts/pilot_paired_2015_sgd2_structure.py \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --workdir /tmp/pilot-structure \
+            --stride 3 \
+            --report /tmp/structure_2015_sgd2_real_pilot.json
+      - name: Check honest metadata and that a real paired diagnostic was produced
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('/tmp/structure_2015_sgd2_real_pilot.json').read_text())
+          assert x["status"]=="REAL_2015_SGD2_PAIRED_STRUCTURE_SPATIAL_PILOT_NOT_GROWTH_OR_AGE"
+          assert x["analysis_crs"]=="EPSG:3006" and x["analysis_resolution_m"]==25
+          assert x["nmd_classes_native_before_reprojection"] is True
+          assert x["2010_model_used"] is False
+          assert x["2025_age_used"] is False
+          assert x["source_physical_units_verified"] is False
+          assert x["historical_2003_2010_stock_estimated"] is False
+          assert x["spatial_sampling"]["is_unbiased_area_estimate"] is False
+          assert x["counts"]["valid_pair_volume"]>1000
+          for metric in ("height","diameter","volume"):
+            assert x["counts"]["valid_pair_"+metric]>1000
+          print("REAL_PAIRED_FOREST_STRUCTURE_SAMPLE_OK",x["counts"])
+          PY
+      - name: Export only diagnostic aggregates, never raw NMD or source clips
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-lulea-2015-sgd2-forest-structure-paired-pilot
+          path: |
+            /tmp/structure_2015_sgd2_real_pilot.json
+            /tmp/harvest_source_qa.json
+            /tmp/harvest_event_raster_qa.json
+          retention-days: 30
