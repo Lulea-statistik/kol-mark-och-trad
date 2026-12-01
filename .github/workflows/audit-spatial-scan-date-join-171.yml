@@ -1,0 +1,80 @@
+name: Spatially join real SKS scan dates to Lulea 25m sample cells
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_lulea_spatial_scan_year_join.py"
+      - ".github/workflows/audit-spatial-scan-date-join-171.yml"
+      - "docs/rekonstruktion-skanningsar-rumslig-171.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio shapely pyproj
+      - name: Syntax and actual rasterized polygon coverage tests
+        run: |
+          python -m py_compile scripts/audit_lulea_spatial_scan_year_join.py
+          python - <<'PY'
+          import sys
+          import numpy as np
+          import rasterio
+          from affine import Affine
+          from shapely.geometry import Polygon
+          from rasterio.windows import Window
+          sys.path.insert(0,"scripts")
+          from audit_lulea_spatial_scan_year_join import shape_from_esri,rasterize_years
+          geom=shape_from_esri({"rings":[[[0,0],[20,0],[20,20],[0,20],[0,0]]]})
+          assert geom.is_valid
+          w=Window(0,0,2,2)
+          raster,count=rasterize_years([(geom,2009)],w,Affine(10,0,0,0,-10,20),(2,2))
+          assert np.all(raster==2009) and np.all(count==1)
+          raster,count=rasterize_years([(geom,2009),(geom,2009)],w,Affine(10,0,0,0,-10,20),(2,2))
+          assert np.all(count==2),count
+          print("PASS_REAL_POLYGON_RASTERIZATION_AND_OVERLAP_DETECTION")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio shapely pyproj
+      - name: Build temporary municipal 25m mask from declared EPSG4326 geometry
+        run: |
+          python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_scan_mask_25m.tif --report /tmp/lulea_scan_mask_qa.json
+      - name: Query actual SKS scanning polygons and spatially match to selected cells
+        run: |
+          python scripts/audit_lulea_spatial_scan_year_join.py --mask /tmp/lulea_scan_mask_25m.tif --output /tmp/scan_year_spatial_qa.json --max-windows 8
+      - name: Require actual unambiguous date joins across multiple windows
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/scan_year_spatial_qa.json").read_text())
+          assert o["status"]=="REAL_SPATIALLY_JOINED_SCAN_YEARS_NOT_RASTER_GROWTH"
+          assert o["source_crs_verified"]=="EPSG:3006"
+          assert o["strictly_paired_dated_cells"]>=1000
+          assert o["windows_with_valid_paired_scan_intervals"]>=2
+          assert sum(o["scan_year_interval_cells"].values())==o["strictly_paired_dated_cells"]
+          assert o["matched_to_positive_basal_area_values"] is False
+          assert o["true_pixel_acquisition_time_verified"] is False
+          assert o["growth_per_year_calculated"] is False
+          assert o["historical_2003_2010_stock_estimated"] is False
+          print("PASS_UNAMBIGUOUS_REAL_SPATIAL_SCAN_DATE_JOIN")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lulea-real-spatial-scan-year-match-qa
+          path: |
+            /tmp/scan_year_spatial_qa.json
+            /tmp/lulea_scan_mask_qa.json
+          retention-days: 30
