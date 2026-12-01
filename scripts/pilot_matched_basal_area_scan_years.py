@@ -91,6 +91,7 @@ def registered_harvest_flags(source, win, grid_transform, target_crs):
     prop_names={k.lower():k for k in source.schema["properties"]}
     if "avvdatum" not in prop_names:raise ValueError("Missing real harvest field Avvdatum")
     geoms={1:[],2:[],4:[]}
+    source_polygon_features=[]
     records=collections.Counter()
     for feature in source.filter(bbox=query_box.bounds):
         if not feature["geometry"]:
@@ -115,6 +116,10 @@ def registered_harvest_flags(source, win, grid_transform, target_crs):
             records["outside_2009_2018"]+=1
             continue
         geoms[bit].append((geom,1))
+        fid=feature["properties"].get(prop_names.get("objectid","OBJECTID"))
+        if fid is None and bit==1:
+            raise ValueError("Missing stable OBJECTID for dated source polygon")
+        source_polygon_features.append((bit,str(fid) if fid is not None else "",geom))
     flags=np.zeros(shape,dtype=np.uint8)
     from rasterio.windows import transform as window_transform_local
     t=window_transform_local(win,grid_transform)
@@ -123,7 +128,7 @@ def registered_harvest_flags(source, win, grid_transform, target_crs):
             present=rasterize(geom,out_shape=shape,transform=t,
                               dtype="uint8",fill=0)
             flags|=(present*bit).astype("uint8")
-    return flags,records
+    return flags,records,source_polygon_features
 
 def main():
     parser=argparse.ArgumentParser()
@@ -213,6 +218,8 @@ def main():
         harvest_forest_positive_counts=collections.Counter()
         harvest_forest_positive_diffs=collections.defaultdict(list)
         harvest_polygon_metadata=collections.Counter()
+        feature_ids_touching_positive_2018_forest=set()
+        window_harvest_forest_summary=[]
         candidates=[]
         for row in range(0,mask.height,512):
             for col in range(0,mask.width,512):
@@ -277,7 +284,7 @@ def main():
                         nmd_positive_differences[label].append(
                            followup[positive]-baseline[positive])
             if harvest_source is not None:
-                flags,feature_counts=registered_harvest_flags(
+                flags,feature_counts,polygon_features=registered_harvest_flags(
                     harvest_source,window,mask.transform,mask.crs)
                 harvest_polygon_metadata.update(feature_counts)
                 classes={
@@ -289,6 +296,31 @@ def main():
                 }
                 if np.any(np.sum(np.stack(list(classes.values())),axis=0)!=1):
                     raise ValueError("Harvest event categories overlap")
+                forest_positive_2018=(both&(class_ids==0)&
+                    (base["omdrev1"]>0)&(base["omdrev2"]>0)) if nmd_view is not None else np.zeros(shape,dtype=bool)
+                dated_forest=forest_positive_2018&(flags==1)
+                forest_diffs=base["omdrev2"]-base["omdrev1"]
+                touching_ids=set()
+                for bit,pid,geom in polygon_features:
+                    if bit!=1 or not dated_forest.any():
+                        continue
+                    present=rasterize([(geom,1)],out_shape=shape,
+                                      transform=geo,fill=0,dtype="uint8")
+                    if np.any((present>0)&dated_forest):
+                        if not pid:raise ValueError("Missing source polygon id")
+                        touching_ids.add(pid)
+                feature_ids_touching_positive_2018_forest.update(touching_ids)
+                window_harvest_forest_summary.append({
+                   "diagnostic_window_index":int(index),
+                   "forest_positive_both":int(forest_positive_2018.sum()),
+                   "interior_harvest_forest_positive_cells":int(dated_forest.sum()),
+                   "unique_interior_harvest_polygon_ids":len(touching_ids),
+                   "interior_harvest_raw_difference_median":(
+                        float(np.median(forest_diffs[dated_forest]))
+                        if dated_forest.any() else None),
+                   "no_registered_polygon_forest_positive_cells":int(
+                        (forest_positive_2018&(flags==0)).sum()),
+                })
                 for name,selector in classes.items():
                     matched=both&selector
                     positive=matched&(base["omdrev1"]>0)&(base["omdrev2"]>0)
@@ -346,6 +378,21 @@ def main():
                 for name in ("no_registered_polygon","dated_2010_2017_only",
                  "boundary_year_only","undated_only","mixed_or_ambiguous")}
             report["recorded_harvest_feature_window_queries"]=dict(harvest_polygon_metadata)
+            if sum(x["interior_harvest_forest_positive_cells"]
+                   for x in window_harvest_forest_summary)!=harvest_forest_positive_counts["dated_2010_2017_only"]:
+                raise ValueError("Window harvest counts mismatch")
+            report["forest_harvest_geographic_concentration"]={
+                "positive_forest_sample_windows":sum(
+                    x["forest_positive_both"]>0 for x in window_harvest_forest_summary),
+                "windows_with_interior_registered_harvest_in_positive_forest":sum(
+                    x["interior_harvest_forest_positive_cells"]>0
+                    for x in window_harvest_forest_summary),
+                "unique_registered_polygon_ids_touching_selected_forest_cells":len(
+                    feature_ids_touching_positive_2018_forest),
+                "per_window_counts":window_harvest_forest_summary,
+                "unique_polygon_ids_not_independent_harvest_events":True,
+                "no_harvest_record_not_proof_of_no_cut":True,
+            }
         report.update({
             "sampled_windows":len(picks),
             "windows_with_dated_metadata":blocks_with_dates,
@@ -368,6 +415,7 @@ def main():
       "positive_difference_median":report["positive_both_raw_difference"].get("median_raw"),
       "nmd2018_class_counts":report.get("nmd2018_landcover_class_counts"),
       "recorded_harvest_in_2018_forest_positive_pairs":report.get("recorded_harvest_strata_2018_forest_positive_pairs"),
+      "harvest_forest_geography":{k:v for k,v in report.get("forest_harvest_geographic_concentration",{}).items() if k!="per_window_counts"},
       "recorded_harvest_forest_positive_raw_medians":{k:x.get("median_raw") for k,x in report.get("recorded_harvest_strata_2018_forest_positive_raw_differences",{}).items()}}))
 
 if __name__=="__main__":
