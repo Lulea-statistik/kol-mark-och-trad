@@ -1,0 +1,60 @@
+name: Audit real Norrbotten SIS ZIP central directories
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_sis_norrbotten_zip_structure.py"
+      - ".github/workflows/audit-sis-zip-structure-160.yml"
+      - "docs/rekonstruktion-sis-zip-160.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax and HTTP range policies
+        run: |
+          python -m py_compile scripts/audit_sis_norrbotten_zip_structure.py
+          python - <<'PY'
+          import sys,io,zipfile
+          sys.path.insert(0,"scripts")
+          import audit_sis_norrbotten_zip_structure as s
+          assert s.FEEDS["pine"][1]=="sks_SISTall25.zip"
+          assert s.FEEDS["spruce"][1]=="sks_SISGran25.zip"
+          with io.BytesIO() as tmp:
+              with zipfile.ZipFile(tmp,"w") as z:z.writestr("source/test.tif",b"example")
+              tmp.seek(0)
+              with zipfile.ZipFile(tmp) as z:
+                  assert z.namelist()==["source/test.tif"]
+          print("PASS_LOCAL_ZIP_PARSER_AND_SOURCE_IDS")
+          PY
+      - name: Inspect two real archive central directories via HTTP Range
+        run: |
+          python scripts/audit_sis_norrbotten_zip_structure.py --output /tmp/sis_zip_structure_qa.json
+      - name: Prevent declaring ZIP listing as source raster or historical observation
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/sis_zip_structure_qa.json").read_text())
+          assert set(o["datasets"])=={"pine","spruce"}
+          assert o["source_raster_crs_verified"] is False
+          assert o["physical_units_verified"] is False
+          assert o["raster_values_read"] is False
+          assert o["historical_2003_2010_stock_estimated"] is False
+          assert o["2025_age_used"] is False
+          assert all(d["status"] in (
+            "ZIP_CENTRAL_DIRECTORY_VERIFIED_NO_RASTER_PIXELS",
+            "ZIP_RANGE_OR_METADATA_FAILURE") for d in o["datasets"].values())
+          print("PASS_ZIP_METADATA_ONLY_NOT_GIS_RASTER_VALIDATION")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: norrbotten-sis-zip-structure-metadata
+          path: /tmp/sis_zip_structure_qa.json
+          retention-days: 30
