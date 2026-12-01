@@ -1,0 +1,70 @@
+name: Audit real Norrbotten SIS GeoTIFF headers
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_sis_norrbotten_raster_headers.py"
+      - ".github/workflows/audit-sis-raster-headers-161.yml"
+      - "docs/rekonstruktion-sis-rasterheaders-161.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Validate source lists, script and safety flags
+        run: |
+          python -m py_compile scripts/audit_sis_norrbotten_raster_headers.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_sis_norrbotten_raster_headers import FEEDS
+          assert set(FEEDS)=={"pine","spruce"}
+          assert FEEDS["pine"][1]=="sks_SISTall25.zip"
+          assert FEEDS["spruce"][1]=="sks_SISGran25.zip"
+          print("PASS_NORRBOTTEN_SIS_HEADER_SOURCE_POLICY")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Read official SIS GeoTIFF headers with GDAL remote ZIP access
+        run: |
+          python scripts/audit_sis_norrbotten_raster_headers.py --output /tmp/sis_real_headers_qa.json
+      - name: Confirm that failures are explicit and no historical modelling occurred
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          r=json.loads(Path("/tmp/sis_real_headers_qa.json").read_text())
+          assert r["status"]=="REAL_SIS_NORRBOTTEN_GIS_HEADER_AUDIT"
+          assert set(r["sources"])=={"pine","spruce"}
+          assert r["raster_pixels_read"] is False
+          assert r["2025_age_used"] is False
+          assert r["old_2010_biomass_used"] is False
+          assert r["historical_2003_2010_stock_estimated"] is False
+          for item in r["sources"].values():
+              assert item["physical_units_verified"] is False
+              assert item["source_observation_year_verified"] is False
+              if not item["raster_header_verified"]:
+                  assert item["status"]=="GIS_HEADER_ACCESS_OR_VALIDATION_FAILURE"
+                  assert item.get("error")
+          print("VERIFIED_GIS_HEADERS",r["gis_headers_verified"])
+          PY
+      - name: Save QA metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-norrbotten-sis-geotiff-header-qa
+          path: /tmp/sis_real_headers_qa.json
+          retention-days: 30
