@@ -1,0 +1,56 @@
+name: Audit official basal area and site-index sources
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_sks_basal_area_and_sis_sources.py"
+      - ".github/workflows/audit-basal-area-sis-158.yml"
+      - "docs/rekonstruktion-grundyta-sis-kallgranskning-158.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax and policy checks
+        run: |
+          python -m py_compile scripts/audit_sks_basal_area_and_sis_sources.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          import audit_sks_basal_area_and_sis_sources as x
+          assert x.IMAGE.startswith("https://geodata.skogsstyrelsen.se/")
+          assert set(x.FEEDS)=={"SIS_gran","SIS_tall"}
+          print("SOURCE_LIST_POLICY_OK")
+          PY
+      - name: Run real source metadata audit
+        run: |
+          python scripts/audit_sks_basal_area_and_sis_sources.py --output /tmp/sks_basal_area_sis_qa.json
+      - name: Verify that unverified sources cannot be treated as historical inputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/sks_basal_area_sis_qa.json").read_text())
+          assert o["status"]=="SKS_OFFICIAL_SOURCE_METADATA_AUDIT_NOT_HISTORICAL_GROWTH"
+          for k in ("basal_area_units_verified","basal_area_source_date_verified",
+                    "sis_physical_units_verified","site_index_2010_observation_claimed",
+                    "historical_2003_2010_growth_computed",
+                    "old_biomass_2010_used","age_2025_backdated"):
+              assert o[k] is False
+          assert set(o["sources"])=={
+            "image_server","omdrev_1_ids","omdrev_2_ids","SIS_gran","SIS_tall"}
+          assert any(v["status"] not in ("ACCESS_OR_METADATA_FAILURE",)
+                     for v in o["sources"].values()), "All official endpoints inaccessible"
+          print("REAL_OFFICIAL_METADATA_AT_LEAST_ONE_SOURCE_REACHABLE")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-sks-basal-area-and-sis-source-audit
+          path: /tmp/sks_basal_area_sis_qa.json
+          retention-days: 30
