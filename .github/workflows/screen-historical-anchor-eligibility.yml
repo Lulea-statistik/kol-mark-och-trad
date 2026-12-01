@@ -1,0 +1,114 @@
+name: Real 2010 and 2003 historical-stand identifiability from 2015/2018
+on:
+  pull_request:
+    paths:
+      - 'scripts/screen_2010_2003_anchor_eligibility.py'
+      - '.github/workflows/screen-historical-anchor-eligibility.yml'
+      - 'docs/rekonstruktion-kallinventering-2015-2018.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rapid-method-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install complete source validation dependencies
+        run: python -m pip install numpy rasterio pyproj shapely
+      - name: Test exclusive cell classes and missing survey handling
+        run: |
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from screen_2010_2003_anchor_eligibility import classify
+          # 5 cells: both OK, 2015 only, 2018 only, both with cuts, no valid model.
+          events=np.array([0,(1<<13),0,(1<<11)|(1<<13),0],dtype=np.uint32)
+          valid15=np.array([1,1,0,1,0],dtype=bool)
+          valid18=np.array([1,1,1,1,0],dtype=bool)
+          result=classify(events,valid15,valid18,2010)
+          expected=[1,1,1,1,1]
+          got=[int(v.sum()) for v in result.values()]
+          assert got==expected,(got,result)
+          assert not any(result['both_anchor_models_no_registered_intervening_cut'][1:])
+          assert sum(v.astype(int) for v in result.values()).max()==1
+          # 2003 cutoff: event in 2005 makes 2015+2018 unusable; no later forest identity.
+          r=classify(np.array([1<<(2005-2003)],dtype=np.uint32),
+                     np.array([True]),np.array([True]),2003)
+          assert r['neither_model_with_valid_coverage_but_registered_intervening_cut'][0]
+          print("PASSED EXCLUSIVE REAL-ANCHOR ELIGIBILITY LOGIC")
+          PY
+  real-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GIS runtime, without geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Fetch and verify real 2015 and 2018 source rasters from archived release
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster --output /tmp/source_sha_qa.json
+      - name: Fetch official recorded 2003-18 harvest polygons into ephemeral GPKG
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa.json
+      - name: Rasterize full registered event history to true aligned EPSG3006 grid
+        run: |
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa.json
+      - name: Analyze 2010 and 2003 identifiability without opening 2010 biomass raster
+        run: |
+          python scripts/screen_2010_2003_anchor_eligibility.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --report /tmp/historical_stand_eligibility_2003_2010.json
+      - name: Verify source independence and full cell partitions for both target years
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('/tmp/historical_stand_eligibility_2003_2010.json').read_text())
+          assert o['status']=='REAL_2010_2003_ANCHOR_ELIGIBILITY_SCREEN_NOT_BIOMASS_RECONSTRUCTION'
+          assert o['uses_2010_model'] is False
+          assert o['uses_unverified_2015_stand_age'] is False
+          assert o['physical_source_units_confirmed'] is False
+          assert o['metadata_acquisition_dates_independently_matched_to_model_cells'] is False
+          assert o['crs']=='EPSG:3006' and o['cell_size_m']==25
+          total=o['municipality_qa']['inside_boundary_cells']
+          assert total==7926380
+          for year in ('2010','2003'):
+            group=o['targets'][year]['classes']
+            assert sum(group.values())==total
+            assert group['both_anchor_models_no_registered_intervening_cut']>10000
+            assert group['missing_date_harvest_polygons']>0
+            assert not o['targets'][year]['is_reconstructed_biomass']
+          # Earlier 2003 more difficult, since more recorded intervening years.
+          assert o['targets']['2003']['potential_preharvest_observation_cells'] <= o['targets']['2010']['potential_preharvest_observation_cells']
+          print('VERIFIED_REAL_2010_2003_HISTORICAL_STAND_ELIGIBILITY',o['targets'])
+          PY
+      - name: Upload safe QA summaries only, no source geometries or private rasters
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-2010-2003-historical-stand-eligibility
+          path: |
+            /tmp/source_sha_qa.json
+            /tmp/harvest_source_qa.json
+            /tmp/harvest_event_raster_qa.json
+            /tmp/historical_stand_eligibility_2003_2010.json
+          retention-days: 30
