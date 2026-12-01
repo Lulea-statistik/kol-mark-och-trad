@@ -1,0 +1,47 @@
+name: Audit real laser-scan vector dates in Lulea (rotation unverified)
+on:
+  pull_request:
+    paths:
+      - 'scripts/pilot_real_scan_vector_metadata.py'
+      - '.github/workflows/pilot-real-scan-vector-dates.yml'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/pilot_real_scan_vector_metadata.py'
+      - '.github/workflows/pilot-real-scan-vector-dates.yml'
+permissions:
+  contents: read
+jobs:
+  scan-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install shapely pyproj
+      - name: Query real public SKS vector scan dates in Lulea
+        run: |
+          python scripts/pilot_real_scan_vector_metadata.py \
+            --n 5 \
+            --output /tmp/real_lulea_scan_vector_metadata.json
+      - name: Verify raw source dates, without claiming verified Omdrev2
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('/tmp/real_lulea_scan_vector_metadata.json').read_text())
+          assert d['status']=='REAL_SKS_SCAN_METADATA_AUDIT_ROTATION_NOT_VERIFIED'
+          assert d['source_crs']=='EPSG:3006'
+          assert d['successful_queries']>0
+          assert d['distinct_scan_dates']>0
+          assert d['source'].endswith('/GeodataportalVisaSkogligaGrunddataMetadata/MapServer/0')
+          print('VERIFIED_REAL_SCAN_METADATA',d['distinct_scan_dates'], 'distinct dates')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-scan-vector-metadata-qa
+          path: /tmp/real_lulea_scan_vector_metadata.json
+          retention-days: 30

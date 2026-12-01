@@ -92,6 +92,14 @@
 <div class="recon-table-wrap" id="recon-cell-harvest-table"></div>
 <p class="recon-fine">Rutnätsklasserna bygger på Skogsstyrelsens registrerade avverkningsdatum och är ett första urval. De är <strong>inte</strong> ännu kopplade till insamlingsdatum i de enskilda 2015-/2018-rutorna; sådana datum krävs före en faktisk biomassarekonstruktion. Celler utan registrerad avverkning kan ändå ha avverkats.</p>
 </section>
+<section class="recon-section" aria-labelledby="sgd2-real-dates-title">
+<h2 id="sgd2-real-dates-title">När laserskannades Luleå? Verkliga data från omdrev 2</h2>
+<p>Här visas <strong>Skogsstyrelsens verifierade skanningsdatum</strong> från metadataindexrutor om 2,5 × 2,5 km, uttryckligen filtrerade till <strong>omdrev 2</strong>. Datum och avgränsning har lagts på projektets 25-metersrutnät i EPSG:3006.</p>
+<p id="recon-sgd2-dates-status" role="status">Läser verifierade skanningsdatum …</p>
+<div id="recon-sgd2-dates-summary" class="recon-grid" hidden></div>
+<div class="recon-chart" id="recon-sgd2-scan-coverage-chart" hidden><canvas id="recon-sgd2-scan-chart" role="img" aria-label="25-metersrutor med och utan daterad laserskanning, Skogsstyrelsen omdrev 2"></canvas></div>
+<p class="recon-fine">Täckningen avser <strong>hela kommunens analyserade rutnät</strong>, inte andelen skogsmark eller andelen celler med giltiga skogsmodellvärden. Datum kommer från metadataindex, inte direkt från rasterband 8. Det behöver verifieras att rätt SGD2-modell använder samma laserkälla innan datumen används för rekonstruktion av biomassa eller virkesvolym. SLU Skogskarta 2015/2018 har andra källor och får inte tilldelas dessa datum utan separat dokumenterad koppling.</p>
+</section>
 <section class="recon-section" aria-labelledby="dates-title">
 <h2 id="dates-title">Avverkning före eller efter fotograferingen?</h2>
 <div class="recon-columns"><div><h3>SLU Skogskarta 2015</h3><p>Skattningarna representerar flygfototidpunkten, som varierar geografiskt. Metadata finns per 2,5 km-ruta och kan innehålla flera fotograferingstidpunkter. Därför används ett tidsintervall när datumet är osäkert.</p></div>
@@ -102,8 +110,8 @@
 <section class="recon-section" aria-labelledby="quality-title">
 <h2 id="quality-title">Vad krävs innan den historiska serien kan användas?</h2>
 <div class="recon-columns"><div>
-<h3>Verifierat eller förberett</h3><ul><li>Gemensam 25-metersgrid i EPSG:3006</li><li>Jämförbara modellresultat för utvalda skogsceller</li><li>Import av ståndortsindex för tall och gran</li><li>Tidsindelning för registrerade avverkningar sedan 2003</li><li>Metod för lokala observationsdatum</li></ul></div><div>
-<h3>Återstår före full rekonstruktion</h3><ul><li>Faktiska källdata för observationsdatum och avverkningar</li><li>Verifierad lokal bonitet</li><li>Åldersberoende tillväxt, gallring och avgång</li><li>Beräkning av volym först, därefter biomassa</li><li>Oberoende validering och osäkerhetsintervall</li></ul></div></div>
+<h3>Verifierat eller förberett</h3><ul><li>Gemensam 25-metersgrid i EPSG:3006</li><li>Jämförbara modellresultat för utvalda skogsceller</li><li>Import av ståndortsindex för tall och gran</li><li>Tidsindelning för registrerade avverkningar sedan 2003</li><li>Metod för lokala observationsdatum och verklig 2018-täckning från SGD2 omdrev 2:s metadataindex</li></ul></div><div>
+<h3>Återstår före full rekonstruktion</h3><ul><li>Verifierad produktkoppling för metadataindexets 2018-datum till rätt SGD2-raster, samt SLU Skogskarta 2015:s egna flygfotodatum</li><li>Verifierad lokal bonitet</li><li>Åldersberoende tillväxt, gallring och avgång</li><li>Beräkning av volym först, därefter biomassa</li><li>Oberoende validering och osäkerhetsintervall</li></ul></div></div>
 <p>En framtida rekonstruerad tidsserie kommer att publiceras <strong>separat från originalmodellerna</strong>. Först efter kvalitetsgranskning kan den väljas som huvudalternativ.</p>
 </section>
 <section class="recon-section">
