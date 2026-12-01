@@ -1,0 +1,55 @@
+{
+  "status": "REAL_2010_2003_ANCHOR_ELIGIBILITY_SCREEN_NOT_BIOMASS_RECONSTRUCTION",
+  "source_run": "https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46608175203",
+  "source_pr": 149,
+  "source_artifact": "real-lulea-2010-2003-historical-stand-eligibility",
+  "source_filename": "historical_stand_eligibility_2003_2010.json",
+  "crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "verified_qa": {
+    "inside_boundary_cells": 7926380,
+    "undated_harvest_polygon_cells": 659,
+    "valid_2015_model_cells": 4684649,
+    "valid_2018_model_cells": 5391169,
+    "jointly_valid_2015_and_2018_cells": 4683749
+  },
+  "class_labels": {
+    "both_anchor_models_no_registered_intervening_cut": "Båda modellår möjliga",
+    "only_2015_model_no_registered_intervening_cut": "Endast 2015 möjlig",
+    "only_2018_model_no_registered_intervening_cut": "Endast 2018 möjlig",
+    "neither_model_with_valid_coverage_but_registered_intervening_cut": "Registrerad avverkning blockerar",
+    "neither_model_due_to_missing_biomass_coverage": "Saknat användbart modellunderlag",
+    "missing_date_harvest_polygons": "Avverkning utan datum"
+  },
+  "targets": {
+    "2003": {
+      "both_anchor_models_no_registered_intervening_cut": 4478877,
+      "only_2015_model_no_registered_intervening_cut": 37950,
+      "only_2018_model_no_registered_intervening_cut": 692755,
+      "neither_model_with_valid_coverage_but_registered_intervening_cut": 181828,
+      "neither_model_due_to_missing_biomass_coverage": 2534311,
+      "missing_date_harvest_polygons": 659
+    },
+    "2010": {
+      "both_anchor_models_no_registered_intervening_cut": 4575102,
+      "only_2015_model_no_registered_intervening_cut": 38012,
+      "only_2018_model_no_registered_intervening_cut": 699461,
+      "neither_model_with_valid_coverage_but_registered_intervening_cut": 78835,
+      "neither_model_due_to_missing_biomass_coverage": 2534311,
+      "missing_date_harvest_polygons": 659
+    }
+  },
+  "use_2010_as_truth": false,
+  "forest_mask_applied": false,
+  "biomass_reconstructed": false,
+  "observation_dates_per_source_verified": false,
+  "physical_units_confirmed": false,
+  "caveats": [
+    "Dessa är hela kommunens rasterceller, inte skogsmark.",
+    "En giltig modellcell betyder inte att historiskt bestånd kan rekonstrueras biologiskt.",
+    "Celler utan registrerad avverkning kan ändå ha avverkats.",
+    "Datum i modellens namnår garanterar inte faktisk observationstidpunkt.",
+    "2015 års raster i arkivet är Biomass_leaf och 2018 års SGD2_BIO; komponent- och enhetskompatibilitet är inte slutligt styrkt.",
+    "Tidigare skogsmodell 2010 är inte använd för att producera dessa antal."
+  ]
+}
