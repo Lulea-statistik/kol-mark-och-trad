@@ -55,19 +55,6 @@ jobs:
           mkdir -p /tmp/model-raster
           gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
           python scripts/verify_biomass_release.py --directory /tmp/model-raster --output /tmp/source_sha_qa.json
-      - name: Retrieve registered harvest geometry and genuine 25m EPSG3006 municipality reference
-        run: |
-          python scripts/fetch_real_harvest_grid_2003_2018.py \
-            --gpkg /tmp/harvest_private.gpkg \
-            --grid /tmp/lulea_25m_grid.tif \
-            --report /tmp/harvest_source_qa.json
-      - name: Create full period registered harvest year bitmask
-        run: |
-          python scripts/build_harvest_timeline_2003_2018.py \
-            --harvest /tmp/harvest_private.gpkg --layer Harvest \
-            --grid /tmp/lulea_25m_grid.tif \
-            --output /tmp/harvest_timeline_private.tif \
-            --report /tmp/harvest_event_raster_qa.json
       - name: Download official 2018 NMD v1.1 non-generalized Norrbotten BD raster
         run: |
           mkdir -p /tmp/nmd
@@ -101,6 +88,19 @@ jobs:
               raise ValueError(f'Unexpected official NMD source band count {r.count}')
             print('VERIFIED_REAL_NMD2018_BD_SOURCE',r.width,r.height,r.crs,r.nodata)
           PY
+      - name: Retrieve registered harvest geometry and genuine 25m EPSG3006 municipality reference
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa.json
+      - name: Create full period registered harvest year bitmask
+        run: |
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa.json
       - name: Fractional NMD tree / temporary treeless / other by historical anchor eligibility
         run: |
           python scripts/join_nmd2018_to_2010_2003_eligibility.py \
