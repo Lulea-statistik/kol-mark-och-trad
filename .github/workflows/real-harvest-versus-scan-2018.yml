@@ -1,0 +1,83 @@
+name: Real Lulea harvest vs SGD2 2018 scan-date overlay
+on:
+  pull_request:
+    paths:
+      - 'scripts/analyze_real_harvest_vs_sgd2_scan_dates.py'
+      - '.github/workflows/real-harvest-versus-scan-2018.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geospatial stack (no geopandas)
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Fetch all actual SGD Omdrev2 scan metadata footprints; rasterize in EPSG3006
+        run: |
+          python scripts/build_real_sgd2_scan_date_coverage.py \
+            --raster /tmp/sgd2_scan_metadata_25m.tif \
+            --report /tmp/sgd2_coverage_qa.json
+      - name: Fetch all actual SKS recorded harvest polygons; keep private
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid_epsg3006.tif \
+            --report /tmp/harvest_source_qa.json
+      - name: Check both grids are exactly aligned and original source counts
+        run: |
+          python - <<'PY'
+          import json,rasterio
+          from pathlib import Path
+          scan=json.loads(Path('/tmp/sgd2_coverage_qa.json').read_text())
+          harvest=json.loads(Path('/tmp/harvest_source_qa.json').read_text())
+          assert scan['status']=='REAL_SKS_SGD2_OMDREV2_VECTOR_DATES_COVERAGE_NOT_MODEL_ANCHOR'
+          assert scan['dated_25m_cells']==5391169
+          assert scan['dated_omdrev2_tiles_intersecting_lulea']==614
+          assert harvest['status']=='REAL_SKS_SOURCE_GPKG_EPHEMERAL'
+          assert harvest['id_count']>=21043 and harvest['local_spatial_features']>0
+          with rasterio.open('/tmp/sgd2_scan_metadata_25m.tif') as d, rasterio.open('/tmp/lulea_25m_grid_epsg3006.tif') as h:
+            assert d.crs==h.crs and d.crs.to_epsg()==3006
+            assert d.res==h.res==(25.0,25.0)
+            assert d.transform==h.transform and d.shape==h.shape
+          print('VERIFIED_REAL_SOURCE_GRID_ALIGNMENT')
+          PY
+      - name: Real harvest chronological classification at actual scan metadata dates
+        run: |
+          python scripts/analyze_real_harvest_vs_sgd2_scan_dates.py \
+            --dates /tmp/sgd2_scan_metadata_25m.tif \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --margin-days 30 --report /tmp/real_harvest_vs_sgd2_scan_2018.json
+      - name: Verify temporal screening, partition, and provenance
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/real_harvest_vs_sgd2_scan_2018.json').read_text())
+          c=r['cells']
+          assert r['status']=='REAL_SKS_HARVEST_VS_SGD2_SCAN_METADATA_NOT_MODELLED_VOLUME'
+          assert r['crs']=='EPSG:3006' and r['cell_size_m']==25
+          assert r['harvest_date_margin_days']==30
+          assert c['valid_scan_date_cells']==5391169
+          assert c['missing_scan_date_cells_within_boundary']==2535211
+          assert sum(r['exact_harvest_bitmask_cells'].values())==c['valid_scan_date_cells']
+          assert c['any_recorded_harvest']+c['no_recorded_harvest']==c['valid_scan_date_cells']
+          assert c['any_before_scan']>0
+          assert c['any_after_scan']>=0
+          assert sum(r['feature_qa'].values())>0
+          print('VERIFIED_REAL_DATE_AWARE_HARVEST_SCREEN',json.dumps(c))
+          PY
+      - name: Upload safe aggregate result only, never raw source GPKG or date raster
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-lulea-harvest-vs-sgd2-scan-2018-qa
+          path: |
+            /tmp/sgd2_coverage_qa.json
+            /tmp/harvest_source_qa.json
+            /tmp/real_harvest_vs_sgd2_scan_2018.json
+          retention-days: 30
