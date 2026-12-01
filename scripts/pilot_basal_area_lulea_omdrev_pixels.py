@@ -185,6 +185,39 @@ def read_real(mask_path, output_path, max_windows):
             report["paired_omdrev2_raw"] = summary(paired_b)
             report["paired_raw_difference_omdrev2_minus_omdrev1"] = summary([b - a])
 
+            # Classify transitions on precisely the same valid cell population.
+            # Zero is a reported raster value, not evidence that an area was
+            # biologically non-forest. Missing (NoData) remains excluded.
+            both_positive = (a > 0) & (b > 0)
+            first_only = (a > 0) & (b == 0)
+            second_only = (a == 0) & (b > 0)
+            both_zero = (a == 0) & (b == 0)
+            negative = (a < 0) | (b < 0)
+            counted = (both_positive | first_only | second_only | both_zero | negative)
+            if not np.all(counted):
+                raise ValueError("Unclassified paired pixels")
+            report["paired_transition_groups"] = {
+                "positive_both": int(both_positive.sum()),
+                "positive_first_only": int(first_only.sum()),
+                "positive_second_only": int(second_only.sum()),
+                "zero_both": int(both_zero.sum()),
+                "negative_in_either": int(negative.sum()),
+            }
+            report["paired_transition_group_shares"] = {
+                name: count / paired_count
+                for name, count in report["paired_transition_groups"].items()
+            }
+            report["strict_positive_pair_summary"] = {
+                "omdrev1": summary([a[both_positive]] if both_positive.any() else []),
+                "omdrev2": summary([b[both_positive]] if both_positive.any() else []),
+                "omdrev2_minus_omdrev1": summary(
+                    [b[both_positive] - a[both_positive]] if both_positive.any() else []
+                ),
+            }
+            report["matched_zero_never_called_nodata_or_absence_of_forest"] = True
+            report["positive_pair_difference_not_called_biological_growth"] = True
+
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
@@ -197,6 +230,9 @@ def read_real(mask_path, output_path, max_windows):
             name: report["datasets"][name]["raw_summary"].get("median_raw")
             for name in views
         },
+        "positive_both": report["paired_transition_groups"]["positive_both"],
+        "zero_both": report["paired_transition_groups"]["zero_both"],
+        "positive_pair_raw_difference_median": report["strict_positive_pair_summary"]["omdrev2_minus_omdrev1"].get("median_raw"),
         "raw_difference_median": report[
             "paired_raw_difference_omdrev2_minus_omdrev1"
         ].get("median_raw"),
