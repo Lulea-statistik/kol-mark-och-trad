@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "scripts/pilot_sis_2015_species_volume_pairs.py"
+      - "scripts/audit_sis_species_sample_balance.py"
+      - "docs/rekonstruktion-sis-strata-164.md"
       - ".github/workflows/pilot-sis-species-pairs-163.yml"
       - "docs/rekonstruktion-sis-tradslag-163.md"
   workflow_dispatch:
@@ -19,7 +21,7 @@ jobs:
       - run: python -m pip install numpy rasterio pyproj shapely
       - name: Compile and test paired summaries
         run: |
-          python -m py_compile scripts/pilot_sis_2015_species_volume_pairs.py
+          python -m py_compile scripts/pilot_sis_2015_species_volume_pairs.py scripts/audit_sis_species_sample_balance.py
           python - <<'PY'
           import sys,numpy as np
           sys.path.insert(0,"scripts")
@@ -62,6 +64,19 @@ jobs:
              for groups in o["strata"].values())
           print("PASS_REAL_SIS_AND_2015_PAIRED_PIXELS")
           PY
+      - name: Audit spruce/pine stratum balance and explicitly prohibit unrepresentative extrapolation
+        run: |
+          python scripts/audit_sis_species_sample_balance.py --input /tmp/sis_2015_pairs_qa.json --output /tmp/sis_species_strata_qa.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/sis_species_strata_qa.json").read_text())
+          assert d["paired_cells"]>1000
+          assert d["unstratified_effect_must_not_be_generalized"] is True
+          assert d["historical_growth_derived"] is False
+          assert d["source_SIS_physical_units_verified"] is False
+          print("PASS_SAMPLE_BIAS_AUDIT",d["strata_shares"])
+          PY
       - name: Export only aggregate QA and temporary-boundary caveat
         uses: actions/upload-artifact@v4
         if: always()
@@ -69,5 +84,6 @@ jobs:
           name: real-lulea-sis-2015-species-volume-paired-qa
           path: |
             /tmp/sis_2015_pairs_qa.json
+            /tmp/sis_species_strata_qa.json
             /tmp/lulea_sis_mask_qa.json
           retention-days: 30
