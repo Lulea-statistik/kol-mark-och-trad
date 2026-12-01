@@ -1,0 +1,67 @@
+name: Audit real Norrbotten basal-area GeoTIFF headers
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_basal_area_norrbotten_raster_headers.py"
+      - ".github/workflows/audit-basal-area-headers-167.yml"
+      - "docs/rekonstruktion-grundyta-rasterheaders-167.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Verify source matching and code syntax
+        run: |
+          python -m py_compile scripts/audit_basal_area_norrbotten_raster_headers.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_basal_area_norrbotten_raster_headers import FEEDS,FILENAMES
+          assert set(FEEDS)==set(FILENAMES)=={"omdrev1","omdrev2"}
+          assert FILENAMES["omdrev1"]=="sks_Grundyta_omdrev1_25.zip"
+          assert FILENAMES["omdrev2"]=="sks_Grundyta_omdrev2_25.zip"
+          print("PASS_BASAL_AREA_SOURCE_IDS")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Inspect official ZIPs and real GeoTIFF headers without downloading pixels
+        run: |
+          python scripts/audit_basal_area_norrbotten_raster_headers.py --output /tmp/basal_area_headers_qa.json
+      - name: Fail if physical raster headers are not verified for both omdrev
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/basal_area_headers_qa.json").read_text())
+          assert set(o["datasets"])=={"omdrev1","omdrev2"}
+          assert o["basal_area_physical_units_verified"] is False
+          assert o["lulea_acquisition_year_verified"] is False
+          assert o["raster_pixels_read"] is False
+          assert o["2010_historical_stock_estimated"] is False
+          assert o["2003_historical_stock_estimated"] is False
+          for name,d in o["datasets"].items():
+              assert d["status"]=="GIS_HEADERS_VERIFIED_NOT_PHYSICAL_UNITS_OR_DATES", (name,d)
+              assert d["verified_rasters"]>=1, (name,d)
+              assert all(x["header"]["epsg3006_verified"] for x in d["raster_headers"])
+          print("PASS_REAL_BASAL_AREA_HEADERS_BOTH_OMDREV")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-norrbotten-basal-area-raster-header-qa
+          path: /tmp/basal_area_headers_qa.json
+          retention-days: 30
