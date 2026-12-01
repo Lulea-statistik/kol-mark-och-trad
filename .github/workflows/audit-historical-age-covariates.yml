@@ -1,0 +1,77 @@
+name: Audit dated age sources and independent 2015/SGD2 age covariates
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_age_covariate_sources.py"
+      - ".github/workflows/audit-historical-age-covariates.yml"
+      - "docs/rekonstruktion-alder-indata-2015-2025.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install rasterio numpy shapely and pyproj
+        run: python -m pip install rasterio numpy shapely pyproj
+      - name: Test date-safe age source use and independent diameter-height covariates
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_historical_age_covariate_sources import SOURCES
+          assert len(SOURCES)==8
+          assert all(v["role"]!="OBSERVED_2018_AGE" for v in SOURCES.values())
+          assert all(v["nominal_year"]==2025 for v in SOURCES.values() if "2025" in v["url"])
+          assert all(v["kind"] in {"modelled_tree_height","modelled_diameter"} for k,v in SOURCES.items() if "2025" not in k)
+          assert "2010" not in repr(SOURCES)
+          print("PASS NO_AGE_2025_TO_2018_SUBSTITUTION")
+          PY
+      - name: Check script syntax
+        run: python -m py_compile scripts/audit_historical_age_covariate_sources.py
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install geospatial metadata dependencies
+        run: python -m pip install rasterio numpy shapely pyproj
+      - name: Probe actual eight official raster metadata sources using HTTP range requests
+        run: |
+          python scripts/audit_historical_age_covariate_sources.py \
+            --output /tmp/age_covariate_source_audit.json
+      - name: Block false historical age claims while allowing explicit remote 404 diagnoses
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('/tmp/age_covariate_source_audit.json').read_text())
+          assert o['status']=='REAL_REMOTE_AGE_PROXY_CANDIDATE_METADATA_AUDIT'
+          assert o['source_count']==8
+          assert o['age_2025_is_age_2018'] is False
+          assert o['height_is_age'] is False
+          assert o['2010_model_used'] is False
+          assert o['historical_volume_biomass_generated'] is False
+          assert all(v['age_2018_observed'] is False for v in o['sources'].values())
+          assert all(v['usable_for_historical_backcast'] is False for v in o['sources'].values())
+          assert o['metadata_verified_count']>=1, 'No remote GIS age or height source could be verified'
+          for x in o['sources'].values():
+            assert x['remote_raster_metadata_status'] in ('VERIFIED_GEOMETRY_AND_NODATA','REMOTE_ACCESS_OR_METADATA_FAILURE')
+            if x['remote_raster_metadata_status']=='REMOTE_ACCESS_OR_METADATA_FAILURE':
+              assert x.get('error')
+          print('VERIFIED_DATE_SAFE_AGE_COVARIATE_SOURCE_AUDIT',o['metadata_verified_count'])
+          PY
+      - name: Upload diagnostics, not any original large raster
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-lulea-age-covariate-source-audit
+          path: /tmp/age_covariate_source_audit.json
+          retention-days: 30
