@@ -4,6 +4,7 @@ on:
     paths:
       - "scripts/pilot_matched_basal_area_scan_years.py"
       - "scripts/audit_nmd2018_forest_basal_differences.py"
+      - "docs/rekonstruktion-grundyta-avverkningar-175.md"
       - "docs/rekonstruktion-grundyta-nmd-skog-174.md"
       - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy rasterio shapely pyproj
+      - run: python -m pip install numpy rasterio shapely pyproj fiona
       - name: Syntax and mutually exclusive zero-positive groups
         run: |
           python -m py_compile scripts/pilot_matched_basal_area_scan_years.py scripts/audit_nmd2018_forest_basal_differences.py
@@ -39,6 +40,9 @@ jobs:
           yy,cc=scan_year_raster([(box(0,0,20,20),2018)],None,
               Affine(10,0,0,0,-10,20),(2,2))
           assert np.all(yy==2018) and np.all(cc==1)
+          from build_harvest_timeline_2003_2018 import year_from_date
+          assert year_from_date("2012-09-10")==2012
+          assert year_from_date("") is None
           print("PASS_BASAL_DATE_SPATIAL_QA")
           PY
   real:
@@ -49,7 +53,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy rasterio shapely pyproj
+      - run: python -m pip install numpy rasterio shapely pyproj fiona
       - name: Build temporary municipal mask with verified CRS
         run: |
           python scripts/build_lulea_sis_working_mask.py --grid /tmp/lulea_mask_basal_172.tif --report /tmp/lulea_mask_basal_172_qa.json
@@ -64,9 +68,12 @@ jobs:
           Path("/tmp/nmd2018_source_path.txt").write_text(str(p))
           print("REAL_NMD2018_SOURCE_READY",p.name)
           PY
+      - name: Fetch real Skogsstyrelsen harvested-polygon records (temporary, do not publish)
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py --gpkg /tmp/harvest_private_175.gpkg --grid /tmp/harvest_source_grid_175.tif --report /tmp/harvest_fetch_qa_175.json
       - name: Query actual scan polygons and match to actual paired basal-area pixels
         run: |
-          python scripts/pilot_matched_basal_area_scan_years.py --mask /tmp/lulea_mask_basal_172.tif --output /tmp/basal_date_matches_qa.json --max-windows 8 --nmd "$(cat /tmp/nmd2018_source_path.txt)" --nmd-native-indicators /tmp/nmd2018_native_indicators.tif
+          python scripts/pilot_matched_basal_area_scan_years.py --mask /tmp/lulea_mask_basal_172.tif --output /tmp/basal_date_matches_qa.json --max-windows 8 --nmd "$(cat /tmp/nmd2018_source_path.txt)" --nmd-native-indicators /tmp/nmd2018_native_indicators.tif --harvest /tmp/harvest_private_175.gpkg --harvest-layer Harvest
       - name: Validate same-pixel joins and prevent inferred biological growth
         run: |
           python - <<'PY'
@@ -85,7 +92,18 @@ jobs:
           assert o["exact_pixel_acquisition_date_verified"] is False
           assert o["biological_growth_per_year_calculated"] is False
           assert o["historic_stock_2003_2010_calculated"] is False
-          assert o["harvest_history_used"] is False
+          assert o["harvest_history_used"] is True
+          assert o["harvest_source_is_incomplete_register"] is True
+          assert o["without_registered_harvest_not_proof_of_no_harvest"] is True
+          assert o["harvest_Arendear_used_as_date"] is False
+          assert sum(o["recorded_harvest_strata_dated_basals"].values())==n
+          assert sum(o["recorded_harvest_strata_positive_pairs"].values())==o["transition_groups"]["positive_both"]
+          assert sum(o["recorded_harvest_strata_2018_forest_positive_pairs"].values())==o["nmd2018_positive_both_by_class"]["forest_tree_cover_2018"]
+          assert set(o["recorded_harvest_strata_2018_forest_positive_raw_differences"])=={
+              "no_registered_polygon","dated_2010_2017_only","boundary_year_only",
+              "undated_only","mixed_or_ambiguous"}
+          for name,stats in o["recorded_harvest_strata_2018_forest_positive_raw_differences"].items():
+              assert stats["count"]==o["recorded_harvest_strata_2018_forest_positive_pairs"].get(name,0)
           assert o["nmd2018_forest_mask_used"] is True
           assert o["nmd2018_is_2018_not_historical_2009_landcover"] is True
           assert o["nmd_classification_method"].startswith("10m source class")
@@ -121,5 +139,6 @@ jobs:
           path: |
             /tmp/basal_date_matches_qa.json
             /tmp/nmd_forest_basal_qa.json
+            /tmp/harvest_fetch_qa_175.json
             /tmp/lulea_mask_basal_172_qa.json
           retention-days: 30
