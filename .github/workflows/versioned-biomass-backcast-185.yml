@@ -4,6 +4,8 @@ on:
     paths:
       - "scripts/build_versioned_biomass_backcast_185.py"
       - "scripts/bonitet_backcast_scenarios.py"
+      - "docs/data/gran_tall_balans_2005_2010.json"
+      - "docs/data/bonitet_bakatrakning_scenarier.json"
       - "docs/biomass-backcast-versions.js"
       - "docs/biomass-trend.html"
       - "docs/rekonstruktion-biomassa-versioner-185.md"
