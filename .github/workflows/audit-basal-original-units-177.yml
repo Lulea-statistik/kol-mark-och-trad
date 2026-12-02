@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy rasterio pyproj
+      - run: python -m pip install numpy rasterio pyproj shapely
       - name: Validate source scope, parser and no unverified physical units
         run: |
           python -m py_compile scripts/audit_basal_area_original_units_177.py
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy rasterio pyproj
+      - run: python -m pip install numpy rasterio pyproj shapely
       - name: Read original official Norrbotten ZIP sidecars and actual GeoTIFF unit metadata
         run: |
           python scripts/audit_basal_area_original_units_177.py --output /tmp/sks_basal_unit_provenance_177.json
