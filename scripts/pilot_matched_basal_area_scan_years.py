@@ -97,7 +97,9 @@ def matched_25m_vs_nested_50m_differences(a,b,eligible,scan1,scan2):
         g &= (x.min(axis=(1,3))==x.max(axis=(1,3)))
     if not g.any():
         return np.empty(0,dtype="float64"),np.empty(0,dtype="float64")
-    diffs=q(b-a)[g]  # 2x2 raw-value differences within each intact block
+    # q has axes (block_row, subrow, block_col, subcol); transpose to
+    # (block_row, block_col, subrow, subcol) before applying the 2D block mask.
+    diffs=q(b-a).transpose(0,2,1,3)[g]  # (selected_blocks, 2, 2)
     values_25m=diffs.reshape(-1)
     values_50m=diffs.mean(axis=(1,2))
     if values_25m.size!=4*values_50m.size:
