@@ -1,0 +1,615 @@
+{
+  "status": "REAL_SAME_CELL_2010_VS_2015_SPECIES_ASSUMPTION_SENSITIVITY_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "nmd_original_crs": "EPSG:3006",
+  "nmd_original_resolution_m": 10,
+  "nmd_binary_classes_before_reprojection": true,
+  "forest_threshold_source_fraction": 0.5,
+  "forest_known_fraction_required": 0.99,
+  "biomass2015_native_cell_m": 12.5,
+  "biomass2018_native_cell_m": 10.0,
+  "2015_species_native_cell_m": 12.5,
+  "2010_species_model_used_for_historical_comparison_only": true,
+  "2010_biomass_used_as_calibration_or_target": false,
+  "2010_age_used": false,
+  "source_2010_species_native_crs": "EPSG:3021",
+  "source_2010_species_native_resolution_m": 25,
+  "source_2015_species_native_crs": "EPSG:3006",
+  "2010_reference_may_be_used_after_independent_model": true,
+  "actual_2015_2018_modelled_biomass_same_cells": true,
+  "biomass_product_difference_is_measured_growth": false,
+  "sample_is_unbiased_municipal_total": false,
+  "sampled_block_windows": 18,
+  "sampling_stride": 3,
+  "no_registered_harvest_proves_no_harvest": false,
+  "same_cell_mask_comparable_to_v1_population": false,
+  "new_versioned_biomass_v2_created": false,
+  "species_2015_source_model_are_independent_field_observations": false,
+  "harvest_strata_with_different_stand_history_not_combined_for_backcast": true,
+  "source_2015_2018_biomass_component_equivalence_verified": false,
+  "original_nmd_crop_metadata": {
+    "unknown_codes_in_local_bbox": {},
+    "native_crop_pixels": 117040194,
+    "crop_bounds_source_crs": [
+      790830.0,
+      7236850.0,
+      878850.0,
+      7369820.0
+    ]
+  },
+  "original_2010_species_source_has_independent_field_validation": false,
+  "source_2010_species_2015_species_model_difference_is_biological_change": false,
+  "scenario_physical_conversion_and_growth_are_assumed": true,
+  "scenario_comparable_with_v1_original_population": false,
+  "historical_2003_2010_biomass_published": false,
+  "excluded_2015_valid_no_2010_species_share": {
+    "eligible_2015_without_2010_share": 19126
+  },
+  "species_weight_sensitivity_same_cells": {
+    "no_registered_2011_2018": {
+      "cells": 163101,
+      "area_ha": 10193.8125,
+      "mean_old_2010_model_spruce_share": 0.3381251293326818,
+      "mean_new_2015_model_spruce_share": 0.33967040214352645,
+      "difference_of_share_means_new_minus_old": 0.0015452728108446647,
+      "same_cell_biomass_anchor_2015_tTS": 831873.2343763898,
+      "same_cell_biomass_anchor_2018_tTS": 905646.491454307,
+      "illustrative_only": {
+        "low": {
+          "assumed_annual_gain_old_2010_species_tTS": 5778.936083497781,
+          "assumed_annual_gain_new_2015_species_tTS": 5779.7236945625355,
+          "annual_assumption_delta_new_minus_old_tTS": 0.7876110647548558,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 762526.0013744164,
+              "illustrative_backcast_2003_new_share_tTS": 762516.5500416394,
+              "difference_new_minus_old_2003_tTS": -9.45133277705827,
+              "illustrative_backcast_2010_old_share_tTS": 802978.5539589009,
+              "illustrative_backcast_2010_new_share_tTS": 802974.6159035771,
+              "difference_new_minus_old_2010_tTS": -3.938055323774279
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 818962.4502018403,
+              "illustrative_backcast_2003_new_share_tTS": 818950.6360358689,
+              "difference_new_minus_old_2003_tTS": -11.814165971322836,
+              "illustrative_backcast_2010_old_share_tTS": 859415.0027863247,
+              "illustrative_backcast_2010_new_share_tTS": 859408.7018978067,
+              "difference_new_minus_old_2010_tTS": -6.300888518038846
+            }
+          }
+        },
+        "central": {
+          "assumed_annual_gain_old_2010_species_tTS": 16406.43968485601,
+          "assumed_annual_gain_new_2015_species_tTS": 16408.74344722042,
+          "annual_assumption_delta_new_minus_old_tTS": 2.3037623644086125,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 634995.9581581177,
+              "illustrative_backcast_2003_new_share_tTS": 634968.3130097447,
+              "difference_new_minus_old_2003_tTS": -27.64514837290335,
+              "illustrative_backcast_2010_old_share_tTS": 749841.0359521097,
+              "illustrative_backcast_2010_new_share_tTS": 749829.5171402877,
+              "difference_new_minus_old_2010_tTS": -11.518811822043062
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 659549.8961814669,
+              "illustrative_backcast_2003_new_share_tTS": 659515.3397460007,
+              "difference_new_minus_old_2003_tTS": -34.55643546612919,
+              "illustrative_backcast_2010_old_share_tTS": 774394.9739754589,
+              "illustrative_backcast_2010_new_share_tTS": 774376.5438765436,
+              "difference_new_minus_old_2010_tTS": -18.4300989152689
+            }
+          }
+        },
+        "high": {
+          "assumed_annual_gain_old_2010_species_tTS": 38616.20093438579,
+          "assumed_annual_gain_new_2015_species_tTS": 38621.24164520022,
+          "annual_assumption_delta_new_minus_old_tTS": 5.0407108144281665,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 368478.82316376024,
+              "illustrative_backcast_2003_new_share_tTS": 368418.3346339871,
+              "difference_new_minus_old_2003_tTS": -60.488529773138,
+              "illustrative_backcast_2010_old_share_tTS": 638792.2297044608,
+              "illustrative_backcast_2010_new_share_tTS": 638767.0261503886,
+              "difference_new_minus_old_2010_tTS": -25.203554072140832
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 326403.47743852006,
+              "illustrative_backcast_2003_new_share_tTS": 326327.8667763036,
+              "difference_new_minus_old_2003_tTS": -75.6106622164225,
+              "illustrative_backcast_2010_old_share_tTS": 596716.8839792206,
+              "illustrative_backcast_2010_new_share_tTS": 596676.5582927052,
+              "difference_new_minus_old_2010_tTS": -40.32568651542533
+            }
+          }
+        }
+      }
+    },
+    "registered_2011_2015_only": {
+      "cells": 96,
+      "area_ha": 6.0,
+      "mean_old_2010_model_spruce_share": 0.3190613737209292,
+      "mean_new_2015_model_spruce_share": 0.33109102828378284,
+      "difference_of_share_means_new_minus_old": 0.01202965456285369,
+      "same_cell_biomass_anchor_2015_tTS": 306.2395833733608,
+      "same_cell_biomass_anchor_2018_tTS": 267.8267847131938,
+      "illustrative_only": {
+        "low": {
+          "assumed_annual_gain_old_2010_species_tTS": 3.3957184121162785,
+          "assumed_annual_gain_new_2015_species_tTS": 3.3993273084851356,
+          "annual_assumption_delta_new_minus_old_tTS": 0.003608896368857195,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 265.4909624279654,
+              "illustrative_backcast_2003_new_share_tTS": 265.44765567153917,
+              "difference_new_minus_old_2003_tTS": -0.04330675642628634,
+              "illustrative_backcast_2010_old_share_tTS": 289.2609913127794,
+              "illustrative_backcast_2010_new_share_tTS": 289.2429468309351,
+              "difference_new_minus_old_2010_tTS": -0.018044481844285976
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 216.8910085314496,
+              "illustrative_backcast_2003_new_share_tTS": 216.83687508591674,
+              "difference_new_minus_old_2003_tTS": -0.05413344553285793,
+              "illustrative_backcast_2010_old_share_tTS": 240.66103741626355,
+              "illustrative_backcast_2010_new_share_tTS": 240.6321662453127,
+              "difference_new_minus_old_2010_tTS": -0.02887117095085756
+            }
+          }
+        },
+        "central": {
+          "assumed_annual_gain_old_2010_species_tTS": 9.639976355440115,
+          "assumed_annual_gain_new_2015_species_tTS": 9.65053237731902,
+          "annual_assumption_delta_new_minus_old_tTS": 0.010556021878905142,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 190.5598671080794,
+              "illustrative_backcast_2003_new_share_tTS": 190.43319484553257,
+              "difference_new_minus_old_2003_tTS": -0.1266722625468617,
+              "illustrative_backcast_2010_old_share_tTS": 258.0397015961602,
+              "illustrative_backcast_2010_new_share_tTS": 257.9869214867657,
+              "difference_new_minus_old_2010_tTS": -0.05278010939452571
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 123.22713938159205,
+              "illustrative_backcast_2003_new_share_tTS": 123.06879905340847,
+              "difference_new_minus_old_2003_tTS": -0.15834032818357713,
+              "illustrative_backcast_2010_old_share_tTS": 190.70697386967285,
+              "illustrative_backcast_2010_new_share_tTS": 190.6225256946416,
+              "difference_new_minus_old_2010_tTS": -0.08444817503124114
+            }
+          }
+        },
+        "high": {
+          "assumed_annual_gain_old_2010_species_tTS": 22.692597837544184,
+          "assumed_annual_gain_new_2015_species_tTS": 22.715694774304858,
+          "annual_assumption_delta_new_minus_old_tTS": 0.02309693676067326,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 33.92840932283059,
+              "illustrative_backcast_2003_new_share_tTS": 33.65124608170254,
+              "difference_new_minus_old_2003_tTS": -0.2771632411280791,
+              "illustrative_backcast_2010_old_share_tTS": 192.77659418563988,
+              "illustrative_backcast_2010_new_share_tTS": 192.6611095018365,
+              "difference_new_minus_old_2010_tTS": -0.1154846838033663
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": -72.56218284996896,
+              "illustrative_backcast_2003_new_share_tTS": -72.90863690137911,
+              "difference_new_minus_old_2003_tTS": -0.3464540514100989,
+              "illustrative_backcast_2010_old_share_tTS": 86.2860020128403,
+              "illustrative_backcast_2010_new_share_tTS": 86.10122651875491,
+              "difference_new_minus_old_2010_tTS": -0.18477549408538607
+            }
+          }
+        }
+      }
+    },
+    "registered_2016_2018_only": {
+      "cells": 1084,
+      "area_ha": 67.75,
+      "mean_old_2010_model_spruce_share": 0.36011867925324664,
+      "mean_new_2015_model_spruce_share": 0.39630653894059475,
+      "difference_of_share_means_new_minus_old": 0.03618785968734811,
+      "same_cell_biomass_anchor_2015_tTS": 7798.609375,
+      "same_cell_biomass_anchor_2018_tTS": 1700.7150010410696,
+      "illustrative_only": {
+        "low": {
+          "assumed_annual_gain_old_2010_species_tTS": 38.48240202597037,
+          "assumed_annual_gain_new_2015_species_tTS": 38.60498840066127,
+          "annual_assumption_delta_new_minus_old_tTS": 0.12258637469089706,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 7336.820550688355,
+              "illustrative_backcast_2003_new_share_tTS": 7335.349514192065,
+              "difference_new_minus_old_2003_tTS": -1.4710364962907647,
+              "illustrative_backcast_2010_old_share_tTS": 7606.197364870148,
+              "illustrative_backcast_2010_new_share_tTS": 7605.584432996694,
+              "difference_new_minus_old_2010_tTS": -0.6129318734544853
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 1123.478970651514,
+              "illustrative_backcast_2003_new_share_tTS": 1121.6401750311506,
+              "difference_new_minus_old_2003_tTS": -1.838795620363456,
+              "illustrative_backcast_2010_old_share_tTS": 1392.8557848333066,
+              "illustrative_backcast_2010_new_share_tTS": 1391.8750938357794,
+              "difference_new_minus_old_2010_tTS": -0.9806909975271765
+            }
+          }
+        },
+        "central": {
+          "assumed_annual_gain_old_2010_species_tTS": 109.25821342596335,
+          "assumed_annual_gain_new_2015_species_tTS": 109.61677857193422,
+          "annual_assumption_delta_new_minus_old_tTS": 0.3585651459708714,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 6487.51081388844,
+              "illustrative_backcast_2003_new_share_tTS": 6483.208032136789,
+              "difference_new_minus_old_2003_tTS": -4.302781751650457,
+              "illustrative_backcast_2010_old_share_tTS": 7252.318307870183,
+              "illustrative_backcast_2010_new_share_tTS": 7250.525482140329,
+              "difference_new_minus_old_2010_tTS": -1.792825729854357
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": 61.84179965161934,
+              "illustrative_backcast_2003_new_share_tTS": 56.46332246205634,
+              "difference_new_minus_old_2003_tTS": -5.378477189563071,
+              "illustrative_backcast_2010_old_share_tTS": 826.6492936333628,
+              "illustrative_backcast_2010_new_share_tTS": 823.7807724655959,
+              "difference_new_minus_old_2010_tTS": -2.8685211677669713
+            }
+          }
+        },
+        "high": {
+          "assumed_annual_gain_old_2010_species_tTS": 257.1273729662104,
+          "assumed_annual_gain_new_2015_species_tTS": 257.9119257642321,
+          "annual_assumption_delta_new_minus_old_tTS": 0.7845527980217071,
+          "backcast_sensitivity_same_anchor_same_cells": {
+            "2015": {
+              "illustrative_backcast_2003_old_share_tTS": 4713.080899405475,
+              "illustrative_backcast_2003_new_share_tTS": 4703.666265829215,
+              "difference_new_minus_old_2003_tTS": -9.414633576260485,
+              "illustrative_backcast_2010_old_share_tTS": 6512.972510168948,
+              "illustrative_backcast_2010_new_share_tTS": 6509.04974617884,
+              "difference_new_minus_old_2010_tTS": -3.9227639901085354
+            },
+            "2018": {
+              "illustrative_backcast_2003_old_share_tTS": -2156.195593452086,
+              "illustrative_backcast_2003_new_share_tTS": -2167.9638854224117,
+              "difference_new_minus_old_2003_tTS": -11.768291970325606,
+              "illustrative_backcast_2010_old_share_tTS": -356.30398268861336,
+              "illustrative_backcast_2010_new_share_tTS": -362.580405072787,
+              "difference_new_minus_old_2010_tTS": -6.276422384173657
+            }
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "sample_inside_cells": 796981,
+    "sample_2018_forest_majority_cells": 188020,
+    "sample_undated_harvest_cells": 0,
+    "sample_paired_forest_biomass_and_species_cells_before_2010_share": 183407,
+    "sample_paired_forest_biomass_and_species_cells": 164281,
+    "sample_no_registered_2011_2018": 163101,
+    "sample_registered_2011_2015_only": 96,
+    "sample_registered_2016_2018_only": 1084,
+    "sample_registered_both_2011_2015_and_2016_2018": 0
+  },
+  "strata": {
+    "no_registered_2011_2018": {
+      "all_species": {
+        "cells": 163101,
+        "area_ha": 10193.8125,
+        "modelled_mass2015_tTS_on_selected_cells": 831873.2343763898,
+        "modelled_mass2018_tTS_on_selected_cells": 905646.491454307,
+        "mean_spruce_fraction_2015": 0.33967040214352645,
+        "mean_model_product_difference_density_raw": 7.237062392300947,
+        "rmse_of_model_product_difference_density_raw": 19.732080498950364
+      },
+      "spruce_fraction_00_10": {
+        "cells": 21357,
+        "area_ha": 1334.8125,
+        "modelled_mass2015_tTS_on_selected_cells": 66082.23437464911,
+        "modelled_mass2018_tTS_on_selected_cells": 66335.66253500804,
+        "mean_spruce_fraction_2015": 0.05646997423058317,
+        "mean_model_product_difference_density_raw": 0.18986049378391395,
+        "rmse_of_model_product_difference_density_raw": 12.965817387876486
+      },
+      "spruce_fraction_10_20": {
+        "cells": 29662,
+        "area_ha": 1853.875,
+        "modelled_mass2015_tTS_on_selected_cells": 118299.84895837665,
+        "modelled_mass2018_tTS_on_selected_cells": 123151.56768502295,
+        "mean_spruce_fraction_2015": 0.14862303027787727,
+        "mean_model_product_difference_density_raw": 2.617068964545228,
+        "rmse_of_model_product_difference_density_raw": 16.36475143607959
+      },
+      "spruce_fraction_20_30": {
+        "cells": 26093,
+        "area_ha": 1630.8125,
+        "modelled_mass2015_tTS_on_selected_cells": 125557.32291686838,
+        "modelled_mass2018_tTS_on_selected_cells": 133910.1798228901,
+        "mean_spruce_fraction_2015": 0.2485108068785403,
+        "mean_model_product_difference_density_raw": 5.121898995759305,
+        "rmse_of_model_product_difference_density_raw": 18.647727836616824
+      },
+      "spruce_fraction_30_40": {
+        "cells": 23820,
+        "area_ha": 1488.75,
+        "modelled_mass2015_tTS_on_selected_cells": 127055.14062530044,
+        "modelled_mass2018_tTS_on_selected_cells": 140472.84401796386,
+        "mean_spruce_fraction_2015": 0.3495162780382292,
+        "mean_model_product_difference_density_raw": 9.012731078195419,
+        "rmse_of_model_product_difference_density_raw": 20.30181297613946
+      },
+      "spruce_fraction_40_50": {
+        "cells": 23586,
+        "area_ha": 1474.125,
+        "modelled_mass2015_tTS_on_selected_cells": 137999.3072913888,
+        "modelled_mass2018_tTS_on_selected_cells": 155287.92526077107,
+        "mean_spruce_fraction_2015": 0.4487923551175799,
+        "mean_model_product_difference_density_raw": 11.72805424871178,
+        "rmse_of_model_product_difference_density_raw": 21.723554247504925
+      },
+      "spruce_fraction_50_60": {
+        "cells": 19343,
+        "area_ha": 1208.9375,
+        "modelled_mass2015_tTS_on_selected_cells": 124573.94791770026,
+        "modelled_mass2018_tTS_on_selected_cells": 141118.83836488798,
+        "mean_spruce_fraction_2015": 0.5452748704465321,
+        "mean_model_product_difference_density_raw": 13.68548038851282,
+        "rmse_of_model_product_difference_density_raw": 22.810255752144226
+      },
+      "spruce_fraction_60_70": {
+        "cells": 10526,
+        "area_ha": 657.875,
+        "modelled_mass2015_tTS_on_selected_cells": 70431.6875003582,
+        "modelled_mass2018_tTS_on_selected_cells": 79464.56985735707,
+        "mean_spruce_fraction_2015": 0.6433882543117028,
+        "mean_model_product_difference_density_raw": 13.730393094431125,
+        "rmse_of_model_product_difference_density_raw": 23.34519763663452
+      },
+      "spruce_fraction_70_80": {
+        "cells": 4804,
+        "area_ha": 300.25,
+        "modelled_mass2015_tTS_on_selected_cells": 33978.75520825441,
+        "modelled_mass2018_tTS_on_selected_cells": 37320.40825499594,
+        "mean_spruce_fraction_2015": 0.7426416372691232,
+        "mean_model_product_difference_density_raw": 11.129568848431415,
+        "rmse_of_model_product_difference_density_raw": 26.242445713469053
+      },
+      "spruce_fraction_80_90": {
+        "cells": 2312,
+        "area_ha": 144.5,
+        "modelled_mass2015_tTS_on_selected_cells": 17525.505208492905,
+        "modelled_mass2018_tTS_on_selected_cells": 18386.214784145355,
+        "mean_spruce_fraction_2015": 0.8426483450223807,
+        "mean_model_product_difference_density_raw": 5.956467651574039,
+        "rmse_of_model_product_difference_density_raw": 27.544024489071433
+      },
+      "spruce_fraction_90_100": {
+        "cells": 1598,
+        "area_ha": 99.875,
+        "modelled_mass2015_tTS_on_selected_cells": 10369.484375000533,
+        "modelled_mass2018_tTS_on_selected_cells": 10198.280871264637,
+        "mean_spruce_fraction_2015": 0.9734668326945358,
+        "mean_model_product_difference_density_raw": -1.7141777595584125,
+        "rmse_of_model_product_difference_density_raw": 26.057315024113528
+      }
+    },
+    "registered_2011_2015_only": {
+      "all_species": {
+        "cells": 96,
+        "area_ha": 6.0,
+        "modelled_mass2015_tTS_on_selected_cells": 306.2395833733608,
+        "modelled_mass2018_tTS_on_selected_cells": 267.8267847131938,
+        "mean_spruce_fraction_2015": 0.33109102828378284,
+        "mean_model_product_difference_density_raw": -6.402133110027838,
+        "rmse_of_model_product_difference_density_raw": 20.14219697580092
+      },
+      "spruce_fraction_00_10": {
+        "cells": 19,
+        "area_ha": 1.1875,
+        "modelled_mass2015_tTS_on_selected_cells": 39.98958337306976,
+        "modelled_mass2018_tTS_on_selected_cells": 40.944285213947296,
+        "mean_spruce_fraction_2015": 0.04914840916087712,
+        "mean_model_product_difference_density_raw": 0.8039594449495014,
+        "rmse_of_model_product_difference_density_raw": 11.181524985295932
+      },
+      "spruce_fraction_10_20": {
+        "cells": 21,
+        "area_ha": 1.3125,
+        "modelled_mass2015_tTS_on_selected_cells": 60.0625,
+        "modelled_mass2018_tTS_on_selected_cells": 57.757500410079956,
+        "mean_spruce_fraction_2015": 0.13774977829922136,
+        "mean_model_product_difference_density_raw": -1.7561901637486048,
+        "rmse_of_model_product_difference_density_raw": 12.730432713313103
+      },
+      "spruce_fraction_20_30": {
+        "cells": 12,
+        "area_ha": 0.75,
+        "modelled_mass2015_tTS_on_selected_cells": 41.0,
+        "modelled_mass2018_tTS_on_selected_cells": 29.647500172257423,
+        "mean_spruce_fraction_2015": 0.2511421724489636,
+        "mean_model_product_difference_density_raw": -15.136666436990103,
+        "rmse_of_model_product_difference_density_raw": 33.59047844709813
+      },
+      "spruce_fraction_30_40": {
+        "cells": 13,
+        "area_ha": 0.8125,
+        "modelled_mass2015_tTS_on_selected_cells": 39.95312500004002,
+        "modelled_mass2018_tTS_on_selected_cells": 30.672499684616923,
+        "mean_spruce_fraction_2015": 0.3501986954722633,
+        "mean_model_product_difference_density_raw": -11.422308080520732,
+        "rmse_of_model_product_difference_density_raw": 26.5956930638879
+      },
+      "spruce_fraction_40_50": {
+        "cells": 7,
+        "area_ha": 0.4375,
+        "modelled_mass2015_tTS_on_selected_cells": 31.90625,
+        "modelled_mass2018_tTS_on_selected_cells": 27.942500114440918,
+        "mean_spruce_fraction_2015": 0.4427536521564835,
+        "mean_model_product_difference_density_raw": -9.059999738420759,
+        "rmse_of_model_product_difference_density_raw": 27.11107878782796
+      },
+      "spruce_fraction_50_60": {
+        "cells": 8,
+        "area_ha": 0.5,
+        "modelled_mass2015_tTS_on_selected_cells": 28.265625,
+        "modelled_mass2018_tTS_on_selected_cells": 28.092499911785126,
+        "mean_spruce_fraction_2015": 0.548574494645611,
+        "mean_model_product_difference_density_raw": -0.34625017642974854,
+        "rmse_of_model_product_difference_density_raw": 9.779901466799748
+      },
+      "spruce_fraction_60_70": {
+        "cells": 5,
+        "area_ha": 0.3125,
+        "modelled_mass2015_tTS_on_selected_cells": 17.40625,
+        "modelled_mass2018_tTS_on_selected_cells": 14.144999861717224,
+        "mean_spruce_fraction_2015": 0.6548525023435953,
+        "mean_model_product_difference_density_raw": -10.436000442504882,
+        "rmse_of_model_product_difference_density_raw": 13.708749703144438
+      },
+      "spruce_fraction_70_80": {
+        "cells": 3,
+        "area_ha": 0.1875,
+        "modelled_mass2015_tTS_on_selected_cells": 16.5,
+        "modelled_mass2018_tTS_on_selected_cells": 15.247499704360962,
+        "mean_spruce_fraction_2015": 0.7443120277278693,
+        "mean_model_product_difference_density_raw": -6.680001576741536,
+        "rmse_of_model_product_difference_density_raw": 16.541706602777268
+      },
+      "spruce_fraction_80_90": {
+        "cells": 3,
+        "area_ha": 0.1875,
+        "modelled_mass2015_tTS_on_selected_cells": 7.9375000002510205,
+        "modelled_mass2018_tTS_on_selected_cells": 6.85999983549118,
+        "mean_spruce_fraction_2015": 0.8316128951140392,
+        "mean_model_product_difference_density_raw": -5.746667545385814,
+        "rmse_of_model_product_difference_density_raw": 9.54988756265996
+      },
+      "spruce_fraction_90_100": {
+        "cells": 5,
+        "area_ha": 0.3125,
+        "modelled_mass2015_tTS_on_selected_cells": 23.21875,
+        "modelled_mass2018_tTS_on_selected_cells": 16.517499804496765,
+        "mean_spruce_fraction_2015": 0.9803951367743746,
+        "mean_model_product_difference_density_raw": -21.44400062561035,
+        "rmse_of_model_product_difference_density_raw": 22.314152467045968
+      }
+    },
+    "registered_2016_2018_only": {
+      "all_species": {
+        "cells": 1084,
+        "area_ha": 67.75,
+        "modelled_mass2015_tTS_on_selected_cells": 7798.609375,
+        "modelled_mass2018_tTS_on_selected_cells": 1700.7150010410696,
+        "mean_spruce_fraction_2015": 0.39630653894059475,
+        "mean_model_product_difference_density_raw": -90.00582101784399,
+        "rmse_of_model_product_difference_density_raw": 104.94574476112135
+      },
+      "spruce_fraction_00_10": {
+        "cells": 53,
+        "area_ha": 3.3125,
+        "modelled_mass2015_tTS_on_selected_cells": 255.84375,
+        "modelled_mass2018_tTS_on_selected_cells": 172.6600005403161,
+        "mean_spruce_fraction_2015": 0.06472256275257325,
+        "mean_model_product_difference_density_raw": -25.11207530858382,
+        "rmse_of_model_product_difference_density_raw": 58.07113260252675
+      },
+      "spruce_fraction_10_20": {
+        "cells": 108,
+        "area_ha": 6.75,
+        "modelled_mass2015_tTS_on_selected_cells": 701.109375,
+        "modelled_mass2018_tTS_on_selected_cells": 265.96249997615814,
+        "mean_spruce_fraction_2015": 0.15146697104442877,
+        "mean_model_product_difference_density_raw": -64.46620370723583,
+        "rmse_of_model_product_difference_density_raw": 90.92274935670706
+      },
+      "spruce_fraction_20_30": {
+        "cells": 180,
+        "area_ha": 11.25,
+        "modelled_mass2015_tTS_on_selected_cells": 1188.390625,
+        "modelled_mass2018_tTS_on_selected_cells": 339.17749924212694,
+        "mean_spruce_fraction_2015": 0.25324563130702066,
+        "mean_model_product_difference_density_raw": -75.48561117847761,
+        "rmse_of_model_product_difference_density_raw": 93.69213065220058
+      },
+      "spruce_fraction_30_40": {
+        "cells": 212,
+        "area_ha": 13.25,
+        "modelled_mass2015_tTS_on_selected_cells": 1414.609375,
+        "modelled_mass2018_tTS_on_selected_cells": 363.4200014080852,
+        "mean_spruce_fraction_2015": 0.3487510367867478,
+        "mean_model_product_difference_density_raw": -79.33504706354074,
+        "rmse_of_model_product_difference_density_raw": 94.1605040107144
+      },
+      "spruce_fraction_40_50": {
+        "cells": 201,
+        "area_ha": 12.5625,
+        "modelled_mass2015_tTS_on_selected_cells": 1487.375,
+        "modelled_mass2018_tTS_on_selected_cells": 227.74499985948205,
+        "mean_spruce_fraction_2015": 0.4532468134438646,
+        "mean_model_product_difference_density_raw": -100.26905473755367,
+        "rmse_of_model_product_difference_density_raw": 108.72503503069741
+      },
+      "spruce_fraction_50_60": {
+        "cells": 193,
+        "area_ha": 12.0625,
+        "modelled_mass2015_tTS_on_selected_cells": 1565.75,
+        "modelled_mass2018_tTS_on_selected_cells": 157.82499971613288,
+        "mean_spruce_fraction_2015": 0.5470076956164895,
+        "mean_model_product_difference_density_raw": -116.71917100798899,
+        "rmse_of_model_product_difference_density_raw": 123.2096546615623
+      },
+      "spruce_fraction_60_70": {
+        "cells": 88,
+        "area_ha": 5.5,
+        "modelled_mass2015_tTS_on_selected_cells": 768.0,
+        "modelled_mass2018_tTS_on_selected_cells": 95.72750023379922,
+        "mean_spruce_fraction_2015": 0.6453631490386411,
+        "mean_model_product_difference_density_raw": -122.23136359385468,
+        "rmse_of_model_product_difference_density_raw": 128.32838834145093
+      },
+      "spruce_fraction_70_80": {
+        "cells": 40,
+        "area_ha": 2.5,
+        "modelled_mass2015_tTS_on_selected_cells": 343.921875,
+        "modelled_mass2018_tTS_on_selected_cells": 62.47750003635883,
+        "mean_spruce_fraction_2015": 0.7301529048038916,
+        "mean_model_product_difference_density_raw": -112.57774998545646,
+        "rmse_of_model_product_difference_density_raw": 117.09753222775781
+      },
+      "spruce_fraction_80_90": {
+        "cells": 8,
+        "area_ha": 0.5,
+        "modelled_mass2015_tTS_on_selected_cells": 66.46875,
+        "modelled_mass2018_tTS_on_selected_cells": 14.917500019073486,
+        "mean_spruce_fraction_2015": 0.8268697518888068,
+        "mean_model_product_difference_density_raw": -103.10249996185303,
+        "rmse_of_model_product_difference_density_raw": 108.17550424973753
+      },
+      "spruce_fraction_90_100": {
+        "cells": 1,
+        "area_ha": 0.0625,
+        "modelled_mass2015_tTS_on_selected_cells": 7.140625,
+        "modelled_mass2018_tTS_on_selected_cells": 0.8025000095367432,
+        "mean_spruce_fraction_2015": 1.0,
+        "mean_model_product_difference_density_raw": -101.40999984741211,
+        "rmse_of_model_product_difference_density_raw": 101.40999984741211
+      }
+    }
+  },
+  "website_publication_provenance": {
+    "source_workflow_run_id": 46876440500,
+    "source_workflow_url": "https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46876440500",
+    "source_artifact_name": "real-same-cell-historical-species-sensitivity-190",
+    "source_was_real_not_synthetic": true,
+    "is_same_population_as_versioned_v1": false,
+    "is_field_calibrated_reconstruction": false
+  }
+}
