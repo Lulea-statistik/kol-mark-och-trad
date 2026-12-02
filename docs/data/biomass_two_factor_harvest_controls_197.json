@@ -1,0 +1,792 @@
+{
+  "status": "REAL_SPECIES_AND_2015_TOTAL_VOLUME_CONTROL_DIAGNOSTIC_NOT_CAUSAL",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "2015_species_and_volume_are_model_products": true,
+  "2018_scan_relative_to_Avvdatum_verified": false,
+  "stand_age_and_site_index_controlled": false,
+  "model_product_methods_harmonized": false,
+  "missing_harvest_registration_possible": true,
+  "not_a_proven_causal_harvest_effect": true,
+  "not_measured_felled_biomass_or_wood_removal": true,
+  "not_representative_municipal_sample": true,
+  "not_comparable_to_v1_population": true,
+  "new_versioned_biomass_v2_created": false,
+  "min_control_cells_per_joint_bin": 30,
+  "2015_volume_model_raw_bin_edges": [
+    0.0,
+    50.0,
+    100.0,
+    200.0,
+    300.0,
+    null
+  ],
+  "control_population_cells": 182094,
+  "groups": {
+    "2016": {
+      "registered_event_cells": 17,
+      "two_factor_control_supported_event_cells": 17,
+      "unmatched_event_cells": 0,
+      "eligible_area_ha": 1.0625,
+      "2015_source_product_mass_eligible_tTS": 94.5,
+      "2018_source_product_mass_eligible_tTS": 52.49499939382076,
+      "two_factor_control_scaled_reference2018_tTS": 95.96867379826088,
+      "species_only_reference_on_same_supported_event_cells2018_tTS": 99.78610176093602,
+      "two_factor_model_product_discrepancy_not_harvested_tTS": -43.47367440444012,
+      "species_only_model_product_discrepancy_on_same_event_cells_not_harvested_tTS": -47.29110236711526,
+      "change_in_control_adjustment_not_harvested_tTS": 3.81742796267514,
+      "details": [
+        {
+          "bin": "s0_v1",
+          "event_cells": 1,
+          "control_cells": 12222,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0481126947910135,
+          "modelled_2018_tTS": 2.615000009536743,
+          "two_factor_control_reference_2018_tTS": 3.8976690837540815,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.7316421178418673
+        },
+        {
+          "bin": "s0_v2",
+          "event_cells": 1,
+          "control_cells": 5518,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9271954542111037,
+          "modelled_2018_tTS": 1.6875,
+          "two_factor_control_reference_2018_tTS": 5.9688207364839805,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 6.459817447692644
+        },
+        {
+          "bin": "s0_v3",
+          "event_cells": 2,
+          "control_cells": 712,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.795483518056641,
+          "modelled_2018_tTS": 9.53499984741211,
+          "two_factor_control_reference_2018_tTS": 11.758240751274725,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 14.832493459993303
+        },
+        {
+          "bin": "s1_v1",
+          "event_cells": 1,
+          "control_cells": 13950,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1500564631627186,
+          "modelled_2018_tTS": 3.680000066757202,
+          "two_factor_control_reference_2018_tTS": 4.13301541449102,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.7440268621944353
+        },
+        {
+          "bin": "s1_v2",
+          "event_cells": 3,
+          "control_cells": 10780,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9989653409732073,
+          "modelled_2018_tTS": 10.19249975681305,
+          "two_factor_control_reference_2018_tTS": 16.09270728974026,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 16.7830073692281
+        },
+        {
+          "bin": "s1_v3",
+          "event_cells": 1,
+          "control_cells": 3004,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9080802549120008,
+          "modelled_2018_tTS": 5.177499771118164,
+          "two_factor_control_reference_2018_tTS": 6.995055713619006,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 8.025240187225464
+        },
+        {
+          "bin": "s2_v1",
+          "event_cells": 2,
+          "control_cells": 9591,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2063842624083438,
+          "modelled_2018_tTS": 5.417500019073486,
+          "two_factor_control_reference_2018_tTS": 7.294854836750454,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 6.454493057121486
+        },
+        {
+          "bin": "s2_v2",
+          "event_cells": 2,
+          "control_cells": 11431,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0500052461011729,
+          "modelled_2018_tTS": 4.380000054836273,
+          "two_factor_control_reference_2018_tTS": 12.878970596709697,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 13.092447157210248
+        },
+        {
+          "bin": "s3_v2",
+          "event_cells": 2,
+          "control_cells": 11986,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1082645791560912,
+          "modelled_2018_tTS": 2.849999949336052,
+          "two_factor_control_reference_2018_tTS": 11.965794128075922,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 11.950933248036508
+        },
+        {
+          "bin": "s4_v2",
+          "event_cells": 1,
+          "control_cells": 13133,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.143392690232964,
+          "modelled_2018_tTS": 6.204999923706055,
+          "two_factor_control_reference_2018_tTS": 7.074742270816465,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 6.971938554788848
+        },
+        {
+          "bin": "s6_v2",
+          "event_cells": 1,
+          "control_cells": 5612,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1529917779018175,
+          "modelled_2018_tTS": 0.7549999952316284,
+          "two_factor_control_reference_2018_tTS": 7.90880297654528,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 7.740062299603129
+        }
+      ]
+    },
+    "2017": {
+      "registered_event_cells": 193,
+      "two_factor_control_supported_event_cells": 193,
+      "unmatched_event_cells": 0,
+      "eligible_area_ha": 12.0625,
+      "2015_source_product_mass_eligible_tTS": 1029.75,
+      "2018_source_product_mass_eligible_tTS": 924.9500017762184,
+      "two_factor_control_scaled_reference2018_tTS": 1065.6070303760202,
+      "species_only_reference_on_same_supported_event_cells2018_tTS": 1099.19942815143,
+      "two_factor_model_product_discrepancy_not_harvested_tTS": -140.65702859980183,
+      "species_only_model_product_discrepancy_on_same_event_cells_not_harvested_tTS": -174.24942637521167,
+      "change_in_control_adjustment_not_harvested_tTS": 33.592397775409836,
+      "details": [
+        {
+          "bin": "s0_v0",
+          "event_cells": 4,
+          "control_cells": 7071,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1854302841826239,
+          "modelled_2018_tTS": 7.197499990463257,
+          "two_factor_control_reference_2018_tTS": 5.982718465484179,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 5.064371445642534
+        },
+        {
+          "bin": "s0_v1",
+          "event_cells": 16,
+          "control_cells": 12222,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0481126947910135,
+          "modelled_2018_tTS": 52.19000053405762,
+          "two_factor_control_reference_2018_tTS": 52.536648826399556,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 50.2987727480534
+        },
+        {
+          "bin": "s0_v2",
+          "event_cells": 17,
+          "control_cells": 5518,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9271954542111037,
+          "modelled_2018_tTS": 92.02500009536743,
+          "two_factor_control_reference_2018_tTS": 78.20314159111778,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 84.63615189962353
+        },
+        {
+          "bin": "s1_v0",
+          "event_cells": 1,
+          "control_cells": 4476,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.3576000535913526,
+          "modelled_2018_tTS": 1.8025000095367432,
+          "two_factor_control_reference_2018_tTS": 2.6515626046706107,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 2.0347972077143672
+        },
+        {
+          "bin": "s1_v1",
+          "event_cells": 10,
+          "control_cells": 13950,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1500564631627186,
+          "modelled_2018_tTS": 31.355000019073486,
+          "two_factor_control_reference_2018_tTS": 36.819776453443914,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 33.3543958288539
+        },
+        {
+          "bin": "s1_v2",
+          "event_cells": 30,
+          "control_cells": 10780,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9989653409732073,
+          "modelled_2018_tTS": 148.73750019073486,
+          "two_factor_control_reference_2018_tTS": 149.89162764633923,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 156.32126068544852
+        },
+        {
+          "bin": "s1_v3",
+          "event_cells": 5,
+          "control_cells": 3004,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9080802549120008,
+          "modelled_2018_tTS": 39.15250015258789,
+          "two_factor_control_reference_2018_tTS": 33.61315818572703,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 38.56347668060268
+        },
+        {
+          "bin": "s1_v4",
+          "event_cells": 2,
+          "control_cells": 451,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.8557859567295041,
+          "modelled_2018_tTS": 9.68749988079071,
+          "two_factor_control_reference_2018_tTS": 20.940012628725054,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 25.49193941824559
+        },
+        {
+          "bin": "s2_v1",
+          "event_cells": 3,
+          "control_cells": 9591,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2063842624083438,
+          "modelled_2018_tTS": 9.794999837875366,
+          "two_factor_control_reference_2018_tTS": 10.461613525572357,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 9.256443531530811
+        },
+        {
+          "bin": "s2_v2",
+          "event_cells": 31,
+          "control_cells": 11431,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0500052461011729,
+          "modelled_2018_tTS": 169.20249927043915,
+          "two_factor_control_reference_2018_tTS": 176.25322435726406,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 179.17472587249642
+        },
+        {
+          "bin": "s2_v3",
+          "event_cells": 9,
+          "control_cells": 4555,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9866131455564979,
+          "modelled_2018_tTS": 64.10750007629395,
+          "two_factor_control_reference_2018_tTS": 68.44628697298204,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 74.05154825224649
+        },
+        {
+          "bin": "s2_v4",
+          "event_cells": 3,
+          "control_cells": 645,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9156201845705867,
+          "modelled_2018_tTS": 4.902500152587891,
+          "two_factor_control_reference_2018_tTS": 31.31707162539085,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 36.508747550488195
+        },
+        {
+          "bin": "s3_v1",
+          "event_cells": 1,
+          "control_cells": 7111,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2559476796348035,
+          "modelled_2018_tTS": 4.502500057220459,
+          "two_factor_control_reference_2018_tTS": 4.258447601261755,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.7530427132039392
+        },
+        {
+          "bin": "s3_v2",
+          "event_cells": 38,
+          "control_cells": 11986,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1082645791560912,
+          "modelled_2018_tTS": 197.00500071048737,
+          "two_factor_control_reference_2018_tTS": 218.67445477473626,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 218.4028727296744
+        },
+        {
+          "bin": "s3_v3",
+          "event_cells": 9,
+          "control_cells": 5100,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.033553716609138,
+          "modelled_2018_tTS": 29.437500417232513,
+          "two_factor_control_reference_2018_tTS": 81.00477253924119,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 86.75236059645604
+        },
+        {
+          "bin": "s3_v4",
+          "event_cells": 1,
+          "control_cells": 587,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9858787803662282,
+          "modelled_2018_tTS": 2.819999933242798,
+          "two_factor_control_reference_2018_tTS": 10.413344617618286,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 11.69150633237725
+        },
+        {
+          "bin": "s4_v1",
+          "event_cells": 1,
+          "control_cells": 5147,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2691230202728294,
+          "modelled_2018_tTS": 4.260000228881836,
+          "two_factor_control_reference_2018_tTS": 4.342780334996088,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.85569329166353
+        },
+        {
+          "bin": "s4_v2",
+          "event_cells": 5,
+          "control_cells": 13133,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.143392690232964,
+          "modelled_2018_tTS": 31.175000190734863,
+          "two_factor_control_reference_2018_tTS": 29.085051557801023,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 28.662414058576378
+        },
+        {
+          "bin": "s5_v2",
+          "event_cells": 3,
+          "control_cells": 10137,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1606911732685299,
+          "modelled_2018_tTS": 14.702499866485596,
+          "two_factor_control_reference_2018_tTS": 13.420491690917377,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 13.104584245065492
+        },
+        {
+          "bin": "s6_v1",
+          "event_cells": 1,
+          "control_cells": 1954,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2272377012402855,
+          "modelled_2018_tTS": 3.815000057220459,
+          "two_factor_control_reference_2018_tTS": 4.25698077617724,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.914108953330056
+        },
+        {
+          "bin": "s6_v3",
+          "event_cells": 1,
+          "control_cells": 3332,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1047649721614434,
+          "modelled_2018_tTS": 2.9700000286102295,
+          "two_factor_control_reference_2018_tTS": 11.392888775414885,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 11.63654013152179
+        },
+        {
+          "bin": "s6_v4",
+          "event_cells": 1,
+          "control_cells": 887,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0512759282419295,
+          "modelled_2018_tTS": 0.6875,
+          "two_factor_control_reference_2018_tTS": 11.399773346873424,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 12.235998259509275
+        },
+        {
+          "bin": "s8_v3",
+          "event_cells": 1,
+          "control_cells": 480,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0305611550053886,
+          "modelled_2018_tTS": 3.4200000762939453,
+          "two_factor_control_reference_2018_tTS": 10.24120147786605,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 10.433675719105393
+        }
+      ]
+    },
+    "2018": {
+      "registered_event_cells": 1002,
+      "two_factor_control_supported_event_cells": 1002,
+      "unmatched_event_cells": 0,
+      "eligible_area_ha": 62.625,
+      "2015_source_product_mass_eligible_tTS": 7514.453125,
+      "2018_source_product_mass_eligible_tTS": 885.4725001249462,
+      "two_factor_control_scaled_reference2018_tTS": 8044.040639279708,
+      "species_only_reference_on_same_supported_event_cells2018_tTS": 8322.253205892826,
+      "two_factor_model_product_discrepancy_not_harvested_tTS": -7158.568139154761,
+      "species_only_model_product_discrepancy_on_same_event_cells_not_harvested_tTS": -7436.78070576788,
+      "change_in_control_adjustment_not_harvested_tTS": 278.2125666131187,
+      "details": [
+        {
+          "bin": "s0_v2",
+          "event_cells": 4,
+          "control_cells": 5518,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9271954542111037,
+          "modelled_2018_tTS": 4.394999980926514,
+          "two_factor_control_reference_2018_tTS": 19.81880283376234,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 21.449102593309558
+        },
+        {
+          "bin": "s0_v3",
+          "event_cells": 7,
+          "control_cells": 712,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.795483518056641,
+          "modelled_2018_tTS": 2.8650000765919685,
+          "two_factor_control_reference_2018_tTS": 47.44313419409685,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 59.84738640253112
+        },
+        {
+          "bin": "s0_v4",
+          "event_cells": 1,
+          "control_cells": 66,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.7150759233079305,
+          "modelled_2018_tTS": 0.15000000596046448,
+          "two_factor_control_reference_2018_tTS": 7.418912704319778,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 10.410967925407562
+        },
+        {
+          "bin": "s1_v0",
+          "event_cells": 1,
+          "control_cells": 4476,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.3576000535913526,
+          "modelled_2018_tTS": 1.1050000190734863,
+          "two_factor_control_reference_2018_tTS": 2.587925102158516,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 1.9859620747292221
+        },
+        {
+          "bin": "s1_v1",
+          "event_cells": 3,
+          "control_cells": 13950,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1500564631627186,
+          "modelled_2018_tTS": 2.4124999940395355,
+          "two_factor_control_reference_2018_tTS": 10.620052652018229,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 9.620521198073527
+        },
+        {
+          "bin": "s1_v2",
+          "event_cells": 14,
+          "control_cells": 10780,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9989653409732073,
+          "modelled_2018_tTS": 12.887499988079071,
+          "two_factor_control_reference_2018_tTS": 76.13988958230165,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 79.40592623384546
+        },
+        {
+          "bin": "s1_v3",
+          "event_cells": 40,
+          "control_cells": 3004,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9080802549120008,
+          "modelled_2018_tTS": 16.0174999833107,
+          "two_factor_control_reference_2018_tTS": 305.9237246274633,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 350.97810076423576
+        },
+        {
+          "bin": "s1_v4",
+          "event_cells": 6,
+          "control_cells": 451,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.8557859567295041,
+          "modelled_2018_tTS": 2.0750000178813934,
+          "two_factor_control_reference_2018_tTS": 54.275549974454016,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 66.07393492890093
+        },
+        {
+          "bin": "s2_v0",
+          "event_cells": 6,
+          "control_cells": 1872,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.482486578551347,
+          "modelled_2018_tTS": 4.284999996423721,
+          "two_factor_control_reference_2018_tTS": 14.431080288085768,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 10.390566342601254
+        },
+        {
+          "bin": "s2_v1",
+          "event_cells": 11,
+          "control_cells": 9591,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2063842624083438,
+          "modelled_2018_tTS": 9.142500072717667,
+          "two_factor_control_reference_2018_tTS": 40.69661910218147,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 36.00839925148653
+        },
+        {
+          "bin": "s2_v2",
+          "event_cells": 59,
+          "control_cells": 11431,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0500052461011729,
+          "modelled_2018_tTS": 38.72999992221594,
+          "two_factor_control_reference_2018_tTS": 351.65331945207095,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 357.48218136005664
+        },
+        {
+          "bin": "s2_v3",
+          "event_cells": 60,
+          "control_cells": 4555,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9866131455564979,
+          "modelled_2018_tTS": 43.697499722242355,
+          "two_factor_control_reference_2018_tTS": 497.39176783406884,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 538.1245955762913
+        },
+        {
+          "bin": "s2_v4",
+          "event_cells": 9,
+          "control_cells": 645,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9156201845705867,
+          "modelled_2018_tTS": 3.605000004172325,
+          "two_factor_control_reference_2018_tTS": 84.59472111509186,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 98.61864973322827
+        },
+        {
+          "bin": "s3_v0",
+          "event_cells": 1,
+          "control_cells": 769,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.4945829438966611,
+          "modelled_2018_tTS": 0.38749998807907104,
+          "two_factor_control_reference_2018_tTS": 2.4520501423304597,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 1.8159884096148093
+        },
+        {
+          "bin": "s3_v1",
+          "event_cells": 17,
+          "control_cells": 7111,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2559476796348035,
+          "modelled_2018_tTS": 17.950000129640102,
+          "two_factor_control_reference_2018_tTS": 67.93891979524516,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 59.875732134156856
+        },
+        {
+          "bin": "s3_v2",
+          "event_cells": 92,
+          "control_cells": 11986,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1082645791560912,
+          "modelled_2018_tTS": 82.33000002428889,
+          "two_factor_control_reference_2018_tTS": 584.0034833131122,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 583.2781820405662
+        },
+        {
+          "bin": "s3_v3",
+          "event_cells": 71,
+          "control_cells": 5100,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.033553716609138,
+          "modelled_2018_tTS": 56.28500042296946,
+          "two_factor_control_reference_2018_tTS": 643.7101741256288,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 689.3837905452028
+        },
+        {
+          "bin": "s3_v4",
+          "event_cells": 3,
+          "control_cells": 587,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9858787803662282,
+          "modelled_2018_tTS": 6.2549998089671135,
+          "two_factor_control_reference_2018_tTS": 30.91654237804719,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 34.711321315208785
+        },
+        {
+          "bin": "s4_v1",
+          "event_cells": 14,
+          "control_cells": 5147,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2691230202728294,
+          "modelled_2018_tTS": 14.224999859929085,
+          "two_factor_control_reference_2018_tTS": 57.13036595946909,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 50.722613576633016
+        },
+        {
+          "bin": "s4_v2",
+          "event_cells": 95,
+          "control_cells": 13133,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.143392690232964,
+          "modelled_2018_tTS": 87.13249973580241,
+          "two_factor_control_reference_2018_tTS": 636.6196113087725,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 627.3688344983481
+        },
+        {
+          "bin": "s4_v3",
+          "event_cells": 97,
+          "control_cells": 6039,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0712136069592781,
+          "modelled_2018_tTS": 102.67500048875809,
+          "two_factor_control_reference_2018_tTS": 930.8846244476127,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 979.1700370281227
+        },
+        {
+          "bin": "s4_v4",
+          "event_cells": 10,
+          "control_cells": 666,
+          "supported": true,
+          "control_product_ratio_2018_2015": 0.9991381469544685,
+          "modelled_2018_tTS": 10.657499767839909,
+          "two_factor_control_reference_2018_tTS": 115.68146357707205,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 130.45975932067012
+        },
+        {
+          "bin": "s5_v1",
+          "event_cells": 6,
+          "control_cells": 3293,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2570803478314094,
+          "modelled_2018_tTS": 4.955000042915344,
+          "two_factor_control_reference_2018_tTS": 22.843506945748892,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 20.595447941906983
+        },
+        {
+          "bin": "s5_v2",
+          "event_cells": 68,
+          "control_cells": 10137,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1606911732685299,
+          "modelled_2018_tTS": 68.87000024318695,
+          "two_factor_control_reference_2018_tTS": 482.8112564805438,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 471.4462726650453
+        },
+        {
+          "bin": "s5_v3",
+          "event_cells": 127,
+          "control_cells": 6412,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0974515367842557,
+          "modelled_2018_tTS": 91.48000000044703,
+          "two_factor_control_reference_2018_tTS": 1254.6614694286002,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 1295.7246216796648
+        },
+        {
+          "bin": "s5_v4",
+          "event_cells": 14,
+          "control_cells": 956,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0386164916429186,
+          "modelled_2018_tTS": 6.799999937415123,
+          "two_factor_control_reference_2018_tTS": 167.2334835371918,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 182.4901900613512
+        },
+        {
+          "bin": "s6_v1",
+          "event_cells": 1,
+          "control_cells": 1954,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.2272377012402855,
+          "modelled_2018_tTS": 0.11999999731779099,
+          "two_factor_control_reference_2018_tTS": 4.026873707194687,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.7025354963932964
+        },
+        {
+          "bin": "s6_v2",
+          "event_cells": 26,
+          "control_cells": 5612,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1529917779018175,
+          "modelled_2018_tTS": 34.38500013947487,
+          "two_factor_control_reference_2018_tTS": 177.75890425870676,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 173.96627496625072
+        },
+        {
+          "bin": "s6_v3",
+          "event_cells": 58,
+          "control_cells": 3332,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1047649721614434,
+          "modelled_2018_tTS": 55.972500029951334,
+          "two_factor_control_reference_2018_tTS": 588.9950877362595,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 601.591493678265
+        },
+        {
+          "bin": "s6_v4",
+          "event_cells": 12,
+          "control_cells": 887,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0512759282419295,
+          "modelled_2018_tTS": 11.149999864399433,
+          "two_factor_control_reference_2018_tTS": 138.88340583258616,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 149.07113153335868
+        },
+        {
+          "bin": "s7_v1",
+          "event_cells": 2,
+          "control_cells": 741,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.1549597383193013,
+          "modelled_2018_tTS": 1.6150000020861626,
+          "two_factor_control_reference_2018_tTS": 8.770475512862195,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 8.333815516039568
+        },
+        {
+          "bin": "s7_v2",
+          "event_cells": 26,
+          "control_cells": 3187,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.116483831842494,
+          "modelled_2018_tTS": 36.420000195503235,
+          "two_factor_control_reference_2018_tTS": 198.15843509217012,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 194.7815029767355
+        },
+        {
+          "bin": "s7_v3",
+          "event_cells": 28,
+          "control_cells": 1270,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0802672510981257,
+          "modelled_2018_tTS": 39.89999973028898,
+          "two_factor_control_reference_2018_tTS": 298.1537613030827,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 302.8981836940801
+        },
+        {
+          "bin": "s7_v4",
+          "event_cells": 1,
+          "control_cells": 664,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0557285555349054,
+          "modelled_2018_tTS": 0.25,
+          "two_factor_control_reference_2018_tTS": 11.67899714560489,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 12.140620134477397
+        },
+        {
+          "bin": "s8_v1",
+          "event_cells": 1,
+          "control_cells": 366,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0556525527407763,
+          "modelled_2018_tTS": 0.0,
+          "two_factor_control_reference_2018_tTS": 3.282419656178351,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 3.26462494984587
+        },
+        {
+          "bin": "s8_v2",
+          "event_cells": 3,
+          "control_cells": 1735,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0646399576766128,
+          "modelled_2018_tTS": 4.927499890327454,
+          "two_factor_control_reference_2018_tTS": 22.390709109886263,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 22.081332575339403
+        },
+        {
+          "bin": "s8_v3",
+          "event_cells": 6,
+          "control_cells": 480,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0305611550053886,
+          "modelled_2018_tTS": 7.660000056028366,
+          "two_factor_control_reference_2018_tTS": 66.64832219636412,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 67.90091792669375
+        },
+        {
+          "bin": "s9_v2",
+          "event_cells": 2,
+          "control_cells": 2202,
+          "supported": true,
+          "control_product_ratio_2018_2015": 1.0284577653295877,
+          "modelled_2018_tTS": 1.7024999856948853,
+          "two_factor_control_reference_2018_tTS": 15.41079682736054,
+          "species_only_control_reference_on_identical_event_cells_2018_tTS": 15.081686844158144
+        }
+      ]
+    }
+  }
+}
