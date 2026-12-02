@@ -118,6 +118,7 @@ def analyze(args):
         annual=collections.Counter()
         preharvest=collections.defaultdict(_new_acc)
         preharvest_multiyear=collections.Counter()
+        control_products=collections.defaultdict(_new_acc)
         windows=0
         for index,w in target.block_windows(1):
             # Spatially systematic, not a population-wide probability sample.
@@ -158,6 +159,16 @@ def analyze(args):
                     annual[(anchor,year,"blocked_registered_event_cells")]+=int(cutoff.sum())
                     annual[(anchor,year,"not_blocked_by_registered_event_cells")]+=int(retained.sum())
             harvest=harvest_class(yearbits)
+            # Contrast each registered 2016-2018 event with 2011-2018
+            # no-registered-event controls of the SAME 2015 spruce-share bin.
+            # These are pooled observational MODEL products, not a causal
+            # matched-control experiment and not measured harvested biomass.
+            no_event=base&(harvest==0)
+            for i in range(10):
+                selected=no_event&(bin_species(np.nan_to_num(share,nan=0.))==i)
+                if selected.any():
+                    accumulator_add(control_products,("control",i),
+                        v15[selected],v18[selected],share[selected])
             # A recorded 2016-2018 event has a nominally earlier 2015
             # biomass MODEL anchor. It is not harvested quantity.
             # Exclude earlier 2011-15 events from the clean pre-event group;
@@ -169,6 +180,12 @@ def analyze(args):
                 events_later+=event.astype(np.uint8)
                 group=later_only&event
                 if group.any():
+                    year_bins=bin_species(np.nan_to_num(share,nan=0.))
+                    for i in range(10):
+                        sampled=group&(year_bins==i)
+                        if sampled.any():
+                            accumulator_add(control_products,(harvestyear,i),
+                                v15[sampled],v18[sampled],share[sampled])
                     accumulator_add(preharvest,(harvestyear,"all"),
                         v15[group],v18[group],share[group])
             for multiple in (1,2,3):
@@ -257,6 +274,23 @@ def analyze(args):
         if sum(row["cells_with_event"] for row in yearwise_2015_standing_reference.values())!=sum(
                   m*preharvest_multiyear[str(m)] for m in (1,2,3)):
             raise ValueError("Sum of event year counts mismatches multi-year accounting")
+        reference_strata={}
+        for (grp,bin_index),record in sorted(control_products.items(),key=lambda x:(
+             str(x[0][0]),x[0][1])):
+            n=record["cells"]
+            reference_strata.setdefault(str(grp),{})[str(bin_index)]={
+                "cells":n,
+                "area_ha":n*.0625,
+                "modelled_mass2015_tTS":record["sum_biomass2015_source_tTS"],
+                "modelled_mass2018_tTS":record["sum_biomass2018_source_tTS"],
+                "mean_spruce_fraction2015":record["sum_spruce_fraction"]/n,
+            }
+        if sum(x["cells"] for x in reference_strata.get("control",{}).values())!=counts[
+                 "sample_no_registered_2011_2018"]:
+            raise ValueError("No-event controls do not match previous reference population")
+        for year in (2016,2017,2018):
+            if sum(x["cells"] for x in reference_strata.get(str(year),{}).values())!=yearwise_2015_standing_reference[str(year)]["cells_with_event"]:
+                raise ValueError("Harvest-year bins do not equal earlier pre-event reference")
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -279,6 +313,20 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "harvest_vs_no_registered_event_product_reference":{
+                "status":"REAL_2015_2018_MODEL_PRODUCT_CHANGE_BY_SPRUCE_BIN_NOT_CAUSAL_HARVEST",
+                "comparison_2015_and_2018_on_identical_source_cells":True,
+                "no_recorded_event_not_equivalent_to_no_actual_harvest":True,
+                "2010_species_or_biomass_used":False,
+                "same_species_bin_is_not_matched_age_or_site_quality":True,
+                "biomass_product_ratio_is_not_true_growth":True,
+                "2018_acquisition_vs_harvest_order_not_verified":True,
+                "biomass_felled_tTS_calculated":False,
+                "biological_harvest_intensity_inferred":False,
+                "selection_is_nonprobability_spatial_pilot":True,
+                "same_cell_population_as_v1":False,
+                "rows_by_group_and_2015_spruce_fraction_decile":reference_strata,
+            },
             "reference_stock_at_later_registered_harvest":{
                 "status":"MODELLED_2015_STANDING_STOCK_AT_LATER_REGISTERED_HARVEST_NOT_FELLED_MASS",
                 "source_is_2015_modelled_biomass":True,

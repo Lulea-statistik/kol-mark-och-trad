@@ -11,6 +11,9 @@ on:
       - "docs/rekonstruktion-faktorstatus-194.md"
       - "scripts/publish_preharvest_reference_195.py"
       - "docs/rekonstruktion-fore-avverkning-195.md"
+      - "scripts/audit_harvest_model_product_discrepancy_196.py"
+      - "docs/rekonstruktion-jamfor-avverkning-med-kontroll-196.md"
+      - "docs/biomass-harvest-model-discrepancy-196.js"
       - "docs/biomass-preharvest-reference-195.js"
   workflow_dispatch:
 permissions:
@@ -31,6 +34,55 @@ jobs:
           python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
           python -m py_compile scripts/publish_annual_harvest_eligibility_194.py
           python -m py_compile scripts/publish_preharvest_reference_195.py
+          python -m py_compile scripts/audit_harvest_model_product_discrepancy_196.py
+          node --check docs/biomass-harvest-model-discrepancy-196.js
+          python - <<'PY'
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for elem in ("harvestModelDifferenceStatus","harvestModelDifferenceRows",
+                       "harvestModelDifferenceChart","harvestModelDifferenceHeading"):
+              assert page.count('id="'+elem+'"')==1,elem
+          assert page.count('src="biomass-harvest-model-discrepancy-196.js"')==1
+          print("PASS_HARVEST_MODEL_DISCREPANCY_DOM")
+          PY
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_harvest_model_product_discrepancy_196 import summarize_rows
+          # Synthetic miniatures test the ratio and support threshold ONLY.
+          r={"harvest_vs_no_registered_event_product_reference":{
+            "status":"REAL_2015_2018_MODEL_PRODUCT_CHANGE_BY_SPRUCE_BIN_NOT_CAUSAL_HARVEST",
+            "comparison_2015_and_2018_on_identical_source_cells":True,
+            "no_recorded_event_not_equivalent_to_no_actual_harvest":True,
+            "same_species_bin_is_not_matched_age_or_site_quality":True,
+            "biomass_product_ratio_is_not_true_growth":True,
+            "2018_acquisition_vs_harvest_order_not_verified":True,
+            "selection_is_nonprobability_spatial_pilot":True,
+            "2010_species_or_biomass_used":False,"biomass_felled_tTS_calculated":False,
+            "biological_harvest_intensity_inferred":False,
+            "same_cell_population_as_v1":False,
+            "rows_by_group_and_2015_spruce_fraction_decile":{
+              "control":{"3":{"cells":50,"modelled_mass2015_tTS":100.,
+                               "modelled_mass2018_tTS":110.}},
+              "2016":{"3":{"cells":2,"modelled_mass2015_tTS":20.,
+                             "modelled_mass2018_tTS":5.}},
+              "2017":{"3":{"cells":2,"modelled_mass2015_tTS":20.,
+                             "modelled_mass2018_tTS":5.}},
+              "2018":{"3":{"cells":2,"modelled_mass2015_tTS":20.,
+                             "modelled_mass2018_tTS":5.}}
+            }},
+            "counts":{"sample_no_registered_2011_2018":50},
+            "reference_stock_at_later_registered_harvest":{
+              "events_2016_to_2018":{y:{"cells_with_event":2} for y in ("2016","2017","2018")}}
+          }
+          t=summarize_rows(r)
+          assert t["groups"]["2018"]["eligible_for_species_bin_control_cells"]==2
+          assert abs(t["groups"]["2018"]["counterfactual_if_control_product_ratio_applied_tTS"]-22)<1e-8
+          assert abs(t["groups"]["2018"]["model_product_discrepancy_not_felled_mass_tTS"]+17)<1e-8
+          t=summarize_rows(r,min_control=51)
+          assert t["groups"]["2018"]["eligible_for_species_bin_control_cells"]==0
+          print("PASS_HARVEST_CONTROL_RATIO_SYNTHETIC_GATES")
+          PY
           node --check docs/biomass-preharvest-reference-195.js
           python - <<'PY'
           from pathlib import Path
@@ -254,5 +306,50 @@ jobs:
           git show HEAD:docs/data/biomass_preharvest_reference_195.json > /tmp/verified-preharvest-reference-195.json
           test -s /tmp/verified-preharvest-reference-195.json
           echo PASS_REAL_PREHARVEST_REFERENCE_COMMITTED_BEFORE_MERGE
+      - name: Evaluate modelled 2015/2018 product change against same-species-bin reference
+        run: |
+          python scripts/audit_harvest_model_product_discrepancy_196.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_harvest_model_discrepancy_196.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("docs/data/biomass_harvest_model_discrepancy_196.json").read_text())
+          assert d["status"]=="REAL_BIOMASS_PRODUCT_RATIO_DIAGNOSTIC_NOT_HARVEST_INTENSITY"
+          assert d["analysis_crs"]=="EPSG:3006" and d["cell_size_m"]==25
+          assert d["controls_minimum_cells_per_species_decile"]==30
+          assert d["no_actual_harvested_tTS_derived"] is True
+          assert d["no_true_forest_growth_inferred"] is True
+          assert d["2018_scan_day_relative_to_harvest_verified"] is False
+          assert d["matched_for_age_volume_site_quality_location"] is False
+          assert d["not_a_new_backcast_v2"] is True
+          assert d["sample_controls_without_recorded_2011_to_2018_harvest"]>1000
+          assert sum(x["registered_event_cells"] for x in d["groups"].values())>=1000
+          for year,row in d["groups"].items():
+              assert row["eligible_for_species_bin_control_cells"]+row["unmatched_event_cells"]==row["registered_event_cells"]
+              assert row["registered_event_cells"]>0
+              assert math.isfinite(row["model_product_discrepancy_not_felled_mass_tTS"])
+          print("PASS_REAL_MODEL_PRODUCT_HARVEST_CONTROL_GROUPS")
+          PY
+      - name: Upload audited product-difference diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-harvest-product-change-control-196
+          path: docs/data/biomass_harvest_model_discrepancy_196.json
+      - name: Check in real difference diagnostic before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_harvest_model_discrepancy_196.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited same-species-bin model-product difference to PR [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_harvest_model_discrepancy_196.json >/tmp/checked-in-control-196.json
+          test -s /tmp/checked-in-control-196.json
+          echo PASS_REAL_HARVEST_MODEL_DIFFERENCE_COMMITTED_BEFORE_MERGE
 
 
