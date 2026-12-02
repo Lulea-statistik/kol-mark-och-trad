@@ -61,6 +61,19 @@ jobs:
           yr2[0,0]=2017
           fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
           assert fine.size==0 and coarse.size==0
+          # Two distinct blocks, one excluded: verify 4D block axes,
+          # selected original area and mean, not cross-block mixing.
+          x=np.zeros((2,4),dtype="float64")
+          y=np.array([[1.,2.,10.,20.],[3.,4.,30.,40.]])
+          ok=np.ones((2,4),dtype=bool)
+          yr1=np.full((2,4),2009,dtype="int16")
+          yr2=np.full((2,4),2018,dtype="int16")
+          fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
+          assert fine.tolist()==[1.,2.,3.,4.,10.,20.,30.,40.]
+          assert np.allclose(coarse,[2.5,25.])
+          ok[:,2:]=False
+          fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
+          assert fine.tolist()==[1.,2.,3.,4.] and np.allclose(coarse,[2.5])
           print("PASS_BASAL_DATE_SPATIAL_QA")
           PY
   real:
