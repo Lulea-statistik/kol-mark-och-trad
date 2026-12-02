@@ -8,6 +8,7 @@ on:
       - "docs/rekonstruktion-avverkning-geografisk-spridning-176.md"
       - "docs/rekonstruktion-grundyta-aggregation-179.md"
       - "docs/rekonstruktion-grundyta-blockankring-180.md"
+      - "docs/rekonstruktion-grundyta-direkt-original-50m-181.md"
       - "docs/rekonstruktion-grundyta-nmd-skog-174.md"
       - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
@@ -89,6 +90,37 @@ jobs:
           eligible[1,1]=False
           p=four_anchor_phases(aa,bb,eligible,dates1,dates2)
           assert p["row1_col1"][1].size==0
+          from rasterio.io import MemoryFile
+          from rasterio.transform import from_origin
+          from pilot_matched_basal_area_scan_years import direct_original_source_50m_vs_nested
+          from contextlib import ExitStack
+          with ExitStack() as stack:
+              orig={}
+              for name,res,val in (("omdrev1",12.5,10.),("omdrev2",10.,12.)):
+                  mem=stack.enter_context(MemoryFile())
+                  with mem.open(driver="GTiff",height=int(100/res),width=int(100/res),
+                      count=1,dtype="float32",nodata=-9999.,crs="EPSG:3006",
+                      transform=from_origin(500000,7300000,res,res)) as ds:
+                      ds.write(np.full((int(100/res),int(100/res)),val,dtype="float32"),1)
+                  orig[name]=stack.enter_context(mem.open())
+              one=np.full((4,4),10.,dtype="float64")
+              two=np.full((4,4),12.,dtype="float64")
+              eligible=np.ones((4,4),dtype=bool)
+              years1=np.full((4,4),2009,dtype="int16")
+              years2=np.full((4,4),2018,dtype="int16")
+              matched=direct_original_source_50m_vs_nested(
+                  orig,"EPSG:3006",from_origin(500000,7300000,25,25),
+                  one,two,eligible,years1,years2)
+              assert [matched[k][0].size for k in ("row0_col0","row0_col1","row1_col0","row1_col1")]==[4,2,2,1]
+              for nested,native in matched.values():
+                  assert np.allclose(nested,2.)
+                  assert np.allclose(native,2.)
+              eligible[0,0]=False
+              matched=direct_original_source_50m_vs_nested(
+                  orig,"EPSG:3006",from_origin(500000,7300000,25,25),
+                  one,two,eligible,years1,years2)
+              assert matched["row0_col0"][0].size==3
+          print("PASS_REAL_RASTER_MEMORY_NATIVE_TO_50M_CORRECT_ALIGNMENT")
           print("PASS_BASAL_DATE_SPATIAL_QA")
           PY
   real:
@@ -154,6 +186,21 @@ jobs:
               assert r["fine_raw_difference"]["count"]==r["same_area_25m_cells"]
               assert abs(r["fine_raw_difference"]["mean_raw"]-r["coarse_raw_difference"]["mean_raw"])<1e-10
           assert phase["phases"]["row0_col0"]["nested_50m_quads"]==o["nested_25m_50m_sensitivity"]["nested_50m_quads"]
+          direct=o["direct_original_50m_vs_nested_50m"]
+          assert direct["status"]=="REAL_NATIVE_SOURCE_TO_50M_VS_VIA_25M_SAME_CELL_QA"
+          assert direct["two_distinct_raster_resampling_paths"] is True
+          assert direct["both_original_rasters_opened"] is True
+          assert direct["source_zip_units_physically_verified"] is False
+          assert direct["biological_growth_rate_estimated"] is False
+          assert direct["crs"]=="EPSG:3006"
+          assert set(direct["phases"])=={"row0_col0","row0_col1","row1_col0","row1_col1"}
+          for key,r in direct["phases"].items():
+              assert r["valid_same_area_50m_blocks"]>=20 and r["sample_windows"]>=2
+              n_50m_blocks=r["valid_same_area_50m_blocks"]
+              assert r["source_native_to_50m_raw_difference"]["count"]==n_50m_blocks
+              assert r["source_via_25m_to_50m_raw_difference"]["count"]==n_50m_blocks
+              assert r["direct_minus_nested_50m_raw"]["count"]==n_50m_blocks
+              assert r["absolute_difference_p90_raw"]>=0
           scale=o["nested_25m_50m_sensitivity"]
           assert scale["status"]=="TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH"
           assert scale["nested_50m_quads"]>=20
@@ -179,6 +226,7 @@ jobs:
                     for x in geo["per_window_counts"] if x["interior_harvest_forest_positive_cells"]>0)
           assert geo["unique_registered_polygon_ids_touching_selected_forest_cells"]<=sum(
               x["unique_interior_harvest_polygon_ids"] for x in geo["per_window_counts"])
+          assert n==o["counts"]["same_cell_valid_basals_and_both_dates"], "The primary paired cell population was overwritten"
           assert sum(o["recorded_harvest_strata_dated_basals"].values())==n
           assert sum(o["recorded_harvest_strata_positive_pairs"].values())==o["transition_groups"]["positive_both"]
           assert sum(o["recorded_harvest_strata_2018_forest_positive_pairs"].values())==o["nmd2018_positive_both_by_class"]["forest_tree_cover_2018"]

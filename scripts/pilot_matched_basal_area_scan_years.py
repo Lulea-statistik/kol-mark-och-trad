@@ -126,6 +126,73 @@ def four_anchor_phases(a,b,eligible,scan1,scan2):
     return phases
 
 
+def direct_original_source_50m_vs_nested(
+        originals, target_crs, local_transform_25m, a25, b25,
+        eligible, scan1, scan2):
+    """Compare native-source->50m average vs nested source->25m->50m.
+
+    For each 25m phase, use precisely the same *complete* eligible 2x2
+    blocks. Each new WarpedVRT targets a true 50m EPSG:3006 raster,
+    reading the ORIGINAL source dataset at native resolution. The reference
+    nested 50m value is the arithmetic mean of four 25m analyses.
+
+    The two paths are numerically distinct under masks, nodata and partial
+    source coverage; source-vs-pixel identity is NOT presumed.
+    """
+    from affine import Affine
+    if set(originals)!= {"omdrev1","omdrev2"}:
+        raise ValueError("Both original GeoTIFF sources are required")
+    if any(v.shape!=a25.shape for v in (b25,eligible,scan1,scan2)):
+        raise ValueError("Different 25m source grid shapes")
+    if abs(local_transform_25m.a-25)>1e-8 or abs(local_transform_25m.e+25)>1e-8:
+        raise ValueError("Expected north-up local EPSG3006 25m grid")
+    result={}
+    for row in (0,1):
+        for col in (0,1):
+            key=f"row{row}_col{col}"
+            s=(slice(row,None),slice(col,None))
+            a=a25[s];b=b25[s]
+            allowed=eligible[s]
+            y1=scan1[s];y2=scan2[s]
+            h=2*(a.shape[0]//2);w=2*(a.shape[1]//2)
+            if not h or not w:
+                result[key]=(np.empty(0),np.empty(0))
+                continue
+            def blocks(v):
+                return v[:h,:w].reshape(h//2,2,w//2,2)
+            keep=blocks(allowed).all(axis=(1,3))
+            for years in (y1,y2):
+                blockyears=blocks(years)
+                keep&=(blockyears.min(axis=(1,3))==
+                       blockyears.max(axis=(1,3)))
+            origin_x,origin_y=local_transform_25m*(col,row)
+            transform_50=Affine(50.0,0.0,origin_x,
+                                0.0,-50.0,origin_y)
+            direct={}
+            for name in ("omdrev1","omdrev2"):
+                src=originals[name]
+                with WarpedVRT(
+                    src,crs=target_crs,transform=transform_50,
+                    width=w//2,height=h//2,
+                    src_nodata=src.nodata,nodata=-9999.0,
+                    dtype="float32",resampling=Resampling.average) as v:
+                    direct[name]=np.ma.asarray(
+                        v.read(1,masked=True),dtype="float64").filled(np.nan)
+                keep &= np.isfinite(direct[name])
+                keep &= (direct[name]!=-9999.0)
+            if not keep.any():
+                result[key]=(np.empty(0),np.empty(0))
+                continue
+            nested=blocks(b-a).mean(axis=(1,3))[keep]
+            native=(direct["omdrev2"]-direct["omdrev1"])[keep]
+            if nested.size!=native.size:
+                raise ValueError("Native/nested arrays cover different target blocks")
+            if not np.all(np.isfinite(native)) or not np.all(np.isfinite(nested)):
+                raise ValueError("Nonfinite native-to-50m comparison")
+            result[key]=(nested,native)
+    return result
+
+
 def registered_harvest_flags(source, win, grid_transform, target_crs):
     """Classify SKS event dates without claiming absence proves no harvest.
 
@@ -223,6 +290,7 @@ def main():
         report["analysis_pixel_m"]=25
 
         vrt={}
+        original_sources={}
         original_source_resolutions={}
         for name in ("omdrev1","omdrev2"):
             url=official_url(FEEDS[name],FILENAMES[name])
@@ -234,6 +302,7 @@ def main():
             src=stack.enter_context(rasterio.open("/vsizip//vsicurl/"+url+"/"+files[0]))
             if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
                 raise ValueError(f"{name}: unexpected source raster metadata")
+            original_sources[name]=src
             original_source_resolutions[name]=[float(v) for v in src.res]
             vrt[name]=stack.enter_context(WarpedVRT(
                 src,crs=mask.crs,transform=mask.transform,
@@ -276,6 +345,9 @@ def main():
         phase_fine=collections.defaultdict(list)
         phase_coarse=collections.defaultdict(list)
         phase_window_counts=collections.Counter()
+        direct_50m_nested=collections.defaultdict(list)
+        direct_50m_source=collections.defaultdict(list)
+        direct_50m_windows=collections.Counter()
         harvest_polygon_metadata=collections.Counter()
         feature_ids_touching_positive_2018_forest=set()
         window_harvest_forest_summary=[]
@@ -392,6 +464,14 @@ def main():
                         aggregation_25m_pieces.append(raw_25)
                         aggregation_50m_pieces.append(raw_50)
                         aggregation_windows+=1
+                    for phase,(nested,native) in direct_original_source_50m_vs_nested(
+                        original_sources,mask.crs,geo,
+                        base["omdrev1"],base["omdrev2"],
+                        candidates_50m,y1,y2).items():
+                        if nested.size:
+                            direct_50m_nested[phase].append(nested)
+                            direct_50m_source[phase].append(native)
+                            direct_50m_windows[phase]+=1
                     for phase,(fine,coarse) in four_anchor_phases(
                         base["omdrev1"],base["omdrev2"],
                         candidates_50m,y1,y2).items():
@@ -488,6 +568,40 @@ def main():
                         "coarse_raw_difference":summaries([coarse])}
                 if phases_summary["row0_col0"]["nested_50m_quads"]!=count_50:
                     raise ValueError("Phase row0_col0 must equal previous baseline")
+                direct_report={}
+                for phase in ("row0_col0","row0_col1","row1_col0","row1_col1"):
+                    nested_parts=direct_50m_nested[phase]
+                    native_parts=direct_50m_source[phase]
+                    n_same=sum(v.size for v in nested_parts)
+                    if n_same!=sum(v.size for v in native_parts):
+                        raise ValueError(f"{phase}: direct-native/nested coverage mismatch")
+                    if n_same<20 or direct_50m_windows[phase]<2:
+                        raise ValueError(f"{phase}: insufficient direct-native 50m test coverage")
+                    arr_nested=np.concatenate(nested_parts)
+                    arr_native=np.concatenate(native_parts)
+                    discrepancy=arr_native-arr_nested
+                    direct_report[phase]={
+                        "valid_same_area_50m_blocks":n_same,
+                        "sample_windows":int(direct_50m_windows[phase]),
+                        "source_native_to_50m_raw_difference":summaries([arr_native]),
+                        "source_via_25m_to_50m_raw_difference":summaries([arr_nested]),
+                        "direct_minus_nested_50m_raw":summaries([discrepancy]),
+                        "absolute_difference_p90_raw":float(np.quantile(np.abs(discrepancy),.9)),
+                    }
+                report["direct_original_50m_vs_nested_50m"]={
+                    "status":"REAL_NATIVE_SOURCE_TO_50M_VS_VIA_25M_SAME_CELL_QA",
+                    "two_distinct_raster_resampling_paths":True,
+                    "both_original_rasters_opened":True,
+                    "both_50m_paths_same_target_grid_within_each_phase":True,
+                    "same_complete_2x2_25m_eligibility_filter":True,
+                    "source_pixel_resolution_m":original_source_resolutions,
+                    "crs":"EPSG:3006",
+                    "source_zip_units_physically_verified":False,
+                    "biological_growth_rate_estimated":False,
+                    "source_nodata_handled_by_masked_warp":True,
+                    "different_anchor_phases_can_select_different_areas":True,
+                    "phases":direct_report,
+                }
                 report["four_phase_nested_50m_sensitivity"]={
                     "status":"REAL_FOUR_ANCHOR_NESTED_50M_SENSITIVITY_NOT_GROWTH",
                     "phase_row_col_offsets_in_25m_cells":[[0,0],[0,1],[1,0],[1,1]],
@@ -559,6 +673,7 @@ def main():
       "recorded_harvest_in_2018_forest_positive_pairs":report.get("recorded_harvest_strata_2018_forest_positive_pairs"),
       "harvest_forest_geography":{k:v for k,v in report.get("forest_harvest_geographic_concentration",{}).items() if k!="per_window_counts"},
       "four_phase_50m_anchor":report.get("four_phase_nested_50m_sensitivity"),
+      "direct_50m_vs_25m_then_50m":report.get("direct_original_50m_vs_nested_50m"),
       "nested_25m_vs_50m":({k:v for k,v in report.get("nested_25m_50m_sensitivity",{}).items()
                               if k in ("nested_50m_quads","positive_forest_25m_cells_in_matched_50m_quads",
                                   "geographic_sample_windows_with_quads","raw_25m_difference_on_same_quads",
