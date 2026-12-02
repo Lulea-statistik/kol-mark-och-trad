@@ -71,6 +71,20 @@ def audit(r):
        "2010_model_has_known_anomalies":True,
        "2010_model_used_for_prediction_or_calibration":False,
        "2010_reference_disagreement_is_biological_error":False,
+       "historical_2010_product_may_be_used_as_context":True,
+       "historical_2010_product_is_ground_truth":False,
+       "2010_historical_context_allowed_roles":[
+          "compare_geographic_patterns_after_independent_reconstruction",
+          "screen_order_of_magnitude_and_outliers",
+          "explain_differences_by_water_nonforest_coverage_and_product_method",
+          "flag_areas_for_independent_validation"],
+       "2010_historical_context_prohibited_roles":[
+          "force_reconstruction_to_equal_2010_pixel_values",
+          "choose_growth_parameters_by_minimizing_error_to_2010_alone",
+          "treat_unreliable_2010_cells_as_field_measurements",
+          "backfill_missing_independent_growth_age_or_harvest_evidence"],
+       "using_2010_for_optional_post_hoc_sensitivity_does_not_make_it_truth":True,
+       "independent_2010_context_comparison_after_backcast_allowed":True,
        "candidate_ranking_can_select_growth_model":False,
        "source_physical_units_verified":False,
        "modelled_2010_biomass_reconstructed_or_published":False,
@@ -80,7 +94,7 @@ def audit(r):
        "comparison_populations_are_systematic_not_necessarily_representative":True,
        "benchmark_sample_totals":counts,
        "reference_agreement_only":rows,
-       "next_requires":"Independent dated forest inventory/field plots, source units and growth/harvest constraints before model acceptance",
+       "next_requires":"Independent biological inputs for primary backcast; archived 2010 may be compared as uncertain historical context after reconstruction, never as forced target",
     }
 
 def main():
