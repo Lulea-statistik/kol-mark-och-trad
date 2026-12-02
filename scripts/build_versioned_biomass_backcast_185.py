@@ -116,17 +116,20 @@ def changes(previous,latest):
     deltas={}
     max_abs=0.0
     compared=0
+    all_populations_comparable=True
     for cohort,group in latest["curves"].items():
         old=previous["curves"].get(cohort)
         if old is None or old["source_cell_count"]!=group["source_cell_count"] or not math.isclose(
                 old["source_area_ha"],group["source_area_ha"],abs_tol=1e-6):
             deltas[cohort]={"comparable":False,"reason":"CHANGED_GEOGRAPHIC_CELL_POPULATION"}
+            all_populations_comparable=False
             continue
         per={}
         for key,newrow in group["series"].items():
             oldrow=old["series"].get(key)
             if not oldrow or oldrow["years"]!=newrow["years"]:
                 per[key]={"comparable":False,"reason":"DIFFERENT_ANCHOR_YEAR_AXIS"}
+                all_populations_comparable=False
                 continue
             d=[]
             for a,b in zip(oldrow["ton_ts"],newrow["ton_ts"]):
@@ -140,10 +143,15 @@ def changes(previous,latest):
             per[key]={"years":newrow["years"],"delta_tTS":d}
         per["comparable"]=True
         deltas[cohort]=per
-    return {"by_cohort":deltas,"max_abs_tTS":round(max_abs,3) if compared else None,
+    return {"by_cohort":deltas,
+            # A global curve-change magnitude is not valid if ANY cohort or
+            # scenario has a changed population/year axis. Partial overlap
+            # cannot be silently interpreted as an overall small change.
+            "max_abs_tTS":round(max_abs,3) if compared and all_populations_comparable else None,
             "comparable_year_scenario_points":compared,
+            "all_cohorts_and_anchors_comparable":all_populations_comparable,
             "different_cohorts_cannot_be_subtracted":True,
-            "can_measure_diminishing_changes":compared>0}
+            "can_measure_diminishing_changes":compared>0 and all_populations_comparable}
 
 def updated_history(previous,model,commit,pr=None,checked_date=None):
     if not re.fullmatch(r"[a-f0-9]{7,40}",commit):
@@ -186,11 +194,28 @@ def updated_history(previous,model,commit,pr=None,checked_date=None):
         result["versions"].append(new_version)
         change_kind="INITIAL_MODEL" if prev is None else "CHANGED_NUMERIC_MODEL"
     if not any(x["commit"]==commit for x in result["evaluations"]):
+        d=new_version["changes_from_previous"] if new_version else None
+        if change_kind=="INITIAL_MODEL":
+            max_change=None
+            comparable_count=0
+        elif change_kind=="UNCHANGED_NUMERIC_MODEL":
+            max_change=0.0
+            comparable_count=sum(
+                len([v for v in curve["ton_ts"] if v is not None])
+                for group in model["curves"].values()
+                for curve in group["series"].values())
+        else:
+            max_change=d["max_abs_tTS"] if d else None
+            comparable_count=d["comparable_year_scenario_points"] if d else 0
         result["evaluations"].append({
             "commit":commit,"pr":pr,"checked_utc":day,
             "status":change_kind,
             "plotted_version_id":new_version["id"] if new_version else result["versions"][-1]["id"],
             "fingerprint":digest,
+            "max_absolute_numeric_change_tTS":max_change,
+            "comparable_year_scenario_points":comparable_count,
+            "metric_is_across_cohorts_and_scenarios_not_a_prediction_error":True,
+            "zero_means_unchanged_curve_not_validated_model":True,
         })
     # Guard accidental explosion from repeated code/README patches.
     if len(result["versions"])>100 or len(result["evaluations"])>1000:

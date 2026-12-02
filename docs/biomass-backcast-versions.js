@@ -83,6 +83,79 @@ function makeChart(id){
     }
   });
 }
+function renderRevisionConvergence(){
+  const evaluations=ledger.evaluations||[];
+  const byVersion=new Map(ledger.versions.map(v=>[v.id,v]));
+  const labels=[],values=[],kinds=[];
+  for(const entry of evaluations){
+    labels.push(entry.pr?'PR #'+entry.pr:entry.commit.slice(0,7));
+    let metric=entry.max_absolute_numeric_change_tTS;
+    if(entry.status==='INITIAL_MODEL'){
+      metric=null;
+    }else if(entry.status==='UNCHANGED_NUMERIC_MODEL'){
+      metric=0;
+    }else if(entry.status==='CHANGED_NUMERIC_MODEL' && metric===undefined){
+      // The first published version registry did not store this property:
+      // reconstruct it only from an already archived numerical comparison.
+      const current=byVersion.get(entry.plotted_version_id);
+      metric=current?.changes_from_previous?.max_abs_tTS??null;
+    }
+    if(metric!==null && (typeof metric!=='number'||!Number.isFinite(metric)||metric<0))
+      throw Error('Ogiltig versionsavvikelse i historiken');
+    values.push(metric===undefined?null:metric);
+    kinds.push(entry.status);
+  }
+  plots.convergence.data.labels=labels;
+  plots.convergence.data.datasets=[{
+    label:'Största absoluta förändring mot föregående version (ton TS)',
+    data:values,
+    borderColor:'#275a79',backgroundColor:'#275a79',
+    spanGaps:false,pointRadius:5,pointHoverRadius:7,
+    borderWidth:2,tension:0
+  }];
+  plots.convergence.options.plugins.tooltip.callbacks.title=items=>{
+    const i=items[0].dataIndex;
+    const descriptions={
+      INITIAL_MODEL:'Startmodell – ingen tidigare jämförelse',
+      UNCHANGED_NUMERIC_MODEL:'Oförändrade beräknade tidsserier',
+      CHANGED_NUMERIC_MODEL:'Numeriskt förändrad modell',
+    };
+    return labels[i]+': '+(descriptions[kinds[i]]||'Okänd status');
+  };
+  plots.convergence.options.scales.x.title.text='Utvärderad PR / commit';
+  plots.convergence.update();
+  const note=byId('backcastConvergenceNote');
+  if(note){
+    const changed=kinds.filter(k=>k==='CHANGED_NUMERIC_MODEL').length;
+    const unchanged=kinds.filter(k=>k==='UNCHANGED_NUMERIC_MODEL').length;
+    note.textContent='Utvärderingar: '+evaluations.length+
+      '. Numeriskt förändrade modeller: '+changed+
+      '. Oförändrade tidsserier: '+unchanged+
+      '. Startversionen saknar differens och visas därför inte som en konstgjord nolla. '+
+      'Ej jämförbara cellpopulationer visas utan differensvärde. '+
+      'Låga förändringar mäter numerisk stabilitet, inte biologisk riktighet.';
+  }
+}
+function makeConvergenceChart(){
+  const el=byId('backcastVersionsConvergence');
+  if(!el||typeof Chart==='undefined')throw Error('Diagram för versionskonvergens saknas');
+  return new Chart(el,{
+    type:'line',
+    data:{labels:[],datasets:[]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        label:ctx=>ctx.parsed.y===null?'Saknar jämförbar avvikelse':
+          num(ctx.parsed.y)+' ton TS'
+      }}},
+      scales:{
+        x:{title:{display:true,text:'Utvärderad PR / commit'},ticks:{maxRotation:60,minRotation:0}},
+        y:{beginAtZero:true,title:{display:true,text:'Största absoluta ändring i ton TS'},
+           ticks:{callback:value=>num(value)}}
+      }
+    }
+  });
+}
 function readPoints(version,cohortName,key){
   const item=version.model.curves[cohortName]?.series[key];
   if(!item)return null;
@@ -147,6 +220,7 @@ function render(){
     data:years.map(()=>0),borderColor:'#6f7877',
     borderDash:[5,5],borderWidth:1,pointRadius:0});
   updateChart(plots.delta,deltaData);
+  renderRevisionConvergence();
   const unchanged=ledger.evaluations.filter(x=>x.status==='UNCHANGED_NUMERIC_MODEL').length;
   status.textContent=(fallback?'Förhandsvy utan publicerad versionshistorik. ':'')+
      versions.length+' numeriskt skilda modellversioner; '+
@@ -220,6 +294,7 @@ async function init(){
   plots[2015]=makeChart('backcastVersions2015');
   plots[2018]=makeChart('backcastVersions2018');
   plots.delta=makeChart('backcastVersionsDelta');
+  plots.convergence=makeConvergenceChart();
   cohort.addEventListener('change',render);
   scenario.addEventListener('change',render);
   render();
