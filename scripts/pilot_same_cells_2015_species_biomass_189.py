@@ -169,7 +169,7 @@ def analyze(args):
                 events_later+=event.astype(np.uint8)
                 group=later_only&event
                 if group.any():
-                    accumulator_add(preharvest[harvestyear],"all",
+                    accumulator_add(preharvest,(harvestyear,"all"),
                         v15[group],v18[group],share[group])
             for multiple in (1,2,3):
                 preharvest_multiyear[str(multiple)]+=int(
@@ -236,7 +236,7 @@ def analyze(args):
             registered_timeline[str(anchor)]=items
         yearwise_2015_standing_reference={}
         for harvestyear in (2016,2017,2018):
-            v=preharvest[harvestyear]["all"]
+            v=preharvest[(harvestyear,"all")]
             n=v["cells"]
             yearwise_2015_standing_reference[str(harvestyear)]={
                 "registered_harvest_year":harvestyear,
