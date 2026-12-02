@@ -26,6 +26,18 @@ jobs:
       - name: Validate source, event strata and density-to-mass closure on synthetic cell arrays
         run: |
           python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
+          python -m py_compile scripts/publish_annual_harvest_eligibility_194.py
+          node --check docs/biomass-model-factors-194.js
+          python - <<'PY'
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for id in ("biomassModelFactorHeading","biomassFactorAnchor","biomassFactorAnnualStatus",
+                     "biomassFactorAnnualChart","biomassFactorAnnualRows"):
+              assert page.count('id="'+id+'"')==1,id
+          assert page.count('src="biomass-model-factors-194.js"')==1
+          assert page.count('<td><strong>Nej</strong></td>')>=4
+          print("PASS_BIOMASS_FACTOR_STATUS_TABLE_AND_DOM")
+          PY
           python - <<'PY'
           import sys,math,collections
           import numpy as np
