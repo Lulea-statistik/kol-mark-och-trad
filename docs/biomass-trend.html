@@ -170,6 +170,26 @@
 <div class="chart-wrap" style="height:380px"><canvas id="bonitetBackcastChart" aria-label="Jämför illustrativ bakåträkning från 2015 och 2018 med 2010 års ursprungliga biomassamodell"></canvas></div>
 <div id="bonitetBackcastTable" style="overflow-x:auto"></div>
 <p class="hint">Modellerad ålder och trädslagsandel från 2010 används för grupperingen, vilket begränsar scenariets oberoende. Åldersberoende tillväxtkurvor och lokala ståndortsindex saknas ännu. Även om bakåträknad biomassa är lägre än 2010 års ursprungsmodell är det inte ett mått på verifierad över- eller underskattning. <a href="bonitet-bakatrakning-metod-2010.md">Läs antaganden och vidare metodsteg</a>.</p>
+<section id="backcast-model-version-history" aria-labelledby="backcastVersionsHeading">
+<h3 id="backcastVersionsHeading">Bakåträknad biomassa 2003–2018 – scenario och modellversioner</h3>
+<p>Här jämförs årsvisa <strong>illustrativa</strong> biomassabanor från <strong>2015 tillbaka till 2003</strong> respektive från <strong>2018 tillbaka till 2003</strong>. Linjerna bygger på modellernas respektive ankarsummor och uttryckligt antagen, konstant nettotillväxt. Det är <strong>inte</strong> en fältkalibrerad eller avverkningskorrigerad rekonstruktion av faktisk biomassa. Den äldre produkten för 2010 visas som <strong>historisk referenspunkt, inte facit</strong>; den används inte som ankare för kurvorna.</p>
+<div class="filters-row" style="display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:12px 0 16px">
+<label for="backcastVersionsCohort">Åldersgrupp (modellerad klassning)<select id="backcastVersionsCohort" style="display:block;margin-top:5px;padding:7px;min-width:170px"></select></label>
+<label for="backcastVersionsScenario">Antaget tillväxtscenario<select id="backcastVersionsScenario" style="display:block;margin-top:5px;padding:7px;min-width:170px"></select></label>
+</div>
+<p id="backcastVersionsStatus" role="status">Laddar årsserier och registrerade modellversioner …</p>
+<h4>1. Bakåträkning från 2015 till 2003</h4>
+<div class="chart-wrap" style="height:380px"><canvas id="backcastVersions2015" aria-label="Illustrativa årsvisa biomassatidsserier 2003 till 2015 från ankaret 2015, per modellversion och med 2010 enbart som referenspunkt"></canvas></div>
+<h4>2. Bakåträkning från 2018 till 2003</h4>
+<div class="chart-wrap" style="height:380px"><canvas id="backcastVersions2018" aria-label="Illustrativa årsvisa biomassatidsserier 2003 till 2018 från ankaret 2018, per modellversion och med 2010 enbart som referenspunkt"></canvas></div>
+<h4>3. Förändring mot föregående numeriska modellversion</h4>
+<p>En skillnad nära noll visar att <strong>den beräknade tidsserien</strong> inte längre påverkas mycket av nya metodändringar. Det bevisar inte att serien är biologiskt korrekt. Endast jämförbara cellpopulationer kan differensberäknas. Ändringar som inte påverkar några värden redovisas i versionshistoriken utan att lägga över identiska linjer.</p>
+<div class="chart-wrap" style="height:330px"><canvas id="backcastVersionsDelta" aria-label="Årsvisa förändringar i ton torrsubstans mellan senaste och föregående numeriska modellversion, för båda ankarsåren"></canvas></div>
+<p id="backcastVersionsDetail" role="status"></p>
+<h4>Versionshistorik och förändringsstorlek</h4>
+<div class="table-scroll"><table><thead><tr><th>Version / ändring</th><th>Registrerad</th><th>Största absoluta differens, ton TS</th><th>Datakontroll</th></tr></thead><tbody id="backcastVersionsTable"></tbody></table></div>
+<p class="hint"><strong>Metod och begränsningar:</strong> Ett gemensamt urval 25-metersceller i <strong>EPSG:3006</strong>, inte en arealriktig totalsumma för hela kommunen. Kurvorna använder befintliga scenarier med antagen bonitet, antagen realiserad nettotillväxt och antagen faktor från virkesvolym till ton TS. Åldersgrupperna överlappar; summera dem inte. Den använda 2010-trädslagskvoten är i sig en osäker historisk modellvariabel. Negativa matematiska biomassavärden är orealistiska och visas som saknade, inte som observerad noll. Från 2015-kurvan visas inte extrapolerade år 2016–2018. När modellen uppdateras läggs en ny versionskurva till <em>bara om dess faktiska tal förändrats</em>; övriga utvärderade ändringar loggas utan identiska kurvor. <a href="data/backcast_model_versions.json">Hämta versionshistorik (JSON)</a> · <a href="rekonstruktion-biomassa-versioner-185.md">Metod för versionsjämförelsen</a>.</p>
+</section>
 <h3>13. Åldersprofil som kravtest för en alternativ 2010-modell</h3>
 <p>På samma 25 m-celler visas nedan hur stor <em>årlig förändring av modellerad biomassa</em> som respektive par av årsmodeller skulle kräva, om hela skillnaden vore verklig skoglig förändring. Värdena är <strong>inte uppmätt tillväxt</strong>. Åldersindelningen kommer från 2010 års modell och är icke överlappande.</p>
 <div id="bonitetAgeDiagnosticTable" style="overflow-x:auto"><table><caption>Modellskillnad uttryckt som ton TS/ha per år för gemensamma skogsceller</caption><thead><tr><th>Modellerad ålder 2010</th><th>2010–2015</th><th>2015–2018</th><th>2010–2018</th></tr></thead><tbody>
@@ -357,4 +377,4 @@ new Chart(canvas,{type:'line',data:{labels:['2010','2015','2018'],datasets:[
 {label:'Alla gemensamma celler',data:[76.88742364943045,64.73253959370062,69.3290996204125],borderColor:'#a85d33',backgroundColor:'#a85d33',borderWidth:3,pointRadius:5,tension:0.1}
 ]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': '+ctx.parsed.y.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' (råvärde)';}}}},scales:{y:{title:{display:true,text:'Medelråvärde (inte verifierad fysisk enhet)'}}}}});
 })();
-</script><script src="gran-tall-balans.js"></script><script src="bonitet-backcast.js"></script></body></html>
+</script><script src="gran-tall-balans.js"></script><script src="bonitet-backcast.js"></script><script src="biomass-backcast-versions.js"></script></body></html>

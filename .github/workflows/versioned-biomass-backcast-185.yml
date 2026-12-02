@@ -1,0 +1,129 @@
+name: Publish versioned annual biomass backcast scenario comparison
+on:
+  pull_request:
+    paths:
+      - "scripts/build_versioned_biomass_backcast_185.py"
+      - "scripts/bonitet_backcast_scenarios.py"
+      - "docs/data/gran_tall_balans_2005_2010.json"
+      - "docs/data/bonitet_bakatrakning_scenarier.json"
+      - "docs/biomass-backcast-versions.js"
+      - "docs/biomass-trend.html"
+      - "docs/rekonstruktion-biomassa-versioner-185.md"
+      - ".github/workflows/versioned-biomass-backcast-185.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "docs/data/gran_tall_balans_2005_2010.json"
+      - "docs/data/bonitet_bakatrakning_scenarier.json"
+      - ".github/workflows/versioned-biomass-backcast-185.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: biomass-version-ledger-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify-series:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate frontend JavaScript and scenario Python
+        run: |
+          node --check docs/biomass-backcast-versions.js
+          python -m py_compile scripts/build_versioned_biomass_backcast_185.py scripts/bonitet_backcast_scenarios.py
+      - name: Build actual-source bonitet scenarios without changing existing products
+        run: |
+          python scripts/bonitet_backcast_scenarios.py --input docs/data/gran_tall_balans_2005_2010.json --output /tmp/bonitet_backcast_actual_185.json
+      - name: Run numerical versioning regression tests against actual scenario cohorts
+        run: |
+          python - <<'PY'
+          import copy,json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from build_versioned_biomass_backcast_185 import build_model,updated_history,fingerprint
+          src=json.loads(Path("/tmp/bonitet_backcast_actual_185.json").read_text(encoding="utf-8"))
+          model=build_model(src)
+          assert "age_ge20" in model["curves"]
+          assert len(model["curves"]["age_ge20"]["series"])==6
+          for cohort,group in model["curves"].items():
+              for key,row in group["series"].items():
+                  assert row["years"][0]==2003
+                  assert row["years"][-1]==row["anchor_year"]
+                  assert len(row["ton_ts"])==row["anchor_year"]-2003+1
+                  assert all(v is None or v>=0 for v in row["ton_ts"])
+                  assert abs(row["ton_ts"][-1]-row["anchor_modelled_mass_tTS"])<0.01
+          a,flag=updated_history(None,model,"a"*40,185,"2026-12-02T00:00:00+00:00")
+          assert flag=="INITIAL_MODEL" and len(a["versions"])==1
+          b,flag=updated_history(a,model,"b"*40,186,"2026-12-03T00:00:00+00:00")
+          assert flag=="UNCHANGED_NUMERIC_MODEL" and len(b["versions"])==1
+          assert len(b["evaluations"])==2
+          altered=copy.deepcopy(model)
+          altered["curves"]["age_ge20"]["archived_2010_model_reference_tTS"]+=1000
+          assert fingerprint(altered)==fingerprint(model)
+          altered=copy.deepcopy(model)
+          altered["curves"]["age_ge20"]["series"]["central_from_2015"]["ton_ts"][0]+=100
+          c,flag=updated_history(b,altered,"c"*40,187,"2026-12-04T00:00:00+00:00")
+          assert flag=="CHANGED_NUMERIC_MODEL" and len(c["versions"])==2
+          assert c["versions"][-1]["changes_from_previous"]["max_abs_tTS"]==100
+          altered["curves"]["age_ge20"]["source_cell_count"]+=1
+          d,flag=updated_history(c,altered,"d"*40,188,"2026-12-05T00:00:00+00:00")
+          assert flag=="CHANGED_NUMERIC_MODEL" and len(d["versions"])==3
+          assert d["versions"][-1]["changes_from_previous"]["by_cohort"]["age_ge20"]["comparable"] is False
+          print("PASS_REAL_COHORT_TRAJECTORIES_AND_VERSION_DEDUP_CHANGE_GATES")
+          PY
+      - name: Generate actual temporary version history for preview QA
+        if: github.event_name != 'push'
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR: ${{ github.event.pull_request.number || 0 }}
+        run: |
+          if [ "$PR" -gt 0 ]; then
+            python scripts/build_versioned_biomass_backcast_185.py --scenario /tmp/bonitet_backcast_actual_185.json --history /tmp/backcast_model_versions_preview.json --commit "$SHA" --pr "$PR"
+          else
+            python scripts/build_versioned_biomass_backcast_185.py --scenario /tmp/bonitet_backcast_actual_185.json --history /tmp/backcast_model_versions_preview.json --commit "$SHA"
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/backcast_model_versions_preview.json").read_text())
+          assert d["status"]=="ILLUSTRATIVE_VERSIONED_BACKCAST_2003_2018_NOT_BIOLOGICALLY_CALIBRATED"
+          assert len(d["versions"])>=1
+          assert d["versions"][0]["model"]["2010_reference_not_used_as_model_anchor_or_fit"] is True
+          assert d["anchor_2015_does_not_project_forward_to_2018"] is True
+          html=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for key in ("backcastVersions2015","backcastVersions2018","backcastVersionsDelta",
+                      "backcastVersionsCohort","backcastVersionsScenario","backcastVersionsTable"):
+              assert html.count('id="'+key+'"')==1
+          assert 'src="biomass-backcast-versions.js"' in html
+          print("PASS_PREVIEW_HISTORY_AND_HTML_CHART_ELEMENTS")
+          PY
+      - name: Upload preview versioned series (illustrative only)
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: backcast-model-version-preview-185
+          path: /tmp/backcast_model_versions_preview.json
+          retention-days: 30
+      - name: Publish one new history snapshot only when numeric curves change
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          SHA: ${{ github.sha }}
+          TITLE: ${{ github.event.head_commit.message }}
+        run: |
+          PR_NUMBER=$(printf '%s' "$TITLE" | grep -oE '#[0-9]+' | head -n 1 | tr -d '#' || true)
+          if [ -n "$PR_NUMBER" ]; then
+            python scripts/build_versioned_biomass_backcast_185.py --scenario /tmp/bonitet_backcast_actual_185.json --history docs/data/backcast_model_versions.json --commit "$SHA" --pr "$PR_NUMBER"
+          else
+            python scripts/build_versioned_biomass_backcast_185.py --scenario /tmp/bonitet_backcast_actual_185.json --history docs/data/backcast_model_versions.json --commit "$SHA"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/backcast_model_versions.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Register actual backcast scenario revision or unchanged check [skip ci]"
+            git push origin HEAD:main
+          fi
