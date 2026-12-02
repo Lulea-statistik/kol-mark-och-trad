@@ -1,0 +1,263 @@
+{
+  "status": "VERIFIED_REAL_ANNUAL_REGISTERED_HARVEST_ELIGIBILITY_NOT_BIOMASS",
+  "source_workflow": "Real same-cell 2015 species and 2015-2018 forest biomass pilot",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "pilot_is_unbiased_municipal_sample": false,
+  "model_v1_population_reproduced": false,
+  "biomass_2003_2010_estimated": false,
+  "registered_harvest_volume_calculated": false,
+  "actual_forest_growth_modelled": false,
+  "source_cells": 183407,
+  "source_area_ha": 11462.9375,
+  "event_year_mask": {
+    "2015": [
+      {
+        "target_year": 2003,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 181509,
+        "blocked_by_registered_event_cells": 1898,
+        "not_blocked_area_ha": 11344.3125,
+        "blocked_area_ha": 118.625
+      },
+      {
+        "target_year": 2004,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 181796,
+        "blocked_by_registered_event_cells": 1611,
+        "not_blocked_area_ha": 11362.25,
+        "blocked_area_ha": 100.6875
+      },
+      {
+        "target_year": 2005,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 181980,
+        "blocked_by_registered_event_cells": 1427,
+        "not_blocked_area_ha": 11373.75,
+        "blocked_area_ha": 89.1875
+      },
+      {
+        "target_year": 2006,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182485,
+        "blocked_by_registered_event_cells": 922,
+        "not_blocked_area_ha": 11405.3125,
+        "blocked_area_ha": 57.625
+      },
+      {
+        "target_year": 2007,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182752,
+        "blocked_by_registered_event_cells": 655,
+        "not_blocked_area_ha": 11422.0,
+        "blocked_area_ha": 40.9375
+      },
+      {
+        "target_year": 2008,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183040,
+        "blocked_by_registered_event_cells": 367,
+        "not_blocked_area_ha": 11440.0,
+        "blocked_area_ha": 22.9375
+      },
+      {
+        "target_year": 2009,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183284,
+        "blocked_by_registered_event_cells": 123,
+        "not_blocked_area_ha": 11455.25,
+        "blocked_area_ha": 7.6875
+      },
+      {
+        "target_year": 2010,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183306,
+        "blocked_by_registered_event_cells": 101,
+        "not_blocked_area_ha": 11456.625,
+        "blocked_area_ha": 6.3125
+      },
+      {
+        "target_year": 2011,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183337,
+        "blocked_by_registered_event_cells": 70,
+        "not_blocked_area_ha": 11458.5625,
+        "blocked_area_ha": 4.375
+      },
+      {
+        "target_year": 2012,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183356,
+        "blocked_by_registered_event_cells": 51,
+        "not_blocked_area_ha": 11459.75,
+        "blocked_area_ha": 3.1875
+      },
+      {
+        "target_year": 2013,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183382,
+        "blocked_by_registered_event_cells": 25,
+        "not_blocked_area_ha": 11461.375,
+        "blocked_area_ha": 1.5625
+      },
+      {
+        "target_year": 2014,
+        "anchor_year": 2015,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 183389,
+        "blocked_by_registered_event_cells": 18,
+        "not_blocked_area_ha": 11461.8125,
+        "blocked_area_ha": 1.125
+      }
+    ],
+    "2018": [
+      {
+        "target_year": 2003,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 180297,
+        "blocked_by_registered_event_cells": 3110,
+        "not_blocked_area_ha": 11268.5625,
+        "blocked_area_ha": 194.375
+      },
+      {
+        "target_year": 2004,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 180584,
+        "blocked_by_registered_event_cells": 2823,
+        "not_blocked_area_ha": 11286.5,
+        "blocked_area_ha": 176.4375
+      },
+      {
+        "target_year": 2005,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 180768,
+        "blocked_by_registered_event_cells": 2639,
+        "not_blocked_area_ha": 11298.0,
+        "blocked_area_ha": 164.9375
+      },
+      {
+        "target_year": 2006,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 181273,
+        "blocked_by_registered_event_cells": 2134,
+        "not_blocked_area_ha": 11329.5625,
+        "blocked_area_ha": 133.375
+      },
+      {
+        "target_year": 2007,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 181540,
+        "blocked_by_registered_event_cells": 1867,
+        "not_blocked_area_ha": 11346.25,
+        "blocked_area_ha": 116.6875
+      },
+      {
+        "target_year": 2008,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 181828,
+        "blocked_by_registered_event_cells": 1579,
+        "not_blocked_area_ha": 11364.25,
+        "blocked_area_ha": 98.6875
+      },
+      {
+        "target_year": 2009,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182072,
+        "blocked_by_registered_event_cells": 1335,
+        "not_blocked_area_ha": 11379.5,
+        "blocked_area_ha": 83.4375
+      },
+      {
+        "target_year": 2010,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182094,
+        "blocked_by_registered_event_cells": 1313,
+        "not_blocked_area_ha": 11380.875,
+        "blocked_area_ha": 82.0625
+      },
+      {
+        "target_year": 2011,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182125,
+        "blocked_by_registered_event_cells": 1282,
+        "not_blocked_area_ha": 11382.8125,
+        "blocked_area_ha": 80.125
+      },
+      {
+        "target_year": 2012,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182144,
+        "blocked_by_registered_event_cells": 1263,
+        "not_blocked_area_ha": 11384.0,
+        "blocked_area_ha": 78.9375
+      },
+      {
+        "target_year": 2013,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182170,
+        "blocked_by_registered_event_cells": 1237,
+        "not_blocked_area_ha": 11385.625,
+        "blocked_area_ha": 77.3125
+      },
+      {
+        "target_year": 2014,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182177,
+        "blocked_by_registered_event_cells": 1230,
+        "not_blocked_area_ha": 11386.0625,
+        "blocked_area_ha": 76.875
+      },
+      {
+        "target_year": 2015,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182195,
+        "blocked_by_registered_event_cells": 1212,
+        "not_blocked_area_ha": 11387.1875,
+        "blocked_area_ha": 75.75
+      },
+      {
+        "target_year": 2016,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182212,
+        "blocked_by_registered_event_cells": 1195,
+        "not_blocked_area_ha": 11388.25,
+        "blocked_area_ha": 74.6875
+      },
+      {
+        "target_year": 2017,
+        "anchor_year": 2018,
+        "same_valid_source_cells": 183407,
+        "not_blocked_by_registered_event_cells": 182405,
+        "blocked_by_registered_event_cells": 1002,
+        "not_blocked_area_ha": 11400.3125,
+        "blocked_area_ha": 62.625
+      }
+    ]
+  },
+  "explanation": "A blocked cell has a registered Avvdatum event between history year exclusive and anchor year inclusive. Unblocked cells are not proven undisturbed. Counts do not infer harvested volume or historical biomass."
+}
