@@ -64,6 +64,16 @@ def _new_acc():
             "sum_biomass2018_source_tTS":0.,"sum_spruce_fraction":0.,
             "sum_difference_density_raw":0.,"sum_squared_difference_density_raw":0.}
 
+VOLUME_BINS_2015_RAW=(0.,50.,100.,200.,300.,float("inf"))
+
+def bin_total_volume_2015(raw_total):
+    """Fixed source model bins, not independently verified true stand volume."""
+    x=np.asarray(raw_total,dtype="float64")
+    if not np.isfinite(x).all() or np.any(x<0):
+        raise ValueError("Invalid native model 2015 total-volume raster values")
+    out=np.searchsorted(np.asarray(VOLUME_BINS_2015_RAW[1:-1]),x,side="right").astype(np.uint8)
+    return out
+
 def bin_species(spruce):
     # Edge 1.0 belongs in final 90-100% bin
     return np.minimum(np.asarray(spruce*10,dtype=np.int8),9)
@@ -119,6 +129,7 @@ def analyze(args):
         preharvest=collections.defaultdict(_new_acc)
         preharvest_multiyear=collections.Counter()
         control_products=collections.defaultdict(_new_acc)
+        joint_control_products=collections.defaultdict(_new_acc)
         windows=0
         for index,w in target.block_windows(1):
             # Spatially systematic, not a population-wide probability sample.
@@ -164,6 +175,16 @@ def analyze(args):
             # These are pooled observational MODEL products, not a causal
             # matched-control experiment and not measured harvested biomass.
             no_event=base&(harvest==0)
+            vol_bins=bin_total_volume_2015(
+                np.nan_to_num(val["volume_total"],nan=0.,posinf=0.))
+            species_bins=bin_species(np.nan_to_num(share,nan=0.))
+            for species_id in range(10):
+                for volume_id in range(5):
+                    matched=no_event&(species_bins==species_id)&(vol_bins==volume_id)
+                    if matched.any():
+                        accumulator_add(joint_control_products,
+                            ("control",species_id,volume_id),
+                            v15[matched],v18[matched],share[matched])
             for i in range(10):
                 selected=no_event&(bin_species(np.nan_to_num(share,nan=0.))==i)
                 if selected.any():
@@ -180,7 +201,14 @@ def analyze(args):
                 events_later+=event.astype(np.uint8)
                 group=later_only&event
                 if group.any():
-                    year_bins=bin_species(np.nan_to_num(share,nan=0.))
+                    year_bins=species_bins
+                    for species_id in range(10):
+                        for volume_id in range(5):
+                            matched=group&(species_bins==species_id)&(vol_bins==volume_id)
+                            if matched.any():
+                                accumulator_add(joint_control_products,
+                                    (str(harvestyear),species_id,volume_id),
+                                    v15[matched],v18[matched],share[matched])
                     for i in range(10):
                         sampled=group&(year_bins==i)
                         if sampled.any():
@@ -291,6 +319,24 @@ def analyze(args):
         for year in (2016,2017,2018):
             if sum(x["cells"] for x in reference_strata.get(str(year),{}).values())!=yearwise_2015_standing_reference[str(year)]["cells_with_event"]:
                 raise ValueError("Harvest-year bins do not equal earlier pre-event reference")
+        joint_rows={}
+        for (grp,sp_id,vol_id),record in sorted(joint_control_products.items()):
+            n=record["cells"]
+            joint_rows.setdefault(grp,{})[f"s{sp_id}_v{vol_id}"]={
+                "cells":n,
+                "area_ha":n*.0625,
+                "spruce_fraction_decile_index":sp_id,
+                "volume2015_bin_index":vol_id,
+                "modelled_mass2015_tTS":record["sum_biomass2015_source_tTS"],
+                "modelled_mass2018_tTS":record["sum_biomass2018_source_tTS"],
+                "mean_spruce_fraction2015":record["sum_spruce_fraction"]/n,
+            }
+        if sum(v["cells"] for v in joint_rows.get("control",{}).values())!=counts[
+                 "sample_no_registered_2011_2018"]:
+            raise ValueError("Two-factor control cells do not cover original control group")
+        for year in (2016,2017,2018):
+            if sum(v["cells"] for v in joint_rows.get(str(year),{}).values())!=yearwise_2015_standing_reference[str(year)]["cells_with_event"]:
+                raise ValueError("Two-factor event cells do not cover original event group")
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -313,6 +359,22 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "harvest_vs_control_two_factor_reference":{
+                "status":"REAL_SAME_CELL_SPECIES_AND_2015_VOLUME_BIN_REFERENCE_NOT_FELLED_MASS",
+                "all_2015_and_2018_biomass_cells_are_identical_within_strata":True,
+                "2015_volume_is_modelled_not_measured":True,
+                "only_species_and_start_volume_controlled":True,
+                "stand_age_site_quality_spatial_context_not_controlled":True,
+                "same_modelled_species_share_decile_as_previous_PR":True,
+                "no_recorded_event_does_not_prove_undisturbed":True,
+                "product_definition_and_scan_timing_still_unverified":True,
+                "actual_harvest_tonnes_estimated":False,
+                "independent_biomass_ground_truth":False,
+                "source_2010_biomass_or_age_used":False,
+                "same_population_as_backcast_v1":False,
+                "2015_total_volume_raw_bin_edges":list(VOLUME_BINS_2015_RAW[:-1])+[None],
+                "rows_by_group_and_joint_bin":joint_rows,
+            },
             "harvest_vs_no_registered_event_product_reference":{
                 "status":"REAL_2015_2018_MODEL_PRODUCT_CHANGE_BY_SPRUCE_BIN_NOT_CAUSAL_HARVEST",
                 "comparison_2015_and_2018_on_identical_source_cells":True,
