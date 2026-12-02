@@ -186,11 +186,28 @@ def updated_history(previous,model,commit,pr=None,checked_date=None):
         result["versions"].append(new_version)
         change_kind="INITIAL_MODEL" if prev is None else "CHANGED_NUMERIC_MODEL"
     if not any(x["commit"]==commit for x in result["evaluations"]):
+        d=new_version["changes_from_previous"] if new_version else None
+        if change_kind=="INITIAL_MODEL":
+            max_change=None
+            comparable_count=0
+        elif change_kind=="UNCHANGED_NUMERIC_MODEL":
+            max_change=0.0
+            comparable_count=sum(
+                len([v for v in curve["ton_ts"] if v is not None])
+                for group in model["curves"].values()
+                for curve in group["series"].values())
+        else:
+            max_change=d["max_abs_tTS"] if d else None
+            comparable_count=d["comparable_year_scenario_points"] if d else 0
         result["evaluations"].append({
             "commit":commit,"pr":pr,"checked_utc":day,
             "status":change_kind,
             "plotted_version_id":new_version["id"] if new_version else result["versions"][-1]["id"],
             "fingerprint":digest,
+            "max_absolute_numeric_change_tTS":max_change,
+            "comparable_year_scenario_points":comparable_count,
+            "metric_is_across_cohorts_and_scenarios_not_a_prediction_error":True,
+            "zero_means_unchanged_curve_not_validated_model":True,
         })
     # Guard accidental explosion from repeated code/README patches.
     if len(result["versions"])>100 or len(result["evaluations"])>1000:
