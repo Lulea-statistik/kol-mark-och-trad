@@ -196,10 +196,10 @@ jobs:
           assert set(direct["phases"])=={"row0_col0","row0_col1","row1_col0","row1_col1"}
           for key,r in direct["phases"].items():
               assert r["valid_same_area_50m_blocks"]>=20 and r["sample_windows"]>=2
-              n=r["valid_same_area_50m_blocks"]
-              assert r["source_native_to_50m_raw_difference"]["count"]==n
-              assert r["source_via_25m_to_50m_raw_difference"]["count"]==n
-              assert r["direct_minus_nested_50m_raw"]["count"]==n
+              n_50m_blocks=r["valid_same_area_50m_blocks"]
+              assert r["source_native_to_50m_raw_difference"]["count"]==n_50m_blocks
+              assert r["source_via_25m_to_50m_raw_difference"]["count"]==n_50m_blocks
+              assert r["direct_minus_nested_50m_raw"]["count"]==n_50m_blocks
               assert r["absolute_difference_p90_raw"]>=0
           scale=o["nested_25m_50m_sensitivity"]
           assert scale["status"]=="TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH"
@@ -226,6 +226,7 @@ jobs:
                     for x in geo["per_window_counts"] if x["interior_harvest_forest_positive_cells"]>0)
           assert geo["unique_registered_polygon_ids_touching_selected_forest_cells"]<=sum(
               x["unique_interior_harvest_polygon_ids"] for x in geo["per_window_counts"])
+          assert n==o["counts"]["same_cell_valid_basals_and_both_dates"], "The primary paired cell population was overwritten"
           assert sum(o["recorded_harvest_strata_dated_basals"].values())==n
           assert sum(o["recorded_harvest_strata_positive_pairs"].values())==o["transition_groups"]["positive_both"]
           assert sum(o["recorded_harvest_strata_2018_forest_positive_pairs"].values())==o["nmd2018_positive_both_by_class"]["forest_tree_cover_2018"]
