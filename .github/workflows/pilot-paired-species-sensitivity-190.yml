@@ -1,0 +1,187 @@
+name: Sensitivity to historical 2010 versus 2015 species weights on same biomass cells
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_paired_2010_2015_species_sensitivity_190.py"
+      - ".github/workflows/pilot-paired-species-sensitivity-190.yml"
+      - "docs/rekonstruktion-samma-celler-tradslag-2010-2015-190.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Verify unchanged scenario coefficients and paired sensitivity
+        run: |
+          python -m py_compile scripts/pilot_paired_2010_2015_species_sensitivity_190.py
+          python - <<'PY'
+          import sys,math
+          import numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_paired_2010_2015_species_sensitivity_190 import per_cell_assumed_gain,diagnostics
+          from bonitet_backcast_scenarios import SCENARIOS
+          old=np.array([0.,1.]);new=np.array([.5,.5])
+          result=diagnostics(old,new,np.array([20.,30.]),np.array([22.,35.]))
+          for name,values in result.items():
+              assert name in SCENARIOS
+              oldgain=per_cell_assumed_gain(old,name).sum()
+              newgain=per_cell_assumed_gain(new,name).sum()
+              assert math.isclose(values["annual_gain_assumed_using_2010_share_tTS"],oldgain)
+              assert math.isclose(values["annual_gain_assumed_using_2015_share_tTS"],newgain)
+              # Changing only shares holds anchor biomass and growth assumptions fixed.
+              assert math.isclose(oldgain,newgain,abs_tol=1e-10)
+          try: per_cell_assumed_gain(np.array([1.2]),"central")
+          except ValueError: pass
+          else: raise AssertionError("Invalid >100% spruce share accepted")
+          print("PASS_PAIRED_SPECIES_ASSUMPTION_SENSITIVITY_SYNTHETIC")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Crop original 2010 pine and spruce source rasters from verified EPSG3021
+        run: |
+          mkdir -p /tmp/species2010
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          from shapely.geometry import shape
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import crop_source
+          doc=json.loads(Path("docs/data/lulea_boundary.geojson").read_text())
+          assert doc.get("crs",{}).get("properties",{}).get("name")=="EPSG:4326"
+          assert len(doc["features"])==1
+          boundary=shape(doc["features"][0]["geometry"])
+          assert boundary.is_valid and not boundary.is_empty
+          report={"sources":{}}
+          for species,source in (
+              ("pine","PINEVOL_XX_P_10.tif"),
+              ("spruce","SPRUCEVOL_XX_P_10.tif")
+          ):
+              url="https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/"+source
+              path=Path("/tmp/species2010")/(species+"_2010_source_crs_clip.tif")
+              crop_source(url,"2010",boundary,path,report)
+              assert report["sources"]["2010"]["status"]=="cropped"
+              assert "EPSG" in report["sources"]["2010"]["crs"] or report["sources"]["2010"]["crs"]
+              report["sources"][species+"_2010"]=report["sources"].pop("2010")
+          assert set(report["sources"])=={"pine_2010","spruce_2010"}
+          Path("/tmp/species2010/source_qa.json").write_text(
+              json.dumps(report,indent=2,ensure_ascii=False))
+          print("VERIFIED_REAL_2010_HISTORICAL_SPECIES_RASTERS")
+          PY
+      - name: Match original 2010 and 2015 species on identical forest biomass cells
+        run: |
+          python scripts/pilot_paired_2010_2015_species_sensitivity_190.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --pine2010 /tmp/species2010/pine_2010_source_crs_clip.tif \
+            --spruce2010 /tmp/species2010/spruce_2010_source_crs_clip.tif \
+            --workdir /tmp/pilot-190 \
+            --stride 3 --report /tmp/pilot_190_qa.json
+      - name: Require real paired 2010 and 2015 species sensitivity on exactly equal cells
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('/tmp/pilot_190_qa.json').read_text())
+          assert o["status"]=="REAL_SAME_CELL_2010_VS_2015_SPECIES_ASSUMPTION_SENSITIVITY_NOT_GROWTH"
+          assert o["analysis_crs"]=="EPSG:3006" and o["cell_size_m"]==25
+          assert o["nmd_binary_classes_before_reprojection"] is True
+          assert o["nmd_original_resolution_m"]==10
+          assert o["source_2010_species_native_crs"]=="EPSG:3021"
+          assert o["source_2010_species_native_resolution_m"]==25
+          assert o["source_2015_species_native_crs"]=="EPSG:3006"
+          assert o["2010_biomass_used_as_calibration_or_target"] is False
+          assert o["2010_age_used"] is False
+          assert o["source_2010_species_2015_species_model_difference_is_biological_change"] is False
+          assert o["scenario_physical_conversion_and_growth_are_assumed"] is True
+          assert o["scenario_comparable_with_v1_original_population"] is False
+          assert o["counts"]["sample_paired_forest_biomass_and_species_cells_before_2010_share"]>=o["counts"]["sample_paired_forest_biomass_and_species_cells"]
+          assert o["historical_2003_2010_biomass_published"] is False
+          assert o["new_versioned_biomass_v2_created"] is False
+          n=o["counts"]["sample_paired_forest_biomass_and_species_cells"]
+          assert n>1000
+          parts=o["species_weight_sensitivity_same_cells"]
+          assert sum(v["cells"] for v in parts.values())==n
+          stable=parts["no_registered_2011_2018"]
+          assert stable["cells"]>1000
+          for label,r in parts.items():
+              assert r["cells"]>0
+              assert 0<=r["mean_old_2010_model_spruce_share"]<=1
+              assert 0<=r["mean_new_2015_model_spruce_share"]<=1
+              assert set(r["illustrative_only"])=={"low","central","high"}
+              for key,scenario in r["illustrative_only"].items():
+                  delta=scenario["annual_assumption_delta_new_minus_old_tTS"]
+                  for anchor,value in ((2015,12),(2018,15)):
+                      diag=scenario["backcast_sensitivity_same_anchor_same_cells"][str(anchor)]
+                      assert math.isclose(diag["difference_new_minus_old_2003_tTS"],
+                          -value*delta,abs_tol=.01)
+                      assert math.isclose(diag["difference_new_minus_old_2010_tTS"],
+                          -(anchor-2010)*delta,abs_tol=.01)
+          print("PASS_REAL_SAME_CELL_SPECIES_WEIGHT_SENSITIVITY_NOT_BIOLOGICAL_GROWTH",n)
+          PY
+      - name: Keep only small aggregate QA, never redistribute original source clips
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-same-cell-historical-species-sensitivity-190
+          path: |
+            /tmp/pilot_190_qa.json
+            /tmp/biomass_source_validation_189.json
+            /tmp/harvest_source_qa_189.json
+            /tmp/harvest_event_raster_qa_189.json
+            /tmp/species2010/source_qa.json
+          retention-days: 30
