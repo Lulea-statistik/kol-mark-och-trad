@@ -5,6 +5,7 @@ on:
       - "scripts/pilot_matched_basal_area_scan_years.py"
       - "scripts/audit_nmd2018_forest_basal_differences.py"
       - "docs/rekonstruktion-grundyta-avverkningar-175.md"
+      - "docs/rekonstruktion-avverkning-geografisk-spridning-176.md"
       - "docs/rekonstruktion-grundyta-nmd-skog-174.md"
       - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
@@ -96,6 +97,18 @@ jobs:
           assert o["harvest_source_is_incomplete_register"] is True
           assert o["without_registered_harvest_not_proof_of_no_harvest"] is True
           assert o["harvest_Arendear_used_as_date"] is False
+          geo=o["forest_harvest_geographic_concentration"]
+          assert geo["positive_forest_sample_windows"]>=2
+          assert geo["windows_with_interior_registered_harvest_in_positive_forest"]>=1
+          assert geo["unique_registered_polygon_ids_touching_selected_forest_cells"]>=1
+          assert geo["unique_polygon_ids_not_independent_harvest_events"] is True
+          assert geo["no_harvest_record_not_proof_of_no_cut"] is True
+          assert sum(x["interior_harvest_forest_positive_cells"]
+                     for x in geo["per_window_counts"])==o["recorded_harvest_strata_2018_forest_positive_pairs"]["dated_2010_2017_only"]
+          assert all(x["unique_interior_harvest_polygon_ids"]>0
+                    for x in geo["per_window_counts"] if x["interior_harvest_forest_positive_cells"]>0)
+          assert geo["unique_registered_polygon_ids_touching_selected_forest_cells"]<=sum(
+              x["unique_interior_harvest_polygon_ids"] for x in geo["per_window_counts"])
           assert sum(o["recorded_harvest_strata_dated_basals"].values())==n
           assert sum(o["recorded_harvest_strata_positive_pairs"].values())==o["transition_groups"]["positive_both"]
           assert sum(o["recorded_harvest_strata_2018_forest_positive_pairs"].values())==o["nmd2018_positive_both_by_class"]["forest_tree_cover_2018"]
