@@ -1,0 +1,123 @@
+{
+  "status": "VERIFIED_LASER_METADATA_TIMING_ON_SAME_BIOMASS_CELLS_NOT_RASTER_ACQUISITION",
+  "source_is_2_5km_SGD2_omdrev2_scan_index": true,
+  "true_SGD2_biomass_raster_acquisition_day_verified": false,
+  "real_SKS_Avvdatum_versus_2_5km_scan_date": true,
+  "time_sensitivity_margin_days": 30,
+  "same_biomass_cells_as_PR195_196_197": true,
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "raster_model_product_difference_is_harvested_mass": false,
+  "modelled_biomass_growth_inferred": false,
+  "2010_reference_used_as_truth": false,
+  "not_a_new_backcast_v2": true,
+  "event_cells": 1212,
+  "groups": {
+    "2016": {
+      "event_cells": 17,
+      "timing_classes": {
+        "missing_scan_metadata": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "scan_before_event_nominal": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "scan_after_event_nominal": {
+          "cells": 17,
+          "area_ha": 1.0625,
+          "source_model2015_tTS": 94.5,
+          "source_model2018_tTS": 52.49499939382076
+        },
+        "within_30d_or_mixed": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "no_matching_timing_flag": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        }
+      }
+    },
+    "2017": {
+      "event_cells": 193,
+      "timing_classes": {
+        "missing_scan_metadata": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "scan_before_event_nominal": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "scan_after_event_nominal": {
+          "cells": 193,
+          "area_ha": 12.0625,
+          "source_model2015_tTS": 1029.75,
+          "source_model2018_tTS": 924.9500017762184
+        },
+        "within_30d_or_mixed": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "no_matching_timing_flag": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        }
+      }
+    },
+    "2018": {
+      "event_cells": 1002,
+      "timing_classes": {
+        "missing_scan_metadata": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "scan_before_event_nominal": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        },
+        "scan_after_event_nominal": {
+          "cells": 22,
+          "area_ha": 1.375,
+          "source_model2015_tTS": 129.96875,
+          "source_model2018_tTS": 46.087500274181366
+        },
+        "within_30d_or_mixed": {
+          "cells": 980,
+          "area_ha": 61.25,
+          "source_model2015_tTS": 7384.484375,
+          "source_model2018_tTS": 839.3849998507649
+        },
+        "no_matching_timing_flag": {
+          "cells": 0,
+          "area_ha": 0.0,
+          "source_model2015_tTS": 0.0,
+          "source_model2018_tTS": 0.0
+        }
+      }
+    }
+  },
+  "interpretation": "Registered harvest date relative to 2.5km SGD2 Omdrev2 laser metadata only. Date of the actual 2018 biomass raster's contributing source pixels is NOT independently confirmed. Timing does not imply removal, product comparability, growth or causation."
+}
