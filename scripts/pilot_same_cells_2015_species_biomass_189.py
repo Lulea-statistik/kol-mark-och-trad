@@ -33,6 +33,17 @@ def harvest_class(flags):
     late=(flags & np.uint32(LATE))!=0
     return early.astype(np.uint8)+2*late.astype(np.uint8)
 
+def registered_intervening_harvest(flags,year,anchor):
+    """Boolean recorded event AFTER target year and UP TO anchor year.
+
+    No registration does NOT prove no event; calendar-year boundaries can
+    differ from satellite reference dates. No biomass is inferred here.
+    """
+    if not (START<=year<anchor<=2018):
+        raise ValueError("Invalid history year and observation anchor")
+    bits=sum(1<<(y-START) for y in range(year+1,anchor+1))
+    return (np.asarray(flags,dtype="uint32") & np.uint32(bits))!=0
+
 def accumulator_add(acc,group,ref15,ref18,spruce):
     count=ref15.size
     if not count:return
@@ -104,6 +115,7 @@ def analyze(args):
                 dtype="float32"))
         accum=collections.defaultdict(_new_acc)
         counts=collections.Counter()
+        annual=collections.Counter()
         windows=0
         for index,w in target.block_windows(1):
             # Spatially systematic, not a population-wide probability sample.
@@ -134,6 +146,15 @@ def analyze(args):
             base &= np.isfinite(v15)&np.isfinite(v18)&(v15>=0)&(v18>=0)
             counts["sample_paired_forest_biomass_and_species_cells"]+=int(base.sum())
             if not base.any():continue
+            # This tests potential same-cell historical eligibility only.
+            # It does NOT remove actual harvested mass nor supply a growth curve.
+            for anchor in (2015,2018):
+                for year in range(START,anchor):
+                    blocked=registered_intervening_harvest(yearbits,year,anchor)
+                    cutoff=base & blocked
+                    retained=base & ~blocked
+                    annual[(anchor,year,"blocked_registered_event_cells")]+=int(cutoff.sum())
+                    annual[(anchor,year,"not_blocked_by_registered_event_cells")]+=int(retained.sum())
             harvest=harvest_class(yearbits)
             bins=bin_species(np.nan_to_num(share,nan=0.))
             for h,label in enumerate(HARVEST_CLASSES):
@@ -172,6 +193,29 @@ def analyze(args):
                 if not math.isclose(sum(v[key] for v in split),total[key],
                                     rel_tol=1e-10,abs_tol=.05):
                     raise ValueError("Same-cell mass did not reconcile by spruce share")
+        registered_timeline={}
+        n_all=counts["sample_paired_forest_biomass_and_species_cells"]
+        for anchor in (2015,2018):
+            items=[]
+            prev=None
+            for year in range(START,anchor):
+                retained=annual[(anchor,year,"not_blocked_by_registered_event_cells")]
+                blocked=annual[(anchor,year,"blocked_registered_event_cells")]
+                if retained+blocked!=n_all:
+                    raise ValueError("Annual historic eligibility lost source cells")
+                if prev is not None and retained<prev:
+                    # Moving closer to anchor cannot introduce an event.
+                    raise ValueError("Annual registered-harvest eligibility must be monotone")
+                prev=retained
+                items.append({
+                    "target_year":year,"anchor_year":anchor,
+                    "same_valid_source_cells":n_all,
+                    "not_blocked_by_registered_event_cells":retained,
+                    "blocked_by_registered_event_cells":blocked,
+                    "not_blocked_area_ha":round(retained*.0625,4),
+                    "blocked_area_ha":round(blocked*.0625,4),
+                })
+            registered_timeline[str(anchor)]=items
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -194,6 +238,18 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "annual_historical_eligibility":{
+                "status":"REAL_REGISTERED_HARVEST_YEARWISE_COHORT_FILTER_NOT_BIOMASS_CHANGE",
+                "based_on_real_avvdatum_yearbits":True,
+                "exclude_event_year_after_target_through_anchor_inclusive":True,
+                "missing_record_does_not_prove_no_harvest":True,
+                "calendar_year_may_differ_from_acquisition_day":True,
+                "not_independent_2003_2010_forest_mask":True,
+                "not_a_growth_or_mortality_model":True,
+                "not_a_calculated_harvested_volume":True,
+                "population_is_pilot_not_v1":True,
+                "anchored_annual_series":registered_timeline,
+            },
             "counts":dict(counts),
             "strata":results,
         }

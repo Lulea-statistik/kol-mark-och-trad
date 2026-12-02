@@ -5,14 +5,20 @@ on:
       - "scripts/pilot_same_cells_2015_species_biomass_189.py"
       - ".github/workflows/pilot-same-cell-species-biomass-189.yml"
       - "docs/rekonstruktion-samma-celler-2015-tradslag-189.md"
+      - "scripts/publish_annual_harvest_eligibility_194.py"
+      - "docs/biomass-model-factors-194.js"
+      - "docs/biomass-trend.html"
+      - "docs/rekonstruktion-faktorstatus-194.md"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   quick:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -20,6 +26,18 @@ jobs:
       - name: Validate source, event strata and density-to-mass closure on synthetic cell arrays
         run: |
           python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
+          python -m py_compile scripts/publish_annual_harvest_eligibility_194.py
+          node --check docs/biomass-model-factors-194.js
+          python - <<'PY'
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for id in ("biomassModelFactorHeading","biomassFactorAnchor","biomassFactorAnnualStatus",
+                     "biomassFactorAnnualChart","biomassFactorAnnualRows"):
+              assert page.count('id="'+id+'"')==1,id
+          assert page.count('src="biomass-model-factors-194.js"')==1
+          assert page.count('<td><strong>Nej</strong></td>')>=4
+          print("PASS_BIOMASS_FACTOR_STATUS_TABLE_AND_DOM")
+          PY
           python - <<'PY'
           import sys,math,collections
           import numpy as np
@@ -51,6 +69,8 @@ jobs:
       NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -140,3 +160,47 @@ jobs:
             /tmp/harvest_source_qa_189.json
             /tmp/harvest_event_raster_qa_189.json
           retention-days: 30
+      - name: Validate annual dated-harvest masks from exactly matched real source cells
+        run: |
+          python scripts/publish_annual_harvest_eligibility_194.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_annual_harvest_eligibility_194.json
+          python - <<'PY'
+          import json,sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_same_cells_2015_species_biomass_189 import registered_intervening_harvest
+          b=np.asarray([0,1<<(2010-2003),1<<(2014-2003),1<<(2018-2003)],dtype=np.uint32)
+          assert registered_intervening_harvest(b,2009,2015).tolist()==[False,True,True,False]
+          assert registered_intervening_harvest(b,2012,2015).tolist()==[False,False,True,False]
+          assert registered_intervening_harvest(b,2015,2018).tolist()==[False,False,False,True]
+          try:registered_intervening_harvest(b,2018,2015)
+          except ValueError:pass
+          else:raise AssertionError("Future anchor not rejected")
+          d=json.loads(open('docs/data/biomass_annual_harvest_eligibility_194.json').read())
+          assert d['status']=='VERIFIED_REAL_ANNUAL_REGISTERED_HARVEST_ELIGIBILITY_NOT_BIOMASS'
+          assert d['source_cells']>1000
+          assert not d['registered_harvest_volume_calculated']
+          assert not d['actual_forest_growth_modelled']
+          print('PASS_REAL_ANNUAL_ELIGIBILITY_AND_SYNTHETIC_YEAR_MASK_GATES')
+          PY
+      - name: Store annual summary as review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-annual-harvest-eligibility-194
+          path: docs/data/biomass_annual_harvest_eligibility_194.json
+      - name: Include verified annual JSON in pull request before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_annual_harvest_eligibility_194.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Include verified annual harvest eligibility in PR [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_annual_harvest_eligibility_194.json > /tmp/checked-in-yearwise-eligibility-194.json
+          test -s /tmp/checked-in-yearwise-eligibility-194.json
+          echo PASS_ANNUAL_HARVEST_DATA_ALREADY_COMMITTED_TO_PR
+
