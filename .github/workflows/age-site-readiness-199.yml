@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install rasterio shapely pyproj numpy
       - name: Validate source gating and UI syntax
         run: |
           python -m py_compile scripts/audit_age_site_index_readiness_199.py
