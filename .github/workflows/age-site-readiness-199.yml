@@ -1,0 +1,128 @@
+name: Gate age and site index from real remotely probed GIS sources
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_age_site_index_readiness_199.py"
+      - ".github/workflows/age-site-readiness-199.yml"
+      - "docs/rekonstruktion-alder-standortsindex-199.md"
+      - "docs/biomass-age-si-readiness-199.js"
+      - "docs/biomass-trend.html"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source gating and UI syntax
+        run: |
+          python -m py_compile scripts/audit_age_site_index_readiness_199.py
+          node --check docs/biomass-age-si-readiness-199.js
+          python - <<'PY'
+          from pathlib import Path
+          html=Path('docs/biomass-trend.html').read_text(encoding='utf-8')
+          for elem in ('ageSiReadinessHeading','ageSiReadinessStatus','ageSiReadinessRows'):
+              assert html.count('id="'+elem+'"')==1,elem
+          assert html.count('src="biomass-age-si-readiness-199.js"')==1
+          print('PASS_AGE_SI_READINESS_DOM')
+          PY
+      - name: Test date/bonitet safeguards on synthetic metadata ONLY
+        run: |
+          python - <<'PY'
+          import sys,copy
+          sys.path.insert(0,"scripts")
+          from audit_age_site_index_readiness_199 import compile_eligibility
+          from audit_historical_age_covariate_sources import SOURCES
+          from audit_sgd2_2015_growth_inputs import CATALOG
+          a={'status':'REAL_REMOTE_AGE_PROXY_CANDIDATE_METADATA_AUDIT',
+             'source_count':8,'age_2025_is_age_2018':False,'height_is_age':False,
+             'sources':{k:dict(source_url=v['url'],nominal_year=v['nominal_year'],
+               expected_crs='EPSG:3006',expected_resolution_m=v['expected_res_m'],
+               historical_observation_date_verified=False,physical_units_verified=False,
+               remote_raster_metadata_status='VERIFIED_GEOMETRY_AND_NODATA') for k,v in SOURCES.items()}}
+          b={'status':'REAL_REMOTE_GIS_SOURCE_METADATA_AUDIT_NO_HISTORICAL_GROWTH_MODEL',
+             'number_probed':9,'age_2025_permitted_as_observed_age_2018':False,
+             'sis_raster_generation_year_confirmed':False,
+             'sources':{k:dict(source_url=v['url'],nominal_year=v['nominal_year'],
+               expected_crs='EPSG:3006',expected_resolution_m=v['expected_res_m'],
+               historical_observation_date_verified=False,physical_units_verified=False,
+               remote_raster_metadata_status='VERIFIED_GEOMETRY_AND_NODATA') for k,v in CATALOG.items()}}
+          out=compile_eligibility(a,b)
+          assert len(out['sources'])==10
+          assert not out['2025_modelled_age_is_observed_age_2018']
+          assert all(not x['admissible_as_historical_biomass_growth_coefficient'] for x in out['sources'].values())
+          b_bad=copy.deepcopy(b);b_bad['sis_raster_generation_year_confirmed']=True
+          try:compile_eligibility(a,b_bad)
+          except ValueError:pass
+          else:raise AssertionError('Undocumented SI date accepted')
+          print('PASS_SOURCE_READINESS_GATES_SYNTHETIC_METADATA')
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio shapely pyproj numpy
+      - name: Probe eight original historical and 2025 age/proxy raster headers
+        run: |
+          python scripts/audit_historical_age_covariate_sources.py \
+            --output /tmp/real_age_sources_199.json
+      - name: Probe nine original SGD2 and 2015 site-index and volume raster headers
+        run: |
+          python scripts/audit_sgd2_2015_growth_inputs.py \
+            --output /tmp/real_growth_sources_199.json
+      - name: Reconcile real raster source provenance and temporal eligibility
+        run: |
+          python scripts/audit_age_site_index_readiness_199.py \
+            --age-source /tmp/real_age_sources_199.json \
+            --growth-source /tmp/real_growth_sources_199.json \
+            --out docs/data/biomass_age_si_readiness_199.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('docs/data/biomass_age_si_readiness_199.json').read_text())
+          assert d['status']=='REAL_AGE_SI_SOURCE_READINESS_NOT_HISTORICAL_STAND_GROWTH'
+          assert len(d['sources'])==10
+          assert d['2025_modelled_age_is_observed_age_2018'] is False
+          assert d['source_pixel_values_matched_to_biomass_cohort'] is False
+          assert d['SI_product_vintage_and_unit_independently_validated'] is False
+          assert d['new_biomass_backcast_v2_created'] is False
+          assert sum(x['metadata_header_accessible'] for x in d['sources'].values())>=1
+          print('PASS_ACTUAL_REMOTE_RASTER_SOURCE_HEADERS_NO_FALSE_HISTORICAL_AGE_SI_MODEL')
+          PY
+      - name: Preserve only source-metadata summaries and no large rasters
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-age-site-readiness-199
+          path: |
+            /tmp/real_age_sources_199.json
+            /tmp/real_growth_sources_199.json
+            docs/data/biomass_age_si_readiness_199.json
+          retention-days: 30
+      - name: Check in verified real source summary before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_age_si_readiness_199.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited source readiness for age and site index [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_age_si_readiness_199.json > /tmp/verify-pr199.json
+          test -s /tmp/verify-pr199.json
+          echo PASS_TRUE_AGE_SI_READINESS_JSON_COMMITTED_TO_PR
