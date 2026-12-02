@@ -13,6 +13,9 @@ on:
       - "docs/rekonstruktion-fore-avverkning-195.md"
       - "scripts/audit_harvest_model_product_discrepancy_196.py"
       - "docs/rekonstruktion-jamfor-avverkning-med-kontroll-196.md"
+      - "scripts/audit_two_factor_harvest_controls_197.py"
+      - "docs/rekonstruktion-kontroll-tradslag-volym-197.md"
+      - "docs/biomass-two-factor-harvest-control-197.js"
       - "docs/biomass-harvest-model-discrepancy-196.js"
       - "docs/biomass-preharvest-reference-195.js"
   workflow_dispatch:
@@ -35,6 +38,25 @@ jobs:
           python -m py_compile scripts/publish_annual_harvest_eligibility_194.py
           python -m py_compile scripts/publish_preharvest_reference_195.py
           python -m py_compile scripts/audit_harvest_model_product_discrepancy_196.py
+          python -m py_compile scripts/audit_two_factor_harvest_controls_197.py
+          node --check docs/biomass-two-factor-harvest-control-197.js
+          python - <<'PY'
+          import sys
+          import numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_same_cells_2015_species_biomass_189 import bin_total_volume_2015
+          assert bin_total_volume_2015(np.asarray([0,49.9,50,99.9,100,199.9,200,299.9,300,1000])).tolist()==[0,0,1,1,2,2,3,3,4,4]
+          try:bin_total_volume_2015(np.asarray([-1]))
+          except ValueError:pass
+          else:raise AssertionError("Invalid negative 2015 volume accepted")
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for elem in ("twoFactorHarvestControlHeading","twoFactorHarvestControlStatus",
+                       "twoFactorHarvestControlChart","twoFactorHarvestControlRows"):
+              assert page.count('id="'+elem+'"')==1,elem
+          assert page.count('src="biomass-two-factor-harvest-control-197.js"')==1
+          print("PASS_TWO_FACTOR_VOLUME_SPECIES_BINNING_AND_WEB_DIAGRAM_QA")
+          PY
           node --check docs/biomass-harvest-model-discrepancy-196.js
           python - <<'PY'
           from pathlib import Path
@@ -351,5 +373,52 @@ jobs:
           git show HEAD:docs/data/biomass_harvest_model_discrepancy_196.json >/tmp/checked-in-control-196.json
           test -s /tmp/checked-in-control-196.json
           echo PASS_REAL_HARVEST_MODEL_DIFFERENCE_COMMITTED_BEFORE_MERGE
+      - name: Compare one-factor and two-factor reference on EXACT SAME event cells
+        run: |
+          python scripts/audit_two_factor_harvest_controls_197.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_two_factor_harvest_controls_197.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path("docs/data/biomass_two_factor_harvest_controls_197.json").read_text())
+          assert o["status"]=="REAL_SPECIES_AND_2015_TOTAL_VOLUME_CONTROL_DIAGNOSTIC_NOT_CAUSAL"
+          assert o["analysis_crs"]=="EPSG:3006" and o["cell_size_m"]==25
+          assert o["2015_species_and_volume_are_model_products"] is True
+          assert o["stand_age_and_site_index_controlled"] is False
+          assert o["2018_scan_relative_to_Avvdatum_verified"] is False
+          assert o["not_measured_felled_biomass_or_wood_removal"] is True
+          assert o["new_versioned_biomass_v2_created"] is False
+          assert o["control_population_cells"]>=1000
+          assert o["2015_volume_model_raw_bin_edges"]==[0,50,100,200,300,None]
+          for year,v in o["groups"].items():
+              assert v["registered_event_cells"]>0
+              assert v["two_factor_control_supported_event_cells"]+v["unmatched_event_cells"]==v["registered_event_cells"]
+              assert math.isclose(v["change_in_control_adjustment_not_harvested_tTS"],
+                  v["two_factor_model_product_discrepancy_not_harvested_tTS"]-
+                  v["species_only_model_product_discrepancy_on_same_event_cells_not_harvested_tTS"],abs_tol=.01)
+              assert math.isfinite(v["two_factor_model_product_discrepancy_not_harvested_tTS"])
+          print("PASS_REAL_TWO_FACTOR_SPECIES_AND_2015_VOLUME_MATCHED_REFERENCE")
+          PY
+      - name: Upload true two-factor reference QA aggregates
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-species-volume-control-197
+          path: docs/data/biomass_two_factor_harvest_controls_197.json
+      - name: Check in verified real two-factor chart JSON into PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_two_factor_harvest_controls_197.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited two-factor species and 2015 volume reference [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_two_factor_harvest_controls_197.json >/tmp/checked-in-real-two-factor-197.json
+          test -s /tmp/checked-in-real-two-factor-197.json
+          echo PASS_REAL_TWO_FACTOR_AGGREGATE_COMMITTED_BEFORE_MERGE
 
 
