@@ -202,6 +202,7 @@ def main():
         report["analysis_pixel_m"]=25
 
         vrt={}
+        original_source_resolutions={}
         for name in ("omdrev1","omdrev2"):
             url=official_url(FEEDS[name],FILENAMES[name])
             with zipfile.ZipFile(HTTPRangeFile(url)) as archive:
@@ -212,6 +213,7 @@ def main():
             src=stack.enter_context(rasterio.open("/vsizip//vsicurl/"+url+"/"+files[0]))
             if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
                 raise ValueError(f"{name}: unexpected source raster metadata")
+            original_source_resolutions[name]=[float(v) for v in src.res]
             vrt[name]=stack.enter_context(WarpedVRT(
                 src,crs=mask.crs,transform=mask.transform,
                 width=mask.width,height=mask.height,
@@ -437,8 +439,8 @@ def main():
                 raw_50=np.concatenate(aggregation_50m_pieces)
                 report["nested_25m_50m_sensitivity"]={
                     "status":"TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH",
-                    "source_pixel_resolution_m":{"omdrev1":12.5,"omdrev2":10.0},
-                    "source_pixel_resolution_documented_by_prior_QA":True,
+                    "source_pixel_resolution_m":original_source_resolutions,
+                    "source_pixel_resolution_verified_from_current_files":True,
                     "same_source_data_and_same_covered_area":True,
                     "nested_50m_grid_anchor":"working_25m_mask_origin_not_independent_official_50m_grid",
                     "four_of_four_positive_both":True,
