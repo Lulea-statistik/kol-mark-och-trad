@@ -1,0 +1,82 @@
+name: Audit biological readiness of existing bonitet backcast scenarios
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biological_backcast_readiness_184.py"
+      - ".github/workflows/audit-bio-backcast-readiness-184.yml"
+      - "docs/rekonstruktion-bioindata-184.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python syntax and rejection of fabricated calibration
+        run: |
+          python -m py_compile scripts/audit_biological_backcast_readiness_184.py
+          python - <<'PY'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from audit_biological_backcast_readiness_184 import audit
+          from bonitet_backcast_scenarios import build
+          source=json.loads(Path("docs/data/gran_tall_balans_2005_2010.json").read_text())
+          scenario=build(source)
+          o=audit(source,scenario)
+          assert o["reference_2010_context_allowed"] is True
+          assert o["candidate_is_publishable_historical_biomass"] is False
+          assert o["stand_age_temporally_validated_for_historical_years"] is False
+          assert o["dry_biomass_conversion_tTS_per_m3sk_field_calibrated"] is False
+          scenario["status"]="EMPIRICALLY_VALIDATED"
+          try: audit(source,scenario)
+          except ValueError: pass
+          else: raise AssertionError("Invalid scenario status was accepted")
+          print("PASS_BIOLOGICAL_BACKCAST_ASSUMPTION_GATES")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute existing real-source cohorts with explicit illustrative scenarios
+        run: |
+          python scripts/bonitet_backcast_scenarios.py --input docs/data/gran_tall_balans_2005_2010.json --output /tmp/bonitet_scenarios_184.json
+      - name: Audit calibration status and contextual use of 2010
+        run: |
+          python scripts/audit_biological_backcast_readiness_184.py --source docs/data/gran_tall_balans_2005_2010.json --scenario /tmp/bonitet_scenarios_184.json --output /tmp/biological_backcast_qa_184.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("/tmp/biological_backcast_qa_184.json").read_text())
+          assert r["status"]=="REAL_EXISTING_BONITET_SCENARIO_READINESS_AUDIT_NOT_BACKCAST"
+          assert r["source_cohort_count"]>=1
+          assert r["reference_2010_context_allowed"] is True
+          assert r["reference_2010_is_truth"] is False
+          assert r["reference_2010_is_required_model_target"] is False
+          assert r["reference_2010_used_as_scenario_growth_calibration"] is False
+          assert r["site_index_tall_gran_verified_as_physical_growth_rate"] is False
+          assert r["bonitet_is_realized_annual_stand_increment"] is False
+          assert r["stand_age_temporally_validated_for_historical_years"] is False
+          assert r["dry_biomass_conversion_tTS_per_m3sk_field_calibrated"] is False
+          assert r["intervening_unregistered_harvests_ruled_out"] is False
+          assert r["candidate_is_publishable_historical_biomass"] is False
+          assert r["historical_2003_2010_biomass_newly_computed"] is False
+          for cohort,record in r["cohorts"].items():
+              assert record["cells_from_existing_source"]>0
+              assert set(record["scenarios"])=={"low","central","high"}
+          print("PASS_REAL_EXISTING_BONITET_SCENARIOS_NOT_VALIDATED_BIOMASS_MODEL")
+          PY
+      - name: Save biological-readiness QA (not source rasters or newly published stocks)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biological-backcast-input-readiness-184
+          path: /tmp/biological_backcast_qa_184.json
+          retention-days: 30
