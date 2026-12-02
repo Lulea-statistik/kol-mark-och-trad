@@ -7,6 +7,7 @@ on:
       - "docs/rekonstruktion-grundyta-avverkningar-175.md"
       - "docs/rekonstruktion-avverkning-geografisk-spridning-176.md"
       - "docs/rekonstruktion-grundyta-aggregation-179.md"
+      - "docs/rekonstruktion-grundyta-blockankring-180.md"
       - "docs/rekonstruktion-grundyta-nmd-skog-174.md"
       - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
@@ -74,6 +75,20 @@ jobs:
           ok[:,2:]=False
           fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
           assert fine.tolist()==[1.,2.,3.,4.] and np.allclose(coarse,[2.5])
+          from pilot_matched_basal_area_scan_years import four_anchor_phases
+          aa=np.zeros((4,4),dtype="float64")
+          bb=np.arange(1,17,dtype="float64").reshape(4,4)
+          eligible=np.ones((4,4),dtype=bool)
+          dates1=np.full((4,4),2009,dtype="int16")
+          dates2=np.full((4,4),2018,dtype="int16")
+          p=four_anchor_phases(aa,bb,eligible,dates1,dates2)
+          assert set(p)=={"row0_col0","row0_col1","row1_col0","row1_col1"}
+          assert [p[k][1].size for k in ("row0_col0","row0_col1","row1_col0","row1_col1")]==[4,2,2,1]
+          assert np.isclose(p["row0_col0"][0].mean(),p["row0_col0"][1].mean())
+          assert np.isclose(p["row1_col1"][0].mean(),p["row1_col1"][1].mean())
+          eligible[1,1]=False
+          p=four_anchor_phases(aa,bb,eligible,dates1,dates2)
+          assert p["row1_col1"][1].size==0
           print("PASS_BASAL_DATE_SPATIAL_QA")
           PY
   real:
@@ -125,6 +140,20 @@ jobs:
           assert o["historic_stock_2003_2010_calculated"] is False
           assert o["harvest_history_used"] is True
           assert o["harvest_source_is_incomplete_register"] is True
+          phase=o["four_phase_nested_50m_sensitivity"]
+          assert phase["status"]=="REAL_FOUR_ANCHOR_NESTED_50M_SENSITIVITY_NOT_GROWTH"
+          assert phase["grid_crs"]=="EPSG:3006"
+          assert phase["phase_block_areas_and_selection_are_not_identical"] is True
+          assert phase["physical_zip_units_verified"] is False
+          assert phase["forest_growth_estimated"] is False
+          assert set(phase["phases"])=={"row0_col0","row0_col1","row1_col0","row1_col1"}
+          for key,r in phase["phases"].items():
+              assert r["nested_50m_quads"]>=20 and r["sample_windows"]>=2
+              assert r["same_area_25m_cells"]==4*r["nested_50m_quads"]
+              assert r["coarse_raw_difference"]["count"]==r["nested_50m_quads"]
+              assert r["fine_raw_difference"]["count"]==r["same_area_25m_cells"]
+              assert abs(r["fine_raw_difference"]["mean_raw"]-r["coarse_raw_difference"]["mean_raw"])<1e-10
+          assert phase["phases"]["row0_col0"]["nested_50m_quads"]==o["nested_25m_50m_sensitivity"]["nested_50m_quads"]
           scale=o["nested_25m_50m_sensitivity"]
           assert scale["status"]=="TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH"
           assert scale["nested_50m_quads"]>=20
