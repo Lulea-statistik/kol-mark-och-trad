@@ -182,11 +182,15 @@
 <div class="chart-wrap" style="height:380px"><canvas id="backcastVersions2015" aria-label="Illustrativa årsvisa biomassatidsserier 2003 till 2015 från ankaret 2015, per modellversion och med 2010 enbart som referenspunkt"></canvas></div>
 <h4>2. Bakåträkning från 2018 till 2003</h4>
 <div class="chart-wrap" style="height:380px"><canvas id="backcastVersions2018" aria-label="Illustrativa årsvisa biomassatidsserier 2003 till 2018 från ankaret 2018, per modellversion och med 2010 enbart som referenspunkt"></canvas></div>
+<h4>3. Hur mycket skiljer de två ankarsåren för samma historiska år?</h4>
+<p>Detta diagram visar <strong>bakåträknad biomassa från 2018 minus bakåträknad biomassa från 2015</strong> för varje år som båda modellerna omfattar (2003–2015). En differens som avviker från noll innebär att val av ankarsår påverkar resultatet – men säger inte vilket ankare som är sannare. Kurvorna bygger ännu på <strong>antagna</strong> produktivitetsfaktorer, och 2010 års modellerade gran-/tallkvot används i scenariovikterna; därför är beräkningen inte helt oberoende av den osäkra äldre referensprodukten.</p>
+<div class="chart-wrap" style="height:340px"><canvas id="backcastAnchorDifferenceChart" aria-label="Skillnad i ton TS mellan bakåträkning från 2018 och från 2015 för gemensamma år 2003 till 2015 per modellversion"></canvas></div>
+<p id="backcastAnchorDifferenceStatus" role="status"></p>
 <h4>3. Förändring mot föregående numeriska modellversion</h4>
 <p>En skillnad nära noll visar att <strong>den beräknade tidsserien</strong> inte längre påverkas mycket av nya metodändringar. Det bevisar inte att serien är biologiskt korrekt. Endast jämförbara cellpopulationer kan differensberäknas. Ändringar som inte påverkar några värden redovisas i versionshistoriken utan att lägga över identiska linjer.</p>
 <div class="chart-wrap" style="height:330px"><canvas id="backcastVersionsDelta" aria-label="Årsvisa förändringar i ton torrsubstans mellan senaste och föregående numeriska modellversion, för båda ankarsåren"></canvas></div>
 <p id="backcastVersionsDetail" role="status"></p>
-<h4>4. Förändringens storlek från PR till PR – diminishing returns</h4>
+<h4>5. Förändringens storlek från PR till PR – diminishing returns</h4>
 <p>Detta diagram följer <strong>den största absoluta förändringen i någon jämförbar årspunkt</strong> mellan modellversioner, i ton torrsubstans. Ändringar som inte påverkar några biomassavärden markeras som <strong>0 ton TS</strong>. Första versionen saknar föregångare och redovisas därför utan jämförbar differens. Om den geografiska cellpopulationen ändras kan differensen vara ojämförbar och visas då inte som noll. Låga värden över flera ändringar är ett tecken på <em>numerisk</em> konvergens, inte ett bevis för biologiskt korrekt modell.</p>
 <div class="chart-wrap" style="height:340px"><canvas id="backcastVersionsConvergence" aria-label="Största absoluta förändring av biomassakurvor i ton torrsubstans per utvärderad PR eller commit, med oförändrade versioner som noll och första versionen utan differens"></canvas></div>
 <p id="backcastConvergenceNote" role="status"></p>
