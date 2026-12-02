@@ -89,6 +89,23 @@ def analyze(a):
                     close=present&~(before|after)
                     sub[before]|=1;sub[after]|=2;sub[close]|=4
                     counters["dated_features_touching_scans"]+=1
+        if a.flags_grid:
+            a.flags_grid.parent.mkdir(parents=True,exist_ok=True)
+            profile=ds.profile.copy()
+            profile.update(driver="GTiff",dtype="uint8",count=2,nodata=None,
+                           compress="deflate")
+            with rasterio.open(a.flags_grid,"w",**profile) as dst:
+                dst.write(flags,1)
+                dst.write(valid.astype("uint8"),2)
+                dst.set_band_description(1,"recorded_Avvdatum_timing_vs_SGD2_metadata")
+                dst.set_band_description(2,"valid_SGD2_metadata_scan_date")
+                dst.update_tags(
+                    source_type="SGD2_OMDREV2_2_5KM_VECTOR_SCAN_METADATA_NOT_BAND8",
+                    raster_model_acquisition_time_verified="FALSE",
+                    source_date_epoch="1970-01-01",
+                    harvest_date_field="Avvdatum",
+                    timing_margin_days=str(a.margin_days),
+                    flag_definitions="1 before; 2 after; 4 within-margin; 8 undated")
         exact=collections.Counter()
         for v in range(16):
             exact[str(v)]=int(np.count_nonzero(valid&(flags==v)))
@@ -140,6 +157,7 @@ def main():
     p.add_argument("--layer",default="Harvest")
     p.add_argument("--margin-days",type=int,default=30)
     p.add_argument("--report",type=Path,required=True)
+    p.add_argument("--flags-grid",type=Path)
     a=p.parse_args()
     if a.margin_days<0 or a.margin_days>365:p.error("Margin must be 0..365 days")
     analyze(a)

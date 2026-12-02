@@ -123,11 +123,26 @@ def analyze(args):
                 transform=target.transform,width=target.width,height=target.height,
                 src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,
                 dtype="float32"))
+        scanview=None
+        if args.scan_flags:
+            src=st.enter_context(rasterio.open(args.scan_flags))
+            if not matches_expected_crs(src.crs,3006) or src.res!=(25.,25.) or src.count!=2:
+                raise ValueError("Real SKS/SGD2 metadata timing flags must be 25m EPSG3006 two-band")
+            if src.tags().get("source_type")!="SGD2_OMDREV2_2_5KM_VECTOR_SCAN_METADATA_NOT_BAND8":
+                raise ValueError("Unverified scan metadata provenance; must not infer true raster timing")
+            if src.tags().get("raster_model_acquisition_time_verified")!="FALSE" or (
+                    src.tags().get("timing_margin_days")!="30"):
+                raise ValueError("Missing real source scan-timing uncertainty safeguards")
+            if src.transform!=target.transform or src.shape!=target.shape:
+                raise ValueError("Scan flags not exactly on harvest and biomass analysis cell grid")
+            scanview=src
         accum=collections.defaultdict(_new_acc)
         counts=collections.Counter()
         annual=collections.Counter()
         preharvest=collections.defaultdict(_new_acc)
         preharvest_multiyear=collections.Counter()
+        scan_counts=collections.Counter()
+        scan_model_mass=collections.defaultdict(_new_acc)
         control_products=collections.defaultdict(_new_acc)
         joint_control_products=collections.defaultdict(_new_acc)
         windows=0
@@ -170,6 +185,32 @@ def analyze(args):
                     annual[(anchor,year,"blocked_registered_event_cells")]+=int(cutoff.sum())
                     annual[(anchor,year,"not_blocked_by_registered_event_cells")]+=int(retained.sum())
             harvest=harvest_class(yearbits)
+            if scanview is not None:
+                scan_flag=scanview.read(1,window=w).astype("uint8")
+                scan_known=scanview.read(2,window=w)!=0
+                # Only cells with a single recorded 2016-2018 year and no
+                # earlier/undated event are admitted (harvest group 2).
+                # Flags relate to 2.5km metadata, not necessarily SGD2 model.
+                for evt in (2016,2017,2018):
+                    event_bit=np.uint32(1<<(evt-START))
+                    selected=base&(harvest==2)&((yearbits&event_bit)!=0)
+                    if not selected.any():continue
+                    kinds={
+                        "missing_scan_metadata":selected&~scan_known,
+                        "scan_before_event_nominal":selected&scan_known&(scan_flag==2),
+                        "scan_after_event_nominal":selected&scan_known&(scan_flag==1),
+                        "within_30d_or_mixed":selected&scan_known&(
+                            ((scan_flag&4)!=0) | ((scan_flag&3)==3) | ((scan_flag&8)!=0)),
+                        "no_matching_timing_flag":selected&scan_known&(scan_flag==0),
+                    }
+                    for label,mask in kinds.items():
+                        n=int(mask.sum())
+                        scan_counts[(str(evt),label)]+=n
+                        if n:
+                            accumulator_add(scan_model_mass,(str(evt),label),
+                                            v15[mask],v18[mask],share[mask])
+                    if sum(int(mask.sum()) for mask in kinds.values())!=int(selected.sum()):
+                        raise ValueError("Unclassified or overlapping scan/event timing flags")
             # Contrast each registered 2016-2018 event with 2011-2018
             # no-registered-event controls of the SAME 2015 spruce-share bin.
             # These are pooled observational MODEL products, not a causal
@@ -337,6 +378,43 @@ def analyze(args):
         for year in (2016,2017,2018):
             if sum(v["cells"] for v in joint_rows.get(str(year),{}).values())!=yearwise_2015_standing_reference[str(year)]["cells_with_event"]:
                 raise ValueError("Two-factor event cells do not cover original event group")
+        scan_time_report=None
+        if scanview is not None:
+            rows={}
+            for yr in (2016,2017,2018):
+                year=str(yr)
+                labels=("missing_scan_metadata","scan_before_event_nominal",
+                        "scan_after_event_nominal","within_30d_or_mixed",
+                        "no_matching_timing_flag")
+                vals={}
+                for label in labels:
+                    n=scan_counts[(year,label)]
+                    record=scan_model_mass[(year,label)]
+                    vals[label]={
+                        "cells":n,
+                        "area_ha":n*.0625,
+                        "source_model2015_tTS":record["sum_biomass2015_source_tTS"],
+                        "source_model2018_tTS":record["sum_biomass2018_source_tTS"],
+                    }
+                expected=yearwise_2015_standing_reference[year]["cells_with_event"]
+                if sum(x["cells"] for x in vals.values())!=expected:
+                    raise ValueError("Real 2016-18 event cells lost in scan-date join")
+                rows[year]={"event_cells":expected,"timing_classes":vals}
+            scan_time_report={
+                "status":"REAL_SAME_FOREST_BIOMASS_CELLS_SKS_AVVDATUM_VS_SGD2_SCAN_METADATA_NOT_MODEL_DATE",
+                "source_type":"SGD2_OMDREV2_2_5KM_VECTOR_SCAN_METADATA_NOT_BAND8",
+                "analysis_crs":"EPSG:3006","cell_size_m":25,
+                "same_paired_source_biomass_cells_as_PR195":True,
+                "nominal_day_margin":30,
+                "not_verified_SGD2_model_raster_acquisition_date":True,
+                "metadata_scan_date_is_not_SLU_2015_product_date":True,
+                "source_2015_2018_biomass_product_methods_harmonized":False,
+                "biological_harvested_biomass_estimated":False,
+                "pre_post_scan_class_is_not_causal_harvest_effect":True,
+                "nonprobability_pilot_sample":True,
+                "model_version_v2_created":False,
+                "groups":rows,
+            }
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -359,6 +437,7 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
                 "status":"REAL_SAME_CELL_SPECIES_AND_2015_VOLUME_BIN_REFERENCE_NOT_FELLED_MASS",
                 "all_2015_and_2018_biomass_cells_are_identical_within_strata":True,
@@ -439,6 +518,7 @@ def main():
     p.add_argument("--workdir",required=True,type=Path)
     p.add_argument("--report",required=True,type=Path)
     p.add_argument("--stride",type=int,default=3)
+    p.add_argument("--scan-flags",type=Path)
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
