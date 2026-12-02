@@ -10,6 +10,7 @@ on:
       - "docs/biomass-trend.html"
       - "docs/rekonstruktion-biomassa-versioner-185.md"
       - "docs/rekonstruktion-diminishing-returns-186.md"
+      - "docs/rekonstruktion-ankarsarskanslighet-187.md"
       - ".github/workflows/versioned-biomass-backcast-185.yml"
   push:
     branches: [main]
@@ -57,6 +58,24 @@ jobs:
                   assert len(row["ton_ts"])==row["anchor_year"]-2003+1
                   assert all(v is None or v>=0 for v in row["ton_ts"])
                   assert abs(row["ton_ts"][-1]-row["anchor_modelled_mass_tTS"])<0.01
+          # Under the identical constant-net-gain assumption, the two
+          # independent anchor series have a FLAT difference over 2003-2015.
+          # This is an algebraic result, NOT proof of forest model quality.
+          for group in model["curves"].values():
+              for sk in ("low","central","high"):
+                  a15=group["series"][sk+"_from_2015"]
+                  a18=group["series"][sk+"_from_2018"]
+                  assert a15["years"]==list(range(2003,2016))
+                  assert a18["years"]==list(range(2003,2019))
+                  expected=(a18["anchor_modelled_mass_tTS"]-
+                            a15["anchor_modelled_mass_tTS"]-
+                            3*a15["assumed_annual_net_change_tTS"])
+                  d=[b-a for a,b in zip(a15["ton_ts"],a18["ton_ts"])
+                     if a is not None and b is not None]
+                  if d:
+                      assert max(d)-min(d)<0.004
+                      assert abs(d[0]-expected)<0.004
+          print("PASS_REAL_TWO_ANCHOR_DIFF_IS_ALGEBRAIC_CONSTANT_NOT_VALIDATED_GROWTH")
           a,flag=updated_history(None,model,"a"*40,185,"2026-12-02T00:00:00+00:00")
           assert flag=="INITIAL_MODEL" and len(a["versions"])==1
           b,flag=updated_history(a,model,"b"*40,186,"2026-12-03T00:00:00+00:00")
@@ -116,6 +135,7 @@ jobs:
           html=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
           for key in ("backcastVersions2015","backcastVersions2018","backcastVersionsDelta",
                       "backcastVersionsConvergence","backcastConvergenceNote",
+                      "backcastAnchorDifferenceChart","backcastAnchorDifferenceStatus",
                       "backcastVersionsCohort","backcastVersionsScenario","backcastVersionsTable"):
               assert html.count('id="'+key+'"')==1
           assert 'src="biomass-backcast-versions.js"' in html
