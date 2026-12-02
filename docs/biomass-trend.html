@@ -198,6 +198,21 @@
 <div class="table-scroll"><table><thead><tr><th>Version / ändring</th><th>Registrerad</th><th>Största absoluta differens, ton TS</th><th>Datakontroll</th></tr></thead><tbody id="backcastVersionsTable"></tbody></table></div>
 <p class="hint"><strong>Metod och begränsningar:</strong> Ett gemensamt urval 25-metersceller i <strong>EPSG:3006</strong>, inte en arealriktig totalsumma för hela kommunen. Kurvorna använder befintliga scenarier med antagen bonitet, antagen realiserad nettotillväxt och antagen faktor från virkesvolym till ton TS. Åldersgrupperna överlappar; summera dem inte. Den använda 2010-trädslagskvoten är i sig en osäker historisk modellvariabel. Negativa matematiska biomassavärden är orealistiska och visas som saknade, inte som observerad noll. Från 2015-kurvan visas inte extrapolerade år 2016–2018. När modellen uppdateras läggs en ny versionskurva till <em>bara om dess faktiska tal förändrats</em>; övriga utvärderade ändringar loggas utan identiska kurvor. <a href="data/backcast_model_versions.json">Hämta versionshistorik (JSON)</a> · <a href="rekonstruktion-biomassa-versioner-185.md">Metod för versionsjämförelsen</a>.</p>
 </section>
+<section id="species-weight-sensitivity" aria-labelledby="speciesWeightSensitivityHeading">
+<h3 id="speciesWeightSensitivityHeading">Känslighetsanalys: trädslagsandel från 2010 eller 2015 på samma celler</h3>
+<p>Här visas resultat från en verklig gemensam rasterpopulation med <strong>modellbiomassa 2015/2018, modellerad gran-/tallvolym 2010 och 2015, NMD2018-skog och registrerad avverkning</strong>. Endast gran-/tallandelen byts. Samtliga tre bonitetsscenariers <strong>antagna</strong> faktorer och samma biomassankare används i båda jämförelsealternativen. 2010 är <strong>historisk referens, inte facit</strong>. Detta är <strong>inte</strong> en mätning av faktisk skogstillväxt, en ny v2-modell eller ett representativt kommunresultat.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:12px 0 16px">
+<label for="speciesWeightSensitivityHarvest">Registrerad avverkning<select id="speciesWeightSensitivityHarvest" style="display:block;margin-top:5px;padding:7px;min-width:220px"></select></label>
+<label for="speciesWeightSensitivityScenario">Antaget tillväxtscenario<select id="speciesWeightSensitivityScenario" style="display:block;margin-top:5px;padding:7px;min-width:150px"></select></label>
+</div>
+<p id="speciesWeightSensitivityStatus" role="status">Laddar granskade realdata från PR #190 …</p>
+<h4>Effekt på illustrativ biomassabana 2003–2018</h4>
+<div class="chart-wrap" style="height:380px"><canvas id="speciesWeightSensitivityLines" aria-label="Skillnad mellan två illustrativa biomassabanor 2003–2015 och 2003–2018, med identiska ankare men gran- och tallandelar från 2010 respektive 2015"></canvas></div>
+<h4>Isolerad skillnad när enbart trädslagsandelen byts</h4>
+<div class="chart-wrap" style="height:330px"><canvas id="speciesWeightSensitivityDelta" aria-label="Årsvis skillnad i ton TS mellan användning av granandel 2015 och 2010, från båda ankarsåren, på samma celler"></canvas></div>
+<p id="speciesWeightSensitivityDetails" role="status"></p>
+<p class="hint"><strong>Tolkning:</strong> Varje rastercell är 25 m × 25 m i <strong>EPSG:3006</strong>, men pilotens geografiska fönster är inte slumpmässiga och ingår inte som exakt samma population som v1. NoData-celler exkluderas och registrerad avverkning stratifieras, men en utebliven avverkningsregistrering bevisar inte orörd skog. Den fasta lutningen bygger på antagen årlig nettobioökning, inte en daterad beståndsålders- och ståndortsindexmodell. Negativa bakåträknade scenariovärden redovisas som saknade. Inga nya historiska biomassaraster publiceras. <a href="rekonstruktion-tradslag-kanslighet-diagram-191.md">Läs metod och begränsningar</a>.</p>
+</section>
 <h3>13. Åldersprofil som kravtest för en alternativ 2010-modell</h3>
 <p>På samma 25 m-celler visas nedan hur stor <em>årlig förändring av modellerad biomassa</em> som respektive par av årsmodeller skulle kräva, om hela skillnaden vore verklig skoglig förändring. Värdena är <strong>inte uppmätt tillväxt</strong>. Åldersindelningen kommer från 2010 års modell och är icke överlappande.</p>
 <div id="bonitetAgeDiagnosticTable" style="overflow-x:auto"><table><caption>Modellskillnad uttryckt som ton TS/ha per år för gemensamma skogsceller</caption><thead><tr><th>Modellerad ålder 2010</th><th>2010–2015</th><th>2015–2018</th><th>2010–2018</th></tr></thead><tbody>
@@ -385,4 +400,4 @@ new Chart(canvas,{type:'line',data:{labels:['2010','2015','2018'],datasets:[
 {label:'Alla gemensamma celler',data:[76.88742364943045,64.73253959370062,69.3290996204125],borderColor:'#a85d33',backgroundColor:'#a85d33',borderWidth:3,pointRadius:5,tension:0.1}
 ]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': '+ctx.parsed.y.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' (råvärde)';}}}},scales:{y:{title:{display:true,text:'Medelråvärde (inte verifierad fysisk enhet)'}}}}});
 })();
-</script><script src="gran-tall-balans.js"></script><script src="bonitet-backcast.js"></script><script src="biomass-backcast-versions.js"></script></body></html>
+</script><script src="gran-tall-balans.js"></script><script src="bonitet-backcast.js"></script><script src="biomass-backcast-versions.js"></script><script src="biomass-species-weight-sensitivity.js"></script></body></html>
