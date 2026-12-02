@@ -107,6 +107,25 @@ def matched_25m_vs_nested_50m_differences(a,b,eligible,scan1,scan2):
     return values_25m,values_50m
 
 
+def four_anchor_phases(a,b,eligible,scan1,scan2):
+    """Test 50m nested 2x2 groups with all 4 origins on the 25m grid.
+
+    Each phase uses the identical source arrays/filters and its own complete
+    four-of-four 25m blocks. Phase populations need NOT be identical;
+    differences between phase medians include selection effects. No independent
+    original-raster 50m warp or physical-unit verification.
+    """
+    phases={}
+    for row in (0,1):
+        for col in (0,1):
+            key=f"row{row}_col{col}"
+            s=(slice(row,None),slice(col,None))
+            fine,coarse=matched_25m_vs_nested_50m_differences(
+                a[s],b[s],eligible[s],scan1[s],scan2[s])
+            phases[key]=(fine,coarse)
+    return phases
+
+
 def registered_harvest_flags(source, win, grid_transform, target_crs):
     """Classify SKS event dates without claiming absence proves no harvest.
 
@@ -254,6 +273,9 @@ def main():
         aggregation_25m_pieces=[]
         aggregation_50m_pieces=[]
         aggregation_windows=0
+        phase_fine=collections.defaultdict(list)
+        phase_coarse=collections.defaultdict(list)
+        phase_window_counts=collections.Counter()
         harvest_polygon_metadata=collections.Counter()
         feature_ids_touching_positive_2018_forest=set()
         window_harvest_forest_summary=[]
@@ -370,6 +392,13 @@ def main():
                         aggregation_25m_pieces.append(raw_25)
                         aggregation_50m_pieces.append(raw_50)
                         aggregation_windows+=1
+                    for phase,(fine,coarse) in four_anchor_phases(
+                        base["omdrev1"],base["omdrev2"],
+                        candidates_50m,y1,y2).items():
+                        if coarse.size:
+                            phase_fine[phase].append(fine)
+                            phase_coarse[phase].append(coarse)
+                            phase_window_counts[phase]+=1
                 for name,selector in classes.items():
                     matched=both&selector
                     positive=matched&(base["omdrev1"]>0)&(base["omdrev2"]>0)
@@ -439,6 +468,41 @@ def main():
                     raise ValueError("Insufficient true full-forest 2x2 blocks across windows")
                 raw_25=np.concatenate(aggregation_25m_pieces)
                 raw_50=np.concatenate(aggregation_50m_pieces)
+                phases_summary={}
+                for phase in ("row0_col0","row0_col1","row1_col0","row1_col1"):
+                    fine_parts=phase_fine[phase]
+                    coarse_parts=phase_coarse[phase]
+                    nf=sum(x.size for x in fine_parts)
+                    nc=sum(x.size for x in coarse_parts)
+                    if nf!=4*nc or nc<20 or phase_window_counts[phase]<2:
+                        raise ValueError(f"{phase}: insufficient true full-forest blocks")
+                    fine=np.concatenate(fine_parts)
+                    coarse=np.concatenate(coarse_parts)
+                    if not np.isclose(fine.mean(),coarse.mean(),rtol=0,atol=1e-10):
+                        raise ValueError(f"{phase}: inconsistent mean across same-area quads")
+                    phases_summary[phase]={
+                        "nested_50m_quads":nc,
+                        "same_area_25m_cells":nf,
+                        "sample_windows":phase_window_counts[phase],
+                        "fine_raw_difference":summaries([fine]),
+                        "coarse_raw_difference":summaries([coarse])}
+                if phases_summary["row0_col0"]["nested_50m_quads"]!=count_50:
+                    raise ValueError("Phase row0_col0 must equal previous baseline")
+                report["four_phase_nested_50m_sensitivity"]={
+                    "status":"REAL_FOUR_ANCHOR_NESTED_50M_SENSITIVITY_NOT_GROWTH",
+                    "phase_row_col_offsets_in_25m_cells":[[0,0],[0,1],[1,0],[1,1]],
+                    "phase_block_areas_and_selection_are_not_identical":True,
+                    "same_source_basal_rasters_all_phases":True,
+                    "same_nmd2018_and_recorded_harvest_rules_all_phases":True,
+                    "grid_crs":"EPSG:3006",
+                    "source_pixel_resolutions_m":original_source_resolutions,
+                    "physical_zip_units_verified":False,
+                    "forest_growth_estimated":False,
+                    "phases":phases_summary,
+                    "max_minus_min_coarse_median_raw":(
+                        max(s["coarse_raw_difference"]["median_raw"] for s in phases_summary.values())
+                       -min(s["coarse_raw_difference"]["median_raw"] for s in phases_summary.values()))
+                }
                 report["nested_25m_50m_sensitivity"]={
                     "status":"TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH",
                     "source_pixel_resolution_m":original_source_resolutions,
@@ -494,6 +558,7 @@ def main():
       "nmd2018_class_counts":report.get("nmd2018_landcover_class_counts"),
       "recorded_harvest_in_2018_forest_positive_pairs":report.get("recorded_harvest_strata_2018_forest_positive_pairs"),
       "harvest_forest_geography":{k:v for k,v in report.get("forest_harvest_geographic_concentration",{}).items() if k!="per_window_counts"},
+      "four_phase_50m_anchor":report.get("four_phase_nested_50m_sensitivity"),
       "nested_25m_vs_50m":({k:v for k,v in report.get("nested_25m_50m_sensitivity",{}).items()
                               if k in ("nested_50m_quads","positive_forest_25m_cells_in_matched_50m_quads",
                                   "geographic_sample_windows_with_quads","raw_25m_difference_on_same_quads",
