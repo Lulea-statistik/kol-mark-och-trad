@@ -1,0 +1,85 @@
+name: Publish already verified real species-sensitivity results for Biomassatrend
+on:
+  pull_request:
+    paths:
+      - "scripts/publish_real_species_sensitivity_192.py"
+      - ".github/workflows/publish-species-sensitivity-192.yml"
+      - "docs/rekonstruktion-publicera-tradslagsdiagram-192.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/publish_real_species_sensitivity_192.py"
+      - ".github/workflows/publish-species-sensitivity-192.yml"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify-source-and-publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify publisher syntax and published chart source contract
+        run: |
+          python -m py_compile scripts/publish_real_species_sensitivity_192.py
+          node --check docs/biomass-species-weight-sensitivity.js
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("docs/biomass-species-weight-sensitivity.js").read_text(encoding="utf-8")
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          assert "data/biomass_species_weight_sensitivity_190.json" in s
+          assert 'id="speciesWeightSensitivityLines"' in page
+          assert 'id="speciesWeightSensitivityDelta"' in page
+          assert 'src="biomass-species-weight-sensitivity.js"' in page
+          print("PASS_SPECIES_CHART_PUBLICATION_CONTRACT")
+          PY
+      - name: Download only the already passing original real-data analysis artifact
+        run: |
+          mkdir -p /tmp/verified190
+          gh run download 46876440500 \
+            --repo "$GH_REPO" \
+            --name real-same-cell-historical-species-sensitivity-190 \
+            --dir /tmp/verified190
+          test -s /tmp/verified190/pilot_190_qa.json
+          echo "Verified original PR #190 aggregate available"
+      - name: Independently revalidate and construct publishable aggregate
+        run: |
+          python scripts/publish_real_species_sensitivity_192.py \
+            --source /tmp/verified190/pilot_190_qa.json \
+            --target docs/data/biomass_species_weight_sensitivity_190.json \
+            --source-run-id 46876440500
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          p=Path('docs/data/biomass_species_weight_sensitivity_190.json')
+          d=json.loads(p.read_text(encoding='utf-8'))
+          assert d['website_publication_provenance']['source_workflow_run_id']==46876440500
+          assert d['website_publication_provenance']['is_field_calibrated_reconstruction'] is False
+          assert d['website_publication_provenance']['is_same_population_as_versioned_v1'] is False
+          assert d['counts']['sample_paired_forest_biomass_and_species_cells']==164281
+          assert d['species_weight_sensitivity_same_cells']['no_registered_2011_2018']['cells']==163101
+          print("PASS_ARCHIVED_REAL_DATA_JSON_PROVENANCE_AND_COUNTS")
+          PY
+      - name: Upload the website aggregate for review (never original raster)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-publication-aggregate-species-192
+          path: docs/data/biomass_species_weight_sensitivity_190.json
+          retention-days: 30
+      - name: Publish verified aggregate on main only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_species_weight_sensitivity_190.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish independently rechecked PR190 real sensitivity aggregate [skip ci]"
+            git push origin HEAD:main
+          fi
