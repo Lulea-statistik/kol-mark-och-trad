@@ -81,6 +81,8 @@ jobs:
           assert flag=="CHANGED_NUMERIC_MODEL" and len(d["versions"])==3
           assert d["versions"][-1]["changes_from_previous"]["by_cohort"]["age_ge20"]["comparable"] is False
           assert d["evaluations"][-1]["comparable_year_scenario_points"]>0
+          assert d["evaluations"][-1]["max_absolute_numeric_change_tTS"] is None
+          assert d["versions"][-1]["changes_from_previous"]["all_cohorts_and_anchors_comparable"] is False
           # With only one changed cohort, the numerical delta has no valid
           # geographic reference; it must NOT be displayed as zero.
           fully_incomparable=copy.deepcopy(model)
