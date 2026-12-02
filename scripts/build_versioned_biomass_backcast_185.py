@@ -100,8 +100,15 @@ def build_model(s):
     }
 
 def fingerprint(model):
-    # Stable canonical numeric curves and context, independent of commit SHA.
-    data=json.dumps(model,sort_keys=True,ensure_ascii=False,
+    # Identity of NUMERIC TIMESERIES only: a changed reference-2010 value,
+    # provenance note or README must not invent a new biomass model line.
+    numerical={cohort:{
+        "cells":group["source_cell_count"],
+        "area_ha":group["source_area_ha"],
+        "series":{key:{"years":row["years"],"ton_ts":row["ton_ts"]}
+                  for key,row in sorted(group["series"].items())}}
+        for cohort,group in sorted(model["curves"].items())}
+    data=json.dumps(numerical,sort_keys=True,ensure_ascii=False,
                     separators=(",",":"),allow_nan=False)
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
@@ -111,16 +118,16 @@ def changes(previous,latest):
     compared=0
     for cohort,group in latest["curves"].items():
         old=previous["curves"].get(cohort)
-        if old is None:
-            raise ValueError("Cannot compare cohorts with changed geographic definitions")
-        if old["source_cell_count"]!=group["source_cell_count"] or not math.isclose(
+        if old is None or old["source_cell_count"]!=group["source_cell_count"] or not math.isclose(
                 old["source_area_ha"],group["source_area_ha"],abs_tol=1e-6):
-            raise ValueError("Different cell populations are not valid numeric version deltas")
+            deltas[cohort]={"comparable":False,"reason":"CHANGED_GEOGRAPHIC_CELL_POPULATION"}
+            continue
         per={}
         for key,newrow in group["series"].items():
             oldrow=old["series"].get(key)
             if not oldrow or oldrow["years"]!=newrow["years"]:
-                raise ValueError("Different year axes/anchor cannot be subtracted")
+                per[key]={"comparable":False,"reason":"DIFFERENT_ANCHOR_YEAR_AXIS"}
+                continue
             d=[]
             for a,b in zip(oldrow["ton_ts"],newrow["ton_ts"]):
                 if a is None or b is None:
@@ -131,10 +138,12 @@ def changes(previous,latest):
                     max_abs=max(max_abs,abs(value))
                     compared+=1
             per[key]={"years":newrow["years"],"delta_tTS":d}
+        per["comparable"]=True
         deltas[cohort]=per
-    return {"by_cohort":deltas,"max_abs_tTS":round(max_abs,3),
+    return {"by_cohort":deltas,"max_abs_tTS":round(max_abs,3) if compared else None,
             "comparable_year_scenario_points":compared,
-            "different_cohorts_cannot_be_subtracted":True}
+            "different_cohorts_cannot_be_subtracted":True,
+            "can_measure_diminishing_changes":compared>0}
 
 def updated_history(previous,model,commit,pr=None,checked_date=None):
     if not re.fullmatch(r"[a-f0-9]{7,40}",commit):
