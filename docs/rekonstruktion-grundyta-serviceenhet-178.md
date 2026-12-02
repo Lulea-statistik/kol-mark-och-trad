@@ -1,3 +1,17 @@
+## Åtkomstkontroll efter PR #178-körning #1
+
+Den första verkliga körningen https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46831264801 misslyckades vid `ImageServer?f=pjson` med **HTTP 401 Unauthorized**. Detta är inte ett bevis för att tjänsten saknar band 3 eller 8. Skogsstyrelsens webbplats uppger att **raster-REST/WMS kräver ett särskilt användarkonto**, medan myndighetens fristående beräknings-API använder OAuth och därför **inte** får sammanblandas med ImageServer-inloggning.
+
+Korrigeringen registrerar `BLOCKED_RASTER_SERVICE_AUTHENTICATION_401_NOT_VERIFIED` när och endast när servern returnerar en faktisk 401. I det läget måste:
+
+- `official_service_reachable=false`, `service_band_count=null`, `available_rounds={}` och `live_service_supports_bands_3_and_8=false`. Detta avser **inte verifierat, åtkomstblockerat**, inte att banden saknas.
+- `zip_to_service_value_equivalence_tested=false`, `zip_original_units_certified=false` och `per_pixel_scan_dates_read=false` kvarstå.
+- Andra fel (inklusive nätverksfel, felaktig tjänstesvarskod eller bristande bandantal i ett auktoriserat svar) fortsatt stoppa realjobbet.
+
+Om ett behörigt rastertjänstkonto finns kan GitHub Actions-konfigurationen använda repository secrets `SKS_RASTER_USERNAME` och `SKS_RASTER_PASSWORD` för HTTP Basic-authentication-försök. **Autentiseringsmetoden måste bekräftas av Skogsstyrelsen** om Basic inte accepteras; detta är en möjlig integration, inte ett påstående att tjänsten accepterar just Basic. Inga autentiseringsuppgifter skrivs i logg eller QA. Behörighet och rätt att använda åtkomsten är en förutsättning.
+
+**En grön körning med status BLOCKED är endast en godkänd rapportering av begränsad åtkomst. Den är inte en godkänd granskning av rastertjänstens faktiska bandmetadata eller enheten hos ZIP-raster.**
+
 # PR #178 – Officiell måttenhet i tjänsten jämfört med ZIP-rastrens osäkra enhet
 
 ## Verifierat i PR #177
