@@ -1,0 +1,321 @@
+{
+  "status": "REAL_BIOMASS_PRODUCT_RATIO_DIAGNOSTIC_NOT_HARVEST_INTENSITY",
+  "source": "same geographical raster pilot as PR195",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "controls_minimum_cells_per_species_decile": 30,
+  "control_matching_only_by_modelled_2015_spruce_fraction_decile": true,
+  "matched_for_age_volume_site_quality_location": false,
+  "not_a_causal_control_group": true,
+  "no_registered_harvest_does_not_prove_undisturbed": true,
+  "2015_and_2018_product_component_equivalence_verified": false,
+  "2018_scan_day_relative_to_harvest_verified": false,
+  "no_actual_harvested_tTS_derived": true,
+  "no_true_forest_growth_inferred": true,
+  "not_representative_of_Lulea_municipality": true,
+  "not_a_new_backcast_v2": true,
+  "sample_controls_without_recorded_2011_to_2018_harvest": 182094,
+  "groups": {
+    "2016": {
+      "registered_event_cells": 17,
+      "eligible_for_species_bin_control_cells": 17,
+      "unmatched_event_cells": 0,
+      "eligible_area_ha": 1.0625,
+      "source_model2015_tTS_on_eligible_cells": 94.5,
+      "source_model2018_tTS_on_eligible_cells": 52.49499939382076,
+      "counterfactual_if_control_product_ratio_applied_tTS": 99.78610176093603,
+      "model_product_discrepancy_not_felled_mass_tTS": -47.29110236711527,
+      "species_decile_comparisons": [
+        {
+          "spruce_fraction_decile": 0,
+          "event_cells": 4,
+          "control_cells": 25589,
+          "control_2018_2015_model_product_mass_ratio": 1.0034667879910903,
+          "event_2015_modelled_tTS": 24.9375,
+          "event_2018_modelled_tTS": 13.837499856948853,
+          "control_scaled_2018_reference_tTS": 25.023953025527817,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -11.186453168578964,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 1,
+          "event_cells": 5,
+          "control_cells": 32661,
+          "control_2018_2015_model_product_mass_ratio": 1.041816170349756,
+          "event_2015_modelled_tTS": 27.40625,
+          "event_2018_modelled_tTS": 19.049999594688416,
+          "control_scaled_2018_reference_tTS": 28.552274418647997,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -9.502274823959581,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 2,
+          "event_cells": 4,
+          "control_cells": 28094,
+          "control_2018_2015_model_product_mass_ratio": 1.0674097045368864,
+          "event_2015_modelled_tTS": 18.3125,
+          "event_2018_modelled_tTS": 9.79750007390976,
+          "control_scaled_2018_reference_tTS": 19.546940214331734,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -9.749440140421974,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 3,
+          "event_cells": 2,
+          "control_cells": 25553,
+          "control_2018_2015_model_product_mass_ratio": 1.1068881734795029,
+          "event_2015_modelled_tTS": 10.796875,
+          "event_2018_modelled_tTS": 2.849999949336052,
+          "control_scaled_2018_reference_tTS": 11.950933248036508,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -9.100933298700456,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 4,
+          "event_cells": 1,
+          "control_cells": 25312,
+          "control_2018_2015_model_product_mass_ratio": 1.1267779482487028,
+          "event_2015_modelled_tTS": 6.1875,
+          "event_2018_modelled_tTS": 6.204999923706055,
+          "control_scaled_2018_reference_tTS": 6.971938554788848,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -0.7669386310827937,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 6,
+          "event_cells": 1,
+          "control_cells": 11869,
+          "control_2018_2015_model_product_mass_ratio": 1.1283917703293855,
+          "event_2015_modelled_tTS": 6.859375,
+          "event_2018_modelled_tTS": 0.7549999952316284,
+          "control_scaled_2018_reference_tTS": 7.740062299603129,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -6.9850623043715006,
+          "reference_available": true
+        }
+      ]
+    },
+    "2017": {
+      "registered_event_cells": 193,
+      "eligible_for_species_bin_control_cells": 193,
+      "unmatched_event_cells": 0,
+      "eligible_area_ha": 12.0625,
+      "source_model2015_tTS_on_eligible_cells": 1029.75,
+      "source_model2018_tTS_on_eligible_cells": 924.9500017762184,
+      "counterfactual_if_control_product_ratio_applied_tTS": 1099.19942815143,
+      "model_product_discrepancy_not_felled_mass_tTS": -174.24942637521167,
+      "species_decile_comparisons": [
+        {
+          "spruce_fraction_decile": 0,
+          "event_cells": 37,
+          "control_cells": 25589,
+          "control_2018_2015_model_product_mass_ratio": 1.0034667879910903,
+          "event_2015_modelled_tTS": 139.515625,
+          "event_2018_modelled_tTS": 151.4125006198883,
+          "control_scaled_2018_reference_tTS": 139.99929609331946,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": 11.413204526568848,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 1,
+          "event_cells": 48,
+          "control_cells": 32661,
+          "control_2018_2015_model_product_mass_ratio": 1.041816170349756,
+          "event_2015_modelled_tTS": 245.5,
+          "event_2018_modelled_tTS": 230.7350002527237,
+          "control_scaled_2018_reference_tTS": 255.76586982086508,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -25.030869568141384,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 2,
+          "event_cells": 46,
+          "control_cells": 28094,
+          "control_2018_2015_model_product_mass_ratio": 1.0674097045368864,
+          "event_2015_modelled_tTS": 280.109375,
+          "event_2018_modelled_tTS": 248.00749933719635,
+          "control_scaled_2018_reference_tTS": 298.9914652067619,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -50.983965869565566,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 3,
+          "event_cells": 49,
+          "control_cells": 25553,
+          "control_2018_2015_model_product_mass_ratio": 1.1068881734795029,
+          "event_2015_modelled_tTS": 289.640625,
+          "event_2018_modelled_tTS": 233.76500111818314,
+          "control_scaled_2018_reference_tTS": 320.5997823717116,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -86.83478125352849,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 4,
+          "event_cells": 6,
+          "control_cells": 25312,
+          "control_2018_2015_model_product_mass_ratio": 1.1267779482487028,
+          "event_2015_modelled_tTS": 28.859375,
+          "event_2018_modelled_tTS": 35.4350004196167,
+          "control_scaled_2018_reference_tTS": 32.51810735023991,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": 2.9168930693767905,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 5,
+          "event_cells": 3,
+          "control_cells": 20981,
+          "control_2018_2015_model_product_mass_ratio": 1.1333694482218803,
+          "event_2015_modelled_tTS": 11.5625,
+          "event_2018_modelled_tTS": 14.702499866485596,
+          "control_scaled_2018_reference_tTS": 13.104584245065492,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": 1.5979156214201033,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 6,
+          "event_cells": 3,
+          "control_cells": 11869,
+          "control_2018_2015_model_product_mass_ratio": 1.1283917703293855,
+          "event_2015_modelled_tTS": 24.625,
+          "event_2018_modelled_tTS": 7.4725000858306885,
+          "control_scaled_2018_reference_tTS": 27.786647344361118,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -20.31414725853043,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 8,
+          "event_cells": 1,
+          "control_cells": 3109,
+          "control_2018_2015_model_product_mass_ratio": 1.0499296321112346,
+          "event_2015_modelled_tTS": 9.9375,
+          "event_2018_modelled_tTS": 3.4200000762939453,
+          "control_scaled_2018_reference_tTS": 10.433675719105393,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -7.013675642811448,
+          "reference_available": true
+        }
+      ]
+    },
+    "2018": {
+      "registered_event_cells": 1002,
+      "eligible_for_species_bin_control_cells": 1002,
+      "unmatched_event_cells": 0,
+      "eligible_area_ha": 62.625,
+      "source_model2015_tTS_on_eligible_cells": 7514.453125,
+      "source_model2018_tTS_on_eligible_cells": 885.4725001249462,
+      "counterfactual_if_control_product_ratio_applied_tTS": 8322.253205892826,
+      "model_product_discrepancy_not_felled_mass_tTS": -7436.78070576788,
+      "species_decile_comparisons": [
+        {
+          "spruce_fraction_decile": 0,
+          "event_cells": 12,
+          "control_cells": 25589,
+          "control_2018_2015_model_product_mass_ratio": 1.0034667879910903,
+          "event_2015_modelled_tTS": 91.390625,
+          "event_2018_modelled_tTS": 7.410000063478947,
+          "control_scaled_2018_reference_tTS": 91.70745692124824,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -84.29745685776929,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 1,
+          "event_cells": 64,
+          "control_cells": 32661,
+          "control_2018_2015_model_product_mass_ratio": 1.041816170349756,
+          "event_2015_modelled_tTS": 487.671875,
+          "event_2018_modelled_tTS": 34.497500002384186,
+          "control_scaled_2018_reference_tTS": 508.06444519978487,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -473.5669451974007,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 2,
+          "event_cells": 145,
+          "control_cells": 28094,
+          "control_2018_2015_model_product_mass_ratio": 1.0674097045368864,
+          "event_2015_modelled_tTS": 974.90625,
+          "event_2018_modelled_tTS": 99.459999717772,
+          "control_scaled_2018_reference_tTS": 1040.624392263664,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -941.164392545892,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 3,
+          "event_cells": 184,
+          "control_cells": 25553,
+          "control_2018_2015_model_product_mass_ratio": 1.1068881734795029,
+          "event_2015_modelled_tTS": 1236.859375,
+          "event_2018_modelled_tTS": 163.20750037394464,
+          "control_scaled_2018_reference_tTS": 1369.0650144447495,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -1205.8575140708049,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 4,
+          "event_cells": 216,
+          "control_cells": 25312,
+          "control_2018_2015_model_product_mass_ratio": 1.1267779482487028,
+          "event_2015_modelled_tTS": 1586.578125,
+          "event_2018_modelled_tTS": 214.6899998523295,
+          "control_scaled_2018_reference_tTS": 1787.721244423774,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -1573.0312445714444,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 5,
+          "event_cells": 215,
+          "control_cells": 20981,
+          "control_2018_2015_model_product_mass_ratio": 1.1333694482218803,
+          "event_2015_modelled_tTS": 1738.40625,
+          "event_2018_modelled_tTS": 172.10500022396445,
+          "control_scaled_2018_reference_tTS": 1970.2565323479682,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -1798.1515321240038,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 6,
+          "event_cells": 97,
+          "control_cells": 11869,
+          "control_2018_2015_model_product_mass_ratio": 1.1283917703293855,
+          "event_2015_modelled_tTS": 822.703125,
+          "event_2018_modelled_tTS": 101.62750003114343,
+          "control_scaled_2018_reference_tTS": 928.3314356742677,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -826.7039356431243,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 7,
+          "event_cells": 57,
+          "control_cells": 5909,
+          "control_2018_2015_model_product_mass_ratio": 1.0974571872973917,
+          "event_2015_modelled_tTS": 472.140625,
+          "event_2018_modelled_tTS": 78.18499992787838,
+          "control_scaled_2018_reference_tTS": 518.1541223213326,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -439.9691223934542,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 8,
+          "event_cells": 10,
+          "control_cells": 3109,
+          "control_2018_2015_model_product_mass_ratio": 1.0499296321112346,
+          "event_2015_modelled_tTS": 88.8125,
+          "event_2018_modelled_tTS": 12.58749994635582,
+          "control_scaled_2018_reference_tTS": 93.24687545187902,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -80.6593755055232,
+          "reference_available": true
+        },
+        {
+          "spruce_fraction_decile": 9,
+          "event_cells": 2,
+          "control_cells": 3017,
+          "control_2018_2015_model_product_mass_ratio": 1.0064942210908459,
+          "event_2015_modelled_tTS": 14.984375,
+          "event_2018_modelled_tTS": 1.7024999856948853,
+          "control_scaled_2018_reference_tTS": 15.081686844158144,
+          "difference_event_model2018_minus_control_scaled_reference_tTS": -13.379186858463259,
+          "reference_available": true
+        }
+      ]
+    }
+  },
+  "interpretation": "Ratio of different modelled source products on control cells, multiplied by modeled 2015 standing stock in event cells. Difference is diagnostic, NOT felled or removed biomass, a calibrated age/site effect or an estimate of harvesting intensity."
+}
