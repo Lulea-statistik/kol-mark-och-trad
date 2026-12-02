@@ -1,0 +1,58 @@
+{
+  "status": "VERIFIED_MODELLED_2015_STANDING_STOCK_IN_LATER_HARVEST_AREA_NOT_HARVESTED_BIOMASS",
+  "source_year": 2015,
+  "event_years": [
+    2016,
+    2017,
+    2018
+  ],
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "pilot_is_unbiased_municipal_sample": false,
+  "biomass_2003_2010_estimated": false,
+  "registered_harvest_biomass_calculated": false,
+  "same_population_as_backcast_v1": false,
+  "no_registered_2011_2015_events_in_group": true,
+  "source_biomass_is_a_model_not_an_observation": true,
+  "multiple_events_can_duplicate_2015_stock": true,
+  "distinct_2016_2018_event_cells": 1212,
+  "source_paired_cell_count": 183407,
+  "event_multiplicity": {
+    "1": 1212,
+    "2": 0,
+    "3": 0
+  },
+  "events": {
+    "2016": {
+      "registered_harvest_year": 2016,
+      "cells_with_event": 17,
+      "area_ha": 1.0625,
+      "modelled_standing_2015_tTS_at_later_event_locations": 94.5,
+      "modelled_standing_2018_tTS_at_same_locations": 52.49499939382076,
+      "mean_spruce_fraction_model2015": 0.22044559797871338,
+      "harvested_tTS_estimate": null,
+      "pre_event_model_value_is_not_actual_felled_mass": true
+    },
+    "2017": {
+      "registered_harvest_year": 2017,
+      "cells_with_event": 193,
+      "area_ha": 12.0625,
+      "modelled_standing_2015_tTS_at_later_event_locations": 1029.75,
+      "modelled_standing_2018_tTS_at_same_locations": 924.9500017762184,
+      "mean_spruce_fraction_model2015": 0.23140796551655873,
+      "harvested_tTS_estimate": null,
+      "pre_event_model_value_is_not_actual_felled_mass": true
+    },
+    "2018": {
+      "registered_harvest_year": 2018,
+      "cells_with_event": 1002,
+      "area_ha": 62.625,
+      "modelled_standing_2015_tTS_at_later_event_locations": 7514.453125,
+      "modelled_standing_2018_tTS_at_same_locations": 885.4725001249462,
+      "mean_spruce_fraction_model2015": 0.44181668254506884,
+      "harvested_tTS_estimate": null,
+      "pre_event_model_value_is_not_actual_felled_mass": true
+    }
+  },
+  "note": "2015 modelled standing biomass at places later recorded harvested is not actual felled biomass, removed aboveground biomass, nor a bound. Stand growth, harvest intensity, losses, exact observation date and regrowth remain unknown."
+}

@@ -9,6 +9,9 @@ on:
       - "docs/biomass-model-factors-194.js"
       - "docs/biomass-trend.html"
       - "docs/rekonstruktion-faktorstatus-194.md"
+      - "scripts/publish_preharvest_reference_195.py"
+      - "docs/rekonstruktion-fore-avverkning-195.md"
+      - "docs/biomass-preharvest-reference-195.js"
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,6 +30,17 @@ jobs:
         run: |
           python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
           python -m py_compile scripts/publish_annual_harvest_eligibility_194.py
+          python -m py_compile scripts/publish_preharvest_reference_195.py
+          node --check docs/biomass-preharvest-reference-195.js
+          python - <<'PY'
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for elem in ("preharvestReferenceStatus","preharvestReferenceChart",
+                       "preharvestReferenceRows","preharvestRefHeading"):
+              assert page.count('id="'+elem+'"')==1,elem
+          assert page.count('src="biomass-preharvest-reference-195.js"')==1
+          print("PASS_PREHARVEST_REFERENCES_PRESENT_IN_BIOMASS_WEBPAGE")
+          PY
           node --check docs/biomass-model-factors-194.js
           python - <<'PY'
           from pathlib import Path
@@ -203,4 +217,42 @@ jobs:
           git show HEAD:docs/data/biomass_annual_harvest_eligibility_194.json > /tmp/checked-in-yearwise-eligibility-194.json
           test -s /tmp/checked-in-yearwise-eligibility-194.json
           echo PASS_ANNUAL_HARVEST_DATA_ALREADY_COMMITTED_TO_PR
+      - name: Verify genuine 2015 standing biomass at later registered harvest areas
+        run: |
+          python scripts/publish_preharvest_reference_195.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_preharvest_reference_195.json
+          python - <<'PY'
+          from pathlib import Path
+          import json,math
+          d=json.loads(Path('docs/data/biomass_preharvest_reference_195.json').read_text())
+          assert d['status']=='VERIFIED_MODELLED_2015_STANDING_STOCK_IN_LATER_HARVEST_AREA_NOT_HARVESTED_BIOMASS'
+          assert d['registered_harvest_biomass_calculated'] is False
+          assert d['source_biomass_is_a_model_not_an_observation'] is True
+          assert d['same_population_as_backcast_v1'] is False
+          assert d['distinct_2016_2018_event_cells']>0
+          assert d['source_paired_cell_count']>d['distinct_2016_2018_event_cells']
+          print('PASS_REAL_2015_STOCK_AT_LATER_REGISTERED_HARVEST_EVENTS',d['distinct_2016_2018_event_cells'])
+          PY
+      - name: Store verified stand-stock reference audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-2015-modelled-stock-later-harvest-195
+          path: docs/data/biomass_preharvest_reference_195.json
+      - name: Check in real diagnostic to this PR branch before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_preharvest_reference_195.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited real pre-event reference biomass to PR [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_preharvest_reference_195.json > /tmp/verified-preharvest-reference-195.json
+          test -s /tmp/verified-preharvest-reference-195.json
+          echo PASS_REAL_PREHARVEST_REFERENCE_COMMITTED_BEFORE_MERGE
+
 

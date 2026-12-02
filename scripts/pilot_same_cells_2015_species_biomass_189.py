@@ -116,6 +116,8 @@ def analyze(args):
         accum=collections.defaultdict(_new_acc)
         counts=collections.Counter()
         annual=collections.Counter()
+        preharvest=collections.defaultdict(_new_acc)
+        preharvest_multiyear=collections.Counter()
         windows=0
         for index,w in target.block_windows(1):
             # Spatially systematic, not a population-wide probability sample.
@@ -156,6 +158,22 @@ def analyze(args):
                     annual[(anchor,year,"blocked_registered_event_cells")]+=int(cutoff.sum())
                     annual[(anchor,year,"not_blocked_by_registered_event_cells")]+=int(retained.sum())
             harvest=harvest_class(yearbits)
+            # A recorded 2016-2018 event has a nominally earlier 2015
+            # biomass MODEL anchor. It is not harvested quantity.
+            # Exclude earlier 2011-15 events from the clean pre-event group;
+            # keep multiple 2016-18 events separately and never sum them twice.
+            later_only=base&(harvest==2)
+            events_later=np.zeros(yearbits.shape,dtype=np.uint8)
+            for harvestyear in (2016,2017,2018):
+                event=(yearbits & np.uint32(1<<(harvestyear-START)))!=0
+                events_later+=event.astype(np.uint8)
+                group=later_only&event
+                if group.any():
+                    accumulator_add(preharvest,(harvestyear,"all"),
+                        v15[group],v18[group],share[group])
+            for multiple in (1,2,3):
+                preharvest_multiyear[str(multiple)]+=int(
+                    np.sum(later_only&(events_later==multiple)))
             bins=bin_species(np.nan_to_num(share,nan=0.))
             for h,label in enumerate(HARVEST_CLASSES):
                 pick=base&(harvest==h)
@@ -216,6 +234,29 @@ def analyze(args):
                     "blocked_area_ha":round(blocked*.0625,4),
                 })
             registered_timeline[str(anchor)]=items
+        yearwise_2015_standing_reference={}
+        for harvestyear in (2016,2017,2018):
+            v=preharvest[(harvestyear,"all")]
+            n=v["cells"]
+            yearwise_2015_standing_reference[str(harvestyear)]={
+                "registered_harvest_year":harvestyear,
+                "cells_with_event":n,
+                "area_ha":n*.0625,
+                "modelled_standing_2015_tTS_at_later_event_locations":
+                    v["sum_biomass2015_source_tTS"],
+                "modelled_standing_2018_tTS_at_same_locations":
+                    v["sum_biomass2018_source_tTS"],
+                "mean_spruce_fraction_model2015":
+                    v["sum_spruce_fraction"]/n if n else None,
+                "harvested_tTS_estimate":None,
+                "pre_event_model_value_is_not_actual_felled_mass":True,
+            }
+        if preharvest_multiyear["1"]+preharvest_multiyear["2"]+preharvest_multiyear["3"]!=counts[
+                 "sample_registered_2016_2018_only"]:
+            raise ValueError("2016-18 event multiplicity mismatches eligible cells")
+        if sum(row["cells_with_event"] for row in yearwise_2015_standing_reference.values())!=sum(
+                  m*preharvest_multiyear[str(m)] for m in (1,2,3)):
+            raise ValueError("Sum of event year counts mismatches multi-year accounting")
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -238,6 +279,21 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "reference_stock_at_later_registered_harvest":{
+                "status":"MODELLED_2015_STANDING_STOCK_AT_LATER_REGISTERED_HARVEST_NOT_FELLED_MASS",
+                "source_is_2015_modelled_biomass":True,
+                "harvest_source_is_real_Avvdatum":True,
+                "source_2015_anchor_known_before_registered_2016_to_2018_event_year":True,
+                "source_2015_biomass_is_measured_pre_harvest_volume":False,
+                "estimate_felled_dry_biomass":False,
+                "multi_year_events_must_not_be_doubly_counted":True,
+                "unknown_within_year_acquisition_order":True,
+                "no_2011_to_2015_event_accepted_in_pre_reference_group":True,
+                "estimated_stump_or_slash_removal":False,
+                "analysis_population_not_municipal_total":True,
+                "events_2016_to_2018":yearwise_2015_standing_reference,
+                "unique_cell_event_multiplicity":dict(preharvest_multiyear),
+            },
             "annual_historical_eligibility":{
                 "status":"REAL_REGISTERED_HARVEST_YEARWISE_COHORT_FILTER_NOT_BIOMASS_CHANGE",
                 "based_on_real_avvdatum_yearbits":True,
