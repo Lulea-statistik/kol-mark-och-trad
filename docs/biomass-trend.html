@@ -170,6 +170,29 @@
 <div class="chart-wrap" style="height:380px"><canvas id="bonitetBackcastChart" aria-label="Jämför illustrativ bakåträkning från 2015 och 2018 med 2010 års ursprungliga biomassamodell"></canvas></div>
 <div id="bonitetBackcastTable" style="overflow-x:auto"></div>
 <p class="hint">Modellerad ålder och trädslagsandel från 2010 används för grupperingen, vilket begränsar scenariets oberoende. Åldersberoende tillväxtkurvor och lokala ståndortsindex saknas ännu. Även om bakåträknad biomassa är lägre än 2010 års ursprungsmodell är det inte ett mått på verifierad över- eller underskattning. <a href="bonitet-bakatrakning-metod-2010.md">Läs antaganden och vidare metodsteg</a>.</p>
+<section id="biomass-model-factor-status" aria-labelledby="biomassModelFactorHeading">
+<h2 id="biomassModelFactorHeading">Utveckling av biomassamodellen – vilka faktorer ingår?</h2>
+<p>Här följer vi stegvis vilka variabler som faktiskt används <strong>i biomassaberäkningen</strong>. Statusen <strong>Delvis</strong> betyder att en faktor används i ett antagande, ett urval eller en separat kontroll, men <strong>inte</strong> att dess fulla skogliga påverkan är modellerad. Ett <strong>Ja</strong> nedan betyder att källvärdet används, inte att modellen är biologiskt fältvaliderad. Ingen faktor markeras som färdig enbart för att dess datakälla har hämtats.</p>
+<div class="table-scroll"><table aria-label="Faktorer som ingår i biomassaberäkningen"><thead><tr><th>Faktor</th><th>Ingår i beräkningen?</th><th>Vad ingår / vad saknas?</th></tr></thead><tbody>
+<tr><td>Biomassa 2015 och 2018</td><td><strong>Ja, modellvärden</strong></td><td>Används som separata ankare. Fullständig komponent-/metodharmonisering återstår.</td></tr>
+<tr><td>Gran-/tallandel 2010 eller 2015</td><td><strong>Ja, modellvärden</strong></td><td>Viktar antagen tillväxt. 2010 är osäker historisk referens, inte facit; 2015 testas på en annan population än v1.</td></tr>
+<tr><td>Antagen produktivitet för tall och gran</td><td><strong>Delvis</strong></td><td>Låg/bas/hög använder fasta antaganden, inte ståndortsspecifik observerad tillväxt.</td></tr>
+<tr><td>Registrerade avverkningar</td><td><strong>Delvis – årskontroll</strong></td><td>Avvdatum används nu även för att pröva varje historiskt målårs möjliga cellurval. Ingen avverkad mängd skattas.</td></tr>
+<tr><td>Faktisk avverkad biomassa per år</td><td><strong>Nej</strong></td><td>Registrerat år är inte uppmätt biomassa före/efter avverkning.</td></tr>
+<tr><td>Återväxt efter avverkning</td><td><strong>Nej</strong></td><td>Plantering, föryngring och förändrad biomassa efter händelse modelleras inte.</td></tr>
+<tr><td>Beståndsålder och åldersberoende tillväxt</td><td><strong>Nej</strong></td><td>Historiskt verifierad ålder och åldersberoende tillväxtfunktion saknas.</td></tr>
+<tr><td>Cellernas verkliga ståndortsindex</td><td><strong>Nej</strong></td><td>SI-lager har undersökts, men ingen verifierad cellvis bonitetsmodell ingår i nettotillväxten.</td></tr>
+<tr><td>Gallring, mortalitet och naturliga störningar</td><td><strong>Nej</strong></td><td>Inga tidsspecifika mängder eller nettobiomassaeffekter beräknas.</td></tr>
+</tbody></table></div>
+<h3>Etapp 1: Avverkningsår – vilka celler kan analyseras för varje historiskt år?</h3>
+<p>För varje målår 2003–2017 identifierar vi om en <strong>registrerad avverkning inträffade efter målåret och senast ankarsåret</strong>. Diagrammet räknar enbart celler på samma 25m-rutnät där 2015 års trädslagsfördelning och modellbiomassa för både 2015 och 2018 finns. Därför gäller resultatet <strong>pilotpopulationen</strong>, inte hela kommunen eller v1:s ursprungliga cellpopulation. År då en cell inte har en registrerad avverkning betyder inte att den garanterat är opåverkad.</p>
+<label for="biomassFactorAnchor">Valt biomassankare</label>
+<select id="biomassFactorAnchor" style="padding:7px;margin:6px 0 12px"></select>
+<p id="biomassFactorAnnualStatus" role="status">Laddar den årsvisa verkliga avverkningskontrollen …</p>
+<div class="chart-wrap" style="height:370px"><canvas id="biomassFactorAnnualChart" aria-label="Antal matchade 25-metersceller efter historiskt målår som antingen har eller inte har en registrerad mellanliggande avverkning"></canvas></div>
+<div class="table-scroll"><table><thead><tr><th>Målår</th><th>Utan registrerad mellanliggande avverkning, celler</th><th>Med registrerad mellanliggande avverkning, celler</th><th>Utan registrerad avverkning, ha</th></tr></thead><tbody id="biomassFactorAnnualRows"></tbody></table></div>
+<p class="hint"><strong>Metodgräns:</strong> Detta är ett kalenderårsbaserat lämplighetsfilter, inte en beräkning av avverkad biomassa, faktisk nettotillväxt eller en rekonstruktion av 2003/2010. Händelsens exakta datum relativt rasterobservationen kan vara osäkert. NMD2018 anger skogsmark år 2018, inte automatiskt år 2003. Återstående faktorer läggs till först när underlaget för deras kvantitativa effekt kan verifieras. <a href="rekonstruktion-faktorstatus-194.md">Metod och nästa steg</a>.</p>
+</section>
 <section id="backcast-model-version-history" aria-labelledby="backcastVersionsHeading">
 <h3 id="backcastVersionsHeading">Bakåträknad biomassa 2003–2018 – scenario och modellversioner</h3>
 <p>Här jämförs årsvisa <strong>illustrativa</strong> biomassabanor från <strong>2015 tillbaka till 2003</strong> respektive från <strong>2018 tillbaka till 2003</strong>. Linjerna bygger på modellernas respektive ankarsummor och uttryckligt antagen, konstant nettotillväxt. Det är <strong>inte</strong> en fältkalibrerad eller avverkningskorrigerad rekonstruktion av faktisk biomassa. Den äldre produkten för 2010 visas som <strong>historisk referenspunkt, inte facit</strong>; den används inte som ankare för kurvorna.</p>
@@ -400,4 +423,4 @@ new Chart(canvas,{type:'line',data:{labels:['2010','2015','2018'],datasets:[
 {label:'Alla gemensamma celler',data:[76.88742364943045,64.73253959370062,69.3290996204125],borderColor:'#a85d33',backgroundColor:'#a85d33',borderWidth:3,pointRadius:5,tension:0.1}
 ]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': '+ctx.parsed.y.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' (råvärde)';}}}},scales:{y:{title:{display:true,text:'Medelråvärde (inte verifierad fysisk enhet)'}}}}});
 })();
-</script><script src="gran-tall-balans.js"></script><script src="bonitet-backcast.js"></script><script src="biomass-backcast-versions.js"></script><script src="biomass-species-weight-sensitivity.js"></script></body></html>
+</script><script src="gran-tall-balans.js"></script><script src="bonitet-backcast.js"></script><script src="biomass-backcast-versions.js"></script><script src="biomass-species-weight-sensitivity.js"></script><script src="biomass-model-factors-194.js"></script></body></html>
