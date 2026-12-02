@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/benchmark_2010_blind_backcast.py'
       - 'scripts/audit_2010_model_reference_only_182.py'
+      - 'docs/rekonstruktion-2010-historisk-referens-183.md'
       - 'docs/rekonstruktion-referens2010-inte-facit-182.md'
       - '.github/workflows/benchmark-2010-blind-backcast.yml'
   workflow_dispatch:
@@ -61,6 +62,11 @@ jobs:
                       "unchanged_2015","unchanged_2018","linear_extrapolation_2015_2018"))}
           o=audit(fake)  # SYNTHETIC CODING TEST ONLY
           assert o["candidate_ranking_can_select_growth_model"] is False
+          assert o["historical_2010_product_may_be_used_as_context"] is True
+          assert o["historical_2010_product_is_ground_truth"] is False
+          assert o["independent_2010_context_comparison_after_backcast_allowed"] is True
+          assert "force_reconstruction_to_equal_2010_pixel_values" in o["2010_historical_context_prohibited_roles"]
+          assert "compare_geographic_patterns_after_independent_reconstruction" in o["2010_historical_context_allowed_roles"]
           assert o["2010_model_used_for_prediction_or_calibration"] is False
           fake["reference_2010_used_for_prediction"]=True
           try: audit(fake)
@@ -145,6 +151,11 @@ jobs:
           assert o["2010_model_has_known_anomalies"] is True
           assert o["2010_model_used_for_prediction_or_calibration"] is False
           assert o["candidate_ranking_can_select_growth_model"] is False
+          assert o["historical_2010_product_may_be_used_as_context"] is True
+          assert o["historical_2010_product_is_ground_truth"] is False
+          assert o["independent_2010_context_comparison_after_backcast_allowed"] is True
+          assert "force_reconstruction_to_equal_2010_pixel_values" in o["2010_historical_context_prohibited_roles"]
+          assert "compare_geographic_patterns_after_independent_reconstruction" in o["2010_historical_context_allowed_roles"]
           assert o["source_physical_units_verified"] is False
           assert o["modelled_2010_biomass_reconstructed_or_published"] is False
           assert o["biomass_2003_reconstructed_or_published"] is False
