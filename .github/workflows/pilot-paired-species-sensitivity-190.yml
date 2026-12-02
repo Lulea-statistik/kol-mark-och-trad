@@ -113,6 +113,9 @@ jobs:
               path=Path("/tmp/species2010")/(species+"_2010_source_crs_clip.tif")
               crop_source(url,"2010",boundary,path,report)
               assert report["sources"]["2010"]["status"]=="cropped"
+              assert "EPSG" in report["sources"]["2010"]["crs"] or report["sources"]["2010"]["crs"]
+              report["sources"][species+"_2010"]=report["sources"].pop("2010")
+          assert set(report["sources"])=={"pine_2010","spruce_2010"}
           Path("/tmp/species2010/source_qa.json").write_text(
               json.dumps(report,indent=2,ensure_ascii=False))
           print("VERIFIED_REAL_2010_HISTORICAL_SPECIES_RASTERS")
@@ -146,6 +149,7 @@ jobs:
           assert o["source_2010_species_2015_species_model_difference_is_biological_change"] is False
           assert o["scenario_physical_conversion_and_growth_are_assumed"] is True
           assert o["scenario_comparable_with_v1_original_population"] is False
+          assert o["counts"]["sample_paired_forest_biomass_and_species_cells_before_2010_share"]>=o["counts"]["sample_paired_forest_biomass_and_species_cells"]
           assert o["historical_2003_2010_biomass_published"] is False
           assert o["new_versioned_biomass_v2_created"] is False
           n=o["counts"]["sample_paired_forest_biomass_and_species_cells"]
