@@ -1,0 +1,89 @@
+name: Audit real SKS v3.1 image service band-unit and scan-date metadata
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_sks_image_service_units_178.py"
+      - ".github/workflows/audit-sks-service-units-178.yml"
+      - "docs/rekonstruktion-grundyta-serviceenhet-178.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test declared documentation versus ZIP non-equivalence
+        run: |
+          python -m py_compile scripts/audit_sks_image_service_units_178.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_sks_image_service_units_178 import BAND_DOCUMENTATION,SERVICE,SPEC
+          assert BAND_DOCUMENTATION["basal_area"]["index_1based"]==3
+          assert BAND_DOCUMENTATION["basal_area"]["unit"]=="m2/ha"
+          assert BAND_DOCUMENTATION["scan_date"]["index_1based"]==8
+          assert SERVICE.endswith("ImageServer")
+          assert "teknisk-beskrivning.pdf" in SPEC
+          from audit_sks_image_service_units_178 import audit, ServiceAuthorizationRequired
+          import unittest.mock as mock
+          with mock.patch("audit_sks_image_service_units_178.read_json",side_effect=ServiceAuthorizationRequired("HTTP 401")):
+              blocked=audit()
+          assert blocked["status"]=="BLOCKED_RASTER_SERVICE_AUTHENTICATION_401_NOT_VERIFIED"
+          assert blocked["official_service_reachable"] is False
+          assert blocked["zip_original_units_certified"] is False
+          assert blocked["per_pixel_scan_dates_read"] is False
+          print("PASS_OFFICIAL_BAND_DOCUMENTATION_AND_401_NEGATIVE_GATE")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Query actual SKS image-service metadata, retaining separate authorization gate
+        env:
+          SKS_RASTER_USERNAME: ${{ secrets.SKS_RASTER_USERNAME }}
+          SKS_RASTER_PASSWORD: ${{ secrets.SKS_RASTER_PASSWORD }}
+        run: |
+          python scripts/audit_sks_image_service_units_178.py --output /tmp/sks_service_unit_qa_178.json
+      - name: Confirm explicit authorized OR blocked state without manufacturing verification
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/sks_service_unit_qa_178.json").read_text())
+          assert o["service_basal_area_unit_documented"]=="m2/ha"
+          assert o["service_scan_day_band_documented"] is True
+          assert o["zip_to_service_value_equivalence_tested"] is False
+          assert o["zip_original_units_certified"] is False
+          assert o["per_pixel_scan_dates_read"] is False
+          assert o["omdrev_method_equivalence_verified"] is False
+          assert o["historical_growth_rate_estimated"] is False
+          assert o["biomass_2003_2010_reconstructed"] is False
+          if o["status"]=="BLOCKED_RASTER_SERVICE_AUTHENTICATION_401_NOT_VERIFIED":
+              assert o["official_service_reachable"] is False
+              assert o["service_access_status"]=="HTTP_401_AUTHORIZATION_REQUIRED"
+              assert o["service_band_count"] is None
+              assert o["available_rounds"]=={}
+              assert o["live_service_supports_bands_3_and_8"] is False
+              print("PASS_BLOCKED_SERVICE_AUTH_401_NO_LIVE_SOURCE_VERIFICATION")
+          elif o["status"]=="REAL_SKS_IMAGE_SERVICE_3_1_METADATA_UNIT_CONTEXT_NOT_ZIP_EQUIVALENCE":
+              assert o["official_service_reachable"] is True
+              assert o["service_band_count"]>=8
+              assert all(o["available_rounds"][f"omdrev_{n}"]["count"]>0 for n in (1,2))
+              print("PASS_REAL_AUTHORIZED_IMAGE_SERVICE_METADATA_ONLY")
+          else:
+              raise AssertionError("Unexpected status; real network errors must not be hidden")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sks-real-image-service-unit-context-178
+          path: /tmp/sks_service_unit_qa_178.json
+          retention-days: 30
