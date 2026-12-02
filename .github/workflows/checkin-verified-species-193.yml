@@ -1,0 +1,82 @@
+name: Check verified PR190 data directly into species-chart PR
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/checkin-verified-species-193.yml"
+      - "scripts/publish_real_species_sensitivity_192.py"
+      - "docs/rekonstruktion-publicering-tradslagsdiagram-193.md"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify-and-checkin:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_REF: ${{ github.head_ref }}
+    steps:
+      - name: Checkout actual in-repository PR head, not transient merge commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the exact original real-data analysis run finished successfully
+        run: |
+          gh run view 46876440500 --repo "$GH_REPO" --json conclusion,status \
+            --jq 'select(.status=="completed" and .conclusion=="success") | .conclusion' | grep -Fx success
+      - name: Download exact successful real diagnostic artifact
+        run: |
+          mkdir -p /tmp/verified190
+          gh run download 46876440500 \
+            --repo "$GH_REPO" \
+            --name real-same-cell-historical-species-sensitivity-190 \
+            --dir /tmp/verified190
+          test -s /tmp/verified190/pilot_190_qa.json
+      - name: Independently verify all source counts, statuses, scenario arithmetic
+        run: |
+          python scripts/publish_real_species_sensitivity_192.py \
+            --source /tmp/verified190/pilot_190_qa.json \
+            --target docs/data/biomass_species_weight_sensitivity_190.json \
+            --source-run-id 46876440500
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path('docs/data/biomass_species_weight_sensitivity_190.json').read_text())
+          p=d['website_publication_provenance']
+          assert p['source_workflow_run_id']==46876440500
+          assert p['source_was_real_not_synthetic'] is True
+          assert p['is_same_population_as_versioned_v1'] is False
+          assert d['counts']['sample_paired_forest_biomass_and_species_cells']==164281
+          assert d['species_weight_sensitivity_same_cells']['no_registered_2011_2018']['cells']==163101
+          print('PASS_READY_TO_COMMIT_REAL_PAIRED_SPECIES_DIAGNOSTIC',p['source_workflow_run_id'])
+          PY
+      - name: Commit only audited public aggregate into actual PR branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_species_weight_sensitivity_190.json
+          if git diff --cached --quiet; then
+            echo "DATA_ALREADY_IN_PR"
+          else
+            git commit -m "Include audited PR190 species-weight chart data in PR [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+      - name: Confirm committed file in checked-out repository and source lock
+        run: |
+          test -s docs/data/biomass_species_weight_sensitivity_190.json
+          git show HEAD:docs/data/biomass_species_weight_sensitivity_190.json >/tmp/checkin_verified_species_193.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('/tmp/checkin_verified_species_193.json').read_text())
+          assert d['website_publication_provenance']['source_workflow_run_id']==46876440500
+          assert d['scenario_comparable_with_v1_original_population'] is False
+          assert d['new_versioned_biomass_v2_created'] is False
+          print('PASS_PR_BRANCH_CONTAINS_VERIFIED_REAL_DATA_FOR_WEB')
+          PY
