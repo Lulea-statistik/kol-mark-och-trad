@@ -6,6 +6,7 @@ on:
       - "scripts/audit_nmd2018_forest_basal_differences.py"
       - "docs/rekonstruktion-grundyta-avverkningar-175.md"
       - "docs/rekonstruktion-avverkning-geografisk-spridning-176.md"
+      - "docs/rekonstruktion-grundyta-aggregation-179.md"
       - "docs/rekonstruktion-grundyta-nmd-skog-174.md"
       - "docs/rekonstruktion-grundyta-nmd2018-173.md"
       - ".github/workflows/pilot-matched-basal-scan-years-172.yml"
@@ -44,6 +45,22 @@ jobs:
           from build_harvest_timeline_2003_2018 import year_from_date
           assert year_from_date("2012-09-10")==2012
           assert year_from_date("") is None
+          from pilot_matched_basal_area_scan_years import matched_25m_vs_nested_50m_differences
+          x=np.array([[2.,4.],[6.,8.]],dtype="float64")
+          y=x+np.array([[1.,-2.],[3.,2.]])
+          ok=np.ones((2,2),dtype=bool)
+          yr1=np.full((2,2),2009,dtype="int16")
+          yr2=np.full((2,2),2018,dtype="int16")
+          fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
+          assert fine.tolist()==[1.,-2.,3.,2.]
+          assert coarse.tolist()==[1.]
+          ok[0,0]=False
+          fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
+          assert fine.size==0 and coarse.size==0
+          ok[:]=True
+          yr2[0,0]=2017
+          fine,coarse=matched_25m_vs_nested_50m_differences(x,y,ok,yr1,yr2)
+          assert fine.size==0 and coarse.size==0
           print("PASS_BASAL_DATE_SPATIAL_QA")
           PY
   real:
@@ -95,6 +112,17 @@ jobs:
           assert o["historic_stock_2003_2010_calculated"] is False
           assert o["harvest_history_used"] is True
           assert o["harvest_source_is_incomplete_register"] is True
+          scale=o["nested_25m_50m_sensitivity"]
+          assert scale["status"]=="TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH"
+          assert scale["nested_50m_quads"]>=20
+          assert scale["geographic_sample_windows_with_quads"]>=2
+          assert scale["positive_forest_25m_cells_in_matched_50m_quads"]==4*scale["nested_50m_quads"]
+          assert scale["raw_25m_difference_on_same_quads"]["count"]==4*scale["nested_50m_quads"]
+          assert scale["raw_50m_area_mean_difference_on_same_quads"]["count"]==scale["nested_50m_quads"]
+          assert scale["same_source_data_and_same_covered_area"] is True
+          assert scale["original_raster_to_50m_direct_warp_tested"] is False
+          assert scale["zip_physical_units_verified"] is False
+          assert scale["true_growth_rate_estimated"] is False
           assert o["without_registered_harvest_not_proof_of_no_harvest"] is True
           assert o["harvest_Arendear_used_as_date"] is False
           geo=o["forest_harvest_geographic_concentration"]
