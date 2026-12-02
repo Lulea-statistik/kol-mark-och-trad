@@ -32,6 +32,15 @@ jobs:
           python -m py_compile scripts/publish_annual_harvest_eligibility_194.py
           python -m py_compile scripts/publish_preharvest_reference_195.py
           node --check docs/biomass-preharvest-reference-195.js
+          python - <<'PY'
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for elem in ("preharvestReferenceStatus","preharvestReferenceChart",
+                       "preharvestReferenceRows","preharvestRefHeading"):
+              assert page.count('id="'+elem+'"')==1,elem
+          assert page.count('src="biomass-preharvest-reference-195.js"')==1
+          print("PASS_PREHARVEST_REFERENCES_PRESENT_IN_BIOMASS_WEBPAGE")
+          PY
           node --check docs/biomass-model-factors-194.js
           python - <<'PY'
           from pathlib import Path
