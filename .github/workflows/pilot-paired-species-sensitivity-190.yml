@@ -5,9 +5,19 @@ on:
       - "scripts/pilot_paired_2010_2015_species_sensitivity_190.py"
       - ".github/workflows/pilot-paired-species-sensitivity-190.yml"
       - "docs/rekonstruktion-samma-celler-tradslag-2010-2015-190.md"
+      - "docs/biomass-species-weight-sensitivity.js"
+      - "docs/biomass-trend.html"
+      - "docs/rekonstruktion-tradslag-kanslighet-diagram-191.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/pilot_paired_2010_2015_species_sensitivity_190.py"
+      - ".github/workflows/pilot-paired-species-sensitivity-190.yml"
+      - "docs/biomass-species-weight-sensitivity.js"
+      - "docs/biomass-trend.html"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   quick:
     runs-on: ubuntu-latest
@@ -20,6 +30,17 @@ jobs:
       - name: Verify unchanged scenario coefficients and paired sensitivity
         run: |
           python -m py_compile scripts/pilot_paired_2010_2015_species_sensitivity_190.py
+          node --check docs/biomass-species-weight-sensitivity.js
+          python - <<'PY'
+          from pathlib import Path
+          html=Path('docs/biomass-trend.html').read_text(encoding='utf-8')
+          for k in ('speciesWeightSensitivityStatus','speciesWeightSensitivityHarvest',
+                     'speciesWeightSensitivityScenario','speciesWeightSensitivityLines',
+                     'speciesWeightSensitivityDelta','speciesWeightSensitivityDetails'):
+              assert html.count('id="'+k+'"')==1,k
+          assert html.count('src="biomass-species-weight-sensitivity.js"')==1
+          print("PASS_SPECIES_WEIGHT_SENSITIVITY_CHART_DOM_AND_JS")
+          PY
           python - <<'PY'
           import sys,math
           import numpy as np
@@ -185,3 +206,31 @@ jobs:
             /tmp/harvest_event_raster_qa_189.json
             /tmp/species2010/source_qa.json
           retention-days: 30
+      - name: Publish verified real pilot aggregate for website charts on main only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          p=Path('/tmp/pilot_190_qa.json')
+          d=json.loads(p.read_text(encoding='utf-8'))
+          assert d['status']=='REAL_SAME_CELL_2010_VS_2015_SPECIES_ASSUMPTION_SENSITIVITY_NOT_GROWTH'
+          assert d['scenario_comparable_with_v1_original_population'] is False
+          assert d['2010_biomass_used_as_calibration_or_target'] is False
+          assert d['historical_2003_2010_biomass_published'] is False
+          assert d['new_versioned_biomass_v2_created'] is False
+          for name,group in d['species_weight_sensitivity_same_cells'].items():
+              for scenario,entry in group['illustrative_only'].items():
+                  assert math.isfinite(entry['annual_assumption_delta_new_minus_old_tTS'])
+          dest=Path('docs/data/biomass_species_weight_sensitivity_190.json')
+          dest.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',
+                          encoding='utf-8')
+          print('VERIFIED_REAL_SPECIES_PILOT_READY_FOR_WEB',dest)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_species_weight_sensitivity_190.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real species-weight sensitivity chart aggregate [skip ci]"
+            git push origin HEAD:main
+          fi
