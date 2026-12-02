@@ -83,6 +83,58 @@ function makeChart(id){
     }
   });
 }
+function pairedAnchorDelta(version,cohortName,scenarioKey){
+  // Both anchors are separately modelled with their own source-year masses.
+  // Compare only the *identical calendar years* 2003..2015.
+  const from2015=readPoints(version,cohortName,scenarioKey+'_from_2015');
+  const from2018=readPoints(version,cohortName,scenarioKey+'_from_2018');
+  if(!from2015||!from2018)return null;
+  const delta=Array(16).fill(null);
+  for(let i=0;i<16;i++){
+    const year=years[i],a=from2015[i],b=from2018[i];
+    if(year>2015)continue;
+    if(a!==null && b!==null && Number.isFinite(a) && Number.isFinite(b))
+      delta[i]=b-a;
+  }
+  return delta;
+}
+function renderAnchorDisagreement(cohortName,scenarioKey){
+  const versions=ledger.versions;
+  const datasets=[];
+  let latest=null;
+  for(const [i,v] of versions.entries()){
+    const data=pairedAnchorDelta(v,cohortName,scenarioKey);
+    if(!data)continue;
+    if(i===versions.length-1)latest=data;
+    datasets.push({
+      label:versionLabel(v)+': 2018-ankare minus 2015-ankare',
+      data,borderColor:style[i%style.length],backgroundColor:style[i%style.length],
+      borderWidth:i===versions.length-1?3:2,
+      borderDash:i===versions.length-1?[]:[5,4],
+      pointRadius:0,spanGaps:false,tension:0
+    });
+  }
+  datasets.push({label:'Samma resultat från båda ankare (0)',
+    data:years.map(y=>y<=2015?0:null),
+    borderColor:'#727b7a',borderDash:[5,4],borderWidth:1,
+    pointRadius:0,spanGaps:false});
+  plots.anchor.data.datasets=datasets;
+  plots.anchor.update();
+  const status=byId('backcastAnchorDifferenceStatus');
+  if(status){
+    const finite=latest?.filter(Number.isFinite)||[];
+    if(!finite.length){
+      status.textContent='Inga gemensamt giltiga år för båda ankaren. Värden redovisas inte som noll.';
+      return;
+    }
+    const a=latest[0],b=latest[2010-2003],end=latest[2015-2003];
+    status.textContent='Senaste versionskurvans skillnad (2018-ankare minus 2015-ankare): '+
+      'år 2003 '+num(a)+' ton TS, år 2010 '+num(b)+
+      ' ton TS, år 2015 '+num(end)+' ton TS. '+
+      'Detta är skillnad mellan två antagandebaserade scenarier på samma befintliga cellpopulation, inte valideringsfel mot verklig biomassa. '+
+      'De ursprungliga scenariernas trädslagsvikter kommer från 2010-modellen och är inte oberoende av den osäkra referensen.';
+  }
+}
 function renderRevisionConvergence(){
   const evaluations=ledger.evaluations||[];
   const byVersion=new Map(ledger.versions.map(v=>[v.id,v]));
@@ -221,6 +273,7 @@ function render(){
     borderDash:[5,5],borderWidth:1,pointRadius:0});
   updateChart(plots.delta,deltaData);
   renderRevisionConvergence();
+  renderAnchorDisagreement(c,s);
   const unchanged=ledger.evaluations.filter(x=>x.status==='UNCHANGED_NUMERIC_MODEL').length;
   status.textContent=(fallback?'Förhandsvy utan publicerad versionshistorik. ':'')+
      versions.length+' numeriskt skilda modellversioner; '+
@@ -295,6 +348,7 @@ async function init(){
   plots[2018]=makeChart('backcastVersions2018');
   plots.delta=makeChart('backcastVersionsDelta');
   plots.convergence=makeConvergenceChart();
+  plots.anchor=makeChart('backcastAnchorDifferenceChart');
   cohort.addEventListener('change',render);
   scenario.addEventListener('change',render);
   render();
