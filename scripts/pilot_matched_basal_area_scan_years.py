@@ -75,6 +75,38 @@ def scan_year_raster(metadata, window, transform, shape):
                      merge_alg=MergeAlg.add)
     return years,counts
 
+def matched_25m_vs_nested_50m_differences(a,b,eligible,scan1,scan2):
+    """Compare four same-cell 25m raw differences with their 50m mean.
+
+    All 4 cells in each 2x2 group must have both positive basal values,
+    2018 forest cover, no registered harvest polygon, and identical metadata
+    years per omdrev. This is a *nested aggregation sensitivity*, not a
+    direct 50m resampling of the source rasters or a measured growth rate.
+    The group grid is anchored to the shared 25m working-mask origin.
+    """
+    if any(v.shape!=a.shape for v in (b,eligible,scan1,scan2)):
+        raise ValueError("Non-identical 25m source grids")
+    h=2*(a.shape[0]//2);w=2*(a.shape[1]//2)
+    if h==0 or w==0:
+        return np.empty(0,dtype="float64"),np.empty(0,dtype="float64")
+    def q(v):
+        return v[:h,:w].reshape(h//2,2,w//2,2)
+    g=q(eligible).all(axis=(1,3))
+    for years in (scan1,scan2):
+        x=q(years)
+        g &= (x.min(axis=(1,3))==x.max(axis=(1,3)))
+    if not g.any():
+        return np.empty(0,dtype="float64"),np.empty(0,dtype="float64")
+    # q has axes (block_row, subrow, block_col, subcol); transpose to
+    # (block_row, block_col, subrow, subcol) before applying the 2D block mask.
+    diffs=q(b-a).transpose(0,2,1,3)[g]  # (selected_blocks, 2, 2)
+    values_25m=diffs.reshape(-1)
+    values_50m=diffs.mean(axis=(1,2))
+    if values_25m.size!=4*values_50m.size:
+        raise ValueError("Nested 25m/50m sample must cover the exact same area")
+    return values_25m,values_50m
+
+
 def registered_harvest_flags(source, win, grid_transform, target_crs):
     """Classify SKS event dates without claiming absence proves no harvest.
 
@@ -172,6 +204,7 @@ def main():
         report["analysis_pixel_m"]=25
 
         vrt={}
+        original_source_resolutions={}
         for name in ("omdrev1","omdrev2"):
             url=official_url(FEEDS[name],FILENAMES[name])
             with zipfile.ZipFile(HTTPRangeFile(url)) as archive:
@@ -182,6 +215,7 @@ def main():
             src=stack.enter_context(rasterio.open("/vsizip//vsicurl/"+url+"/"+files[0]))
             if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
                 raise ValueError(f"{name}: unexpected source raster metadata")
+            original_source_resolutions[name]=[float(v) for v in src.res]
             vrt[name]=stack.enter_context(WarpedVRT(
                 src,crs=mask.crs,transform=mask.transform,
                 width=mask.width,height=mask.height,
@@ -217,6 +251,9 @@ def main():
         harvest_positive_counts=collections.Counter()
         harvest_forest_positive_counts=collections.Counter()
         harvest_forest_positive_diffs=collections.defaultdict(list)
+        aggregation_25m_pieces=[]
+        aggregation_50m_pieces=[]
+        aggregation_windows=0
         harvest_polygon_metadata=collections.Counter()
         feature_ids_touching_positive_2018_forest=set()
         window_harvest_forest_summary=[]
@@ -321,6 +358,18 @@ def main():
                    "no_registered_polygon_forest_positive_cells":int(
                         (forest_positive_2018&(flags==0)).sum()),
                 })
+                if nmd_view is not None:
+                    # Only *fully homogeneous* 2018 forest 2x2 blocks with
+                    # valid paired dated basal values and no registered SKS
+                    # harvest polygon contribute to the scale sensitivity.
+                    candidates_50m=(forest_positive_2018&(flags==0))
+                    raw_25,raw_50=matched_25m_vs_nested_50m_differences(
+                        base["omdrev1"],base["omdrev2"],
+                        candidates_50m,y1,y2)
+                    if raw_50.size:
+                        aggregation_25m_pieces.append(raw_25)
+                        aggregation_50m_pieces.append(raw_50)
+                        aggregation_windows+=1
                 for name,selector in classes.items():
                     matched=both&selector
                     positive=matched&(base["omdrev1"]>0)&(base["omdrev2"]>0)
@@ -381,6 +430,35 @@ def main():
             if sum(x["interior_harvest_forest_positive_cells"]
                    for x in window_harvest_forest_summary)!=harvest_forest_positive_counts["dated_2010_2017_only"]:
                 raise ValueError("Window harvest counts mismatch")
+            if nmd_view is not None:
+                count_50=sum(a.size for a in aggregation_50m_pieces)
+                count_25=sum(a.size for a in aggregation_25m_pieces)
+                if count_25!=4*count_50:
+                    raise ValueError("Nested 25m/50m areas differ")
+                if count_50<20 or aggregation_windows<2:
+                    raise ValueError("Insufficient true full-forest 2x2 blocks across windows")
+                raw_25=np.concatenate(aggregation_25m_pieces)
+                raw_50=np.concatenate(aggregation_50m_pieces)
+                report["nested_25m_50m_sensitivity"]={
+                    "status":"TRUE_MATCHED_25M_NESTED_50M_RAW_SENSITIVITY_NOT_GROWTH",
+                    "source_pixel_resolution_m":original_source_resolutions,
+                    "source_pixel_resolution_verified_from_current_files":True,
+                    "same_source_data_and_same_covered_area":True,
+                    "nested_50m_grid_anchor":"working_25m_mask_origin_not_independent_official_50m_grid",
+                    "four_of_four_positive_both":True,
+                    "four_of_four_nmd2018_forest":True,
+                    "four_of_four_no_registered_harvest_polygon":True,
+                    "four_of_four_have_same_scan_metadata_years":True,
+                    "no_record_is_not_proof_of_no_harvest":True,
+                    "original_raster_to_50m_direct_warp_tested":False,
+                    "positive_forest_25m_cells_in_matched_50m_quads":count_25,
+                    "nested_50m_quads":count_50,
+                    "geographic_sample_windows_with_quads":aggregation_windows,
+                    "raw_25m_difference_on_same_quads":summaries([raw_25]),
+                    "raw_50m_area_mean_difference_on_same_quads":summaries([raw_50]),
+                    "zip_physical_units_verified":False,
+                    "true_growth_rate_estimated":False,
+                }
             report["forest_harvest_geographic_concentration"]={
                 "positive_forest_sample_windows":sum(
                     x["forest_positive_both"]>0 for x in window_harvest_forest_summary),
@@ -416,6 +494,10 @@ def main():
       "nmd2018_class_counts":report.get("nmd2018_landcover_class_counts"),
       "recorded_harvest_in_2018_forest_positive_pairs":report.get("recorded_harvest_strata_2018_forest_positive_pairs"),
       "harvest_forest_geography":{k:v for k,v in report.get("forest_harvest_geographic_concentration",{}).items() if k!="per_window_counts"},
+      "nested_25m_vs_50m":({k:v for k,v in report.get("nested_25m_50m_sensitivity",{}).items()
+                              if k in ("nested_50m_quads","positive_forest_25m_cells_in_matched_50m_quads",
+                                  "geographic_sample_windows_with_quads","raw_25m_difference_on_same_quads",
+                                  "raw_50m_area_mean_difference_on_same_quads")}),
       "recorded_harvest_forest_positive_raw_medians":{k:x.get("median_raw") for k,x in report.get("recorded_harvest_strata_2018_forest_positive_raw_differences",{}).items()}}))
 
 if __name__=="__main__":
