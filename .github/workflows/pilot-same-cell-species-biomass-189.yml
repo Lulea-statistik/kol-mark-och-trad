@@ -1,0 +1,142 @@
+name: Real same-cell 2015 species and 2015-2018 forest biomass pilot
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_same_cells_2015_species_biomass_189.py"
+      - ".github/workflows/pilot-same-cell-species-biomass-189.yml"
+      - "docs/rekonstruktion-samma-celler-2015-tradslag-189.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Validate source, event strata and density-to-mass closure on synthetic cell arrays
+        run: |
+          python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
+          python - <<'PY'
+          import sys,math,collections
+          import numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_same_cells_2015_species_biomass_189 import (
+            harvest_class,accumulator_add,_new_acc,bin_species,HARVEST_CLASSES)
+          bit=np.asarray([0,1<<(2011-2003),1<<(2016-2003),
+                (1<<(2012-2003))|(1<<(2017-2003))],dtype=np.uint32)
+          assert harvest_class(bit).tolist()==[0,1,2,3]
+          assert len(HARVEST_CLASSES)==4
+          assert bin_species(np.array([0.,.1,.55,.999,1.])).tolist()==[0,1,5,9,9]
+          acc=collections.defaultdict(_new_acc)
+          accumulator_add(acc,("no_recorded","all"),np.array([10.,20.]),
+                np.array([14.,26.]),np.array([.25,.75]))
+          a=acc[("no_recorded","all")]
+          assert a["cells"]==2
+          assert math.isclose(a["sum_biomass2015_source_tTS"],1.875)
+          assert math.isclose(a["sum_biomass2018_source_tTS"],2.5)
+          assert math.isclose(a["sum_spruce_fraction"],1.)
+          assert math.isclose(a["sum_difference_density_raw"],10.)
+          print("PASS_SYNTHETIC_2015_SPECIES_BIOMASS_SAME_CELL_ARITHMETIC")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
+        run: |
+          python scripts/pilot_same_cells_2015_species_biomass_189.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --workdir /tmp/pilot-189 \
+            --stride 3 --report /tmp/pilot_189_qa.json
+      - name: Gate matching population, source CRS and absence of false model version
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('/tmp/pilot_189_qa.json').read_text())
+          assert o["status"]=="REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT"
+          assert o["analysis_crs"]=="EPSG:3006" and o["cell_size_m"]==25
+          assert o["nmd_original_crs"]=="EPSG:3006" and o["nmd_original_resolution_m"]==10
+          assert o["nmd_binary_classes_before_reprojection"] is True
+          assert o["biomass2015_native_cell_m"]==12.5 and o["biomass2018_native_cell_m"]==10
+          assert o["2015_species_native_cell_m"]==12.5
+          assert o["source_2010_biomass_species_or_age_used"] is False
+          assert o["same_cell_mask_comparable_to_v1_population"] is False
+          assert o["new_versioned_biomass_v2_created"] is False
+          assert o["actual_2015_2018_modelled_biomass_same_cells"] is True
+          assert o["biomass_product_difference_is_measured_growth"] is False
+          assert o["sample_is_unbiased_municipal_total"] is False
+          n=o["counts"]["sample_paired_forest_biomass_and_species_cells"]
+          assert n>=1000 and o["sampled_block_windows"]>=2
+          assert sum(o["counts"]["sample_"+x] for x in (
+            "no_registered_2011_2018","registered_2011_2015_only",
+            "registered_2016_2018_only","registered_both_2011_2015_and_2016_2018"))==n
+          stable=o["strata"]["no_registered_2011_2018"]
+          assert stable["all_species"]["cells"]>1000
+          assert sum(v["cells"] for k,v in stable.items() if k!="all_species")==stable["all_species"]["cells"]
+          assert 0<=stable["all_species"]["mean_spruce_fraction_2015"]<=1
+          print("PASS_REAL_MATCHED_2015_SPECIES_AND_2015_2018_BIOMASS_WITH_FOREST_HARVEST")
+          PY
+      - name: Keep only small aggregate QA, never redistribute original source clips
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-matched-2015-species-and-biomass-189
+          path: |
+            /tmp/pilot_189_qa.json
+            /tmp/biomass_source_validation_189.json
+            /tmp/harvest_source_qa_189.json
+            /tmp/harvest_event_raster_qa_189.json
+          retention-days: 30
