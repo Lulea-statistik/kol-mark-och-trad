@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/benchmark_2010_blind_backcast.py'
+      - 'scripts/audit_2010_model_reference_only_182.py'
+      - 'docs/rekonstruktion-referens2010-inte-facit-182.md'
       - '.github/workflows/benchmark-2010-blind-backcast.yml'
   workflow_dispatch:
 permissions:
@@ -35,6 +37,35 @@ jobs:
           masks=test_mask(b,np.zeros(4,dtype=bool),np.ones(4,dtype=bool))
           assert [int(m.sum()) for m in masks.values()]==[1,1,1,1],masks
           assert np.count_nonzero(np.array([np.nan,1.])>=0)==1
+          from audit_2010_model_reference_only_182 import audit
+          from copy import deepcopy
+          fake={
+            "status":"REAL_2010_BLIND_REFERENCE_BENCHMARK_NOT_VERIFIED_RECONSTRUCTION",
+            "reference_2010_used_for_prediction":False,
+            "analysis_crs":"EPSG:3006","cell_size_m":25,
+            "model_source_crs":{"2010":"EPSG:3021","2015":"EPSG:3006","2018":"EPSG:3006"},
+            "comparison_counts":{"valid_all_three_excluding_undated":2000},
+            "exclusive_harvest_class_counts":{"no_registered_2011_2018":2000},
+            "subgroup_counts":{"no_registered_2011_2018_and_none_2003_2010":1900},
+            "errors_against_2010_model":{}
+          }
+          for group,n in (("no_registered_2011_2018",2000),
+                          ("no_registered_2011_2018_and_none_2003_2010",1900)):
+              fake["errors_against_2010_model"][group]={
+                  method:{"comparable_cells":n,"mae_source_raw":float(i+1),
+                          "rmse_source_raw":float(i+2),
+                          "mean_signed_error_source_raw":0.0,
+                          "share_underestimated_pct":50.0,
+                          "share_overestimated_pct":50.0}
+                  for i,method in enumerate((
+                      "unchanged_2015","unchanged_2018","linear_extrapolation_2015_2018"))}
+          o=audit(fake)  # SYNTHETIC CODING TEST ONLY
+          assert o["candidate_ranking_can_select_growth_model"] is False
+          assert o["2010_model_used_for_prediction_or_calibration"] is False
+          fake["reference_2010_used_for_prediction"]=True
+          try: audit(fake)
+          except ValueError: pass
+          else: raise AssertionError("Target leakage not caught")
           print("PASS 2010 BLIND MODEL BENCHMARK method-only tests")
           PY
   real-reference:
@@ -102,6 +133,25 @@ jobs:
               assert 'ton' not in json.dumps(m).lower()
           print('VERIFIED_REAL_2010_BLIND_BENCHMARK',c)
           PY
+      - name: Gate historical 2010 source as MODEL reference, not ground truth
+        run: |
+          python scripts/audit_2010_model_reference_only_182.py --benchmark /tmp/lulea_2010_blind_benchmark.json --output /tmp/reference_model_not_truth_182.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("/tmp/reference_model_not_truth_182.json").read_text())
+          assert o["status"]=="REAL_2010_MODEL_REFERENCE_DIAGNOSTIC_NOT_GROUND_TRUTH"
+          assert o["independent_biomass_observation_for_2010_verified"] is False
+          assert o["2010_model_has_known_anomalies"] is True
+          assert o["2010_model_used_for_prediction_or_calibration"] is False
+          assert o["candidate_ranking_can_select_growth_model"] is False
+          assert o["source_physical_units_verified"] is False
+          assert o["modelled_2010_biomass_reconstructed_or_published"] is False
+          assert o["biomass_2003_reconstructed_or_published"] is False
+          assert o["no_registered_harvest_proves_no_harvest"] is False
+          assert o["reference_agreement_only"]["no_registered_2011_2018"]["comparable_cells"]>1000
+          print("PASS_REAL_2010_REFERENCE_IS_NOT_FIELD_GROUND_TRUTH")
+          PY
       - name: Upload source-derived aggregate QA only (no raster or GPKG)
         uses: actions/upload-artifact@v4
         with:
@@ -111,4 +161,5 @@ jobs:
             /tmp/harvest_source_qa.json
             /tmp/harvest_event_raster_qa.json
             /tmp/lulea_2010_blind_benchmark.json
+            /tmp/reference_model_not_truth_182.json
           retention-days: 30
