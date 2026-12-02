@@ -1,0 +1,70 @@
+name: Audit original SKS basal-area source units and ZIP sidecars
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_basal_area_original_units_177.py"
+      - ".github/workflows/audit-basal-original-units-177.yml"
+      - "docs/rekonstruktion-grundyta-enhet-177.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj
+      - name: Validate source scope, parser and no unverified physical units
+        run: |
+          python -m py_compile scripts/audit_basal_area_original_units_177.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_basal_area_original_units_177 import MATCH,TEXT_SUFFIXES
+          assert MATCH.search("Grundyta m2/ha")
+          assert MATCH.search("Scale")
+          assert ".xml" in TEXT_SUFFIXES
+          print("PASS_BASAL_AREA_UNIT_AUDIT_STATIC_TESTS")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj
+      - name: Read original official Norrbotten ZIP sidecars and actual GeoTIFF unit metadata
+        run: |
+          python scripts/audit_basal_area_original_units_177.py --output /tmp/sks_basal_unit_provenance_177.json
+      - name: Require actual sources while retaining unresolved certification
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path("/tmp/sks_basal_unit_provenance_177.json").read_text())
+          assert o["status"]=="REAL_SKS_BASAL_AREA_UNIT_PROVENANCE_AUDIT"
+          assert set(o["sources"])=={"omdrev1","omdrev2"}
+          for key,v in o["sources"].items():
+              assert v["epsg3006_verified"]
+              assert len(v["archive_member_names"])>=2
+              assert len(v["pixel_size_m"])==2
+              assert math.isfinite(v["numeric_scale_metadata"])
+              assert math.isfinite(v["numeric_offset_metadata"])
+              assert v["no_silent_m2ha_inference"]
+              assert v["physical_units_certified_from_product_definition"] is False
+          assert o["omdrev_directly_comparable_verified"] is False
+          assert o["historical_growth_rate_estimated"] is False
+          assert o["stock_2003_2010_reconstructed"] is False
+          print("PASS_REAL_BASAL_AREA_SOURCE_UNIT_PROVENANCE_WITH_CERTIFICATION_GATE")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sks-real-basal-area-omdrev1-2-unit-source-qa
+          path: /tmp/sks_basal_unit_provenance_177.json
+          retention-days: 30
