@@ -1,0 +1,100 @@
+name: Audit independent 2015 pine spruce species fractions before backcast
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_independent_2015_species_share_188.py"
+      - ".github/workflows/pilot-independent-2015-species-188.yml"
+      - "docs/rekonstruktion-tradslag-2015-oberoende-188.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Validate source and composition arithmetic with synthetic arrays
+        run: |
+          python -m py_compile scripts/pilot_independent_2015_species_share_188.py
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_independent_2015_species_share_188 import volume_share_masks,bin_summary
+          p=np.array([[20.,0.,40.,1.]],dtype=float)
+          s=np.array([[80.,0.,60.,9.]],dtype=float)
+          d=np.array([[0.,0.,0.,0.]],dtype=float)
+          t=np.array([[100.,0.,100.,30.]],dtype=float)
+          inside=np.ones_like(p,dtype=bool)
+          ok,frac=volume_share_masks(p,s,d,t,inside)
+          assert ok.tolist()==[[True,False,True,False]]
+          assert np.allclose(frac[ok],[.8,.6])
+          out=bin_summary(frac[ok])
+          assert out["valid_cells"]==2
+          assert sum(out["spruce_fraction_10pct_bins"].values())==2
+          assert abs(out["spruce_fraction_median"]-.7)<1e-8
+          try: bin_summary(np.array([1.2]))
+          except ValueError: pass
+          else: raise AssertionError("Invalid >100% share accepted")
+          print("PASS_2015_SPECIES_SHARE_PILOT_SYNTHETIC_GATES")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio pyproj shapely
+      - name: Build temporary working mask with explicitly verified source CRS
+        run: |
+          python scripts/build_lulea_sis_working_mask.py \
+            --grid /tmp/lulea_sis_mask_25m.tif \
+            --report /tmp/lulea_sis_mask_188.json
+      - name: Read true SLU2015 spruce pine deciduous and total volume rasters
+        run: |
+          python scripts/pilot_independent_2015_species_share_188.py \
+            --mask /tmp/lulea_sis_mask_25m.tif \
+            --output /tmp/independent_2015_species_qa.json \
+            --max-windows 16
+      - name: Validate real 2015-only species evidence and no false v2 biomass
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path("/tmp/independent_2015_species_qa.json").read_text())
+          assert o["status"]=="REAL_2015_SPECIES_SHARE_PILOT_NOT_2003_2010_BIOMASS"
+          assert o["analysis_crs"]=="EPSG:3006" and o["cell_size_m"]==25
+          assert o["native_species_source_expected_crs"]=="EPSG:3006"
+          assert o["native_species_source_expected_cell_m"]==12.5
+          assert o["independent_of_2010_raster_species_weights"] is True
+          assert o["2010_biomass_or_species_raster_read"] is False
+          assert o["2015_species_fraction_directly_replaces_v1_cohort_weights"] is False
+          assert o["selected_2015_sampling_strata_are_not_original_v1_same_cells"] is True
+          assert o["sample_is_unbiased_municipal_estimate"] is False
+          assert o["historical_2003_2010_biomass_computed"] is False
+          assert o["forest_2018_nmd_mask_used"] is False
+          assert o["harvest_complete_and_excluded"] is False
+          assert set(o["sampling"])=={"uniform","species-stratified"}
+          for key,s in o["sampling"].items():
+              assert s["valid_cells"]>1000 and s["sampled_windows"]>=8
+              assert 0<=s["spruce_fraction_median"]<=1
+              assert 0<=s["spruce_fraction_mean"]<=1
+              assert len(s["spruce_fraction_10pct_bins"])==10
+              assert sum(s["spruce_fraction_10pct_bins"].values())==s["valid_cells"]
+              assert len(s["per_window_diagnostics"])==s["sampled_windows"]
+          print("PASS_REAL_INDEPENDENT_2015_SPECIES_NO_BACKCAST")
+          PY
+      - name: Archive only aggregate results and mask provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-2015-species-volume-pilot-188
+          path: |
+            /tmp/independent_2015_species_qa.json
+            /tmp/lulea_sis_mask_188.json
+          retention-days: 30
