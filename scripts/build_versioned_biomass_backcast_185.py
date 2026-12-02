@@ -179,7 +179,9 @@ def updated_history(previous,model,commit,pr=None,checked_date=None):
           "fingerprint":digest,
           "previous_version_id":prev["id"] if prev else None,
           "changes_from_previous":delta,
-          "model":model,
+          # Freeze each version independently: later model mutations must
+          # never rewrite previous model snapshots or corrupt deltas.
+          "model":json.loads(json.dumps(model,ensure_ascii=False,allow_nan=False)),
         }
         result["versions"].append(new_version)
         change_kind="INITIAL_MODEL" if prev is None else "CHANGED_NUMERIC_MODEL"
