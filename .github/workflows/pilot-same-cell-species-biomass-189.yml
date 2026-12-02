@@ -18,6 +18,10 @@ on:
       - "docs/biomass-two-factor-harvest-control-197.js"
       - "docs/biomass-harvest-model-discrepancy-196.js"
       - "docs/biomass-preharvest-reference-195.js"
+      - "scripts/analyze_real_harvest_vs_sgd2_scan_dates.py"
+      - "scripts/audit_biomass_harvest_scan_timing_198.py"
+      - "docs/biomass-harvest-scan-timing-198.js"
+      - "docs/rekonstruktion-skanningsdatum-avverkning-198.md"
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,6 +43,18 @@ jobs:
           python -m py_compile scripts/publish_preharvest_reference_195.py
           python -m py_compile scripts/audit_harvest_model_product_discrepancy_196.py
           python -m py_compile scripts/audit_two_factor_harvest_controls_197.py
+          python -m py_compile scripts/analyze_real_harvest_vs_sgd2_scan_dates.py
+          python -m py_compile scripts/audit_biomass_harvest_scan_timing_198.py
+          node --check docs/biomass-harvest-scan-timing-198.js
+          python - <<'PY'
+          from pathlib import Path
+          page=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for item in ("harvestScanTimingHeading","harvestScanTimingStatus",
+                       "harvestScanTimingRows","harvestScanTimingChart"):
+              assert page.count('id="'+item+'"')==1,item
+          assert page.count('src="biomass-harvest-scan-timing-198.js"')==1
+          print("PASS_SGD2_METADATA_TIMING_DIAGRAM_DOM")
+          PY
           node --check docs/biomass-two-factor-harvest-control-197.js
           python - <<'PY'
           import sys
@@ -199,6 +215,28 @@ jobs:
             --grid /tmp/lulea_25m_grid.tif \
             --output /tmp/harvest_timeline_private.tif \
             --report /tmp/harvest_event_raster_qa_189.json
+      - name: Retrieve official Omdrev2 scan metadata and actual harvest date overlay
+        run: |
+          python scripts/build_real_sgd2_scan_date_coverage.py \
+            --raster /tmp/sgd2_scan_metadata_25m.tif \
+            --report /tmp/sgd2_coverage_qa_198.json
+          python scripts/analyze_real_harvest_vs_sgd2_scan_dates.py \
+            --dates /tmp/sgd2_scan_metadata_25m.tif \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --margin-days 30 \
+            --flags-grid /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
+            --report /tmp/scan_vs_harvest_qa_198.json
+          python - <<'PY'
+          import rasterio
+          with rasterio.open('/tmp/harvest_timeline_private.tif') as a, rasterio.open(
+                  '/tmp/sgd2_metadata_vs_harvest_flags_198.tif') as b:
+              assert a.crs==b.crs and a.crs.to_epsg()==3006
+              assert a.res==b.res==(25.,25.)
+              assert a.transform==b.transform and a.shape==b.shape
+              assert b.tags()['source_type']=='SGD2_OMDREV2_2_5KM_VECTOR_SCAN_METADATA_NOT_BAND8'
+              assert b.tags()['raster_model_acquisition_time_verified']=='FALSE'
+          print('PASS_METADATA_EVENT_TIMING_EXACT_SAME_25M_ANALYSIS_GRID')
+          PY
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
         run: |
           python scripts/pilot_same_cells_2015_species_biomass_189.py \
@@ -206,6 +244,7 @@ jobs:
             --nmd /tmp/nmd/nmd2018_bd_source.tif \
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
       - name: Gate matching population, source CRS and absence of false model version
@@ -420,5 +459,47 @@ jobs:
           git show HEAD:docs/data/biomass_two_factor_harvest_controls_197.json >/tmp/checked-in-real-two-factor-197.json
           test -s /tmp/checked-in-real-two-factor-197.json
           echo PASS_REAL_TWO_FACTOR_AGGREGATE_COMMITTED_BEFORE_MERGE
+      - name: Validate actual harvest chronology relative to SGD2 laser metadata on SAME source cells
+        run: |
+          python scripts/audit_biomass_harvest_scan_timing_198.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_harvest_scan_timing_198.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path('docs/data/biomass_harvest_scan_timing_198.json').read_text())
+          assert d['status']=='VERIFIED_LASER_METADATA_TIMING_ON_SAME_BIOMASS_CELLS_NOT_RASTER_ACQUISITION'
+          assert d['analysis_crs']=='EPSG:3006' and d['cell_size_m']==25
+          assert d['true_SGD2_biomass_raster_acquisition_day_verified'] is False
+          assert d['raster_model_product_difference_is_harvested_mass'] is False
+          assert d['event_cells']==1212
+          assert d['time_sensitivity_margin_days']==30
+          for year,entry in d['groups'].items():
+              assert sum(x['cells'] for x in entry['timing_classes'].values())==entry['event_cells']
+          print('PASS_REAL_SAME_CELL_SCAN_METADATA_TIMING_NOT_MODEL_ACQUISITION',d['event_cells'])
+          PY
+      - name: Upload source-verified laser metadata timing diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-same-cell-sgd2-scan-timing-198
+          path: |
+            docs/data/biomass_harvest_scan_timing_198.json
+            /tmp/sgd2_coverage_qa_198.json
+            /tmp/scan_vs_harvest_qa_198.json
+      - name: Commit only audited timing aggregate into PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_harvest_scan_timing_198.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited same-cell SGD2 scan-metadata timing diagnostic [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_harvest_scan_timing_198.json >/tmp/checked-in-scan-timing-198.json
+          test -s /tmp/checked-in-scan-timing-198.json
+          echo PASS_REAL_SGD2_METADATA_TIMING_COMMITTED_BEFORE_MERGE
 
 
