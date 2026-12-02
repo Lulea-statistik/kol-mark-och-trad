@@ -116,17 +116,20 @@ def changes(previous,latest):
     deltas={}
     max_abs=0.0
     compared=0
+    all_populations_comparable=True
     for cohort,group in latest["curves"].items():
         old=previous["curves"].get(cohort)
         if old is None or old["source_cell_count"]!=group["source_cell_count"] or not math.isclose(
                 old["source_area_ha"],group["source_area_ha"],abs_tol=1e-6):
             deltas[cohort]={"comparable":False,"reason":"CHANGED_GEOGRAPHIC_CELL_POPULATION"}
+            all_populations_comparable=False
             continue
         per={}
         for key,newrow in group["series"].items():
             oldrow=old["series"].get(key)
             if not oldrow or oldrow["years"]!=newrow["years"]:
                 per[key]={"comparable":False,"reason":"DIFFERENT_ANCHOR_YEAR_AXIS"}
+                all_populations_comparable=False
                 continue
             d=[]
             for a,b in zip(oldrow["ton_ts"],newrow["ton_ts"]):
@@ -140,10 +143,15 @@ def changes(previous,latest):
             per[key]={"years":newrow["years"],"delta_tTS":d}
         per["comparable"]=True
         deltas[cohort]=per
-    return {"by_cohort":deltas,"max_abs_tTS":round(max_abs,3) if compared else None,
+    return {"by_cohort":deltas,
+            # A global curve-change magnitude is not valid if ANY cohort or
+            # scenario has a changed population/year axis. Partial overlap
+            # cannot be silently interpreted as an overall small change.
+            "max_abs_tTS":round(max_abs,3) if compared and all_populations_comparable else None,
             "comparable_year_scenario_points":compared,
+            "all_cohorts_and_anchors_comparable":all_populations_comparable,
             "different_cohorts_cannot_be_subtracted":True,
-            "can_measure_diminishing_changes":compared>0}
+            "can_measure_diminishing_changes":compared>0 and all_populations_comparable}
 
 def updated_history(previous,model,commit,pr=None,checked_date=None):
     if not re.fullmatch(r"[a-f0-9]{7,40}",commit):
