@@ -1,0 +1,97 @@
+{
+  "status": "VERIFIED_MODEL_BASAL_AND_DGV_ON_EXACT_BIOMASS_COHORT_NO_STEMS",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "base_cells": 183407,
+  "base_ha": 11462.9375,
+  "source": {
+    "DGV_2015": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/DGV_leaf.tif",
+      "native_crs": "EPSG:3006",
+      "native_cell_m": 12.5,
+      "target_crs": "EPSG:3006",
+      "target_cell_m": 25,
+      "model_is_field_observation": false,
+      "physical_units_verified": false
+    },
+    "DGV_SGD2": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_DGV.tif",
+      "native_crs": "EPSG:3006",
+      "native_cell_m": 10.0,
+      "target_crs": "EPSG:3006",
+      "target_cell_m": 25,
+      "model_is_field_observation": false,
+      "physical_units_verified": false
+    },
+    "basal_omdrev2": {
+      "source_official_atom": "https://geodpags.skogsstyrelsen.se/geodataport/feeds/SGDGrundyta_omdrev2.xml",
+      "archive": "sks_Grundyta_omdrev2_25.zip",
+      "member": "sksGrundyta25.tif",
+      "native_crs": "EPSG:3006",
+      "native_cell_m": [
+        10.0,
+        10.0
+      ],
+      "target_crs": "EPSG:3006",
+      "target_cell_m": 25,
+      "physical_units_verified": false,
+      "observation_date_per_pixel_verified": false
+    }
+  },
+  "per_variable": {
+    "DGV_2015": {
+      "valid_cells": 183407,
+      "invalid_or_missing_cells": 0,
+      "valid_ha": 11462.9375,
+      "mean_raw": 16.41392640411817,
+      "std_raw": 4.399825306916842,
+      "valid_by_harvest_group": {
+        "no_registered_2011_2018": 182094,
+        "registered_2011_2015_only": 101,
+        "registered_2016_2018_only": 1212,
+        "registered_both_2011_2015_and_2016_2018": 0
+      }
+    },
+    "DGV_SGD2": {
+      "valid_cells": 183407,
+      "invalid_or_missing_cells": 0,
+      "valid_ha": 11462.9375,
+      "mean_raw": 15.890367550279226,
+      "std_raw": 4.757549296497987,
+      "valid_by_harvest_group": {
+        "no_registered_2011_2018": 182094,
+        "registered_2011_2015_only": 101,
+        "registered_2016_2018_only": 1212,
+        "registered_both_2011_2015_and_2016_2018": 0
+      }
+    },
+    "basal_omdrev2": {
+      "valid_cells": 173902,
+      "invalid_or_missing_cells": 9505,
+      "valid_ha": 10868.875,
+      "mean_raw": 19.902019992824588,
+      "std_raw": 8.443353218984932,
+      "valid_by_harvest_group": {
+        "no_registered_2011_2018": 172595,
+        "registered_2011_2015_only": 99,
+        "registered_2016_2018_only": 1208,
+        "registered_both_2011_2015_and_2016_2018": 0
+      }
+    }
+  },
+  "joint_basal_and_2018_dgv_cells": 173902,
+  "joint_all_three_cells": 173902,
+  "joint_all_three_by_harvest_group": {
+    "no_registered_2011_2018": 172595,
+    "registered_2011_2015_only": 99,
+    "registered_2016_2018_only": 1208,
+    "registered_both_2011_2015_and_2016_2018": 0
+  },
+  "actual_stem_count_derived": false,
+  "mean_DGV_equivalent_to_quadratic_mean_DBH_verified": false,
+  "basal_area_unit_and_date_verified": false,
+  "tree_function_tTS_applied": false,
+  "historical_growth_or_harvest_tonnes_estimated": false,
+  "new_versioned_biomass_v2_created": false,
+  "pilot_is_representative_municipal_sample": false
+}
