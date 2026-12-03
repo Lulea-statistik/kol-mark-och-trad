@@ -10,8 +10,8 @@ from pathlib import Path
 import openpyxl
 from audit_slu_nfi_plot_columns_206 import SOURCE,LIMIT
 
-FIELD_PATTERN=re.compile(r"(?i)\\b(?:MeanDbh(?:All|Pine|Spruce|Birch|Contorta|OtherDec)|MeanHeight|PlotArea|Year|SISpecies|MeanAge|StandAge|BasalArea|Stems|StemCount|TreesHa)\\b")
-TOPICS=re.compile(r"(?i)mean\\s*(?:dbh|diameter|height|age)|br[oö]sth[oö]jdsdiameter|dbh|stand\\s*age|site\\s*index|diameter|stems|plots?|inventory|variables?|forest|units?|measurement|weight")
+FIELD_PATTERN=re.compile(r"(?i)\b(?:MeanDbh(?:All|Pine|Spruce|Birch|Contorta|OtherDec)|MeanHeight|PlotArea|Year|SISpecies|MeanAge|StandAge|BasalArea|Stems|StemCount|TreesHa)\b")
+TOPICS=re.compile(r"(?i)mean\s*(?:dbh|diameter|height|age)|br[oö]sth[oö]jdsdiameter|dbh|stand\s*age|site\s*index|diameter|stems|plots?|inventory|variables?|forest|units?|measurement|weight")
 LIMIT_README_ROWS=250
 LIMIT_README_COLS=18
 LIMIT_TEXT_CHARS=240
