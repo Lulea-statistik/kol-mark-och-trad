@@ -78,7 +78,7 @@ jobs:
           sis_segment=code.split('            if sisviews:',1)[1].split(
               '            if structure_views and sisviews and args.sis_basal_dgv_joint:',1)[0]
           assert 'sis_raw=np.ma.asarray(' in sis_segment
-          assert 'raw=np.ma.asarray(' not in sis_segment
+          assert not any(line.strip().startswith('raw=np.ma.asarray(') for line in sis_segment.splitlines())
           assert 'basal_raw=raw["basal_omdrev2"]' in code
           assert 'profile_mask=triple & sis_valid["pine"] & sis_valid["spruce"]' in code
           print("PASS_NO_SIS_ARRAY_SHADOWING_OF_BASAL_STRUCTURE_DICTIONARY")
