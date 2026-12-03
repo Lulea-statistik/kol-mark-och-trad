@@ -1,0 +1,105 @@
+name: Ablate NFI stem age SI structure contributions to Marklund biomass proxy
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_nfi_marklund_covariate_ablation_211.py"
+      - ".github/workflows/nfi-marklund-ablation-211.yml"
+      - "docs/rekonstruktion-marklund-ablationsanalys-211.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Validate nested predictor sets and strict tract exclusion on synthetic arrays
+        run: |
+          python -m py_compile scripts/pilot_nfi_marklund_covariate_ablation_211.py
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_nfi_marklund_covariate_ablation_211 import GROUPS,BASELINE,test_partitions
+          assert len(GROUPS)==10
+          assert set(BASELINE).issubset(GROUPS["full_model_PR210"])
+          assert set(BASELINE).issubset(GROUPS["plus_stand_age"])
+          assert "StandAge" in GROUPS["plus_stand_age"]
+          assert "StandAge" not in BASELINE
+          assert "SiteIndex" in GROUPS["plus_site_index_and_site_species"]
+          assert "NoStemsPine" in GROUPS["plus_stem_count"]
+          tracts=np.repeat(np.arange(20),5).astype(str)
+          years=np.tile(np.array([2014,2015,2016,2017,2018]),20)
+          partitions=test_partitions(np.ones((100,5)),np.ones(100),years,tracts)
+          for name,(train,test) in partitions.items():
+              assert not (set(tracts[train])&set(tracts[test]))
+              if name=="year_2018":
+                  assert not (years[train]==2018).any()
+                  assert (years[test]==2018).all()
+          print("PASS_NFI_ABLATION_SAME_SPLITS_AND_GROUPED_TIME_GUARD")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Fit real SLU plot ablation with identical tract and 2018 stress splits
+        run: |
+          python scripts/pilot_nfi_marklund_covariate_ablation_211.py \
+            --out docs/data/biomass_nfi_marklund_ablation_211.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_nfi_marklund_ablation_211.json').read_text())
+          assert o['no_plot_coordinates_or_predictions_exported'] is True
+          assert o['biomass_independently_weighed_in_field'] is False
+          assert o['fitted_model_transport_to_Lulea_verified'] is False
+          assert o['historical_tree_growth_estimated'] is False
+          assert o['new_biomass_v2_created'] is False
+          if o['real_source_model_run_verified']:
+              assert o['status']=='REAL_SLU_NFI_MARKLUND_PROXY_TRACT_HOLDOUT_COVARIATE_ABLATION_NOT_HISTORICAL_GROWTH'
+              assert o['accepted_plot_rows']==36518
+              for key,v in o['tests'].items():
+                  assert v['shared_tracts']==0
+                  assert set(v['model_results'])==set(o['ablation_groups'])
+                  for m in v['model_results'].values():
+                      for field in ('mae_tTS_per_ha','rmse_tTS_per_ha','r2_vs_marklund_target'):
+                          assert math.isfinite(m[field])
+                  assert math.isfinite(v['full_improvement_pct'])
+              print("PASS_REAL_SAME_TRACT_SAME_YEAR_ABLATION",o['tests']['grouped']['full_improvement_pct'])
+          else:
+              assert o['status']=='SLU_NFI_MARKLUND_ABLATION_SOURCE_OR_MODEL_NOT_VERIFIED'
+              print("EXPLICIT_SOURCE_OR_MODEL_FAILURE",o.get('error'))
+          PY
+      - name: Upload source real aggregated ablation metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-marklund-ablation-211
+          path: docs/data/biomass_nfi_marklund_ablation_211.json
+          retention-days: 30
+      - name: Commit only aggregated ablation metrics into PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nfi_marklund_ablation_211.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SLU Marklund proxy feature ablation metrics [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_nfi_marklund_ablation_211.json >/tmp/checked-in-ablation-211.json
+          test -s /tmp/checked-in-ablation-211.json
+          echo PASS_NFI_ABLATION_211_REAL_AGGREGATE_ON_PR
