@@ -26,6 +26,8 @@ on:
       - "docs/rekonstruktion-grundyta-diameter-203.md"
       - "docs/biomass-basal-dgv-203.js"
       - "scripts/publish_sis_same_biomass_cohort_201.py"
+      - "scripts/publish_sis_basal_dgv_joint_214.py"
+      - "docs/rekonstruktion-sis-grundyta-overlapp-214.md"
       - "docs/rekonstruktion-sis-samma-celler-201.md"
       - "docs/biomass-sis-same-cohort-201.js"
   workflow_dispatch:
@@ -62,6 +64,7 @@ jobs:
           print("PASS_BASAL_DGV_SOURCE_COHORT_FRONTEND_DOM")
           PY
           python -m py_compile scripts/publish_sis_same_biomass_cohort_201.py
+          python -m py_compile scripts/publish_sis_basal_dgv_joint_214.py
           node --check docs/biomass-sis-same-cohort-201.js
           python - <<'PY'
           from pathlib import Path
@@ -273,6 +276,7 @@ jobs:
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
             --basal-diameter-same-cohort \
             --sis-same-cohort \
+            --sis-basal-dgv-joint \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
       - name: Gate matching population, source CRS and absence of false model version
@@ -611,3 +615,42 @@ jobs:
           echo PASS_VERIFIED_BASAL_DGV_203_JSON_IN_PR
 
 
+      - name: Publish independently counted joint 5-variable SIS basal DGV same-pixel mask
+        run: |
+          python scripts/publish_sis_basal_dgv_joint_214.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_sis_basal_dgv_joint_214.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("docs/data/biomass_sis_basal_dgv_joint_214.json").read_text())
+          assert o["analysis_crs"]=="EPSG:3006" and o["cell_size_m"]==25
+          assert o["base_cells"]==183407
+          assert o["joint_all_five_valid_cells"]<=132527
+          assert o["joint_all_five_valid_cells"]<=173902
+          assert o["raster_masks_evaluated_on_exact_same_pixels"] is True
+          assert o["source_is_modelled_not_measured_tree_growth"] is True
+          assert o["new_biomass_v2_created"] is False
+          print("PASS_REAL_FIVE_PRODUCT_JOINT_COVERAGE",o["joint_all_five_valid_cells"])
+          PY
+      - name: Upload source real joint mask counts only
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-five-product-sis-basal-dgv-joint-214
+          path: docs/data/biomass_sis_basal_dgv_joint_214.json
+          retention-days: 30
+      - name: Commit verified joint source mask before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sis_basal_dgv_joint_214.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 25m joint SIS basal and DGV cell mask [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sis_basal_dgv_joint_214.json >/tmp/checked-in-joint-214.json
+          test -s /tmp/checked-in-joint-214.json
+          echo PASS_TRUE_FIVE_PRODUCT_OVERLAP_214_ON_PR
