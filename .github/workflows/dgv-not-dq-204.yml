@@ -1,0 +1,57 @@
+name: Verify DGV versus quadratic mean diameter before calculating stems
+on:
+  pull_request:
+    paths:
+      - "scripts/test_dgv_vs_dq_stem_count_204.py"
+      - ".github/workflows/dgv-not-dq-204.yml"
+      - "docs/rekonstruktion-dgv-dq-definition-204.md"
+      - "docs/biomass-trend.html"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-based mathematical distinction with synthetic examples
+        run: |
+          python -m py_compile scripts/test_dgv_vs_dq_stem_count_204.py
+          python scripts/test_dgv_vs_dq_stem_count_204.py \
+            --out /tmp/synthetic_dgv_not_dq_204.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('/tmp/synthetic_dgv_not_dq_204.json').read_text())
+          assert o['status']=='SYNTHETIC_GROUND_AREA_WEIGHTED_DGV_NOT_QUADRATIC_DQ'
+          assert o['synthetic_examples_not_lulea_measurements'] is True
+          a=o['heterogeneous_two_trees']
+          assert a['true_quadratic_diameter_Dq_cm']<a['basal_area_weighted_diameter_Dgv_cm']
+          assert math.isclose(a['stems_per_ha_if_using_true_Dq'],2.)
+          assert a['incorrect_stems_per_ha_if_substituting_Dgv']<2.
+          assert o['direct_stem_count_from_basal_and_DGV_permitted'] is False
+          assert o['corrected_real_world_stem_counts_calculated'] is False
+          assert o['new_v2_model_created'] is False
+          print("PASS_DGV_DEFINITION_NOT_QUADRATIC_MEAN_STEM_COUNT_GUARD")
+          PY
+      - name: Ensure public explanation is accurate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('docs/biomass-trend.html').read_text(encoding='utf-8')
+          assert 'id="basal-diameter-same-cohort"' in p
+          assert "DGV betyder <strong>grundytevägd medeldiameter</strong>" in p
+          assert 'fel att stoppa DGV direkt i stamantalsformeln' in p
+          d=Path('docs/rekonstruktion-dgv-dq-definition-204.md').read_text(encoding='utf-8')
+          for item in ('Dgv','Dq','Riksskogstaxeringen','syntetiskt'):
+              assert item.lower() in d.lower(),item
+          print('PASS_OFFICIAL_DGV_VS_DQ_METHOD_TEXT')
+          PY
+      - name: Upload mathematical demonstration only, no real forest data
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-dgv-dq-204-not-forest-data
+          path: /tmp/synthetic_dgv_not_dq_204.json
