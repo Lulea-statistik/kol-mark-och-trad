@@ -9,7 +9,7 @@ Strictly diagnostic. No 2010 biomass/species/age model input, historical
 growth, fitted physical carbon mass or version-v2 scenario claimed.
 """
 from __future__ import annotations
-import argparse,collections,contextlib,json,math
+import argparse,collections,contextlib,json,math,zipfile
 from pathlib import Path
 import numpy as np
 import rasterio
@@ -19,6 +19,8 @@ from join_nmd2018_to_2010_2003_eligibility import make_indicators
 from fetch_and_compare_biomass_native import matches_expected_crs
 from pilot_independent_2015_species_share_188 import volume_share_masks
 from pilot_sis_2015_species_volume_pairs import BASE,VOLUMES
+from audit_basal_area_norrbotten_raster_headers import FEEDS as BASAL_FEEDS,FILENAMES as BASAL_FILENAMES,official_url as basal_official_url
+from audit_sis_norrbotten_zip_structure import HTTPRangeFile
 
 START=2003
 EARLY=int(sum(1<<(y-START) for y in range(2011,2016)))
@@ -80,7 +82,7 @@ def bin_species(spruce):
 
 def analyze(args):
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
-       CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif,.tiff",
+       CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif,.tiff,.zip",
        GDAL_HTTP_MAX_RETRY="3",GDAL_HTTP_TIMEOUT="45",GDAL_CACHEMAX=128):
       with contextlib.ExitStack() as st:
         target=st.enter_context(rasterio.open(args.timeline))
@@ -123,6 +125,45 @@ def analyze(args):
                 transform=target.transform,width=target.width,height=target.height,
                 src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,
                 dtype="float32"))
+        structure_views={}
+        structure_sources={}
+        if args.basal_diameter_same_cohort:
+            for name,url,native_res in (
+                ("DGV_2015","https://gis.slu.se/data/slu_forest_map/2015/data/DGV_leaf.tif",12.5),
+                ("DGV_SGD2","https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_DGV.tif",10.)):
+                src=st.enter_context(rasterio.open("/vsicurl/"+url))
+                if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
+                    raise ValueError("Invalid diameter source native CRS/band/nodata "+name)
+                if any(abs(float(x)-native_res)>.1 for x in src.res):
+                    raise ValueError("Unexpected original diameter resolution "+name)
+                if src.scales[0]!=1 or src.offsets[0]!=0:
+                    raise ValueError("Nonidentity scaling in model DGV raster")
+                structure_views[name]=st.enter_context(WarpedVRT(src,crs=target.crs,
+                    transform=target.transform,width=target.width,height=target.height,
+                    src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,dtype="float32"))
+                structure_sources[name]={"source_url":url,"native_crs":"EPSG:3006",
+                     "native_cell_m":native_res,"target_crs":"EPSG:3006","target_cell_m":25,
+                     "model_is_field_observation":False,"physical_units_verified":False}
+            url=basal_official_url(BASAL_FEEDS["omdrev2"],BASAL_FILENAMES["omdrev2"])
+            with zipfile.ZipFile(HTTPRangeFile(url)) as arc:
+                members=[i.filename for i in arc.infolist() if not i.is_dir()
+                         and i.filename.lower().endswith((".tif",".tiff"))]
+            if len(members)!=1 or members[0].startswith("/") or ".." in members[0].split("/"):
+                raise ValueError("Unexpected official Norrbotten omdrev2 basal archive")
+            src=st.enter_context(rasterio.open("/vsizip//vsicurl/"+url+"/"+members[0]))
+            if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
+                raise ValueError("Incorrect official basal EPSG/band/NoData")
+            if src.scales[0]!=1 or src.offsets[0]!=0:
+                raise ValueError("Undocumented basal area scaling")
+            structure_sources["basal_omdrev2"]={
+                "source_official_atom":BASAL_FEEDS["omdrev2"],"archive":BASAL_FILENAMES["omdrev2"],
+                "member":members[0],"native_crs":"EPSG:3006",
+                "native_cell_m":list(map(float,src.res)),
+                "target_crs":"EPSG:3006","target_cell_m":25,
+                "physical_units_verified":False,"observation_date_per_pixel_verified":False}
+            structure_views["basal_omdrev2"]=st.enter_context(WarpedVRT(src,crs=target.crs,
+                transform=target.transform,width=target.width,height=target.height,
+                src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,dtype="float32"))
         scanview=None
         if args.scan_flags:
             src=st.enter_context(rasterio.open(args.scan_flags))
@@ -136,6 +177,10 @@ def analyze(args):
             if src.transform!=target.transform or src.shape!=target.shape:
                 raise ValueError("Scan flags not exactly on harvest and biomass analysis cell grid")
             scanview=src
+        structure_counts=collections.Counter()
+        structure_sums=collections.defaultdict(float)
+        structure_sums_sq=collections.defaultdict(float)
+        structure_joint=collections.Counter()
         accum=collections.defaultdict(_new_acc)
         counts=collections.Counter()
         annual=collections.Counter()
@@ -175,6 +220,29 @@ def analyze(args):
             base &= np.isfinite(v15)&np.isfinite(v18)&(v15>=0)&(v18>=0)
             counts["sample_paired_forest_biomass_and_species_cells"]+=int(base.sum())
             if not base.any():continue
+            if structure_views:
+                groups=harvest_class(yearbits)
+                raw={}
+                good={}
+                for name,src in structure_views.items():
+                    raw[name]=np.ma.asarray(src.read(1,window=w,masked=True),
+                                           dtype="float64").filled(np.nan)
+                    good[name]=base&np.isfinite(raw[name])&(raw[name]>=0)
+                    structure_counts[(name,"valid")]+=int(good[name].sum())
+                    structure_counts[(name,"invalid")]+=int((base&~good[name]).sum())
+                    if good[name].any():
+                        x=raw[name][good[name]]
+                        structure_sums[(name,"valid")]+=float(x.sum())
+                        structure_sums_sq[(name,"valid")]+=float(np.square(x).sum())
+                    for h,label in enumerate(HARVEST_CLASSES):
+                        selection=good[name]&(groups==h)
+                        structure_counts[(name,label)]+=int(selection.sum())
+                both=good["basal_omdrev2"]&good["DGV_SGD2"]
+                triple=both&good["DGV_2015"]
+                structure_joint["basal_dgv_sgd2"]+=int(both.sum())
+                structure_joint["all_three"]+=int(triple.sum())
+                for h,label in enumerate(HARVEST_CLASSES):
+                    structure_joint[("all_three",label)]+=int(np.count_nonzero(triple&(groups==h)))
             # This tests potential same-cell historical eligibility only.
             # It does NOT remove actual harvested mass nor supply a growth curve.
             for anchor in (2015,2018):
@@ -415,6 +483,43 @@ def analyze(args):
                 "model_version_v2_created":False,
                 "groups":rows,
             }
+        structure_report=None
+        if structure_views:
+            nbase=counts["sample_paired_forest_biomass_and_species_cells"]
+            groups={}
+            for name in structure_views:
+                n=structure_counts[(name,"valid")]
+                if n+structure_counts[(name,"invalid")]!=nbase:
+                    raise ValueError("Structure validity partitions changed reference population")
+                if sum(structure_counts[(name,h)] for h in HARVEST_CLASSES)!=n:
+                    raise ValueError("Structure harvest groups do not reconcile")
+                groups[name]={
+                   "valid_cells":n,"invalid_or_missing_cells":structure_counts[(name,"invalid")],
+                   "valid_ha":n*.0625,
+                   "mean_raw":structure_sums[(name,"valid")]/n if n else None,
+                   "std_raw":math.sqrt(max(0.,structure_sums_sq[(name,"valid")]/n-
+                           (structure_sums[(name,"valid")]/n)**2)) if n else None,
+                   "valid_by_harvest_group":{h:structure_counts[(name,h)] for h in HARVEST_CLASSES},
+                }
+            if sum(structure_joint[("all_three",h)] for h in HARVEST_CLASSES)!=structure_joint["all_three"]:
+                raise ValueError("Three-way source cell support lost in event grouping")
+            structure_report={
+               "status":"REAL_BASAL_DGV_SOURCE_COVERAGE_ON_SAME_BIOMASS_COHORT_NO_STEM_COUNT",
+               "analysis_crs":"EPSG:3006","cell_size_m":25,
+               "base_cells":nbase,"same_cells_as_PR189_biomass_pilot":True,
+               "sources":structure_sources,"per_variable":groups,
+               "joint_basal_and_2018_dgv_cells":structure_joint["basal_dgv_sgd2"],
+               "joint_all_three_cells":structure_joint["all_three"],
+               "joint_all_three_by_harvest_group":{h:structure_joint[("all_three",h)] for h in HARVEST_CLASSES},
+               "raster_grids_fully_warped_to_target":True,
+               "nmd_classes_native_before_warp":True,
+               "mean_DGV_is_quadratic_mean_DBH_verified":False,
+               "tree_stem_count_or_diameter_distribution_observed":False,
+               "basal_area_physical_units_verified":False,
+               "growth_or_felled_biomass_estimated":False,
+               "historic_tree_biomass_functions_applied":False,
+               "new_versioned_v2_created":False,
+            }
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -437,6 +542,7 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
                 "status":"REAL_SAME_CELL_SPECIES_AND_2015_VOLUME_BIN_REFERENCE_NOT_FELLED_MASS",
@@ -519,6 +625,7 @@ def main():
     p.add_argument("--report",required=True,type=Path)
     p.add_argument("--stride",type=int,default=3)
     p.add_argument("--scan-flags",type=Path)
+    p.add_argument("--basal-diameter-same-cohort",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
