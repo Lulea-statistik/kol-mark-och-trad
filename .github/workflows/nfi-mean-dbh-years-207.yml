@@ -1,0 +1,102 @@
+name: Audit SLU NFI annual mean DBH data coverage without tree list assumptions
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_slu_nfi_mean_dbh_years_207.py"
+      - ".github/workflows/nfi-mean-dbh-years-207.yml"
+      - "docs/rekonstruktion-riksskogstaxeringen-diameter-207.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl
+      - name: Gate means versus individual-tree variables with synthetic toy rows
+        run: |
+          python -m py_compile scripts/audit_slu_nfi_mean_dbh_years_207.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'scripts')
+          from audit_slu_nfi_mean_dbh_years_207 import summarize_table,FIELDS
+          fields=['Year']+list(FIELDS)
+          rows=[
+            [2015]+[16,13,16,14,12,10,12],
+            [2015]+[19,14,19,15,12,10,13],
+            [2016]+[17,12,15,12,12,10,12],
+            [None]+[14,11,12,10,12,10,10],
+          ]
+          d=summarize_table(fields,rows,min_group=2)
+          assert d['total_plot_rows_with_verifiable_year']==3
+          assert d['invalid_year_rows']==1
+          assert len(d['years'])==1 and d['years'][0]['year']==2015
+          assert d['years'][0]['plot_rows']==2
+          assert d['years'][0]['positive_numeric_mean_dbh_and_height']==2
+          assert d['years'][0]['individual_trees_in_rows_verified'] is False
+          assert d['years'][0]['diameter_distribution_observed'] is False
+          print('PASS_SYNTHETIC_YEAR_COUNTS_NOT_STEM_DENSITY')
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl
+      - name: Read genuine SLU NFI plot means but export only coarse annual completeness counts
+        run: |
+          python scripts/audit_slu_nfi_mean_dbh_years_207.py \
+            --output docs/data/biomass_nfi_mean_dbh_years_207.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_nfi_mean_dbh_years_207.json').read_text())
+          assert o['source_url'].startswith('https://www.slu.se/')
+          assert o['plot_rows_are_individual_trees'] is False
+          assert o['stems_per_hectare_estimated'] is False
+          assert o['diameter_class_distribution_estimated'] is False
+          assert o['sample_is_design_weighted_for_Lulea'] is False
+          assert o['privacy_no_plot_rows_or_coordinates_published'] is True
+          assert o['lulea_tree_biomass_backcast_performed'] is False
+          if o['access_or_format_verified']:
+              assert o['status']=='REAL_SLU_TEMPORARY_NFI_PLOT_MEAN_DIAMETER_YEARWISE_COMPLETENESS'
+              for y in o['years']:
+                  assert y['plot_rows']>=20
+                  assert 2007<=y['year']<=2025
+                  assert y['positive_numeric_mean_dbh_and_height']<=y['plot_rows']
+          else:
+              assert o['status']=='SLU_NFI_YEARWISE_AVAILABILITY_NOT_VERIFIED'
+          print('PASS_REAL_OR_EXPLICIT_ACCESS_FAILURE_MEAN_DBH_COUNTS',o['status'])
+          PY
+      - name: Upload safe aggregate, never original workbook
+        uses: actions/upload-artifact@v4
+        with:
+          name: slu-nfi-annual-mean-dbh-completeness-207
+          path: docs/data/biomass_nfi_mean_dbh_years_207.json
+          retention-days: 30
+      - name: Check in only source-checked aggregated annual availability before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nfi_mean_dbh_years_207.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish SLU NFI mean diameter yearly availability, no plot rows [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_nfi_mean_dbh_years_207.json >/tmp/checked-in-nfi-207.json
+          test -s /tmp/checked-in-nfi-207.json
+          echo PASS_NFI_YEARLY_COUNTS_COMMITTED_IN_PR
