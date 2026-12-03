@@ -1,0 +1,76 @@
+{
+  "status": "REAL_SLU_NFI_TEMPORARY_PLOT_XLSX_HEADER_AUDIT",
+  "source_url": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/dokument/swe_nfi_plotdata2.xlsx",
+  "source_page": "https://www.slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/miljoanalys/riksskogstaxeringen/vara-data/",
+  "retrieved_utc": "2026-12-03T10:40:58.404832+00:00",
+  "download_ok": true,
+  "workbook_headers_inspected": true,
+  "plot_coordinates_extracted": false,
+  "tree_measurements_published": false,
+  "per_tree_DBH_or_stem_density_verified": false,
+  "valid_for_municipal_totals": false,
+  "independent_of_GIS_training_plots_verified": false,
+  "calibrated_growth_function": false,
+  "remarks": [
+    "Official SLU plot data is a selection for remote sensing validation, not a design-weighted municipal sample.",
+    "Header presence alone does not prove availability of individual tree lists or representativeness.",
+    "Specific exact coordinates, records and IDs are intentionally excluded from the generated report."
+  ],
+  "worksheets": [
+    {
+      "sheet_name": "ReadMe",
+      "heading_row_candidate": 3,
+      "heading_candidates_found": 18,
+      "candidate_header_count": 5,
+      "recognized_field_categories": {
+        "stem_count": [],
+        "diameter": [],
+        "diameter_distribution": [],
+        "basal_area": [],
+        "stand_age": [],
+        "tree_species": [],
+        "plot_year": [],
+        "height": []
+      },
+      "contains_individual_tree_rows_verified": false,
+      "plot_level_coordinates_published": false,
+      "individual_measurement_rows_published": false,
+      "sample_is_unbiased_municipal_total": false
+    },
+    {
+      "sheet_name": "2007-2025",
+      "heading_row_candidate": 1,
+      "heading_candidates_found": 1,
+      "candidate_header_count": 47,
+      "recognized_field_categories": {
+        "stem_count": [],
+        "diameter": [
+          "MeanDbhAll",
+          "MeanDbhPine",
+          "MeanDbhContorta",
+          "MeanDbhSpruce",
+          "MeanDbhBirch",
+          "MeanDbhOtherDec"
+        ],
+        "diameter_distribution": [],
+        "basal_area": [],
+        "stand_age": [],
+        "tree_species": [
+          "SISpecies"
+        ],
+        "plot_year": [
+          "Year",
+          "PlotArea"
+        ],
+        "height": [
+          "MeanHeight"
+        ]
+      },
+      "contains_individual_tree_rows_verified": false,
+      "plot_level_coordinates_published": false,
+      "individual_measurement_rows_published": false,
+      "sample_is_unbiased_municipal_total": false
+    }
+  ],
+  "source_file_bytes": 14381338
+}
