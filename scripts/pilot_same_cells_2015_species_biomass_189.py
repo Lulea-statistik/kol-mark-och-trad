@@ -214,6 +214,7 @@ def analyze(args):
         structure_sums=collections.defaultdict(float)
         structure_sums_sq=collections.defaultdict(float)
         structure_joint=collections.Counter()
+        combined_cohort_counts=collections.Counter()
         sis_counts=collections.Counter()
         sis_sums=collections.defaultdict(float)
         sis_squares=collections.defaultdict(float)
@@ -308,6 +309,14 @@ def analyze(args):
                 sis_counts[("both","missing")]+=int((base&~both).sum())
                 for h,label in enumerate(HARVEST_CLASSES):
                     sis_counts[("both",label)]+=int(np.count_nonzero(both&(harvest_sis==h)))
+            if structure_views and sisviews and args.sis_basal_dgv_joint:
+                joint=triple & sis_valid["pine"] & sis_valid["spruce"]
+                combined_cohort_counts["all_valid"]+=int(joint.sum())
+                combined_cohort_counts["missing_any"]+=int((base & ~joint).sum())
+                combined_cohort_counts["sis_only_both"]+=int((sis_valid["pine"] & sis_valid["spruce"]).sum())
+                combined_cohort_counts["structure_all_three"]+=int(triple.sum())
+                for h,label in enumerate(HARVEST_CLASSES):
+                    combined_cohort_counts[("both",label)]+=int(np.count_nonzero(joint&(groups==h)))
             # This tests potential same-cell historical eligibility only.
             # It does NOT remove actual harvested mass nor supply a growth curve.
             for anchor in (2015,2018):
@@ -636,6 +645,40 @@ def analyze(args):
                 "nonprobability_spatial_sample_not_municipal_total":True,
                 "no_2025_age_used":True,
             }
+        joint_report=None
+        if args.sis_basal_dgv_joint:
+            if not (structure_report and sis_report):
+                raise ValueError("Both original SIS and structure source readers required for joint cohort")
+            nbase=counts["sample_paired_forest_biomass_and_species_cells"]
+            n=combined_cohort_counts["all_valid"]
+            if n+combined_cohort_counts["missing_any"]!=nbase:
+                raise ValueError("Joint SIS+basal+DGV mask does not partition biomass cohort")
+            if sum(combined_cohort_counts[("both",h)] for h in HARVEST_CLASSES)!=n:
+                raise ValueError("Joint SIS+basal+DGV harvest strata do not reconcile")
+            if not 0<=n<=min(sis_report["joint_valid_cells"],structure_report["joint_all_three_cells"]):
+                raise ValueError("Five-product joint coverage exceeds component masks")
+            if combined_cohort_counts["sis_only_both"]!=sis_report["joint_valid_cells"]:
+                raise ValueError("SIS support differs from published same-cohort reference")
+            if combined_cohort_counts["structure_all_three"]!=structure_report["joint_all_three_cells"]:
+                raise ValueError("Basal/DGV support differs from published reference")
+            joint_report={
+               "status":"REAL_SIS_PINE_SPRUCE_BASAL_DGV2015_DGVSGD2_JOINT_25M_COVERAGE_NOT_GROWTH",
+               "analysis_crs":"EPSG:3006","cell_size_m":25,
+               "base_cells":nbase,"joint_all_five_valid_cells":n,
+               "joint_all_five_valid_ha":n*.0625,
+               "missing_at_least_one_cells":nbase-n,
+               "sis_pine_spruce_joint_cells":sis_report["joint_valid_cells"],
+               "basal_and_DGV2015_and_DGVSGD2_joint_cells":structure_report["joint_all_three_cells"],
+               "joint_by_harvest_group":{h:combined_cohort_counts[("both",h)] for h in HARVEST_CLASSES},
+               "raster_masks_evaluated_on_exact_same_pixels":True,
+               "raster_grids_fully_reprojected_to_25m_EPSG3006":True,
+               "joint_population_is_pilot_not_unbiased_municipal_total":True,
+               "basal_zip_physical_unit_service_equivalence_verified":False,
+               "SIS_physical_scale_and_source_year_verified":False,
+               "DGV_represents_quadratic_mean_Dq":False,
+               "source_is_modelled_not_measured_tree_growth":True,
+               "new_biomass_v2_created":False,
+            }
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -659,6 +702,7 @@ def analyze(args):
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
             "sis_raw_values_same_biomass_cohort":sis_report,
+            "joint_sis_basal_dgv_cohort":joint_report,
             "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
@@ -744,6 +788,7 @@ def main():
     p.add_argument("--scan-flags",type=Path)
     p.add_argument("--basal-diameter-same-cohort",action="store_true")
     p.add_argument("--sis-same-cohort",action="store_true")
+    p.add_argument("--sis-basal-dgv-joint",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
