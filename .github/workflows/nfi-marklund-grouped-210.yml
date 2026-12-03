@@ -1,0 +1,101 @@
+name: Compare stand-scale Marklund proxy models using held-out NFI tracts
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_nfi_grouped_marklund_proxy_210.py"
+      - ".github/workflows/nfi-marklund-grouped-210.yml"
+      - "docs/rekonstruktion-gruppvaliderad-marklund-modell-210.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Gate group-level leakage and simulated target conversion
+        run: |
+          python -m py_compile scripts/pilot_nfi_grouped_marklund_proxy_210.py
+          python - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_nfi_grouped_marklund_proxy_210 import BASE,EXTENDED,summary,GroupShuffleSplit
+          assert "StandAge" in EXTENDED and "SiteIndex" in EXTENDED
+          assert "NoStemsPine" in EXTENDED and "MeanDbhPine" in EXTENDED
+          assert "MeanDbhAll" in BASE and "NoStemsPine" not in BASE
+          groups=np.repeat(np.arange(20),5)
+          a,b=next(GroupShuffleSplit(n_splits=1,test_size=.20,random_state=210).split(
+            np.zeros((100,2)),np.ones(100),groups))
+          assert not (set(groups[a])&set(groups[b]))
+          s=summary(np.arange(1,501,dtype=float),np.arange(1,501,dtype=float))
+          assert s["r2_vs_marklund_target"]==1
+          assert s["mae_tTS_per_ha"]==0
+          print("PASS_NFI_TRACT_GROUP_LEAKAGE_AND_MODEL_TARGET_GATES")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Fit both benchmark models on real SLU plots with tract and 2018 stress holdout
+        run: |
+          python scripts/pilot_nfi_grouped_marklund_proxy_210.py \
+            --out docs/data/biomass_nfi_marklund_grouped_benchmark_210.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_nfi_marklund_grouped_benchmark_210.json').read_text())
+          assert o['plot_positions_ids_and_predictions_exported'] is False
+          assert o['target_is_marklund_modelled_not_directly_weighed_field_biomass'] is True
+          assert o['model_transfer_validated_for_lulea_25m_cells'] is False
+          assert o['training_plots_independent_from_source_GIS_training_verified'] is False
+          assert o['tree_biomass_v2_generated'] is False
+          if o['download_and_model_run_verified']:
+              assert o['status']=='REAL_SLU_TEMPORARY_NFI_MARKLUND_PROXY_GROUPED_CV_NOT_INDEPENDENT_BIOMASS'
+              v=o['validation']
+              assert v['group_holdout']['tract_overlap']==0
+              assert v['year_2018_holdout']['training_tracts_shared_with_2018'] is False
+              assert v['year_2018_holdout']['train_excludes_year_2018'] is True
+              assert v['group_holdout']['test_plots']>=500
+              for test in (v['group_holdout'],v['year_2018_holdout']):
+                  for row in test['models'].values():
+                      for field in ('mae_tTS_per_ha','rmse_tTS_per_ha','r2_vs_marklund_target'):
+                          assert math.isfinite(row[field])
+              print("PASS_REAL_TRACT_HOLDOUT_MARKLUND_TARGET_BENCHMARK",o['accepted_plot_rows'])
+          else:
+              assert o['status']=='SLU_NFI_MARKLUND_GROUPED_MODEL_NOT_VERIFIED'
+              print("BLOCKED_AND_EXPLICITLY_UNVERIFIED",o.get('error'))
+          PY
+      - name: Upload source-data-derived aggregate metrics, never plot rows
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-marklund-proxy-tract-holdout-210
+          path: docs/data/biomass_nfi_marklund_grouped_benchmark_210.json
+          retention-days: 30
+      - name: Commit only aggregated metrics and source safeguards to same PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nfi_marklund_grouped_benchmark_210.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish grouped real NFI Marklund-proxy model diagnostics [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_nfi_marklund_grouped_benchmark_210.json >/tmp/checked-in-benchmark-210.json
+          test -s /tmp/checked-in-benchmark-210.json
+          echo PASS_NFI_MARKLUND_BENCHMARK_210_AGGREGATE_ON_PR
