@@ -68,6 +68,21 @@ jobs:
           python -m py_compile scripts/publish_sis_same_biomass_cohort_201.py
           python -m py_compile scripts/publish_sis_basal_dgv_joint_214.py
           python -m py_compile scripts/publish_basal_biomass_profile_215.py
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          code=Path('scripts/pilot_same_cells_2015_species_biomass_189.py').read_text()
+          tree=ast.parse(code)
+          # Regression guard: do not overwrite 'raw' source-structure mapping
+          # while decoding SIS source samples as numpy arrays.
+          sis_segment=code.split('            if sisviews:',1)[1].split(
+              '            if structure_views and sisviews and args.sis_basal_dgv_joint:',1)[0]
+          assert 'sis_raw=np.ma.asarray(' in sis_segment
+          assert 'raw=np.ma.asarray(' not in sis_segment
+          assert 'basal_raw=raw["basal_omdrev2"]' in code
+          assert 'profile_mask=triple & sis_valid["pine"] & sis_valid["spruce"]' in code
+          print("PASS_NO_SIS_ARRAY_SHADOWING_OF_BASAL_STRUCTURE_DICTIONARY")
+          PY
           node --check docs/biomass-sis-same-cohort-201.js
           python - <<'PY'
           from pathlib import Path
