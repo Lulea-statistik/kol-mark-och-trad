@@ -22,6 +22,9 @@ on:
       - "scripts/audit_biomass_harvest_scan_timing_198.py"
       - "docs/biomass-harvest-scan-timing-198.js"
       - "docs/rekonstruktion-skanningsdatum-avverkning-198.md"
+      - "scripts/publish_basal_dgv_same_cohort_203.py"
+      - "docs/rekonstruktion-grundyta-diameter-203.md"
+      - "docs/biomass-basal-dgv-203.js"
       - "scripts/publish_sis_same_biomass_cohort_201.py"
       - "docs/rekonstruktion-sis-samma-celler-201.md"
       - "docs/biomass-sis-same-cohort-201.js"
@@ -48,6 +51,16 @@ jobs:
           python -m py_compile scripts/audit_two_factor_harvest_controls_197.py
           python -m py_compile scripts/analyze_real_harvest_vs_sgd2_scan_dates.py
           python -m py_compile scripts/audit_biomass_harvest_scan_timing_198.py
+          python -m py_compile scripts/publish_basal_dgv_same_cohort_203.py
+          node --check docs/biomass-basal-dgv-203.js
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for item in ("basalDgvHeading","basalDgvStatus","basalDgvRows"):
+              assert s.count('id="'+item+'"')==1,item
+          assert s.count('src="biomass-basal-dgv-203.js"')==1
+          print("PASS_BASAL_DGV_SOURCE_COHORT_FRONTEND_DOM")
+          PY
           python -m py_compile scripts/publish_sis_same_biomass_cohort_201.py
           node --check docs/biomass-sis-same-cohort-201.js
           python - <<'PY'
@@ -258,6 +271,7 @@ jobs:
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
+            --basal-diameter-same-cohort \
             --sis-same-cohort \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
@@ -556,5 +570,44 @@ jobs:
           test -s /tmp/verified_sis_same_cohort_201.json
           echo PASS_SOURCE_VERIFIED_SIS_201_JSON_IN_PR
 
+
+
+      - name: Validate real basal area and DGV 2015 SGD2 on SAME 183407 original biomass cells
+        run: |
+          python scripts/publish_basal_dgv_same_cohort_203.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_basal_dgv_same_cohort_203.json
+          python - <<'PY'
+          import json
+          d=json.loads(open('docs/data/biomass_basal_dgv_same_cohort_203.json').read())
+          assert d['status']=='VERIFIED_MODEL_BASAL_AND_DGV_ON_EXACT_BIOMASS_COHORT_NO_STEMS'
+          assert d['base_cells']==183407
+          assert d['actual_stem_count_derived'] is False
+          assert d['mean_DGV_equivalent_to_quadratic_mean_DBH_verified'] is False
+          assert d['tree_function_tTS_applied'] is False
+          assert d['new_versioned_biomass_v2_created'] is False
+          print('PASS_REAL_BASAL_DGV_SOURCE_COVERAGE_AND_STEM_COUNT_INTERPRETATION')
+          PY
+      - name: Preserve only aggregate basal/diameter data
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-basal-dgv-same-biomass-cohort-203
+          path: docs/data/biomass_basal_dgv_same_cohort_203.json
+          retention-days: 30
+      - name: Check in verified basal and DGV aggregate to this PR before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_basal_dgv_same_cohort_203.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited basal and DGV support on exact source forest cohort [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_basal_dgv_same_cohort_203.json >/tmp/checked-in-basal-dgv-203.json
+          test -s /tmp/checked-in-basal-dgv-203.json
+          echo PASS_VERIFIED_BASAL_DGV_203_JSON_IN_PR
 
 
