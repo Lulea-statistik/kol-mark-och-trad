@@ -1,0 +1,50 @@
+{
+  "status": "REAL_NORRBOTTEN_SIS_COUNTY_HEADER_RECONCILIATION_NOT_GROWTH_MODEL",
+  "analysis_target_crs": "EPSG:3006",
+  "target_cell_size_m": 25,
+  "official_county_archive_path_separate_from_unverified_direct_sgd2_path": true,
+  "missing_direct_path_does_not_imply_absent_county_data": true,
+  "source_years_or_physical_SI_units_validated": false,
+  "same_183407_biomass_cells_sampled_for_SI": false,
+  "no_2025_age_backdating": true,
+  "no_felled_mass_or_biomass_growth_computed": true,
+  "no_biomass_v2_created": true,
+  "sources": {
+    "pine": {
+      "direct_sgd2_path_access_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "direct_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/SGD2_SIS_tall.tif",
+      "official_county_zip_archive": "sks_SISTall25.zip",
+      "official_county_zip_member": "sks_SISTall25.tif",
+      "official_county_header_status": "GIS_HEADER_VERIFIED_NOT_PHYSICAL_UNITS_OR_OBSERVATION_YEAR",
+      "official_county_header_verified": true,
+      "official_county_source_epsg": 3006,
+      "official_county_pixel_size": [
+        10.0,
+        10.0
+      ],
+      "observation_year_verified": false,
+      "physical_units_verified": false,
+      "candidate_for_future_cellwise_read": true,
+      "valid_as_historical_growth_function": false,
+      "direct_and_county_product_identity_proven": false
+    },
+    "spruce": {
+      "direct_sgd2_path_access_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "direct_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/SGD2_SIS_gran.tif",
+      "official_county_zip_archive": "sks_SISGran25.zip",
+      "official_county_zip_member": "sks_SISGran25.tif",
+      "official_county_header_status": "GIS_HEADER_VERIFIED_NOT_PHYSICAL_UNITS_OR_OBSERVATION_YEAR",
+      "official_county_header_verified": true,
+      "official_county_source_epsg": 3006,
+      "official_county_pixel_size": [
+        10.0,
+        10.0
+      ],
+      "observation_year_verified": false,
+      "physical_units_verified": false,
+      "candidate_for_future_cellwise_read": true,
+      "valid_as_historical_growth_function": false,
+      "direct_and_county_product_identity_proven": false
+    }
+  }
+}
