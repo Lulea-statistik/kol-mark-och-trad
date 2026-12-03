@@ -28,6 +28,8 @@ on:
       - "scripts/publish_sis_same_biomass_cohort_201.py"
       - "scripts/publish_sis_basal_dgv_joint_214.py"
       - "scripts/publish_basal_biomass_profile_215.py"
+      - "scripts/push_pr_result_with_rebase_216.sh"
+      - "docs/rekonstruktion-race-safe-publish-216.md"
       - "docs/rekonstruktion-grundyta-biomassa-profil-215.md"
       - "docs/rekonstruktion-sis-grundyta-overlapp-214.md"
       - "docs/rekonstruktion-sis-samma-celler-201.md"
@@ -68,6 +70,7 @@ jobs:
           python -m py_compile scripts/publish_sis_same_biomass_cohort_201.py
           python -m py_compile scripts/publish_sis_basal_dgv_joint_214.py
           python -m py_compile scripts/publish_basal_biomass_profile_215.py
+          bash -n scripts/push_pr_result_with_rebase_216.sh
           python - <<'PY'
           import ast
           from pathlib import Path
@@ -376,7 +379,7 @@ jobs:
           git add docs/data/biomass_annual_harvest_eligibility_194.json
           if ! git diff --cached --quiet; then
             git commit -m "Include verified annual harvest eligibility in PR [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_annual_harvest_eligibility_194.json > /tmp/checked-in-yearwise-eligibility-194.json
           test -s /tmp/checked-in-yearwise-eligibility-194.json
@@ -413,7 +416,7 @@ jobs:
           git add docs/data/biomass_preharvest_reference_195.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited real pre-event reference biomass to PR [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_preharvest_reference_195.json > /tmp/verified-preharvest-reference-195.json
           test -s /tmp/verified-preharvest-reference-195.json
@@ -458,7 +461,7 @@ jobs:
           git add docs/data/biomass_harvest_model_discrepancy_196.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited same-species-bin model-product difference to PR [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_harvest_model_discrepancy_196.json >/tmp/checked-in-control-196.json
           test -s /tmp/checked-in-control-196.json
@@ -505,7 +508,7 @@ jobs:
           git add docs/data/biomass_two_factor_harvest_controls_197.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited two-factor species and 2015 volume reference [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_two_factor_harvest_controls_197.json >/tmp/checked-in-real-two-factor-197.json
           test -s /tmp/checked-in-real-two-factor-197.json
@@ -547,7 +550,7 @@ jobs:
           git add docs/data/biomass_harvest_scan_timing_198.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited same-cell SGD2 scan-metadata timing diagnostic [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_harvest_scan_timing_198.json >/tmp/checked-in-scan-timing-198.json
           test -s /tmp/checked-in-scan-timing-198.json
@@ -587,7 +590,7 @@ jobs:
           git add docs/data/biomass_sis_same_cohort_201.json
           if ! git diff --cached --quiet; then
             git commit -m "Add source-checked SIS pine/spruce same-cell summary [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_sis_same_cohort_201.json > /tmp/verified_sis_same_cohort_201.json
           test -s /tmp/verified_sis_same_cohort_201.json
@@ -627,7 +630,7 @@ jobs:
           git add docs/data/biomass_basal_dgv_same_cohort_203.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited basal and DGV support on exact source forest cohort [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_basal_dgv_same_cohort_203.json >/tmp/checked-in-basal-dgv-203.json
           test -s /tmp/checked-in-basal-dgv-203.json
@@ -668,7 +671,7 @@ jobs:
           git add docs/data/biomass_sis_basal_dgv_joint_214.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real 25m joint SIS basal and DGV cell mask [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_sis_basal_dgv_joint_214.json >/tmp/checked-in-joint-214.json
           test -s /tmp/checked-in-joint-214.json
@@ -704,7 +707,7 @@ jobs:
           git add docs/data/biomass_basal_vs_biomass_same_cells_215.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish actual same-cell G raw bins and source biomass summaries [skip ci]"
-            git push origin "HEAD:refs/heads/$HEAD_REF"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
           git show HEAD:docs/data/biomass_basal_vs_biomass_same_cells_215.json >/tmp/checked-in-basal-biomass-215.json
           test -s /tmp/checked-in-basal-biomass-215.json
