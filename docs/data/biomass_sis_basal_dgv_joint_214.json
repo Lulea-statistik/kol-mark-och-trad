@@ -1,0 +1,25 @@
+{
+  "status": "REAL_SIS_PINE_SPRUCE_BASAL_DGV2015_DGVSGD2_JOINT_25M_COVERAGE_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "base_cells": 183407,
+  "joint_all_five_valid_cells": 132527,
+  "joint_all_five_valid_ha": 8282.9375,
+  "missing_at_least_one_cells": 50880,
+  "sis_pine_spruce_joint_cells": 132527,
+  "basal_and_DGV2015_and_DGVSGD2_joint_cells": 173902,
+  "joint_by_harvest_group": {
+    "no_registered_2011_2018": 131723,
+    "registered_2011_2015_only": 81,
+    "registered_2016_2018_only": 723,
+    "registered_both_2011_2015_and_2016_2018": 0
+  },
+  "raster_masks_evaluated_on_exact_same_pixels": true,
+  "raster_grids_fully_reprojected_to_25m_EPSG3006": true,
+  "joint_population_is_pilot_not_unbiased_municipal_total": true,
+  "basal_zip_physical_unit_service_equivalence_verified": false,
+  "SIS_physical_scale_and_source_year_verified": false,
+  "DGV_represents_quadratic_mean_Dq": false,
+  "source_is_modelled_not_measured_tree_growth": true,
+  "new_biomass_v2_created": false
+}
