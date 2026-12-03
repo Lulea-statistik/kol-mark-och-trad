@@ -27,6 +27,8 @@ on:
       - "docs/biomass-basal-dgv-203.js"
       - "scripts/publish_sis_same_biomass_cohort_201.py"
       - "scripts/publish_sis_basal_dgv_joint_214.py"
+      - "scripts/publish_basal_biomass_profile_215.py"
+      - "docs/rekonstruktion-grundyta-biomassa-profil-215.md"
       - "docs/rekonstruktion-sis-grundyta-overlapp-214.md"
       - "docs/rekonstruktion-sis-samma-celler-201.md"
       - "docs/biomass-sis-same-cohort-201.js"
@@ -65,6 +67,7 @@ jobs:
           PY
           python -m py_compile scripts/publish_sis_same_biomass_cohort_201.py
           python -m py_compile scripts/publish_sis_basal_dgv_joint_214.py
+          python -m py_compile scripts/publish_basal_biomass_profile_215.py
           node --check docs/biomass-sis-same-cohort-201.js
           python - <<'PY'
           from pathlib import Path
@@ -277,6 +280,7 @@ jobs:
             --basal-diameter-same-cohort \
             --sis-same-cohort \
             --sis-basal-dgv-joint \
+            --basal-biomass-same-cells \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
       - name: Gate matching population, source CRS and absence of false model version
@@ -654,3 +658,39 @@ jobs:
           git show HEAD:docs/data/biomass_sis_basal_dgv_joint_214.json >/tmp/checked-in-joint-214.json
           test -s /tmp/checked-in-joint-214.json
           echo PASS_TRUE_FIVE_PRODUCT_OVERLAP_214_ON_PR
+      - name: Validate source-based basal area raw bins versus 2015 and SGD2 model biomass
+        run: |
+          python scripts/publish_basal_biomass_profile_215.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_basal_vs_biomass_same_cells_215.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_basal_vs_biomass_same_cells_215.json').read_text())
+          assert o['matched_cells']==132527
+          assert o['analysis_crs']=='EPSG:3006'
+          assert o['basal_values_are_raw_model_pixels_not_certified_m2_per_ha'] is True
+          assert o['new_model_v2_created'] is False
+          print('PASS_REAL_G_RAW_VERSUS_BIOMASS_SAME_CELL_DENSITIES',o['matched_cells'])
+          PY
+      - name: Upload source real basal and biomass bin summaries only
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-five-product-basal-biomass-profile-215
+          path: docs/data/biomass_basal_vs_biomass_same_cells_215.json
+          retention-days: 30
+      - name: Commit only audited five-product basal and biomass aggregate
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_basal_vs_biomass_same_cells_215.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish actual same-cell G raw bins and source biomass summaries [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_basal_vs_biomass_same_cells_215.json >/tmp/checked-in-basal-biomass-215.json
+          test -s /tmp/checked-in-basal-biomass-215.json
+          echo PASS_BASAL_BIOMASS_215_REAL_AGGREGATE_CHECKED_IN_BEFORE_MERGE
