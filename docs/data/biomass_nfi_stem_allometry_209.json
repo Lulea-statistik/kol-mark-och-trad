@@ -1,0 +1,353 @@
+{
+  "status": "REAL_SLU_TEMPORARY_NFI_STEM_ALLOMETRIC_COMPONENT_AVAILABILITY_NOT_MODEL",
+  "source_url": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/dokument/swe_nfi_plotdata2.xlsx",
+  "retrieved_utc": "2026-12-03T12:07:33.781285+00:00",
+  "official_readme_source_units": {
+    "NoStemsSpecies": "stems_per_hectare",
+    "MeanDbhSpecies": "millimetres_basal_area_weighted",
+    "SiteIndex": "metres",
+    "StandAge": "years_topcoded_101_above_100",
+    "DwStem": "kg_DM_per_ha_Marklund_stem_including_bark",
+    "DwBranch": "kg_DM_per_ha_Marklund_branches_including_needles_excluding_leaves",
+    "DwRootStump": "kg_DM_per_ha_Petersson_Stahl_belowground_excluded"
+  },
+  "data_file_download_verified": true,
+  "joint_validated_source_field_definition_not_individual_tree_measurements": true,
+  "tree_level_diameter_distribution_observed": false,
+  "biomass_above_stump_definition": "DwStem + DwBranch; roots/stumps excluded",
+  "marklund_components_are_modelled_from_field_tree_data_not_independent_biomass_truth": true,
+  "plot_sample_design_unbiased_for_lulea": false,
+  "plot_independence_from_SLU_map_training_verified": false,
+  "repeated_measurement_panel_verified": false,
+  "real_lulea_stem_density_predicted": false,
+  "historical_biomass_2003_2018_computed": false,
+  "no_coordinates_or_plot_records_in_output": true,
+  "annual_rows": [
+    {
+      "year": 2007,
+      "plot_rows": 2018,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 1894,
+        "all_species_stems_sum_positive": 1894,
+        "all_variables_jointly_eligible_for_diagnostic": 1874,
+        "at_least_one_species_dbh_positive": 1894,
+        "at_least_one_species_stems_dbh_pair": 1894,
+        "dw_stem_and_branch_nonnegative": 2018,
+        "five_stem_species_fields_nonnegative": 2018,
+        "site_index_and_species_10_or_20": 2018,
+        "stand_age_positive_including_topcoded_101": 1974,
+        "stand_age_uncensored_less_than_101": 1561
+      },
+      "topcoded_age_101_count": 413
+    },
+    {
+      "year": 2008,
+      "plot_rows": 2002,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 1870,
+        "all_species_stems_sum_positive": 1870,
+        "all_variables_jointly_eligible_for_diagnostic": 1854,
+        "at_least_one_species_dbh_positive": 1870,
+        "at_least_one_species_stems_dbh_pair": 1870,
+        "dw_stem_and_branch_nonnegative": 2002,
+        "five_stem_species_fields_nonnegative": 2002,
+        "site_index_and_species_10_or_20": 2002,
+        "stand_age_positive_including_topcoded_101": 1962,
+        "stand_age_uncensored_less_than_101": 1572
+      },
+      "topcoded_age_101_count": 390
+    },
+    {
+      "year": 2009,
+      "plot_rows": 1873,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 1754,
+        "all_species_stems_sum_positive": 1754,
+        "all_variables_jointly_eligible_for_diagnostic": 1731,
+        "at_least_one_species_dbh_positive": 1754,
+        "at_least_one_species_stems_dbh_pair": 1754,
+        "dw_stem_and_branch_nonnegative": 1873,
+        "five_stem_species_fields_nonnegative": 1873,
+        "site_index_and_species_10_or_20": 1873,
+        "stand_age_positive_including_topcoded_101": 1819,
+        "stand_age_uncensored_less_than_101": 1452
+      },
+      "topcoded_age_101_count": 367
+    },
+    {
+      "year": 2010,
+      "plot_rows": 1904,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 1797,
+        "all_species_stems_sum_positive": 1797,
+        "all_variables_jointly_eligible_for_diagnostic": 1762,
+        "at_least_one_species_dbh_positive": 1797,
+        "at_least_one_species_stems_dbh_pair": 1797,
+        "dw_stem_and_branch_nonnegative": 1904,
+        "five_stem_species_fields_nonnegative": 1904,
+        "site_index_and_species_10_or_20": 1904,
+        "stand_age_positive_including_topcoded_101": 1855,
+        "stand_age_uncensored_less_than_101": 1446
+      },
+      "topcoded_age_101_count": 409
+    },
+    {
+      "year": 2011,
+      "plot_rows": 2168,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2033,
+        "all_species_stems_sum_positive": 2033,
+        "all_variables_jointly_eligible_for_diagnostic": 1720,
+        "at_least_one_species_dbh_positive": 2033,
+        "at_least_one_species_stems_dbh_pair": 2033,
+        "dw_stem_and_branch_nonnegative": 2168,
+        "five_stem_species_fields_nonnegative": 2168,
+        "site_index_and_species_10_or_20": 1866,
+        "stand_age_positive_including_topcoded_101": 2128,
+        "stand_age_uncensored_less_than_101": 1625
+      },
+      "topcoded_age_101_count": 503
+    },
+    {
+      "year": 2012,
+      "plot_rows": 2415,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2262,
+        "all_species_stems_sum_positive": 2262,
+        "all_variables_jointly_eligible_for_diagnostic": 1925,
+        "at_least_one_species_dbh_positive": 2262,
+        "at_least_one_species_stems_dbh_pair": 2262,
+        "dw_stem_and_branch_nonnegative": 2415,
+        "five_stem_species_fields_nonnegative": 2415,
+        "site_index_and_species_10_or_20": 2087,
+        "stand_age_positive_including_topcoded_101": 2355,
+        "stand_age_uncensored_less_than_101": 1779
+      },
+      "topcoded_age_101_count": 576
+    },
+    {
+      "year": 2013,
+      "plot_rows": 2626,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2496,
+        "all_species_stems_sum_positive": 2496,
+        "all_variables_jointly_eligible_for_diagnostic": 2163,
+        "at_least_one_species_dbh_positive": 2496,
+        "at_least_one_species_stems_dbh_pair": 2496,
+        "dw_stem_and_branch_nonnegative": 2626,
+        "five_stem_species_fields_nonnegative": 2626,
+        "site_index_and_species_10_or_20": 2307,
+        "stand_age_positive_including_topcoded_101": 2583,
+        "stand_age_uncensored_less_than_101": 1928
+      },
+      "topcoded_age_101_count": 655
+    },
+    {
+      "year": 2014,
+      "plot_rows": 2528,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2401,
+        "all_species_stems_sum_positive": 2401,
+        "all_variables_jointly_eligible_for_diagnostic": 2048,
+        "at_least_one_species_dbh_positive": 2401,
+        "at_least_one_species_stems_dbh_pair": 2401,
+        "dw_stem_and_branch_nonnegative": 2528,
+        "five_stem_species_fields_nonnegative": 2528,
+        "site_index_and_species_10_or_20": 2191,
+        "stand_age_positive_including_topcoded_101": 2478,
+        "stand_age_uncensored_less_than_101": 1917
+      },
+      "topcoded_age_101_count": 561
+    },
+    {
+      "year": 2015,
+      "plot_rows": 2674,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2517,
+        "all_species_stems_sum_positive": 2517,
+        "all_variables_jointly_eligible_for_diagnostic": 2171,
+        "at_least_one_species_dbh_positive": 2517,
+        "at_least_one_species_stems_dbh_pair": 2517,
+        "dw_stem_and_branch_nonnegative": 2674,
+        "five_stem_species_fields_nonnegative": 2674,
+        "site_index_and_species_10_or_20": 2351,
+        "stand_age_positive_including_topcoded_101": 2605,
+        "stand_age_uncensored_less_than_101": 2009
+      },
+      "topcoded_age_101_count": 596
+    },
+    {
+      "year": 2016,
+      "plot_rows": 2492,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2355,
+        "all_species_stems_sum_positive": 2355,
+        "all_variables_jointly_eligible_for_diagnostic": 2000,
+        "at_least_one_species_dbh_positive": 2355,
+        "at_least_one_species_stems_dbh_pair": 2355,
+        "dw_stem_and_branch_nonnegative": 2492,
+        "five_stem_species_fields_nonnegative": 2492,
+        "site_index_and_species_10_or_20": 2154,
+        "stand_age_positive_including_topcoded_101": 2449,
+        "stand_age_uncensored_less_than_101": 1807
+      },
+      "topcoded_age_101_count": 642
+    },
+    {
+      "year": 2017,
+      "plot_rows": 2531,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2417,
+        "all_species_stems_sum_positive": 2417,
+        "all_variables_jointly_eligible_for_diagnostic": 2043,
+        "at_least_one_species_dbh_positive": 2417,
+        "at_least_one_species_stems_dbh_pair": 2417,
+        "dw_stem_and_branch_nonnegative": 2531,
+        "five_stem_species_fields_nonnegative": 2531,
+        "site_index_and_species_10_or_20": 2164,
+        "stand_age_positive_including_topcoded_101": 2494,
+        "stand_age_uncensored_less_than_101": 1879
+      },
+      "topcoded_age_101_count": 615
+    },
+    {
+      "year": 2018,
+      "plot_rows": 2348,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2214,
+        "all_species_stems_sum_positive": 2214,
+        "all_variables_jointly_eligible_for_diagnostic": 1916,
+        "at_least_one_species_dbh_positive": 2214,
+        "at_least_one_species_stems_dbh_pair": 2214,
+        "dw_stem_and_branch_nonnegative": 2348,
+        "five_stem_species_fields_nonnegative": 2348,
+        "site_index_and_species_10_or_20": 2066,
+        "stand_age_positive_including_topcoded_101": 2309,
+        "stand_age_uncensored_less_than_101": 1744
+      },
+      "topcoded_age_101_count": 565
+    },
+    {
+      "year": 2019,
+      "plot_rows": 2319,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2203,
+        "all_species_stems_sum_positive": 2203,
+        "all_variables_jointly_eligible_for_diagnostic": 1851,
+        "at_least_one_species_dbh_positive": 2203,
+        "at_least_one_species_stems_dbh_pair": 2203,
+        "dw_stem_and_branch_nonnegative": 2319,
+        "five_stem_species_fields_nonnegative": 2319,
+        "site_index_and_species_10_or_20": 1988,
+        "stand_age_positive_including_topcoded_101": 2278,
+        "stand_age_uncensored_less_than_101": 1683
+      },
+      "topcoded_age_101_count": 595
+    },
+    {
+      "year": 2020,
+      "plot_rows": 2325,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2216,
+        "all_species_stems_sum_positive": 2216,
+        "all_variables_jointly_eligible_for_diagnostic": 1931,
+        "at_least_one_species_dbh_positive": 2216,
+        "at_least_one_species_stems_dbh_pair": 2216,
+        "dw_stem_and_branch_nonnegative": 2325,
+        "five_stem_species_fields_nonnegative": 2325,
+        "site_index_and_species_10_or_20": 2054,
+        "stand_age_positive_including_topcoded_101": 2296,
+        "stand_age_uncensored_less_than_101": 1728
+      },
+      "topcoded_age_101_count": 568
+    },
+    {
+      "year": 2021,
+      "plot_rows": 2238,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2137,
+        "all_species_stems_sum_positive": 2137,
+        "all_variables_jointly_eligible_for_diagnostic": 1821,
+        "at_least_one_species_dbh_positive": 2137,
+        "at_least_one_species_stems_dbh_pair": 2137,
+        "dw_stem_and_branch_nonnegative": 2238,
+        "five_stem_species_fields_nonnegative": 2238,
+        "site_index_and_species_10_or_20": 1943,
+        "stand_age_positive_including_topcoded_101": 2201,
+        "stand_age_uncensored_less_than_101": 1649
+      },
+      "topcoded_age_101_count": 552
+    },
+    {
+      "year": 2022,
+      "plot_rows": 2318,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2195,
+        "all_species_stems_sum_positive": 2195,
+        "all_variables_jointly_eligible_for_diagnostic": 1886,
+        "at_least_one_species_dbh_positive": 2195,
+        "at_least_one_species_stems_dbh_pair": 2195,
+        "dw_stem_and_branch_nonnegative": 2318,
+        "five_stem_species_fields_nonnegative": 2318,
+        "site_index_and_species_10_or_20": 2022,
+        "stand_age_positive_including_topcoded_101": 2274,
+        "stand_age_uncensored_less_than_101": 1756
+      },
+      "topcoded_age_101_count": 518
+    },
+    {
+      "year": 2023,
+      "plot_rows": 2329,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2220,
+        "all_species_stems_sum_positive": 2220,
+        "all_variables_jointly_eligible_for_diagnostic": 1909,
+        "at_least_one_species_dbh_positive": 2220,
+        "at_least_one_species_stems_dbh_pair": 2220,
+        "dw_stem_and_branch_nonnegative": 2329,
+        "five_stem_species_fields_nonnegative": 2329,
+        "site_index_and_species_10_or_20": 2032,
+        "stand_age_positive_including_topcoded_101": 2293,
+        "stand_age_uncensored_less_than_101": 1721
+      },
+      "topcoded_age_101_count": 572
+    },
+    {
+      "year": 2024,
+      "plot_rows": 2389,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2271,
+        "all_species_stems_sum_positive": 2271,
+        "all_variables_jointly_eligible_for_diagnostic": 1969,
+        "at_least_one_species_dbh_positive": 2271,
+        "at_least_one_species_stems_dbh_pair": 2271,
+        "dw_stem_and_branch_nonnegative": 2389,
+        "five_stem_species_fields_nonnegative": 2389,
+        "site_index_and_species_10_or_20": 2101,
+        "stand_age_positive_including_topcoded_101": 2359,
+        "stand_age_uncensored_less_than_101": 1788
+      },
+      "topcoded_age_101_count": 571
+    },
+    {
+      "year": 2025,
+      "plot_rows": 2395,
+      "valid_by_requirement": {
+        "above_stump_marklund_components_at_least_one_positive": 2262,
+        "all_species_stems_sum_positive": 2262,
+        "all_variables_jointly_eligible_for_diagnostic": 1944,
+        "at_least_one_species_dbh_positive": 2262,
+        "at_least_one_species_stems_dbh_pair": 2262,
+        "dw_stem_and_branch_nonnegative": 2395,
+        "five_stem_species_fields_nonnegative": 2395,
+        "site_index_and_species_10_or_20": 2089,
+        "stand_age_positive_including_topcoded_101": 2362,
+        "stand_age_uncensored_less_than_101": 1746
+      },
+      "topcoded_age_101_count": 616
+    }
+  ],
+  "valid_year_plot_rows_all_years": 43892,
+  "annual_rows_not_published_if_less_than_20": true,
+  "same_plot_measures_exist_but_are_not_same_stand_time_series": true
+}
