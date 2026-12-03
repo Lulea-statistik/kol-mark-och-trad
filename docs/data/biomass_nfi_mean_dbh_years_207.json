@@ -1,0 +1,345 @@
+{
+  "status": "REAL_SLU_TEMPORARY_NFI_PLOT_MEAN_DIAMETER_YEARWISE_COMPLETENESS",
+  "source_url": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/dokument/swe_nfi_plotdata2.xlsx",
+  "retrieved_utc": "2026-12-03T10:46:13.571497+00:00",
+  "access_or_format_verified": true,
+  "source_variable_definition_from_readme_verified": false,
+  "mean_dbh_unit_verified": false,
+  "plot_rows_are_individual_trees": false,
+  "stems_per_hectare_estimated": false,
+  "diameter_class_distribution_estimated": false,
+  "sample_is_design_weighted_for_Lulea": false,
+  "raster_model_training_independence_verified": false,
+  "lulea_tree_biomass_backcast_performed": false,
+  "restricted_to_mean_dbh_and_height_completeness": true,
+  "privacy_no_plot_rows_or_coordinates_published": true,
+  "years": [
+    {
+      "year": 2007,
+      "plot_rows": 2018,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 1894,
+        "MeanDbhPine": 1209,
+        "MeanDbhSpruce": 1376,
+        "MeanDbhBirch": 1076,
+        "MeanDbhContorta": 47,
+        "MeanDbhOtherDec": 375,
+        "MeanHeight": 1975
+      },
+      "positive_numeric_mean_dbh_and_height": 1875,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2008,
+      "plot_rows": 2002,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 1870,
+        "MeanDbhPine": 1090,
+        "MeanDbhSpruce": 1364,
+        "MeanDbhBirch": 1086,
+        "MeanDbhContorta": 55,
+        "MeanDbhOtherDec": 368,
+        "MeanHeight": 1963
+      },
+      "positive_numeric_mean_dbh_and_height": 1854,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2009,
+      "plot_rows": 1873,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 1754,
+        "MeanDbhPine": 1086,
+        "MeanDbhSpruce": 1248,
+        "MeanDbhBirch": 1010,
+        "MeanDbhContorta": 37,
+        "MeanDbhOtherDec": 355,
+        "MeanHeight": 1824
+      },
+      "positive_numeric_mean_dbh_and_height": 1734,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2010,
+      "plot_rows": 1904,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 1797,
+        "MeanDbhPine": 1095,
+        "MeanDbhSpruce": 1239,
+        "MeanDbhBirch": 1051,
+        "MeanDbhContorta": 34,
+        "MeanDbhOtherDec": 349,
+        "MeanHeight": 1859
+      },
+      "positive_numeric_mean_dbh_and_height": 1766,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2011,
+      "plot_rows": 2168,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2033,
+        "MeanDbhPine": 1235,
+        "MeanDbhSpruce": 1456,
+        "MeanDbhBirch": 1186,
+        "MeanDbhContorta": 34,
+        "MeanDbhOtherDec": 355,
+        "MeanHeight": 2128
+      },
+      "positive_numeric_mean_dbh_and_height": 2013,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2012,
+      "plot_rows": 2415,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2262,
+        "MeanDbhPine": 1428,
+        "MeanDbhSpruce": 1554,
+        "MeanDbhBirch": 1329,
+        "MeanDbhContorta": 63,
+        "MeanDbhOtherDec": 371,
+        "MeanHeight": 2355
+      },
+      "positive_numeric_mean_dbh_and_height": 2240,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2013,
+      "plot_rows": 2626,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2496,
+        "MeanDbhPine": 1534,
+        "MeanDbhSpruce": 1726,
+        "MeanDbhBirch": 1417,
+        "MeanDbhContorta": 42,
+        "MeanDbhOtherDec": 444,
+        "MeanHeight": 2583
+      },
+      "positive_numeric_mean_dbh_and_height": 2473,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2014,
+      "plot_rows": 2528,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2401,
+        "MeanDbhPine": 1464,
+        "MeanDbhSpruce": 1690,
+        "MeanDbhBirch": 1430,
+        "MeanDbhContorta": 44,
+        "MeanDbhOtherDec": 437,
+        "MeanHeight": 2478
+      },
+      "positive_numeric_mean_dbh_and_height": 2375,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2015,
+      "plot_rows": 2674,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2517,
+        "MeanDbhPine": 1559,
+        "MeanDbhSpruce": 1770,
+        "MeanDbhBirch": 1478,
+        "MeanDbhContorta": 75,
+        "MeanDbhOtherDec": 435,
+        "MeanHeight": 2605
+      },
+      "positive_numeric_mean_dbh_and_height": 2490,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2016,
+      "plot_rows": 2492,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2355,
+        "MeanDbhPine": 1435,
+        "MeanDbhSpruce": 1583,
+        "MeanDbhBirch": 1432,
+        "MeanDbhContorta": 37,
+        "MeanDbhOtherDec": 427,
+        "MeanHeight": 2449
+      },
+      "positive_numeric_mean_dbh_and_height": 2331,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2017,
+      "plot_rows": 2531,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2417,
+        "MeanDbhPine": 1395,
+        "MeanDbhSpruce": 1673,
+        "MeanDbhBirch": 1499,
+        "MeanDbhContorta": 54,
+        "MeanDbhOtherDec": 446,
+        "MeanHeight": 2494
+      },
+      "positive_numeric_mean_dbh_and_height": 2400,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2018,
+      "plot_rows": 2348,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2214,
+        "MeanDbhPine": 1350,
+        "MeanDbhSpruce": 1513,
+        "MeanDbhBirch": 1325,
+        "MeanDbhContorta": 31,
+        "MeanDbhOtherDec": 443,
+        "MeanHeight": 2309
+      },
+      "positive_numeric_mean_dbh_and_height": 2194,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2019,
+      "plot_rows": 2319,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2203,
+        "MeanDbhPine": 1310,
+        "MeanDbhSpruce": 1466,
+        "MeanDbhBirch": 1365,
+        "MeanDbhContorta": 27,
+        "MeanDbhOtherDec": 402,
+        "MeanHeight": 2278
+      },
+      "positive_numeric_mean_dbh_and_height": 2176,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2020,
+      "plot_rows": 2325,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2216,
+        "MeanDbhPine": 1354,
+        "MeanDbhSpruce": 1474,
+        "MeanDbhBirch": 1315,
+        "MeanDbhContorta": 41,
+        "MeanDbhOtherDec": 433,
+        "MeanHeight": 2296
+      },
+      "positive_numeric_mean_dbh_and_height": 2200,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2021,
+      "plot_rows": 2238,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2137,
+        "MeanDbhPine": 1260,
+        "MeanDbhSpruce": 1445,
+        "MeanDbhBirch": 1299,
+        "MeanDbhContorta": 39,
+        "MeanDbhOtherDec": 403,
+        "MeanHeight": 2201
+      },
+      "positive_numeric_mean_dbh_and_height": 2113,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2022,
+      "plot_rows": 2318,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2195,
+        "MeanDbhPine": 1338,
+        "MeanDbhSpruce": 1479,
+        "MeanDbhBirch": 1341,
+        "MeanDbhContorta": 46,
+        "MeanDbhOtherDec": 406,
+        "MeanHeight": 2274
+      },
+      "positive_numeric_mean_dbh_and_height": 2174,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2023,
+      "plot_rows": 2329,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2220,
+        "MeanDbhPine": 1341,
+        "MeanDbhSpruce": 1530,
+        "MeanDbhBirch": 1350,
+        "MeanDbhContorta": 44,
+        "MeanDbhOtherDec": 425,
+        "MeanHeight": 2293
+      },
+      "positive_numeric_mean_dbh_and_height": 2199,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2024,
+      "plot_rows": 2389,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2271,
+        "MeanDbhPine": 1308,
+        "MeanDbhSpruce": 1558,
+        "MeanDbhBirch": 1409,
+        "MeanDbhContorta": 50,
+        "MeanDbhOtherDec": 465,
+        "MeanHeight": 2359
+      },
+      "positive_numeric_mean_dbh_and_height": 2256,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    },
+    {
+      "year": 2025,
+      "plot_rows": 2395,
+      "positive_numeric_by_mean_variable": {
+        "MeanDbhAll": 2262,
+        "MeanDbhPine": 1318,
+        "MeanDbhSpruce": 1556,
+        "MeanDbhBirch": 1424,
+        "MeanDbhContorta": 28,
+        "MeanDbhOtherDec": 479,
+        "MeanHeight": 2362
+      },
+      "positive_numeric_mean_dbh_and_height": 2246,
+      "individual_trees_in_rows_verified": false,
+      "diameter_distribution_observed": false,
+      "stems_per_hectare_observed": false
+    }
+  ],
+  "total_plot_rows_with_verifiable_year": 43892,
+  "invalid_year_rows": 0,
+  "years_suppressed_below_20_rows": 0,
+  "all_individual_tree_data_unverified": true
+}
