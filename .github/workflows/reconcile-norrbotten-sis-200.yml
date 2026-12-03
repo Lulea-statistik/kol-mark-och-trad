@@ -1,0 +1,110 @@
+name: Reconcile official Norrbotten SIS headers and historical source readiness
+on:
+  pull_request:
+    paths:
+      - "scripts/reconcile_norrbotten_sis_sources_200.py"
+      - ".github/workflows/reconcile-norrbotten-sis-200.yml"
+      - "docs/rekonstruktion-sis-kallvag-200.md"
+      - "docs/biomass-trend.html"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate code and scientifically guarded source reconciliation
+        run: |
+          python -m py_compile scripts/reconcile_norrbotten_sis_sources_200.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from reconcile_norrbotten_sis_sources_200 import reconcile
+          # Fabricated metadata tests policy only and is never published.
+          ready={"status":"REAL_AGE_SI_SOURCE_READINESS_NOT_HISTORICAL_STAND_GROWTH","sources":{
+             "site_index_sgd2_pine":{"category":"site","geometry_and_nodata_probe":"REMOTE_ACCESS_OR_METADATA_FAILURE","source_url":"example://pine","admissible_as_historical_biomass_growth_coefficient":False},
+             "site_index_sgd2_spruce":{"category":"site","geometry_and_nodata_probe":"REMOTE_ACCESS_OR_METADATA_FAILURE","source_url":"example://spruce","admissible_as_historical_biomass_growth_coefficient":False}}}
+          q={"status":"REAL_SIS_NORRBOTTEN_GIS_HEADER_AUDIT","raster_pixels_read":False,"gis_headers_verified":2,
+            "sources":{sp:{"archive":sp+".zip","status":"GIS_HEADER_VERIFIED_NOT_PHYSICAL_UNITS_OR_OBSERVATION_YEAR",
+                "raster_header_verified":True,"physical_units_verified":False,"source_observation_year_verified":False,
+                "historical_2003_2010_valid":False,"raster_metadata":{"verified_epsg3006":True,"band_count":1,"band_nodata":[-9999]}}
+              for sp in ("pine","spruce")}}
+          d=reconcile(ready,q)
+          assert not d["sources"]["pine"]["valid_as_historical_growth_function"]
+          assert d["sources"]["spruce"]["candidate_for_future_cellwise_read"]
+          print("PASS_NORRBOTTEN_SIS_NO_FALSE_HISTORICAL_GROWTH")
+          PY
+      - name: Check explanatory website text is present
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          assert 'rekonstruktion-sis-kallvag-200.md' in s
+          assert 'Norrbotten' in s
+          print("PASS_NORRBOTTEN_SIS_EXPLANATION")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio shapely pyproj numpy
+      - name: Audit official Norrbotten SIS tall and gran GeoTIFF headers inside county ZIP archives
+        run: |
+          python scripts/audit_sis_norrbotten_raster_headers.py \
+            --output /tmp/real_norrbotten_sis_headers_200.json
+      - name: Reconcile with published verified #199 readiness, never invent historical ages
+        run: |
+          python scripts/reconcile_norrbotten_sis_sources_200.py \
+            --readiness-199 docs/data/biomass_age_si_readiness_199.json \
+            --county-header-qa /tmp/real_norrbotten_sis_headers_200.json \
+            --output docs/data/biomass_sis_source_reconciliation_200.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('docs/data/biomass_sis_source_reconciliation_200.json').read_text())
+          assert d['status']=='REAL_NORRBOTTEN_SIS_COUNTY_HEADER_RECONCILIATION_NOT_GROWTH_MODEL'
+          assert d['analysis_target_crs']=='EPSG:3006'
+          assert d['target_cell_size_m']==25
+          assert d['missing_direct_path_does_not_imply_absent_county_data']
+          assert d['same_183407_biomass_cells_sampled_for_SI'] is False
+          assert d['source_years_or_physical_SI_units_validated'] is False
+          assert d['no_2025_age_backdating'] is True
+          assert d['no_biomass_v2_created'] is True
+          print('PASS_REAL_SIS_SOURCE_METADATA_DISTINCTION')
+          PY
+      - name: Store only source metadata diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-norrbotten-sis-source-200
+          path: |
+            /tmp/real_norrbotten_sis_headers_200.json
+            docs/data/biomass_sis_source_reconciliation_200.json
+          retention-days: 30
+      - name: Commit verified county source reconciliation before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sis_source_reconciliation_200.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Include verified Norrbotten SIS county provenance [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sis_source_reconciliation_200.json > /tmp/verified_sis_200.json
+          test -s /tmp/verified_sis_200.json
+          echo PASS_OFFICIAL_SIS_SOURCE_PROVENANCE_COMMITTED_TO_PR
