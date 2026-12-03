@@ -1,0 +1,60 @@
+name: Gate Marklund and Petersson tree functions before historical biomass modeling
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_function_aggregation_202.py"
+      - ".github/workflows/biomass-function-gate-202.yml"
+      - "docs/rekonstruktion-biomassafunktioner-202.md"
+      - "docs/biomass-trend.html"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate code and tree-level formula component/aggregation gates
+        run: |
+          python -m py_compile scripts/audit_biomass_function_aggregation_202.py
+          python scripts/audit_biomass_function_aggregation_202.py \
+            --out /tmp/marklund_function_synthetic_202.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('/tmp/marklund_function_synthetic_202.json').read_text())
+          assert o['output_component']=='stem_with_bark_only'
+          assert o['output_unit']=='kg_dry_matter_per_individual_tree'
+          assert o['example_not_a_Lulea_observation'] is True
+          assert o['2015_2018_raster_product_function_identity_verified'] is False
+          assert o['per_tree_counts_available_in_Lulea_rasters'] is False
+          assert o['historic_biomass_2003_2018_calculated'] is False
+          assert o['new_v2_model_created'] is False
+          both=o['synthetic_tree_sets']
+          a=both['two_different_sizes']
+          b=both['two_equal_sizes']
+          assert a['mean_dbh_cm']==b['mean_dbh_cm']==20
+          assert not math.isclose(a['sum_individual_t1_kg'],b['sum_individual_t1_kg'],rel_tol=0.0001)
+          print('PASS_SYNTHETIC_T1_TWO_TREE_NONLINEARITY_NOT_AN_ABOVE_STUMP_STAND_MODEL')
+          PY
+      - name: Ensure live model documentation flags empirical gaps
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('docs/biomass-trend.html').read_text(encoding='utf-8')
+          assert p.count('id="biomass-function-readiness"')==1
+          assert p.count('id="biomassFunctionReadinessHeading"')==1
+          assert 'rekonstruktion-biomassafunktioner-202.md' in p
+          m=Path('docs/rekonstruktion-biomassafunktioner-202.md').read_text(encoding='utf-8')
+          for term in ('Marklund','Petersson','stamantal','diameter','stubbskär','v2'):
+              assert term.lower() in m.lower(),term
+          print('PASS_BIOMASS_TREE_FUNCTION_READINESS_AND_SYSTEM_BOUNDARIES')
+          PY
+      - name: Upload synthetic method proof only
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-single-tree-aggregation-proof-202-not-lulea-data
+          path: /tmp/marklund_function_synthetic_202.json
