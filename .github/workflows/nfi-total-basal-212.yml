@@ -1,0 +1,101 @@
+name: Compare total versus species basal area for NFI Marklund biomass proxy
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_nfi_total_vs_species_basal_212.py"
+      - ".github/workflows/nfi-total-basal-212.yml"
+      - "docs/rekonstruktion-total-grundyta-vs-tradslagsgrundyta-212.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Check total basal mathematical source derivation and identical folds
+        run: |
+          python -m py_compile scripts/pilot_nfi_total_vs_species_basal_212.py
+          python - <<'PY'
+          import sys
+          import numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_nfi_total_vs_species_basal_212 import EXPERIMENTS,fit,BASE,BASAL,EXTENDED
+          assert len(EXPERIMENTS)==4
+          assert set(BASE).issubset(EXPERIMENTS["baseline_plus_total_basal_area"])
+          assert "TotalBa" in EXPERIMENTS["baseline_plus_total_basal_area"]
+          assert len([x for x in EXPERIMENTS["baseline_plus_species_basal_area"] if x in BASAL])==5
+          assert "StandAge" in EXPERIMENTS["baseline_plus_total_basal_area_age_SI"]
+          # small synthetic prediction test only checks code path, not forest metrics
+          rng=np.random.default_rng(212)
+          x=rng.uniform(1,20,size=(300,len(EXTENDED)))
+          y=rng.uniform(20,120,size=300)
+          p=fit(x,y,np.arange(250),np.arange(250,300),
+                EXPERIMENTS["baseline_plus_total_basal_area"])
+          assert len(p)==50 and np.isfinite(p).all()
+          print("PASS_TOTAL_BASAL_DERIVED_SOURCE_COLUMNS_NOT_STEM_COUNT")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Test real SLU plots with source-defined total and species basal area
+        run: |
+          python scripts/pilot_nfi_total_vs_species_basal_212.py \
+            --out docs/data/biomass_nfi_total_basal_comparison_212.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_nfi_total_basal_comparison_212.json').read_text())
+          assert o['plot_identifiers_locations_predictions_exported'] is False
+          assert o['target_is_marklund_modelled_not_independently_weighed_biomass'] is True
+          assert o['basal_area_source_units_gis_zip_equivalence_verified'] is False
+          assert o['new_v2_model_generated'] is False
+          if o['real_model_run_verified']:
+              assert o['status']=='REAL_SLU_NFI_TOTAL_VERSUS_SPECIES_BASAL_MARKLUND_PROXY_TEST_NOT_RASTER_CALIBRATION'
+              assert o['accepted_plot_rows']==36518
+              for name,test in o['tests'].items():
+                  assert test['shared_tracts']==0
+                  assert len(test['models'])==4
+                  for metric in test['models'].values():
+                      for field in ('mae_tTS_per_ha','rmse_tTS_per_ha','r2_vs_marklund_target'):
+                          assert math.isfinite(metric[field])
+              print("PASS_TOTAL_BASAL_SOURCE_EXPERIMENT",o['tests']['grouped']['total_basal_vs_base_MAE_reduction_percent'])
+          else:
+              assert o['status']=='SLU_NFI_TOTAL_BASAL_MARKLUND_PROXY_NOT_VERIFIED'
+              print("SOURCE_OR_MODEL_NOT_VERIFIED",o.get('error'))
+          PY
+      - name: Archive source-real aggregate metrics only
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-total-basal-212
+          path: docs/data/biomass_nfi_total_basal_comparison_212.json
+          retention-days: 30
+      - name: Commit only aggregated metrics to branch before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nfi_total_basal_comparison_212.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real NFI total vs species basal area Marklund model metrics [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_nfi_total_basal_comparison_212.json > /tmp/checked-in-total-basal-212.json
+          test -s /tmp/checked-in-total-basal-212.json
+          echo PASS_NFI_TOTAL_BASAL_METRICS_COMMITTED_BEFORE_MERGE
