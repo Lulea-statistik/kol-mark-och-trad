@@ -291,25 +291,25 @@ def analyze(args):
                 harvest_sis=harvest_class(yearbits)
                 sis_valid={}
                 for sp,src in sisviews.items():
-                    raw=np.ma.asarray(src.read(1,window=w,masked=True),
+                    sis_raw=np.ma.asarray(src.read(1,window=w,masked=True),
                                        dtype="float64").filled(np.nan)
-                    ok=base&np.isfinite(raw)&(raw>=0)
+                    ok=base&np.isfinite(sis_raw)&(sis_raw>=0)
                     sis_valid[sp]=ok
                     sis_counts[(sp,"valid")]+=int(ok.sum())
                     sis_counts[(sp,"missing")]+=int((base&~ok).sum())
                     if ok.any():
-                        sis_sums[(sp,"all")]+=float(raw[ok].sum())
-                        sis_squares[(sp,"all")]+=float(np.square(raw[ok]).sum())
+                        sis_sums[(sp,"all")]+=float(sis_raw[ok].sum())
+                        sis_squares[(sp,"all")]+=float(np.square(sis_raw[ok]).sum())
                     for h,label in enumerate(HARVEST_CLASSES):
                         selected=ok&(harvest_sis==h)
                         n=int(selected.sum())
                         sis_counts[(sp,label)]+=n
                         if n:
-                            sis_sums[(sp,label)]+=float(raw[selected].sum())
-                            sis_squares[(sp,label)]+=float(np.square(raw[selected]).sum())
+                            sis_sums[(sp,label)]+=float(sis_raw[selected].sum())
+                            sis_squares[(sp,label)]+=float(np.square(sis_raw[selected]).sum())
                     for i,(lo,hi) in enumerate(((0,5),(5,10),(10,15),(15,20),
                                                 (20,25),(25,30),(30,40),(40,float("inf")))):
-                        sis_bins[(sp,i)]+=int(np.count_nonzero(ok&(raw>=lo)&(raw<hi)))
+                        sis_bins[(sp,i)]+=int(np.count_nonzero(ok&(sis_raw>=lo)&(sis_raw<hi)))
                 both=sis_valid["pine"]&sis_valid["spruce"]
                 sis_counts[("both","valid")]+=int(both.sum())
                 sis_counts[("both","missing")]+=int((base&~both).sum())
