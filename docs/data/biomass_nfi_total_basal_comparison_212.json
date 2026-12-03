@@ -1,0 +1,154 @@
+{
+  "status": "REAL_SLU_NFI_TOTAL_VERSUS_SPECIES_BASAL_MARKLUND_PROXY_TEST_NOT_RASTER_CALIBRATION",
+  "source_url": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/dokument/swe_nfi_plotdata2.xlsx",
+  "retrieved_utc": "2026-12-03T12:39:51.740584+00:00",
+  "real_model_run_verified": true,
+  "source_population_identical_to_PR210_211": true,
+  "baseline_same_algorithm_parameters_as_PR210": true,
+  "total_basal_area_derived_from_sum_of_five_source_species_basal_areas": true,
+  "basal_area_source_units_gis_zip_equivalence_verified": false,
+  "year_2018_and_tract_holdouts_separate": true,
+  "target_is_marklund_modelled_not_independently_weighed_biomass": true,
+  "model_transfer_verified_for_lulea": false,
+  "independent_of_GIS_training_plots_verified": false,
+  "annual_2003_2018_biomass_backcast_generated": false,
+  "new_v2_model_generated": false,
+  "plot_identifiers_locations_predictions_exported": false,
+  "models": {
+    "baseline_volume_height_Dgv": [
+      "VolPine",
+      "VolContorta",
+      "VolSpruce",
+      "VolBirch",
+      "VolOtherDec",
+      "MeanHeight",
+      "MeanDbhAll"
+    ],
+    "baseline_plus_total_basal_area": [
+      "VolPine",
+      "VolContorta",
+      "VolSpruce",
+      "VolBirch",
+      "VolOtherDec",
+      "MeanHeight",
+      "MeanDbhAll",
+      "TotalBa"
+    ],
+    "baseline_plus_species_basal_area": [
+      "VolPine",
+      "VolContorta",
+      "VolSpruce",
+      "VolBirch",
+      "VolOtherDec",
+      "MeanHeight",
+      "MeanDbhAll",
+      "BaPine",
+      "BaContorta",
+      "BaSpruce",
+      "BaBirch",
+      "BaOtherDec"
+    ],
+    "baseline_plus_total_basal_area_age_SI": [
+      "VolPine",
+      "VolContorta",
+      "VolSpruce",
+      "VolBirch",
+      "VolOtherDec",
+      "MeanHeight",
+      "MeanDbhAll",
+      "TotalBa",
+      "StandAge",
+      "SiteIndex",
+      "SISpecies"
+    ]
+  },
+  "accepted_plot_rows": 36518,
+  "rejected_plot_rows": 7374,
+  "topcoded_stand_age_rows": 7468,
+  "tests": {
+    "grouped": {
+      "train_plots": 29999,
+      "test_plots": 6519,
+      "train_tracts": 514,
+      "test_tracts": 129,
+      "shared_tracts": 0,
+      "train_excludes_year_2018": false,
+      "models": {
+        "baseline_volume_height_Dgv": {
+          "validation_plots": 6519,
+          "mae_tTS_per_ha": 7.5604,
+          "rmse_tTS_per_ha": 14.6282,
+          "r2_vs_marklund_target": 0.94982,
+          "mean_marklund_target_tTS_per_ha": 85.9031
+        },
+        "baseline_plus_total_basal_area": {
+          "validation_plots": 6519,
+          "mae_tTS_per_ha": 3.5718,
+          "rmse_tTS_per_ha": 8.2753,
+          "r2_vs_marklund_target": 0.98394,
+          "mean_marklund_target_tTS_per_ha": 85.9031
+        },
+        "baseline_plus_species_basal_area": {
+          "validation_plots": 6519,
+          "mae_tTS_per_ha": 6.2228,
+          "rmse_tTS_per_ha": 13.1164,
+          "r2_vs_marklund_target": 0.95966,
+          "mean_marklund_target_tTS_per_ha": 85.9031
+        },
+        "baseline_plus_total_basal_area_age_SI": {
+          "validation_plots": 6519,
+          "mae_tTS_per_ha": 3.5308,
+          "rmse_tTS_per_ha": 8.2374,
+          "r2_vs_marklund_target": 0.98409,
+          "mean_marklund_target_tTS_per_ha": 85.9031
+        }
+      },
+      "total_basal_vs_base_MAE_reduction_percent": 52.76,
+      "species_basal_vs_base_MAE_reduction_percent": 17.69,
+      "total_basal_minus_species_basal_MAE_tTS_ha": -2.651,
+      "total_basal_retained_improvement_ratio": 2.9819
+    },
+    "year_2018": {
+      "train_plots": 6910,
+      "test_plots": 1916,
+      "train_tracts": 199,
+      "test_tracts": 444,
+      "shared_tracts": 0,
+      "train_excludes_year_2018": true,
+      "models": {
+        "baseline_volume_height_Dgv": {
+          "validation_plots": 1916,
+          "mae_tTS_per_ha": 8.1481,
+          "rmse_tTS_per_ha": 14.207,
+          "r2_vs_marklund_target": 0.95172,
+          "mean_marklund_target_tTS_per_ha": 86.803
+        },
+        "baseline_plus_total_basal_area": {
+          "validation_plots": 1916,
+          "mae_tTS_per_ha": 3.715,
+          "rmse_tTS_per_ha": 6.1354,
+          "r2_vs_marklund_target": 0.991,
+          "mean_marklund_target_tTS_per_ha": 86.803
+        },
+        "baseline_plus_species_basal_area": {
+          "validation_plots": 1916,
+          "mae_tTS_per_ha": 6.8418,
+          "rmse_tTS_per_ha": 12.6076,
+          "r2_vs_marklund_target": 0.96198,
+          "mean_marklund_target_tTS_per_ha": 86.803
+        },
+        "baseline_plus_total_basal_area_age_SI": {
+          "validation_plots": 1916,
+          "mae_tTS_per_ha": 3.6784,
+          "rmse_tTS_per_ha": 6.1105,
+          "r2_vs_marklund_target": 0.99107,
+          "mean_marklund_target_tTS_per_ha": 86.803
+        }
+      },
+      "total_basal_vs_base_MAE_reduction_percent": 54.41,
+      "species_basal_vs_base_MAE_reduction_percent": 16.03,
+      "total_basal_minus_species_basal_MAE_tTS_ha": -3.1268,
+      "total_basal_retained_improvement_ratio": 3.3936
+    }
+  }
+}
