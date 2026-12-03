@@ -62,6 +62,11 @@ def accumulator_add(acc,group,ref15,ref18,spruce):
     d["sum_difference_density_raw"]+=float((ref18-ref15).sum(dtype=np.float64))
     d["sum_squared_difference_density_raw"]+=float(np.square(ref18-ref15).sum(dtype=np.float64))
 
+def _new_basal_biomass_acc():
+    return {"cells":0,"sum_G_raw":0.,"sum_G_raw_squared":0.,
+            "sum_biomass2015_density":0.,"sum_biomass2018_density":0.,
+            "sum_delta_density":0.}
+
 def _new_acc():
     return {"cells":0,"sum_biomass2015_source_tTS":0.,
             "sum_biomass2018_source_tTS":0.,"sum_spruce_fraction":0.,
@@ -214,6 +219,7 @@ def analyze(args):
         structure_sums=collections.defaultdict(float)
         structure_sums_sq=collections.defaultdict(float)
         structure_joint=collections.Counter()
+        basal_biomass_bins=collections.defaultdict(_new_basal_biomass_acc)
         combined_cohort_counts=collections.Counter()
         sis_counts=collections.Counter()
         sis_sums=collections.defaultdict(float)
@@ -285,25 +291,25 @@ def analyze(args):
                 harvest_sis=harvest_class(yearbits)
                 sis_valid={}
                 for sp,src in sisviews.items():
-                    raw=np.ma.asarray(src.read(1,window=w,masked=True),
+                    sis_raw=np.ma.asarray(src.read(1,window=w,masked=True),
                                        dtype="float64").filled(np.nan)
-                    ok=base&np.isfinite(raw)&(raw>=0)
+                    ok=base&np.isfinite(sis_raw)&(sis_raw>=0)
                     sis_valid[sp]=ok
                     sis_counts[(sp,"valid")]+=int(ok.sum())
                     sis_counts[(sp,"missing")]+=int((base&~ok).sum())
                     if ok.any():
-                        sis_sums[(sp,"all")]+=float(raw[ok].sum())
-                        sis_squares[(sp,"all")]+=float(np.square(raw[ok]).sum())
+                        sis_sums[(sp,"all")]+=float(sis_raw[ok].sum())
+                        sis_squares[(sp,"all")]+=float(np.square(sis_raw[ok]).sum())
                     for h,label in enumerate(HARVEST_CLASSES):
                         selected=ok&(harvest_sis==h)
                         n=int(selected.sum())
                         sis_counts[(sp,label)]+=n
                         if n:
-                            sis_sums[(sp,label)]+=float(raw[selected].sum())
-                            sis_squares[(sp,label)]+=float(np.square(raw[selected]).sum())
+                            sis_sums[(sp,label)]+=float(sis_raw[selected].sum())
+                            sis_squares[(sp,label)]+=float(np.square(sis_raw[selected]).sum())
                     for i,(lo,hi) in enumerate(((0,5),(5,10),(10,15),(15,20),
                                                 (20,25),(25,30),(30,40),(40,float("inf")))):
-                        sis_bins[(sp,i)]+=int(np.count_nonzero(ok&(raw>=lo)&(raw<hi)))
+                        sis_bins[(sp,i)]+=int(np.count_nonzero(ok&(sis_raw>=lo)&(sis_raw<hi)))
                 both=sis_valid["pine"]&sis_valid["spruce"]
                 sis_counts[("both","valid")]+=int(both.sum())
                 sis_counts[("both","missing")]+=int((base&~both).sum())
@@ -317,6 +323,25 @@ def analyze(args):
                 combined_cohort_counts["structure_all_three"]+=int(triple.sum())
                 for h,label in enumerate(HARVEST_CLASSES):
                     combined_cohort_counts[("both",label)]+=int(np.count_nonzero(joint&(groups==h)))
+            if args.basal_biomass_same_cells:
+                if not (structure_views and sisviews):
+                    raise ValueError("Both source readers are required for basal biomass profile")
+                profile_mask=triple & sis_valid["pine"] & sis_valid["spruce"]
+                basal_raw=raw["basal_omdrev2"]
+                edges=np.asarray((0,5,10,15,20,25,30,40,float("inf")),dtype="float64")
+                profile_bins=np.searchsorted(edges[1:-1],basal_raw,side="right")
+                for h,label in enumerate(HARVEST_CLASSES):
+                    for band in range(8):
+                        mask=profile_mask & (groups==h) & (profile_bins==band)
+                        if not mask.any():continue
+                        rec=basal_biomass_bins[(label,band)]
+                        n=int(mask.sum())
+                        rec["cells"]+=n
+                        rec["sum_G_raw"]+=float(np.sum(basal_raw[mask],dtype=np.float64))
+                        rec["sum_G_raw_squared"]+=float(np.sum(np.square(basal_raw[mask]),dtype=np.float64))
+                        rec["sum_biomass2015_density"]+=float(np.sum(v15[mask],dtype=np.float64))
+                        rec["sum_biomass2018_density"]+=float(np.sum(v18[mask],dtype=np.float64))
+                        rec["sum_delta_density"]+=float(np.sum(v18[mask]-v15[mask],dtype=np.float64))
             # This tests potential same-cell historical eligibility only.
             # It does NOT remove actual harvested mass nor supply a growth curve.
             for anchor in (2015,2018):
@@ -679,6 +704,50 @@ def analyze(args):
                "source_is_modelled_not_measured_tree_growth":True,
                "new_biomass_v2_created":False,
             }
+        basal_biomass_report=None
+        if args.basal_biomass_same_cells:
+            if joint_report is None:
+                raise ValueError("Missing simultaneous SIS basal DGV mask")
+            bands=[]
+            total=0
+            edges=[0,5,10,15,20,25,30,40,None]
+            for h in HARVEST_CLASSES:
+                for i in range(8):
+                    v=basal_biomass_bins[(h,i)]
+                    n=v["cells"]
+                    total+=n
+                    bands.append({
+                       "harvest_class":h,
+                       "G_raw_lower":edges[i],"G_raw_upper_exclusive":edges[i+1],
+                       "cells":n,"area_ha":n*.0625,
+                       "mean_G_raw":v["sum_G_raw"]/n if n else None,
+                       "mean_biomass2015_source_density":v["sum_biomass2015_density"]/n if n else None,
+                       "mean_biomass2018_source_density":v["sum_biomass2018_density"]/n if n else None,
+                       "mean_2018_minus_2015_model_product_difference_density":v["sum_delta_density"]/n if n else None,
+                    })
+            if total!=joint_report["joint_all_five_valid_cells"]:
+                raise ValueError("Every five-product valid raster cell must be in one basal bin and harvest group")
+            for h in HARVEST_CLASSES:
+                n=sum(row["cells"] for row in bands if row["harvest_class"]==h)
+                if n!=joint_report["joint_by_harvest_group"][h]:
+                    raise ValueError("Basal bins do not reconcile registered harvest groups")
+            basal_biomass_report={
+                "status":"REAL_SAME_FIVE_PRODUCT_CELLS_BASAL_BIOMASS_MODEL_PRODUCT_ASSOCIATION_NOT_GROWTH",
+                "analysis_crs":"EPSG:3006","cell_size_m":25,
+                "base_cells":joint_report["base_cells"],
+                "matched_cells":total,
+                "matched_area_ha":total*.0625,
+                "basal_values_are_raw_model_pixels_not_certified_m2_per_ha":True,
+                "biomass_2015_and_2018_are_separate_model_products_not_independent_growth":True,
+                "biomass_products_are_not_independent_field_weighted_truth":True,
+                "mean_biomass_source_density_is_not_historical_increment":True,
+                "target_raster_grids_fully_reprojected_to_EPSG3006_25m":True,
+                "sampling_is_not_municipal_total":True,
+                "harvest_registration_absence_not_proof_no_harvest":True,
+                "new_model_v2_created":False,
+                "raw_basal_class_edges":[0,5,10,15,20,25,30,40,None],
+                "rows":bands,
+            }
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -703,6 +772,7 @@ def analyze(args):
             "original_nmd_crop_metadata":nmd_meta,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
+            "basal_biomass_five_product_profile":basal_biomass_report,
             "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
@@ -789,6 +859,7 @@ def main():
     p.add_argument("--basal-diameter-same-cohort",action="store_true")
     p.add_argument("--sis-same-cohort",action="store_true")
     p.add_argument("--sis-basal-dgv-joint",action="store_true")
+    p.add_argument("--basal-biomass-same-cells",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
