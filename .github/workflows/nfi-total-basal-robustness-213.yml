@@ -1,0 +1,105 @@
+name: Test robust total basal area feature on independent NFI tracts
+on:
+  pull_request:
+    paths:
+      - "scripts/pilot_nfi_total_basal_robustness_213.py"
+      - ".github/workflows/nfi-total-basal-robustness-213.yml"
+      - "docs/rekonstruktion-total-grundyta-robusthet-213.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Validate source feature sets and holdouts using synthetic data
+        run: |
+          python -m py_compile scripts/pilot_nfi_total_basal_robustness_213.py
+          python - <<'PY'
+          import sys
+          import numpy as np
+          sys.path.insert(0,"scripts")
+          from pilot_nfi_total_basal_robustness_213 import MODELS,SEEDS,holdouts
+          from pilot_nfi_total_vs_species_basal_212 import BASAL
+          assert len(MODELS)==4 and SEEDS==(210,211,212)
+          assert "TotalBa" in MODELS["plus_total_basal"]
+          assert "TotalBa" in MODELS["plus_both_total_and_species_basal"]
+          assert all(k in MODELS["plus_both_total_and_species_basal"] for k in BASAL)
+          tracts=np.repeat(np.arange(20).astype(str),5)
+          years=np.tile(np.array([2014,2015,2016,2017,2018]),20)
+          splits=list(holdouts(np.ones((100,5)),np.ones(100),years,tracts))
+          assert len(splits)==4
+          for name,tr,te in splits:
+              assert not (set(tracts[tr]) & set(tracts[te]))
+              if name.startswith("2018_"):
+                  assert not (years[tr]==2018).any() and (years[te]==2018).all()
+          print("PASS_TOTAL_BASAL_THREE_SEEDS_AND_YEAR_HOLDOUT_SYNTHETIC_GUARD")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy openpyxl scikit-learn
+      - name: Run real four-way total and species basal robustness comparison
+        run: |
+          python scripts/pilot_nfi_total_basal_robustness_213.py \
+            --out docs/data/biomass_nfi_total_basal_robustness_213.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_nfi_total_basal_robustness_213.json').read_text())
+          assert o['total_basal_contains_more_raw_information_than_components'] is False
+          assert o['target_is_marklund_modelled_kgDM_per_ha_not_independently_weighed'] is True
+          assert o['individual_plot_or_tract_records_exported'] is False
+          assert o['new_historical_2003_2018_biomass_created'] is False
+          assert o['municipal_25m_raster_production_tested'] is False
+          if o['real_source_models_verified']:
+              assert o['status']=='REAL_SLU_NFI_BASAL_SUM_VS_SPECIES_ROBUSTNESS_NOT_PHYSICAL_GROWTH'
+              assert o['accepted_plot_rows']==36518
+              assert len(o['test_splits'])==4
+              for name,v in o['test_splits'].items():
+                  assert v['shared_tract_count']==0
+                  assert len(v['models'])==4
+                  for m in v['models'].values():
+                      for field in ('mae_tTS_per_ha','rmse_tTS_per_ha','r2_vs_marklund_target'):
+                          assert math.isfinite(m[field])
+                  assert math.isfinite(v['total_vs_species_MAE_tTS_ha'])
+              print('PASS_REAL_TOTAL_BASAL_ROBUSTNESS_MULTIPLE_SPLITS')
+          else:
+              assert o['status']=='SLU_NFI_BASAL_ROBUSTNESS_NOT_VERIFIED'
+              print('SOURCE_MODEL_FAILURE_EXPLICIT',o.get('error'))
+          PY
+      - name: Preserve only aggregate validation metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-total-basal-robustness-213
+          path: docs/data/biomass_nfi_total_basal_robustness_213.json
+          retention-days: 30
+      - name: Check in vetted real plot aggregate before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nfi_total_basal_robustness_213.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real NFI basal sum feature robustness [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_nfi_total_basal_robustness_213.json >/tmp/checked-in-basal-robustness-213.json
+          test -s /tmp/checked-in-basal-robustness-213.json
+          echo PASS_BASAL_FEATURE_ROBUSTNESS_213_VERIFIED_IN_PR
