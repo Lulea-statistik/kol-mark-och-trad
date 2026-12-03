@@ -1,0 +1,146 @@
+{
+  "status": "VERIFIED_NORRBOTTEN_SIS_RAW_PIXELS_ON_EXACT_BIOMASS_COHORT_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "same_original_paired_population_as_PR189": true,
+  "base_cells": 183407,
+  "base_ha": 11462.9375,
+  "joint_valid_cells": 132527,
+  "joint_missing_or_invalid_cells": 50880,
+  "joint_valid_by_harvest_class": {
+    "no_registered_2011_2018": 131723,
+    "registered_2011_2015_only": 81,
+    "registered_2016_2018_only": 723,
+    "registered_both_2011_2015_and_2016_2018": 0
+  },
+  "source": {
+    "pine": {
+      "official_atom_feed": "https://geodpags.skogsstyrelsen.se/geodataport/feeds/SISTall.xml",
+      "official_county_zip": "sks_SISTall25.zip",
+      "source_member": "sks_SISTall25.tif",
+      "verified_native_epsg": 3006,
+      "verified_native_resolution_m": 10,
+      "target_epsg": 3006,
+      "target_resolution_m": 25,
+      "full_source_grid_warped_to_target": true,
+      "source_physical_units_verified": false,
+      "source_observation_year_verified": false,
+      "site_index_used_as_annual_growth_rate": false
+    },
+    "spruce": {
+      "official_atom_feed": "https://geodpags.skogsstyrelsen.se/geodataport/feeds/SISGran.xml",
+      "official_county_zip": "sks_SISGran25.zip",
+      "source_member": "sks_SISGran25.tif",
+      "verified_native_epsg": 3006,
+      "verified_native_resolution_m": 10,
+      "target_epsg": 3006,
+      "target_resolution_m": 25,
+      "full_source_grid_warped_to_target": true,
+      "source_physical_units_verified": false,
+      "source_observation_year_verified": false,
+      "site_index_used_as_annual_growth_rate": false
+    }
+  },
+  "raw_values": {
+    "pine": {
+      "valid_cells": 132527,
+      "missing_or_invalid_cells": 50880,
+      "valid_area_ha": 8282.9375,
+      "missing_area_ha": 3180.0,
+      "mean_raw_value": 19.10803081636195,
+      "std_raw_value": 2.4294777123774063,
+      "raw_bin_edges": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        null
+      ],
+      "raw_bin_counts": [
+        0,
+        0,
+        3670,
+        64930,
+        62611,
+        666,
+        617,
+        33
+      ],
+      "harvest_classes": {
+        "no_registered_2011_2018": {
+          "valid_cells": 131723,
+          "mean_raw_value": 19.094820190855053
+        },
+        "registered_2011_2015_only": {
+          "valid_cells": 81,
+          "mean_raw_value": 20.506172839506174
+        },
+        "registered_2016_2018_only": {
+          "valid_cells": 723,
+          "mean_raw_value": 21.358229598893498
+        },
+        "registered_both_2011_2015_and_2016_2018": {
+          "valid_cells": 0,
+          "mean_raw_value": null
+        }
+      }
+    },
+    "spruce": {
+      "valid_cells": 132777,
+      "missing_or_invalid_cells": 50630,
+      "valid_area_ha": 8298.5625,
+      "missing_area_ha": 3164.375,
+      "mean_raw_value": 18.06603553326254,
+      "std_raw_value": 1.6551990315761174,
+      "raw_bin_edges": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        null
+      ],
+      "raw_bin_counts": [
+        0,
+        0,
+        4246,
+        106930,
+        21018,
+        472,
+        110,
+        1
+      ],
+      "harvest_classes": {
+        "no_registered_2011_2018": {
+          "valid_cells": 131936,
+          "mean_raw_value": 18.05661078098472
+        },
+        "registered_2011_2015_only": {
+          "valid_cells": 81,
+          "mean_raw_value": 18.691358024691358
+        },
+        "registered_2016_2018_only": {
+          "valid_cells": 760,
+          "mean_raw_value": 19.635526315789473
+        },
+        "registered_both_2011_2015_and_2016_2018": {
+          "valid_cells": 0,
+          "mean_raw_value": null
+        }
+      }
+    }
+  },
+  "unit_and_source_year_verified": false,
+  "age_site_index_relationship_calibrated": false,
+  "modelled_SIS_is_realized_growth": false,
+  "raster_value_samples_are_a_municipal_total": false,
+  "v2_created": false,
+  "future_step": "Verify SI definition and vintage, then independently calibrate 2015/2018 stand age and growth; never convert raw SIS to ton TS per year without calibration."
+}

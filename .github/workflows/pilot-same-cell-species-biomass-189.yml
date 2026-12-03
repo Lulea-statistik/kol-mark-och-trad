@@ -25,6 +25,9 @@ on:
       - "scripts/publish_basal_dgv_same_cohort_203.py"
       - "docs/rekonstruktion-grundyta-diameter-203.md"
       - "docs/biomass-basal-dgv-203.js"
+      - "scripts/publish_sis_same_biomass_cohort_201.py"
+      - "docs/rekonstruktion-sis-samma-celler-201.md"
+      - "docs/biomass-sis-same-cohort-201.js"
   workflow_dispatch:
 permissions:
   contents: write
@@ -57,6 +60,16 @@ jobs:
               assert s.count('id="'+item+'"')==1,item
           assert s.count('src="biomass-basal-dgv-203.js"')==1
           print("PASS_BASAL_DGV_SOURCE_COHORT_FRONTEND_DOM")
+          PY
+          python -m py_compile scripts/publish_sis_same_biomass_cohort_201.py
+          node --check docs/biomass-sis-same-cohort-201.js
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("docs/biomass-trend.html").read_text(encoding="utf-8")
+          for item in ("sisSameCohortHeading","sisSameCohortStatus","sisSameCohortRows","sisSameCohortChart"):
+              assert s.count('id="'+item+'"')==1,item
+          assert s.count('src="biomass-sis-same-cohort-201.js"')==1
+          print("PASS_REAL_SIS_COHORT_FRONTEND_DOM")
           PY
           node --check docs/biomass-harvest-scan-timing-198.js
           python - <<'PY'
@@ -259,6 +272,7 @@ jobs:
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
             --basal-diameter-same-cohort \
+            --sis-same-cohort \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
       - name: Gate matching population, source CRS and absence of false model version
@@ -515,6 +529,49 @@ jobs:
           git show HEAD:docs/data/biomass_harvest_scan_timing_198.json >/tmp/checked-in-scan-timing-198.json
           test -s /tmp/checked-in-scan-timing-198.json
           echo PASS_REAL_SGD2_METADATA_TIMING_COMMITTED_BEFORE_MERGE
+      - name: Validate actual SIS pine spruce raw values on 183407 identical forest biomass cells
+        run: |
+          python scripts/publish_sis_same_biomass_cohort_201.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_sis_same_cohort_201.json
+          python - <<'PY'
+          import json,math
+          d=json.loads(open('docs/data/biomass_sis_same_cohort_201.json',encoding='utf-8').read())
+          assert d['status']=='VERIFIED_NORRBOTTEN_SIS_RAW_PIXELS_ON_EXACT_BIOMASS_COHORT_NOT_GROWTH'
+          assert d['base_cells']==183407 and d['base_ha']==183407*.0625
+          assert d['analysis_crs']=='EPSG:3006'
+          assert d['unit_and_source_year_verified'] is False
+          assert d['modelled_SIS_is_realized_growth'] is False
+          assert d['v2_created'] is False
+          for sp in ('pine','spruce'):
+              r=d['raw_values'][sp]
+              assert r['valid_cells']+r['missing_or_invalid_cells']==d['base_cells']
+          print('PASS_REAL_SAME_FOREST_COHORT_SIS_STRICT_SOURCE_PROVENANCE')
+          PY
+      - name: Upload source-verified SIS-cohort aggregates only
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-norrbotten-sis-on-biomass-cohort-201
+          path: docs/data/biomass_sis_same_cohort_201.json
+          retention-days: 30
+      - name: Commit only SIS source aggregate into PR branch before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sis_same_cohort_201.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add source-checked SIS pine/spruce same-cell summary [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sis_same_cohort_201.json > /tmp/verified_sis_same_cohort_201.json
+          test -s /tmp/verified_sis_same_cohort_201.json
+          echo PASS_SOURCE_VERIFIED_SIS_201_JSON_IN_PR
+
+
+
       - name: Validate real basal area and DGV 2015 SGD2 on SAME 183407 original biomass cells
         run: |
           python scripts/publish_basal_dgv_same_cohort_203.py \
