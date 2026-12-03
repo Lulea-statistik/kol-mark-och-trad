@@ -1,0 +1,195 @@
+{
+  "status": "REAL_SLU_NFI_README_AND_SCHEMA_NOT_PHYSICAL_UNIT_CERTIFICATION",
+  "source_url": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/dokument/swe_nfi_plotdata2.xlsx",
+  "generated_utc": "2026-12-03T12:03:01.119212+00:00",
+  "source_access_verified": true,
+  "workbook_readme_scanned": true,
+  "physical_units_or_weighting_certified": false,
+  "mean_dbh_equal_DGV_or_Dq_proven": false,
+  "individual_tree_records_verified": false,
+  "stems_per_ha_or_DBH_class_counts_estimated": false,
+  "lulea_population_estimated": false,
+  "no_plot_rows_or_coordinates_published": true,
+  "schema_and_readme": {
+    "columns_in_measurements_sheet": 47,
+    "data_sheet_column_names": [
+      "Year",
+      "TractID",
+      "PlotID",
+      "Inventory_Date",
+      "Easting",
+      "Northing",
+      "PlotArea",
+      "LandUseClass",
+      "Treelayers",
+      "Fully_layered",
+      "MeanHeight",
+      "SiteIndex",
+      "SISpecies",
+      "StandAge",
+      "Maturityclass",
+      "Stand_density",
+      "Stand_gaps",
+      "DwStem",
+      "DwBranch",
+      "DwRootStump",
+      "VolPine",
+      "VolContorta",
+      "VolSpruce",
+      "VolBirch",
+      "VolOtherDec",
+      "BaPine",
+      "BaContorta",
+      "BaSpruce",
+      "BaBirch",
+      "BaOtherDec",
+      "MeanDbhAll",
+      "MeanDbhPine",
+      "MeanDbhContorta",
+      "MeanDbhSpruce",
+      "MeanDbhBirch",
+      "MeanDbhOtherDec",
+      "NoStemsPine",
+      "NoStemsContorta",
+      "NoStemsSpruce",
+      "NoStemsBirch",
+      "NoStemsOtherDec",
+      "Soilmoisture_code",
+      "Soiltype_code",
+      "Soiltexture_code",
+      "Soildepth_code",
+      "Bottomlayertype_code",
+      "Fieldlayertype_code"
+    ],
+    "field_names_matching_research_variables": [
+      "Year",
+      "PlotArea",
+      "MeanHeight",
+      "SISpecies",
+      "StandAge",
+      "MeanDbhAll",
+      "MeanDbhPine",
+      "MeanDbhContorta",
+      "MeanDbhSpruce",
+      "MeanDbhBirch",
+      "MeanDbhOtherDec"
+    ],
+    "explicit_readme_mentions_of_research_variables": [
+      {
+        "readme_row": 2,
+        "text": "Year | Year of inventory (2007-2025) | LandUseClass"
+      },
+      {
+        "readme_row": 8,
+        "text": "PlotArea | Circular plot r=7 => 153.94 m2 (only un-divided plots included) | Fjäll | Alpine"
+      },
+      {
+        "readme_row": 12,
+        "text": "MeanHeight | Mean stand height, weighted by basal area if > 7 m, oterwise arithmetic mean height (m)"
+      },
+      {
+        "readme_row": 15,
+        "text": "StandAge | Stand age, weighted by basal area if MeanHeight >= 7 m, oterwise arithmetic age (yrs) [Top-class=101 i.e. all stand ages >100 yrs]"
+      },
+      {
+        "readme_row": 32,
+        "text": "MeanDBHAll | Mean DBH (weighted by BA) of all species (mm)"
+      },
+      {
+        "readme_row": 33,
+        "text": "MeanDbhPine | Mean DBH (weighted by BA) of pine (mm)"
+      },
+      {
+        "readme_row": 34,
+        "text": "MeanDbhContorta | Mean DBH (weighted by BA) of contorta (mm)"
+      },
+      {
+        "readme_row": 35,
+        "text": "MeanDbhSpruce | Mean DBH (weighted by BA) of spruce (mm)"
+      },
+      {
+        "readme_row": 36,
+        "text": "MeanDbhBirch | Mean DBH (weighted by BA) of birch (mm)"
+      },
+      {
+        "readme_row": 37,
+        "text": "MeanDbhOtherDec | Mean DBH (weighted by BA) of other deciduous species (mm)"
+      },
+      {
+        "readme_row": 38,
+        "text": "NoStemsPine | No of stems of pine (no/ha)"
+      },
+      {
+        "readme_row": 39,
+        "text": "NoStemsContorta | No of stems of contorta (no/ha)"
+      },
+      {
+        "readme_row": 40,
+        "text": "NoStemsSpruce | No of stems of spruce (no/ha)"
+      },
+      {
+        "readme_row": 41,
+        "text": "NoStemsBirch | No of stems of birch (no/ha)"
+      },
+      {
+        "readme_row": 42,
+        "text": "NoStemsOtherDec | No of stems of other deciduous species (no/ha)"
+      }
+    ],
+    "other_method_or_unit_notes": [
+      {
+        "readme_row": 1,
+        "text": "Column | Description (unit)"
+      },
+      {
+        "readme_row": 3,
+        "text": "TractID | Tract ID. Tract is a cluster of sample plots | LandUseClass_code | LandUseClass_text (SWE) | LandUseClass_text (ENG)"
+      },
+      {
+        "readme_row": 4,
+        "text": "PlotID | PlotID | Produktive skogsmark | Productive forest"
+      },
+      {
+        "readme_row": 5,
+        "text": "Inventory_Date | YYYY-MM-DD | Myr | Mire"
+      },
+      {
+        "readme_row": 7,
+        "text": "Northing | Meters. Sweref99TM | Fjällbarrskog | Sub-alpine spruce forest"
+      },
+      {
+        "readme_row": 9,
+        "text": "LandUseClass | National classification according to table. Only plots from Forestland according to FAO-definitions included. | Annat klimatimpediment | Other forest impediment"
+      },
+      {
+        "readme_row": 10,
+        "text": "Treelayers | Number of tree-layers ob the plot. 0- maximum 3. For details see p. 5:16 in https://www.slu.se/globalassets/ew/org/centrb/rt/dokument/faltinst/nfi_fieldwork_instructions_eng.pdf"
+      },
+      {
+        "readme_row": 13,
+        "text": "SiteIndex | Site index (m) . Hägglund, B. (1981). Forecasting growth and yield in managed forests – experience from Sweden. IUFRO World Congress Proceedings"
+      },
+      {
+        "readme_row": 14,
+        "text": "SISSpecies | Tree-species for determining Site index (10=Pine, 20=Spruce)"
+      },
+      {
+        "readme_row": 19,
+        "text": "DwStem | Dry weight of stem incl bark (kg/ha) (Functions by Marklund)"
+      },
+      {
+        "readme_row": 20,
+        "text": "DwBranch | Dry weight of branches incl. Needles and fine branches (not leaves) (kg/ha) (Functions by Marklund)"
+      },
+      {
+        "readme_row": 21,
+        "text": "DwRootStump | Dry weight of stump and roots >2 mm (kg/ha) (Functions by Peterson and Stahl)"
+      }
+    ],
+    "readme_rows_scanned": 109,
+    "readme_text_proves_physical_dbh_unit": false,
+    "readme_text_proves_Dq_or_Dgv_definition": false,
+    "readme_text_proves_individual_tree_data": false,
+    "plot_values_or_coordinates_exported": false
+  }
+}
