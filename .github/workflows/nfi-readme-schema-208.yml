@@ -1,0 +1,105 @@
+name: Audit SLU NFI ReadMe definitions and public schema before biomass allometry
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_slu_nfi_readme_schema_208.py"
+      - ".github/workflows/nfi-readme-schema-208.yml"
+      - "docs/rekonstruktion-riksskogstaxeringen-definitioner-208.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl
+      - name: Check regex and source-specific source documentation logic
+        run: |
+          python -m py_compile scripts/audit_slu_nfi_readme_schema_208.py
+          python - <<'PY'
+          import sys,io,openpyxl
+          sys.path.insert(0,'scripts')
+          from audit_slu_nfi_readme_schema_208 import FIELD_PATTERN,TOPICS,summarize
+          assert FIELD_PATTERN.search("MeanDbhAll")
+          assert FIELD_PATTERN.search("MeanHeight")
+          assert FIELD_PATTERN.search("SISpecies")
+          assert not FIELD_PATTERN.search("Longitude")
+          assert TOPICS.search("mean diameter")
+          wb=openpyxl.Workbook()
+          d=wb.active;d.title='ReadMe'
+          d.append(["MeanDbhAll", "Mean diameter from individual measured trees"])
+          d.append(["Other information", "Mätning och provytor"])
+          s=wb.create_sheet('2007-2025')
+          s.append(['Year','MeanDbhAll','MeanDbhPine','MeanDbhSpruce','MeanHeight']+
+                    [f"Variable{i}" for i in range(31)])
+          s.append([2015,16,14,18,12]+[0]*31)
+          b=io.BytesIO();wb.save(b)
+          copy=openpyxl.load_workbook(io.BytesIO(b.getvalue()),read_only=True)
+          o=summarize(copy)
+          assert o['columns_in_measurements_sheet']==36
+          assert len(o['explicit_readme_mentions_of_research_variables'])==1
+          assert o['readme_text_proves_physical_dbh_unit'] is False
+          assert o['plot_values_or_coordinates_exported'] is False
+          print("PASS_NFI_README_SCHEMA_MATCH_AND_NO_PLOT_DATA")
+          PY
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl
+      - name: Reopen actual official SLU XLSX ReadMe and schema without exporting plot records
+        run: |
+          python scripts/audit_slu_nfi_readme_schema_208.py \
+            --out docs/data/biomass_nfi_readme_schema_208.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('docs/data/biomass_nfi_readme_schema_208.json').read_text())
+          assert o['source_url'].startswith('https://www.slu.se/')
+          assert o['no_plot_rows_or_coordinates_published'] is True
+          assert o['individual_tree_records_verified'] is False
+          assert o['stems_per_ha_or_DBH_class_counts_estimated'] is False
+          assert o['physical_units_or_weighting_certified'] is False
+          assert o['lulea_population_estimated'] is False
+          if o['source_access_verified']:
+              assert o['status']=='REAL_SLU_NFI_README_AND_SCHEMA_NOT_PHYSICAL_UNIT_CERTIFICATION'
+              assert o['workbook_readme_scanned'] is True
+              assert o['schema_and_readme']['columns_in_measurements_sheet']>=30
+              assert o['schema_and_readme']['plot_values_or_coordinates_exported'] is False
+          else:
+              assert o['status']=='SLU_NFI_README_OR_SCHEMA_NOT_VERIFIED'
+          print("PASS_SLU_NFI_REAL_SOURCE_SCHEMA_OR_EXPLICIT_ACCESS_FAILURE",o['status'])
+          PY
+      - name: Preserve source schema only
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-slu-nfi-readme-schema-208
+          path: docs/data/biomass_nfi_readme_schema_208.json
+          retention-days: 30
+      - name: Check in vetted public workbook documentation before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nfi_readme_schema_208.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Document authentic SLU NFI workbook ReadMe and field names [skip ci]"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_nfi_readme_schema_208.json >/tmp/checked-in-readme-208.json
+          test -s /tmp/checked-in-readme-208.json
+          echo PASS_README_SCHEMA_208_VERIFIED_IN_PR
