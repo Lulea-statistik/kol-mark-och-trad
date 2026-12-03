@@ -20,6 +20,7 @@ from fetch_and_compare_biomass_native import matches_expected_crs
 from pilot_independent_2015_species_share_188 import volume_share_masks
 from pilot_sis_2015_species_volume_pairs import BASE,VOLUMES
 from audit_basal_area_norrbotten_raster_headers import FEEDS as BASAL_FEEDS,FILENAMES as BASAL_FILENAMES,official_url as basal_official_url
+from audit_sis_norrbotten_raster_headers import FEEDS,source_url
 from audit_sis_norrbotten_zip_structure import HTTPRangeFile
 
 START=2003
@@ -164,6 +165,38 @@ def analyze(args):
             structure_views["basal_omdrev2"]=st.enter_context(WarpedVRT(src,crs=target.crs,
                 transform=target.transform,width=target.width,height=target.height,
                 src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,dtype="float32"))
+        sisviews={}
+        sis_provenance={}
+        if args.sis_same_cohort:
+            for species,(feed,filename) in FEEDS.items():
+                url=source_url(feed,filename)
+                with zipfile.ZipFile(HTTPRangeFile(url)) as source_zip:
+                    entries=[x.filename for x in source_zip.infolist()
+                         if not x.is_dir() and x.filename.lower().endswith((".tif",".tiff"))]
+                if len(entries)!=1 or entries[0].startswith("/") or ".." in entries[0].split("/"):
+                    raise ValueError("Unexpected Norrbotten SIS source ZIP raster members")
+                source=st.enter_context(rasterio.open(
+                    "/vsizip//vsicurl/"+url+"/"+entries[0]))
+                if not matches_expected_crs(source.crs,3006) or source.count!=1 or source.nodata is None:
+                    raise ValueError("SIS "+species+": incorrect original EPSG/bands/NoData")
+                if any(abs(float(x)-10.)>.1 for x in source.res):
+                    raise ValueError("SIS "+species+": unexpected 10m source grid")
+                if source.scales[0]!=1 or source.offsets[0]!=0:
+                    raise ValueError("SIS has unexplained band scaling")
+                sisviews[species]=st.enter_context(WarpedVRT(source,crs=target.crs,
+                  transform=target.transform,width=target.width,height=target.height,
+                  src_nodata=source.nodata,nodata=-9999.,
+                  resampling=Resampling.nearest,dtype="float32"))
+                sis_provenance[species]={
+                    "official_atom_feed":feed,"official_county_zip":filename,
+                    "source_member":entries[0],"verified_native_epsg":3006,
+                    "verified_native_resolution_m":10,
+                    "target_epsg":3006,"target_resolution_m":25,
+                    "full_source_grid_warped_to_target":True,
+                    "source_physical_units_verified":False,
+                    "source_observation_year_verified":False,
+                    "site_index_used_as_annual_growth_rate":False,
+                }
         scanview=None
         if args.scan_flags:
             src=st.enter_context(rasterio.open(args.scan_flags))
@@ -181,6 +214,10 @@ def analyze(args):
         structure_sums=collections.defaultdict(float)
         structure_sums_sq=collections.defaultdict(float)
         structure_joint=collections.Counter()
+        sis_counts=collections.Counter()
+        sis_sums=collections.defaultdict(float)
+        sis_squares=collections.defaultdict(float)
+        sis_bins=collections.Counter()
         accum=collections.defaultdict(_new_acc)
         counts=collections.Counter()
         annual=collections.Counter()
@@ -243,6 +280,34 @@ def analyze(args):
                 structure_joint["all_three"]+=int(triple.sum())
                 for h,label in enumerate(HARVEST_CLASSES):
                     structure_joint[("all_three",label)]+=int(np.count_nonzero(triple&(groups==h)))
+            if sisviews:
+                harvest_sis=harvest_class(yearbits)
+                sis_valid={}
+                for sp,src in sisviews.items():
+                    raw=np.ma.asarray(src.read(1,window=w,masked=True),
+                                       dtype="float64").filled(np.nan)
+                    ok=base&np.isfinite(raw)&(raw>=0)
+                    sis_valid[sp]=ok
+                    sis_counts[(sp,"valid")]+=int(ok.sum())
+                    sis_counts[(sp,"missing")]+=int((base&~ok).sum())
+                    if ok.any():
+                        sis_sums[(sp,"all")]+=float(raw[ok].sum())
+                        sis_squares[(sp,"all")]+=float(np.square(raw[ok]).sum())
+                    for h,label in enumerate(HARVEST_CLASSES):
+                        selected=ok&(harvest_sis==h)
+                        n=int(selected.sum())
+                        sis_counts[(sp,label)]+=n
+                        if n:
+                            sis_sums[(sp,label)]+=float(raw[selected].sum())
+                            sis_squares[(sp,label)]+=float(np.square(raw[selected]).sum())
+                    for i,(lo,hi) in enumerate(((0,5),(5,10),(10,15),(15,20),
+                                                (20,25),(25,30),(30,40),(40,float("inf")))):
+                        sis_bins[(sp,i)]+=int(np.count_nonzero(ok&(raw>=lo)&(raw<hi)))
+                both=sis_valid["pine"]&sis_valid["spruce"]
+                sis_counts[("both","valid")]+=int(both.sum())
+                sis_counts[("both","missing")]+=int((base&~both).sum())
+                for h,label in enumerate(HARVEST_CLASSES):
+                    sis_counts[("both",label)]+=int(np.count_nonzero(both&(harvest_sis==h)))
             # This tests potential same-cell historical eligibility only.
             # It does NOT remove actual harvested mass nor supply a growth curve.
             for anchor in (2015,2018):
@@ -520,6 +585,57 @@ def analyze(args):
                "historic_tree_biomass_functions_applied":False,
                "new_versioned_v2_created":False,
             }
+        sis_report=None
+        if sisviews:
+            nbase=counts["sample_paired_forest_biomass_and_species_cells"]
+            groups={}
+            for sp in ("pine","spruce"):
+                valid=sis_counts[(sp,"valid")]
+                missing=sis_counts[(sp,"missing")]
+                if valid+missing!=nbase:
+                    raise ValueError("SIS sample validity does not reconcile to SAME base cells")
+                if sum(sis_counts[(sp,k)] for k in HARVEST_CLASSES)!=valid:
+                    raise ValueError("SIS harvest strata do not reconcile to base valid cells")
+                if sum(sis_bins[(sp,i)] for i in range(8))!=valid:
+                    raise ValueError("SIS raw histogram does not reconcile")
+                groups[sp]={
+                    "valid_cells":valid,"missing_or_invalid_cells":missing,
+                    "valid_area_ha":valid*.0625,"missing_area_ha":missing*.0625,
+                    "mean_raw_value":sis_sums[(sp,"all")]/valid if valid else None,
+                    "std_raw_value":math.sqrt(max(0.,
+                         sis_squares[(sp,"all")]/valid-
+                         (sis_sums[(sp,"all")]/valid)**2)) if valid else None,
+                    "raw_bin_edges":[0,5,10,15,20,25,30,40,None],
+                    "raw_bin_counts":[sis_bins[(sp,i)] for i in range(8)],
+                    "harvest_classes":{
+                      k:{"valid_cells":sis_counts[(sp,k)],
+                         "mean_raw_value":sis_sums[(sp,k)]/sis_counts[(sp,k)]
+                            if sis_counts[(sp,k)] else None}
+                      for k in HARVEST_CLASSES},
+                }
+            both=sis_counts[("both","valid")]
+            if both+sis_counts[("both","missing")]!=nbase:
+                raise ValueError("Pine+spruce SIS joint support does not reconcile")
+            for k in HARVEST_CLASSES:
+                if sis_counts[("both",k)]>counts["sample_"+k]:
+                    raise ValueError("SIS support cannot exceed original harvest strata")
+            sis_report={
+                "status":"REAL_SAME_183407_BIOMASS_COHORT_COUNTY_SIS_RAW_VALUES_NOT_GROWTH",
+                "analysis_crs":"EPSG:3006","cell_size_m":25,
+                "same_cells_as_2015_species_biomass_and_harvest_pilot":True,
+                "base_cells":nbase,"joint_valid_cells":both,
+                "joint_missing_or_invalid_cells":sis_counts[("both","missing")],
+                "joint_valid_by_harvest_class":{
+                   k:sis_counts[("both",k)] for k in HARVEST_CLASSES},
+                "source":sis_provenance,"raw_values":groups,
+                "source_physical_units_and_observation_year_verified":False,
+                "source_is_modelled_not_measured_growth":True,
+                "source_SIS_age_site_product_equivalence_verified":False,
+                "historical_2003_2018_biomass_growth_estimated":False,
+                "new_versioned_biomass_v2_created":False,
+                "nonprobability_spatial_sample_not_municipal_total":True,
+                "no_2025_age_used":True,
+            }
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -542,6 +658,7 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "sis_raw_values_same_biomass_cohort":sis_report,
             "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
@@ -626,6 +743,7 @@ def main():
     p.add_argument("--stride",type=int,default=3)
     p.add_argument("--scan-flags",type=Path)
     p.add_argument("--basal-diameter-same-cohort",action="store_true")
+    p.add_argument("--sis-same-cohort",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
