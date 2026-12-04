@@ -1,0 +1,64 @@
+{
+  "status": "VERIFIED_EXISTING_NFI_AND_RASTER_MODEL_PRODUCT_EVIDENCE_REGISTER_NOT_EXTERNAL_CALIBRATION",
+  "source_references": {
+    "nfi_212": "docs/data/biomass_nfi_total_basal_comparison_212.json",
+    "raster_219": "docs/data/biomass_variable_screen_219.json",
+    "spatial_221": "docs/data/biomass_balanced_blocks_221.json",
+    "official_sks": "https://www.skogsstyrelsen.se/skogligagrunddata",
+    "official_slu": "https://www.slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/omraden/skoglig-fjarranalys/skogliga-kartproduktion/skogliga-grunddata/"
+  },
+  "official_provenance_conclusion": {
+    "general_laser_and_NFI_input_family_shared": true,
+    "exact_basal_and_biomass_regression_equation_shared_verified": false,
+    "exact_training_plot_identity_between_layers_verified": false,
+    "exact_model_versions_and_acquisition_dates_jointly_verified": false,
+    "evidence_does_not_prove_algebraic_basal_to_biomass_conversion": true
+  },
+  "nfi": {
+    "held_out_tracts": 129,
+    "held_out_plots": 6519,
+    "target": "Marklund-modelled DwStem plus DwBranch, above stump, tTS/ha",
+    "target_is_independent_field_weighed_biomass": false,
+    "baseline_RMSE": 14.6282,
+    "plus_total_basal_RMSE": 8.2753,
+    "plus_species_basal_RMSE": 13.1164,
+    "total_basal_RMSE_reduction_percent": 43.429,
+    "total_basal_is_sum_of_species_basal": true,
+    "not_comparable_as_same_prediction_target_to_GIS_RMSE": true
+  },
+  "GIS_model_products": {
+    "biomass2015": {
+      "target_is_GIS_model_product": true,
+      "5km_cv_RMSE_full": 11.293035900146991,
+      "balanced20km_cv_RMSE_full": 11.433438102344457,
+      "balanced20km_cv_RMSE_without_basal": 11.604545714396036,
+      "balanced20km_cv_RMSE_basal_only": 20.949464741032926,
+      "balanced20km_cv_RMSE_without_volume": 17.251406323766304,
+      "balanced20km_cv_RMSE_without_diameter": 13.410354427763941,
+      "same_cells_within_each_comparison": true,
+      "not_independent_field_validation": true
+    },
+    "biomass2018": {
+      "target_is_GIS_model_product": true,
+      "5km_cv_RMSE_full": 8.203622730463936,
+      "balanced20km_cv_RMSE_full": 8.229472421706749,
+      "balanced20km_cv_RMSE_without_basal": 20.725633670816094,
+      "balanced20km_cv_RMSE_basal_only": 8.41503159261022,
+      "balanced20km_cv_RMSE_without_volume": 8.355269793575612,
+      "balanced20km_cv_RMSE_without_diameter": 8.271949135270743,
+      "same_cells_within_each_comparison": true,
+      "not_independent_field_validation": true
+    }
+  },
+  "GIS_spatial_blocks": 9,
+  "GIS_grid_crs": "EPSG:3006",
+  "GIS_grid_cell_m": 25,
+  "biomass_definition_cross_source_equivalence_verified": false,
+  "raster_G_raw_equivalent_to_official_m2_ha_verified": false,
+  "stand_age_temporally_matched_2015_2018_verified": false,
+  "nfi_training_independent_of_GIS_sources_verified": false,
+  "model_transfer_validated_to_Lulea": false,
+  "annual_backcast_created": false,
+  "physical_model_v2_created": false,
+  "decision": "Continue separate product emulation diagnostics; block physical biomass calibration until comparable source definitions, field-level external evidence, units and model lineage are verified."
+}
