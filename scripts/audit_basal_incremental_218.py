@@ -16,12 +16,13 @@ class Moments:
             a=x[ix];self.n[f]+=int(ix.sum());self.xx[f]+=a.T@a
             for j in range(2):
                 v=y[j,ix];self.xy[j,f]+=a.T@v;self.yy[j,f]+=float(v@v)
-def update(m,mask,transform,window,volume,spruce,dgv,sis_pine,sis_spruce,basal,b15,b18):
+def update(m,mask,transform,window,volume,spruce,dgv,sis_pine,sis_spruce,basal,b15,b18,block_m=5000):
+    if not isinstance(block_m,int) or block_m<1000:raise ValueError("Invalid spatial block width")
     rows,cols=np.nonzero(mask)
     if not len(rows):return
     if abs(transform.b)>1e-10 or abs(transform.d)>1e-10:raise ValueError("Non north-up grid")
-    bx=np.floor((transform.c+(window.col_off+cols+.5)*transform.a)/5000).astype("int64")
-    by=np.floor((transform.f+(window.row_off+rows+.5)*transform.e)/5000).astype("int64")
+    bx=np.floor((transform.c+(window.col_off+cols+.5)*transform.a)/block_m).astype("int64")
+    by=np.floor((transform.f+(window.row_off+rows+.5)*transform.e)/block_m).astype("int64")
     folds=np.mod((bx*73856093)^(by*19349663),K)
     v,s,d,si,sj,g=[a[rows,cols] for a in (volume,spruce,dgv,sis_pine,sis_spruce,basal)]
     if not all(np.isfinite(a).all() for a in (v,s,d,si,sj,g)):raise ValueError("Nonfinite source covariates")
