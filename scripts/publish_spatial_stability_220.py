@@ -17,9 +17,13 @@ for size,v in s["block_variants"].items():
     result=v[cohort]
     assert result["cells"]==n and sum(result["fold_counts"])==n
     assert result["analysis_crs"]=="EPSG:3006"
+    assert result["geographic_block_m"]==int(size)
+    assert result["all_folds_nonempty"]==all(x>0 for x in result["fold_counts"])
+    assert result["exploratory_robustness_not_certified_when_incomplete"]
     assert result["status"]=="REAL_EXPLORATORY_MODEL_PRODUCT_VARIABLE_SCREEN_NOT_FIELD_CALIBRATION"
     for outcome in ("biomass2015","biomass2018"):
       a0=result["outcomes"][outcome]
+      assert a0["all_variables"]["status"]==result["full_model_fit_status_by_outcome"][outcome]
       for key in ("volume_species_diameter","basal_only","all_variables"):
         q=a0[key]
         if q["status"]=="OK":
@@ -27,6 +31,12 @@ for size,v in s["block_variants"].items():
           assert sum(f["test_cells"] for f in q["folds"])==n
         else:
           assert q["status"] in ("UNSTABLE_COLLINEARITY","INSUFFICIENT_FOLDS")
+          assert "cv_rmse" not in q and "folds" not in q
+s["full_models_estimable_at_both_block_scales"]=all(
+    v[cohort]["fully_validated_full_model"]
+    for v in s["block_variants"].values()
+    for cohort in ("all_joint_cells","no_registered_2011_2018"))
+s["result_is_diagnostic_not_proof_of_geographic_robustness"]=True
 a.output.parent.mkdir(parents=True,exist_ok=True)
 a.output.write_text(json.dumps(s,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
-print("PASS_REAL_SPATIAL_REGRESSION_STABILITY_220")
+print("PASS_REAL_SPATIAL_REGRESSION_DIAGNOSTICS_220", "full_fit_all_scales=",s["full_models_estimable_at_both_block_scales"])
