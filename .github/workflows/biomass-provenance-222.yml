@@ -1,0 +1,61 @@
+name: Audit provenance and compare modelled biomass evidence 222
+on:
+  pull_request:
+    paths:
+      - "scripts/build_biomass_provenance_evidence_222.py"
+      - ".github/workflows/biomass-provenance-222.yml"
+      - "docs/rekonstruktion-modellberoende-222.md"
+      - "docs/data/biomass_nfi_total_basal_comparison_212.json"
+      - "docs/data/biomass_variable_screen_219.json"
+      - "docs/data/biomass_balanced_blocks_221.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify published real source aggregates and construct report
+        run: |
+          python -m py_compile scripts/build_biomass_provenance_evidence_222.py
+          python scripts/build_biomass_provenance_evidence_222.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("docs/data/biomass_provenance_evidence_222.json").read_text())
+          assert o["GIS_grid_crs"]=="EPSG:3006"
+          assert o["GIS_spatial_blocks"]==9
+          assert not o["nfi_training_independent_of_GIS_sources_verified"]
+          assert not o["physical_model_v2_created"]
+          assert o["nfi"]["total_basal_is_sum_of_species_basal"]
+          assert o["official_provenance_conclusion"]["general_laser_and_NFI_input_family_shared"]
+          assert not o["official_provenance_conclusion"]["exact_training_plot_identity_between_layers_verified"]
+          print("PASS_PROVENANCE_LIMITS_NOT_MISREPRESENTED")
+          PY
+      - name: Upload source-grounded comparative register
+        uses: actions/upload-artifact@v4
+        with:
+          name: provenance-nfi-gis-evidence-222
+          path: docs/data/biomass_provenance_evidence_222.json
+          retention-days: 30
+      - name: Commit only audited NFI-versus-GIS evidence register to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_provenance_evidence_222.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated NFI-GIS model provenance evidence [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_provenance_evidence_222.json >/tmp/checked-in-222.json
+          test -s /tmp/checked-in-222.json
+          echo PASS_SOURCE_BASED_PROVENANCE_REGISTER_COMMITTED_BEFORE_MERGE
