@@ -13,6 +13,7 @@ from audit_basal_incremental_218 import Moments as BasalIncrementalMoments, upda
 from audit_biomass_variable_screen_219 import screen as screen_biomass_variables_219
 from audit_balanced_spatial_blocks_221 import GeographicBlocks as BalancedGeographicBlocks221, analyze as analyze_balanced_blocks_221
 from audit_historical_common_pixels_225 import CountOverlap as HistoricalPixelCoverage225
+from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 import argparse,collections,contextlib,json,math,zipfile
 from pathlib import Path
 import numpy as np
@@ -262,6 +263,9 @@ def analyze(args):
         spatial_moments_220={size:{"all":BasalIncrementalMoments(),"no_harvest":BasalIncrementalMoments()} for size in (10000,20000)} if args.spatial_stability_220 else None
         balanced_blocks_221={"all":BalancedGeographicBlocks221(),"no_harvest":BalancedGeographicBlocks221()} if args.balanced_blocks_221 else None
         history_coverage_225=HistoricalPixelCoverage225() if args.historical_pixels_225 else None
+        missingness_226=MissingBiomass2010Audit226() if args.missing_biomass2010_226 else None
+        if missingness_226 is not None and not args.historical_pixels_225:
+            raise ValueError('PR226 requires original PR225 raster readers')
         combined_cohort_counts=collections.Counter()
         sis_counts=collections.Counter()
         sis_sums=collections.defaultdict(float)
@@ -381,6 +385,21 @@ def analyze(args):
                 mm=triple & sis_valid["pine"] & sis_valid["spruce"]
                 if history_coverage_225 is not None:
                     history_coverage_225.add("five_structural_variables",mm,historical_values_225)
+                if missingness_226 is not None:
+                    missingness_226.add(mm,historical_values_225["biomass2010"],{
+                        "total_volume_2015":val["volume_total"],
+                        "spruce_fraction_2015":share,
+                        "DGV_2015":raw["DGV_2015"],
+                        "HGV_2015":historical_values_225["height2015"],
+                        "volume_SGD2":historical_values_225["volume_sgd2"],
+                        "HGV_SGD2":historical_values_225["height_sgd2"],
+                        "DGV_SGD2":raw["DGV_SGD2"],
+                        "basal_SGD2_raw":raw["basal_omdrev2"],
+                        "SIS_pine_raw":sis_values["pine"],
+                        "SIS_spruce_raw":sis_values["spruce"],
+                        "biomass_2015_model":v15,
+                        "biomass_2018_model":v18
+                    },groups,target.transform,w)
                 inputs=(target.transform,w,val["volume_total"],share,
                         raw["DGV_2015"],sis_values["pine"],sis_values["spruce"],
                         raw["basal_omdrev2"],v15,v18)
@@ -873,6 +892,16 @@ def analyze(args):
                 "rows":bands,
             }
         historical_report_225=history_coverage_225.report(historical_sources_225) if history_coverage_225 else None
+        missingness_report_226=missingness_226.report() if missingness_226 else None
+        if missingness_report_226 is not None and historical_report_225 is not None:
+            c=historical_report_225["cohorts"]["five_structural_variables"]["counts"]
+            if missingness_report_226["pilot_cells"]!=historical_report_225["cohorts"]["five_structural_variables"]["cells"]:
+                raise ValueError("PR226 full sample count differs from PR225")
+            if missingness_report_226["cohorts"]["2010_valid"]["cells"]!=c["biomass2010_valid"]:
+                raise ValueError("PR226 2010 valid count differs from PR225")
+            if missingness_report_226["cohorts"]["2010_missing"]["cells"]!=(
+                    missingness_report_226["pilot_cells"]-c["biomass2010_valid"]):
+                raise ValueError("PR226 2010 missing count differs from PR225")
         if historical_report_225 is not None:
             assert joint_report is not None
             if historical_report_225["cohorts"]["five_structural_variables"]["cells"]!=joint_report["joint_all_five_valid_cells"]:
@@ -902,6 +931,7 @@ def analyze(args):
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
             "historical_pixelwise_coverage_225":historical_report_225,
+            "biomass2010_missingness_226":missingness_report_226,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
             "basal_biomass_five_product_profile":basal_biomass_report,
@@ -987,6 +1017,7 @@ def main():
     p.add_argument("--timeline",required=True,type=Path)
     p.add_argument("--biomass2010",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
+    p.add_argument("--missing-biomass2010-226",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)
     p.add_argument("--biomass2018",required=True,type=Path)
