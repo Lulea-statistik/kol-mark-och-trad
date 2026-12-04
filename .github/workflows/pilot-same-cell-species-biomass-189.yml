@@ -34,6 +34,9 @@ on:
       - "scripts/publish_biomass_variable_screen_219.py"
       - "scripts/publish_spatial_stability_220.py"
       - "scripts/audit_balanced_spatial_blocks_221.py"
+      - "scripts/audit_historical_common_pixels_225.py"
+      - "scripts/publish_historical_common_pixels_225.py"
+      - "docs/rekonstruktion-gemensamma-historiska-pixlar-225.md"
       - "scripts/publish_balanced_blocks_221.py"
       - "docs/rekonstruktion-balanserade-block-221.md"
       - "docs/rekonstruktion-spatial-stability-220.md"
@@ -88,6 +91,8 @@ jobs:
           python -m py_compile scripts/publish_spatial_stability_220.py
           python -m py_compile scripts/audit_balanced_spatial_blocks_221.py scripts/publish_balanced_blocks_221.py
           python scripts/audit_balanced_spatial_blocks_221.py
+          python -m py_compile scripts/audit_historical_common_pixels_225.py scripts/publish_historical_common_pixels_225.py
+          python scripts/audit_historical_common_pixels_225.py
           bash -n scripts/push_pr_result_with_rebase_216.sh
           python - <<'PY'
           import ast
@@ -311,6 +316,8 @@ jobs:
             --timeline /tmp/harvest_timeline_private.tif \
             --nmd /tmp/nmd/nmd2018_bd_source.tif \
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
+            --historical-pixels-225 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
             --basal-diameter-same-cohort \
@@ -842,3 +849,30 @@ jobs:
           git show HEAD:docs/data/biomass_balanced_blocks_221.json >/tmp/checked-in-balanced-221.json
           test -s /tmp/checked-in-balanced-221.json
           echo PASS_REAL_BALANCED_20KM_BLOCKS_221_RESULT_CHECKED_IN_BEFORE_MERGE
+
+      - name: Gate original 2010 and 2015-SGD2 same-cell historical data coverage 225
+        run: |
+          python scripts/publish_historical_common_pixels_225.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_historical_common_pixels_225.json
+      - name: Upload audited common forest raster validity 225
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-2010-2015-sgd2-common-pixels-225
+          path: docs/data/biomass_historical_common_pixels_225.json
+          retention-days: 30
+      - name: Publish real original 2010 2015 SGD2 overlapping forest sample 225
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_historical_common_pixels_225.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real cross-vintage common raster cell QA 225 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_historical_common_pixels_225.json >/tmp/checked-in-historical-pixels-225.json
+          test -s /tmp/checked-in-historical-pixels-225.json
+          echo PASS_REAL_ORIGINAL_COMMON_FOREST_PIXELS_225_COMMITTED_BEFORE_MERGE
