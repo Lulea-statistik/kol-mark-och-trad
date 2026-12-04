@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install rasterio numpy pyproj
       - name: Static source audit and declared CRS test
         run: |
           python -m py_compile scripts/audit_historical_raster_headers_224.py
