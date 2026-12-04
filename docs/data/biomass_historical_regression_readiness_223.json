@@ -1,0 +1,165 @@
+{
+  "status": "VERIFIED_HISTORICAL_REGRESSION_FEASIBILITY_AUDIT_NOT_A_BIOMASS_MODEL",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "pilot_cells": 132527,
+  "no_registered_2011_2018_cells": 131723,
+  "distinct_balanced_20km_blocks": 9,
+  "input_evidence_sources": [
+    "docs/data/biomass_provenance_evidence_222.json",
+    "docs/data/biomass_variable_screen_219.json",
+    "docs/data/biomass_balanced_blocks_221.json",
+    "docs/data/biomass_nfi_marklund_grouped_benchmark_210.json"
+  ],
+  "candidate_families": {
+    "A_volume_species_diameter_2015": {
+      "outcome": "biomass2015",
+      "candidate_key": "volume_species_diameter",
+      "required": [
+        "total_volume",
+        "spruce_fraction",
+        "DGV"
+      ],
+      "purpose": "Emulate 2015 model product; future temporally matched physical model requires separate validation",
+      "pilot_5km_cv_rmse_against_model_product": 11.62113103256496,
+      "pilot_balanced_20km_cv_rmse_against_model_product": 11.748642566446565,
+      "distinct_20km_blocks": 9,
+      "full_historical_predictor_coverage_verified": false,
+      "physical_biomass_calibration_verified": false,
+      "fit_coefficients_prepared_for_deployment": false,
+      "qualified_for_2003_2018_reconstruction": false,
+      "feature_availability_for_all_years": "NOT_VERIFIED"
+    },
+    "A_full_2015": {
+      "outcome": "biomass2015",
+      "candidate_key": "all_variables",
+      "required": [
+        "total_volume",
+        "spruce_fraction",
+        "DGV",
+        "basal",
+        "SIS"
+      ],
+      "purpose": "Full GIS product emulator diagnostic, NOT historical physical calibration",
+      "pilot_5km_cv_rmse_against_model_product": 11.293035900146991,
+      "pilot_balanced_20km_cv_rmse_against_model_product": 11.433438102344457,
+      "distinct_20km_blocks": 9,
+      "full_historical_predictor_coverage_verified": false,
+      "physical_biomass_calibration_verified": false,
+      "fit_coefficients_prepared_for_deployment": false,
+      "qualified_for_2003_2018_reconstruction": false,
+      "feature_availability_for_all_years": "NOT_VERIFIED"
+    },
+    "B_basal_only_SGD2": {
+      "outcome": "biomass2018",
+      "candidate_key": "basal_only",
+      "required": [
+        "basal"
+      ],
+      "purpose": "Minimal 2018 SGD2 model product emulator; sharing of model training inputs unresolved",
+      "pilot_5km_cv_rmse_against_model_product": 8.4243589037215,
+      "pilot_balanced_20km_cv_rmse_against_model_product": 8.41503159261022,
+      "distinct_20km_blocks": 9,
+      "full_historical_predictor_coverage_verified": false,
+      "physical_biomass_calibration_verified": false,
+      "fit_coefficients_prepared_for_deployment": false,
+      "qualified_for_2003_2018_reconstruction": false,
+      "feature_availability_for_all_years": "NOT_VERIFIED"
+    },
+    "B_full_SGD2": {
+      "outcome": "biomass2018",
+      "candidate_key": "all_variables",
+      "required": [
+        "total_volume",
+        "spruce_fraction",
+        "DGV",
+        "basal",
+        "SIS"
+      ],
+      "purpose": "Full 2018 SGD2 model product emulator; temporally mismatched 2015 covariates",
+      "pilot_5km_cv_rmse_against_model_product": 8.203622730463936,
+      "pilot_balanced_20km_cv_rmse_against_model_product": 8.229472421706749,
+      "distinct_20km_blocks": 9,
+      "full_historical_predictor_coverage_verified": false,
+      "physical_biomass_calibration_verified": false,
+      "fit_coefficients_prepared_for_deployment": false,
+      "qualified_for_2003_2018_reconstruction": false,
+      "feature_availability_for_all_years": "NOT_VERIFIED"
+    }
+  },
+  "predictor_inventory": {
+    "total_volume": {
+      "source": "SLU Forest Map modelled total stem volume",
+      "pilot_input_year": 2015,
+      "pilot_joint_coverage_verified": true,
+      "annual_2003_2018_series_verified": false,
+      "physical_units_cross_product_verified": false,
+      "historical_2003_status": "NOT_VERIFIED"
+    },
+    "spruce_fraction": {
+      "source": "Derived from SLU Forest Map 2015 modelled species volume",
+      "pilot_input_year": 2015,
+      "pilot_joint_coverage_verified": true,
+      "annual_2003_2018_series_verified": false,
+      "historical_2003_status": "NOT_VERIFIED",
+      "composition_not_independent_measurement": true
+    },
+    "DGV": {
+      "source": "SLU Forest Map DGV2015 model",
+      "pilot_input_year": 2015,
+      "pilot_joint_coverage_verified": true,
+      "annual_2003_2018_series_verified": false,
+      "historical_2003_status": "NOT_VERIFIED",
+      "DGV_not_equal_to_Dq_verified": false
+    },
+    "basal": {
+      "source": "Skogsstyrelsen omdrev2 basal raw raster",
+      "pilot_input_year": "omdrev2_not_uniform_2018",
+      "pilot_joint_coverage_verified": true,
+      "annual_2003_2018_series_verified": false,
+      "raw_raster_to_official_m2_per_ha_equivalence_verified": false,
+      "historical_2003_status": "NOT_VERIFIED"
+    },
+    "SIS": {
+      "source": "Skogsstyrelsen pine/spruce modelled raw rasters",
+      "pilot_input_year": "product_unknown",
+      "pilot_joint_coverage_verified": true,
+      "annual_2003_2018_series_verified": false,
+      "physical_scale_and_observation_date_verified": false,
+      "historical_2003_status": "NOT_VERIFIED"
+    },
+    "stand_age": {
+      "source": "Not available as temporally matched verified GIS covariate on all pilot cells",
+      "pilot_joint_coverage_verified": false,
+      "annual_2003_2018_series_verified": false,
+      "historical_2003_status": "NOT_VERIFIED"
+    },
+    "registered_harvest": {
+      "source": "Recorded harvest event geography used for stratification",
+      "pilot_stratification_available": true,
+      "no_registered_event_means_no_harvest": false,
+      "annual_biomass_loss_validated": false
+    }
+  },
+  "years_in_scope": [
+    2003,
+    2010,
+    2015,
+    2018
+  ],
+  "temporal_coverage_state": {
+    "2003": "NO_COMPLETE_VALIDATED_PREDICTOR_SET",
+    "2010": "NO_COMPLETE_VALIDATED_PREDICTOR_SET",
+    "2015": "PILOT_MODELLED_COVARIATES_NOT_INDEPENDENT_BIOMASS_CALIBRATION",
+    "2018": "MIXED_MODEL_YEARS_NOT_FULL_TEMPORAL_ALIGNMENT"
+  },
+  "physical_units_validation_sufficient": false,
+  "GIS_target_independent_biomass_reference": false,
+  "nfi_target_independent_field_weighed_biomass": false,
+  "training_plot_overlap_with_GIS_excluded": false,
+  "same_biomass_fraction_definition_verified_across_products": false,
+  "historical_growth_rate_estimated": false,
+  "annual_2003_2018_biomass_generated": false,
+  "physical_model_v2_generated": false,
+  "recommendation": "Prioritize time-stamped co-observed 2003/2010/2015/2018 variables, units, source model lineage and independent biomass calibration before coefficients or backcast."
+}
