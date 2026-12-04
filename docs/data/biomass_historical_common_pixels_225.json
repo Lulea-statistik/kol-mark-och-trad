@@ -1,0 +1,124 @@
+{
+  "status": "REAL_ORIGINAL_2010_AND_2015_SGD2_PIXELWISE_VALIDITY_ON_SHARED_FOREST_SAMPLE_NOT_HISTORICAL_STOCK",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "source2010_native_crs": "EPSG:3021",
+  "source2010_native_cell_m": 25,
+  "new_layer_native_crs": "EPSG:3006",
+  "new_layer_native_cell_m": {
+    "height2015": 12.5,
+    "volume_sgd2": 10,
+    "height_sgd2": 10
+  },
+  "source2010_pixels_fully_reprojected_to_actual_analysis_grid": true,
+  "nmd2018_forest_mask_derived_in_native_10m_before_25m_warp": true,
+  "source_validity_is_not_positive_forest_or_synchronized_age": true,
+  "zero_and_nodata_counted_separately": true,
+  "additional_original_sources": {
+    "biomass2010": {
+      "source": "byte-verified SLU 2010 release original EPSG:3021 clip",
+      "native_crs": "EPSG:3021",
+      "native_cell_m": 25,
+      "unit_certified": false
+    },
+    "height2015": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/HGV_leaf.tif",
+      "native_crs": "EPSG:3006",
+      "native_cell_m": 12.5,
+      "uniform_local_acquisition_year_verified": false
+    },
+    "volume_sgd2": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_VOL.tif",
+      "native_crs": "EPSG:3006",
+      "native_cell_m": 10.0,
+      "uniform_local_acquisition_year_verified": false
+    },
+    "height_sgd2": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_HGV.tif",
+      "native_crs": "EPSG:3006",
+      "native_cell_m": 10.0,
+      "uniform_local_acquisition_year_verified": false
+    }
+  },
+  "cohorts": {
+    "nmd2018_forest": {
+      "cells": 188020,
+      "area_ha": 11751.25,
+      "counts": {
+        "cells": 188020,
+        "biomass2010_valid": 168242,
+        "biomass2010_positive": 168116,
+        "biomass2010_zero": 126,
+        "height2015_valid": 184102,
+        "height2015_positive": 183407,
+        "height2015_zero": 695,
+        "volume_sgd2_valid": 188020,
+        "volume_sgd2_positive": 187803,
+        "volume_sgd2_zero": 217,
+        "height_sgd2_valid": 188020,
+        "height_sgd2_positive": 187822,
+        "height_sgd2_zero": 198,
+        "2010_and_2015_height": 165104,
+        "2010_and_SGD2_volume_height": 168242,
+        "2015_height_and_SGD2_volume_height": 184102,
+        "all_four_new_layers": 165104
+      },
+      "sampled_25m_cells_not_municipal_total": true
+    },
+    "paired_biomass_species": {
+      "cells": 183407,
+      "area_ha": 11462.9375,
+      "counts": {
+        "cells": 183407,
+        "biomass2010_valid": 164439,
+        "biomass2010_positive": 164338,
+        "biomass2010_zero": 101,
+        "height2015_valid": 183407,
+        "height2015_positive": 183407,
+        "height2015_zero": 0,
+        "volume_sgd2_valid": 183407,
+        "volume_sgd2_positive": 183254,
+        "volume_sgd2_zero": 153,
+        "height_sgd2_valid": 183407,
+        "height_sgd2_positive": 183269,
+        "height_sgd2_zero": 138,
+        "2010_and_2015_height": 164439,
+        "2010_and_SGD2_volume_height": 164439,
+        "2015_height_and_SGD2_volume_height": 183407,
+        "all_four_new_layers": 164439
+      },
+      "sampled_25m_cells_not_municipal_total": true
+    },
+    "five_structural_variables": {
+      "cells": 132527,
+      "area_ha": 8282.9375,
+      "counts": {
+        "cells": 132527,
+        "biomass2010_valid": 116935,
+        "biomass2010_positive": 116855,
+        "biomass2010_zero": 80,
+        "height2015_valid": 132527,
+        "height2015_positive": 132527,
+        "height2015_zero": 0,
+        "volume_sgd2_valid": 132527,
+        "volume_sgd2_positive": 132527,
+        "volume_sgd2_zero": 0,
+        "height_sgd2_valid": 132527,
+        "height_sgd2_positive": 132527,
+        "height_sgd2_zero": 0,
+        "2010_and_2015_height": 116935,
+        "2010_and_SGD2_volume_height": 116935,
+        "2015_height_and_SGD2_volume_height": 132527,
+        "all_four_new_layers": 116935
+      },
+      "sampled_25m_cells_not_municipal_total": true
+    }
+  },
+  "sampling_stride_not_municipal_full_population": true,
+  "all_layers_not_acquired_same_calendar_year": true,
+  "2010_reference_biomass_unit_or_components_verified": false,
+  "no_2003_predictor_source_joined": true,
+  "2025_stand_age_used": false,
+  "annual_2003_2018_biomass_generated": false,
+  "new_physical_model_v2_generated": false
+}
