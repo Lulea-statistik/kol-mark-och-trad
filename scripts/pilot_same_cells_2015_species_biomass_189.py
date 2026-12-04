@@ -10,6 +10,7 @@ growth, fitted physical carbon mass or version-v2 scenario claimed.
 """
 from __future__ import annotations
 from audit_basal_incremental_218 import Moments as BasalIncrementalMoments, update as update_basal_incremental, report as report_basal_incremental
+from audit_biomass_variable_screen_219 import screen as screen_biomass_variables_219
 import argparse,collections,contextlib,json,math,zipfile
 from pathlib import Path
 import numpy as np
@@ -719,6 +720,9 @@ def analyze(args):
                "new_biomass_v2_created":False,
             }
         incremental_report=None
+        variable_screen_219=None
+        if args.basal_variable_screen_219 and not args.basal_incremental_218:
+            raise ValueError("PR219 requires exact PR218 matching population")
         if args.basal_incremental_218:
             if joint_report is None:
                 raise ValueError("Five source products are required for matched comparison")
@@ -726,6 +730,11 @@ def analyze(args):
                 raise ValueError("PR218 sample differs from PR214")
             if int(basal_incremental_control.n.sum())!=joint_report["joint_by_harvest_group"]["no_registered_2011_2018"]:
                 raise ValueError("PR218 control sample differs from PR214")
+            if args.basal_variable_screen_219:
+                variable_screen_219={
+                    "all_joint_cells":screen_biomass_variables_219(basal_incremental_all),
+                    "no_registered_2011_2018":screen_biomass_variables_219(basal_incremental_control),
+                    "matching_PR214_PR218":True,"model_v2_created":False}
             incremental_report={
                 "status":"REAL_SAME_CELL_INCREMENTAL_BASAL_PREDICTIVE_DIAGNOSTIC_NOT_GROWTH",
                 "all_joint_cells":report_basal_incremental(basal_incremental_all),
@@ -803,6 +812,7 @@ def analyze(args):
             "joint_sis_basal_dgv_cohort":joint_report,
             "basal_biomass_five_product_profile":basal_biomass_report,
             "basal_incremental_spatial_cv_218":incremental_report,
+            "biomass_variable_screen_219":variable_screen_219,
             "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
@@ -891,6 +901,7 @@ def main():
     p.add_argument("--sis-basal-dgv-joint",action="store_true")
     p.add_argument("--basal-biomass-same-cells",action="store_true")
     p.add_argument("--basal-incremental-218",action="store_true")
+    p.add_argument("--basal-variable-screen-219",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
