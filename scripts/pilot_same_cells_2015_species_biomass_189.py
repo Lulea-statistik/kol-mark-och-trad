@@ -748,8 +748,8 @@ def analyze(args):
                     "same_joint_cells_as_214_218_219":True,
                     "block_variants":{
                         str(size):{
-                            "all_joint_cells":screen_biomass_variables_219(cohorts["all"]),
-                            "no_registered_2011_2018":screen_biomass_variables_219(cohorts["no_harvest"])
+                            "all_joint_cells":screen_biomass_variables_219(cohorts["all"],allow_unfit_full=True,block_m=size),
+                            "no_registered_2011_2018":screen_biomass_variables_219(cohorts["no_harvest"],allow_unfit_full=True,block_m=size)
                         }
                         for size,cohorts in spatial_moments_220.items()
                     },
