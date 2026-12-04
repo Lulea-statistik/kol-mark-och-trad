@@ -1,0 +1,63 @@
+name: Audit historical regression variable readiness 223
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_regression_readiness_223.py"
+      - ".github/workflows/historical-regression-readiness-223.yml"
+      - "docs/rekonstruktion-regression-historisk-223.md"
+      - "docs/data/biomass_provenance_evidence_222.json"
+      - "docs/data/biomass_variable_screen_219.json"
+      - "docs/data/biomass_balanced_blocks_221.json"
+      - "docs/data/biomass_nfi_marklund_grouped_benchmark_210.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit verified predictor model products and historic applicability
+        run: |
+          python -m py_compile scripts/audit_historical_regression_readiness_223.py
+          python scripts/audit_historical_regression_readiness_223.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("docs/data/biomass_historical_regression_readiness_223.json").read_text())
+          assert o["status"]=="VERIFIED_HISTORICAL_REGRESSION_FEASIBILITY_AUDIT_NOT_A_BIOMASS_MODEL"
+          assert o["analysis_crs"]=="EPSG:3006" and o["pilot_cells"]==132527
+          assert o["distinct_balanced_20km_blocks"]==9
+          assert not o["physical_units_validation_sufficient"]
+          assert not o["GIS_target_independent_biomass_reference"]
+          assert not o["annual_2003_2018_biomass_generated"]
+          assert len(o["candidate_families"])==4
+          assert not any(x["qualified_for_2003_2018_reconstruction"] for x in o["candidate_families"].values())
+          print("PASS_REAL_223_PROVENANCE_GATES")
+          PY
+      - name: Upload audited historical regression readiness
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-historical-regression-readiness-223
+          path: docs/data/biomass_historical_regression_readiness_223.json
+          retention-days: 30
+      - name: Commit only audited historical regression readiness report
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_historical_regression_readiness_223.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real-source historical regression readiness audit [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_historical_regression_readiness_223.json >/tmp/checked-in-readiness-223.json
+          test -s /tmp/checked-in-readiness-223.json
+          echo PASS_HISTORICAL_REGRESSION_READINESS_223_CHECKED_IN_BEFORE_MERGE
