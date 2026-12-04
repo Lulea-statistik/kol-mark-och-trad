@@ -1,0 +1,686 @@
+{
+  "status": "REAL_REMOTE_HISTORICAL_RASTER_HEADER_AUDIT_NOT_SAME_CELL_COMPLETENESS",
+  "generated_utc": "2026-12-04T12:11:47.467758+00:00",
+  "sources": {
+    "2010_biomass_original": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/BIOMASS_XX_P_10.tif",
+      "kind": "modelled_biomass",
+      "nominal_year": 2010,
+      "expected_crs": "EPSG:3021",
+      "expected_resolution_m": 25,
+      "physical_units_verified": false,
+      "historical_observation_date_verified": false,
+      "raster_metadata": {
+        "native_crs_epsg": null,
+        "crs_3021_checked": true,
+        "native_resolution_m": [
+          25.0,
+          25.0
+        ],
+        "resolution_checked": true,
+        "shape": [
+          27360,
+          60101
+        ],
+        "bounds": [
+          1216000.0,
+          6133975.0,
+          1900000.0,
+          7636500.0
+        ],
+        "nodata": 65535.0,
+        "scale": [
+          1.0
+        ],
+        "offset": [
+          0.0
+        ],
+        "native_band_unit": [
+          null
+        ]
+      },
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "expected_source_epsg": 3021,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "2015_total_volume": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/VolTot_leaf.tif",
+      "kind": "modelled_volume",
+      "nominal_year": 2015,
+      "usage_policy": "2015_COVARIATE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 12.5,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          12.5,
+          12.5
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "uint16"
+        ],
+        "band_nodata": [
+          65535.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          267499.99999999977,
+          6132500.000000001,
+          922499.9999999998,
+          7350000.000000001
+        ],
+        "native_grid_dimensions": [
+          52400,
+          97400
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "2015_pine_volume": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/TallVol_leaf.tif",
+      "kind": "modelled_pine_volume",
+      "nominal_year": 2015,
+      "usage_policy": "2015_SPECIES",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 12.5,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          12.5,
+          12.5
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "uint16"
+        ],
+        "band_nodata": [
+          65535.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          267499.99999999977,
+          6132500.000000001,
+          922499.9999999998,
+          7350000.000000001
+        ],
+        "native_grid_dimensions": [
+          52400,
+          97400
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "2015_spruce_volume": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/GranVol_leaf.tif",
+      "kind": "modelled_spruce_volume",
+      "nominal_year": 2015,
+      "usage_policy": "2015_SPECIES",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 12.5,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          12.5,
+          12.5
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "uint16"
+        ],
+        "band_nodata": [
+          65535.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          267499.99999999977,
+          6132500.000000001,
+          922499.9999999998,
+          7350000.000000001
+        ],
+        "native_grid_dimensions": [
+          52400,
+          97400
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "2015_deciduous_volume": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/LovVol_leaf.tif",
+      "kind": "modelled_deciduous_volume",
+      "nominal_year": 2015,
+      "usage_policy": "2015_SPECIES",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 12.5,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          12.5,
+          12.5
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "uint16"
+        ],
+        "band_nodata": [
+          65535.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          267499.99999999977,
+          6132500.000000001,
+          922499.9999999998,
+          7350000.000000001
+        ],
+        "native_grid_dimensions": [
+          52400,
+          97400
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "2015_diameter": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/DGV_leaf.tif",
+      "kind": "modelled_DGV",
+      "nominal_year": 2015,
+      "usage_policy": "2015_COVARIATE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 12.5,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          12.5,
+          12.5
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "uint16"
+        ],
+        "band_nodata": [
+          255.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          267499.99999999977,
+          6132500.000000001,
+          922499.9999999998,
+          7350000.000000001
+        ],
+        "native_grid_dimensions": [
+          52400,
+          97400
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "2015_height": {
+      "source_url": "https://gis.slu.se/data/slu_forest_map/2015/data/HGV_leaf.tif",
+      "kind": "modelled_height",
+      "nominal_year": 2015,
+      "usage_policy": "HEIGHT_NOT_AGE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 12.5,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          12.5,
+          12.5
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "uint16"
+        ],
+        "band_nodata": [
+          65535.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          267499.99999999977,
+          6132500.000000001,
+          922499.9999999998,
+          7350000.000000001
+        ],
+        "native_grid_dimensions": [
+          52400,
+          97400
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "omdrev2_volume": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_VOL.tif",
+      "kind": "modelled_volume",
+      "nominal_year": null,
+      "usage_policy": "OMDREV2_NOT_SINGLE_2018_DATE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "int16"
+        ],
+        "band_nodata": [
+          -1.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          199999.99999999994,
+          6100000.0,
+          1000000.0,
+          7700000.0
+        ],
+        "native_grid_dimensions": [
+          80000,
+          160000
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "omdrev2_diameter": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_DGV.tif",
+      "kind": "modelled_DGV",
+      "nominal_year": null,
+      "usage_policy": "OMDREV2_NOT_SINGLE_2018_DATE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "int16"
+        ],
+        "band_nodata": [
+          -1.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          199999.99999999994,
+          6100000.0,
+          1000000.0,
+          7700000.0
+        ],
+        "native_grid_dimensions": [
+          80000,
+          160000
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "omdrev2_height": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_HGV.tif",
+      "kind": "modelled_height",
+      "nominal_year": null,
+      "usage_policy": "HEIGHT_NOT_AGE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "raster_metadata": {
+        "crs_wkt": "PROJCS[\"SWEREF99 TM\",GEOGCS[\"SWEREF99\",DATUM[\"SWEREF99\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6619\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4619\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",15],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"3006\"]]",
+        "crs_epsg_auto": null,
+        "crs_epsg3006_checked": true,
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "resolution_checked": true,
+        "band_count": 1,
+        "band_dtypes": [
+          "int16"
+        ],
+        "band_nodata": [
+          -1.0
+        ],
+        "band_scale": [
+          1.0
+        ],
+        "band_offset": [
+          0.0
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "native_grid_bounds_m": [
+          200000.0,
+          6100000.0,
+          1000000.0,
+          7700000.0
+        ],
+        "native_grid_dimensions": [
+          80000,
+          160000
+        ],
+        "raster_units": [
+          "None"
+        ],
+        "raster_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "sgd2_age2025_pine": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/alder/SGD2_alder_2025_tall.tif",
+      "kind": "modelled_age",
+      "nominal_year": 2025,
+      "usage_policy": "2025_NOT_OBSERVED_2018",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "error": "HTTP response code: 404",
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "sgd2_age2025_spruce": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/alder/SGD2_alder_2025_gran.tif",
+      "kind": "modelled_age",
+      "nominal_year": 2025,
+      "usage_policy": "2025_NOT_OBSERVED_2018",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "error": "HTTP response code: 404",
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "sgd2_sis_pine": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/SGD2_SIS_tall.tif",
+      "kind": "site_index",
+      "nominal_year": null,
+      "usage_policy": "UNVERIFIED_UNITS_AND_VINTAGE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "error": "HTTP response code: 404",
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    },
+    "sgd2_sis_spruce": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/SGD2_SIS_gran.tif",
+      "kind": "site_index",
+      "nominal_year": null,
+      "usage_policy": "UNVERIFIED_UNITS_AND_VINTAGE",
+      "expected_crs": "EPSG:3006",
+      "expected_resolution_m": 10.0,
+      "remote_raster_metadata_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "historical_observation_date_verified": false,
+      "physical_units_verified": false,
+      "error": "HTTP response code: 404",
+      "expected_source_epsg": 3006,
+      "native_epsg_not_interchangeable_with_web_map": true,
+      "nominal_year_is_exact_local_acquisition_date_verified": false,
+      "complete_25m_Lulea_joint_valid_cell_coverage_verified_by_header": false,
+      "native_unit_semantic_certified": false
+    }
+  },
+  "catalogued_source_count": 14,
+  "remote_geometry_verified_count": 10,
+  "remote_geometry_verified_names": [
+    "2010_biomass_original",
+    "2015_total_volume",
+    "2015_pine_volume",
+    "2015_spruce_volume",
+    "2015_deciduous_volume",
+    "2015_diameter",
+    "2015_height",
+    "omdrev2_volume",
+    "omdrev2_diameter",
+    "omdrev2_height"
+  ],
+  "local_original_2010_biomass_crs_expected": "EPSG:3021",
+  "2015_and_SGD2_source_crs_expected": "EPSG:3006",
+  "actual_2010_source_crs_verified": true,
+  "historical_2003_full_predictor_set_found": false,
+  "historical_2010_full_predictor_set_found": false,
+  "2015_vintage_is_actual_local_acquisition_date": false,
+  "omdrev2_is_uniformly_dated_2018": false,
+  "age_2025_accepted_as_2018_age": false,
+  "2010_archived_biomass_physically_comparable_to_2015_and_2018": false,
+  "pixelwise_reprojection_or_mask_undertaken": false,
+  "complete_joint_forest_cell_coverage_computed": false,
+  "previous_joint_Lulea_2015_SGD2_cells_from_PR221": 132527,
+  "independent_field_biomass_validation_done": false,
+  "any_2003_2018_biomass_backcast_generated": false,
+  "physical_model_v2_generated": false,
+  "blocking_steps": [
+    "Inspect source header probe failures without interpreting access errors as nonexistence",
+    "Confirm original 2010 biomass unit and aboveground component definition with data producer",
+    "Verify source-cell raster values and 2003/2010/2015/SGD2 common forest mask in source CRS and full true reprojection to EPSG:3006 grid",
+    "Date individual 2015 and SGD2 model rasters using actual scanning metadata, not product label",
+    "Verify any usable historical stand-age product independently of 2025 model labels",
+    "Validate same-area units and independency of field plot targets before model deployment"
+  ]
+}
