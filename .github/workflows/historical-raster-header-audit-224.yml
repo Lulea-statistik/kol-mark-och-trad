@@ -1,0 +1,87 @@
+name: Probe real historic raster source headers 224
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_raster_headers_224.py"
+      - ".github/workflows/historical-raster-header-audit-224.yml"
+      - "docs/rekonstruktion-kallraster-224.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio numpy pyproj shapely
+      - name: Static source audit and declared CRS test
+        run: |
+          python -m py_compile scripts/audit_historical_raster_headers_224.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from audit_historical_raster_headers_224 import SOURCE
+          assert len(SOURCE)==14
+          assert SOURCE["2010_biomass_original"]["expected_epsg"]==3021
+          assert all(x["expected_epsg"]==3006 for k,x in SOURCE.items() if k!="2010_biomass_original")
+          assert SOURCE["sgd2_age2025_pine"]["nominal_year"]==2025
+          assert SOURCE["omdrev2_volume"]["nominal_year"] is None
+          assert len(set(x["url"] for x in SOURCE.values()))==14
+          print("PASS_HISTORICAL_RASTER_SOURCE_224_STATIC_GATES")
+          PY
+  real:
+    needs: quick
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio numpy pyproj shapely
+      - name: Inspect native remote source raster geometry without bulk downloading
+        run: |
+          python scripts/audit_historical_raster_headers_224.py \
+            --out docs/data/biomass_historical_raster_sources_224.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("docs/data/biomass_historical_raster_sources_224.json").read_text())
+          assert o["catalogued_source_count"]==14
+          assert o["local_original_2010_biomass_crs_expected"]=="EPSG:3021"
+          assert o["2015_and_SGD2_source_crs_expected"]=="EPSG:3006"
+          assert not o["complete_joint_forest_cell_coverage_computed"]
+          assert not o["any_2003_2018_biomass_backcast_generated"]
+          assert not o["physical_model_v2_generated"]
+          for x in o["sources"].values():
+              assert x["remote_raster_metadata_status"] in ("VERIFIED_GEOMETRY_AND_NODATA","REMOTE_ACCESS_OR_METADATA_FAILURE")
+              if x["remote_raster_metadata_status"]=="REMOTE_ACCESS_OR_METADATA_FAILURE":
+                  assert x["error"]
+              assert x["nominal_year_is_exact_local_acquisition_date_verified"] is False
+          print("PASS_REAL_HISTORIC_RASTER_HEADERS_AND_UNCERTAINTY_224",
+                o["remote_geometry_verified_count"],o["catalogued_source_count"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-historic-raster-source-headers-224
+          path: docs/data/biomass_historical_raster_sources_224.json
+          retention-days: 30
+      - name: Publish audited original-source metadata before merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_historical_raster_sources_224.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real historical native raster headers 224 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_historical_raster_sources_224.json >/tmp/checked-in-historical-224.json
+          test -s /tmp/checked-in-historical-224.json
+          echo PASS_HISTORIC_SOURCE_RASTER_HEADERS_224_COMMITTED_BEFORE_MERGE
