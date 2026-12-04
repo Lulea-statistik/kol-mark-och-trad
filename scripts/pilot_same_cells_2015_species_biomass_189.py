@@ -12,6 +12,7 @@ from __future__ import annotations
 from audit_basal_incremental_218 import Moments as BasalIncrementalMoments, update as update_basal_incremental, report as report_basal_incremental
 from audit_biomass_variable_screen_219 import screen as screen_biomass_variables_219
 from audit_balanced_spatial_blocks_221 import GeographicBlocks as BalancedGeographicBlocks221, analyze as analyze_balanced_blocks_221
+from audit_historical_common_pixels_225 import CountOverlap as HistoricalPixelCoverage225
 import argparse,collections,contextlib,json,math,zipfile
 from pathlib import Path
 import numpy as np
@@ -122,6 +123,39 @@ def analyze(args):
                 transform=target.transform,width=target.width,height=target.height,
                 src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,
                 dtype="float32"))
+        historical_views_225={}
+        historical_sources_225={}
+        if args.historical_pixels_225:
+            if not args.biomass2010 or not args.basal_incremental_218:
+                raise ValueError("PR225 requires provenance-verified 2010 source and the joint PR218 cell mask")
+            src=st.enter_context(rasterio.open(args.biomass2010))
+            if not matches_expected_crs(src.crs,3021) or src.count!=1 or src.nodata is None:
+                raise ValueError("2010 archived source must be original EPSG:3021 1band nodata")
+            if any(abs(float(x)-25.)>.1 for x in src.res):
+                raise ValueError("2010 original source resolution must be 25m")
+            if src.scales[0]!=1 or src.offsets[0]!=0:
+                raise ValueError("Unexpected 2010 source scaling")
+            historical_views_225["biomass2010"]=st.enter_context(WarpedVRT(src,crs=target.crs,
+                transform=target.transform,width=target.width,height=target.height,
+                src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,dtype="float32"))
+            historical_sources_225["biomass2010"]={"source":"byte-verified SLU 2010 release original EPSG:3021 clip",
+                "native_crs":"EPSG:3021","native_cell_m":25,"unit_certified":False}
+            for name,url,nativeres in (
+                ("height2015","https://gis.slu.se/data/slu_forest_map/2015/data/HGV_leaf.tif",12.5),
+                ("volume_sgd2","https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_VOL.tif",10.),
+                ("height_sgd2","https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_HGV.tif",10.)):
+                src=st.enter_context(rasterio.open("/vsicurl/"+url))
+                if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
+                    raise ValueError("PR225 invalid native CRS/NoData/band of "+name)
+                if any(abs(float(x)-nativeres)>.1 for x in src.res):
+                    raise ValueError("PR225 unexpected native resolution "+name)
+                if src.scales[0]!=1 or src.offsets[0]!=0:
+                    raise ValueError("PR225 unexpected raw raster scaling "+name)
+                historical_views_225[name]=st.enter_context(WarpedVRT(src,crs=target.crs,
+                    transform=target.transform,width=target.width,height=target.height,
+                    src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,dtype="float32"))
+                historical_sources_225[name]={"source_url":url,"native_crs":"EPSG:3006",
+                    "native_cell_m":nativeres,"uniform_local_acquisition_year_verified":False}
         for name,filename in VOLUMES.items():
             src=st.enter_context(rasterio.open("/vsicurl/"+BASE+filename))
             if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
@@ -227,6 +261,7 @@ def analyze(args):
         basal_incremental_control=BasalIncrementalMoments() if args.basal_incremental_218 else None
         spatial_moments_220={size:{"all":BasalIncrementalMoments(),"no_harvest":BasalIncrementalMoments()} for size in (10000,20000)} if args.spatial_stability_220 else None
         balanced_blocks_221={"all":BalancedGeographicBlocks221(),"no_harvest":BalancedGeographicBlocks221()} if args.balanced_blocks_221 else None
+        history_coverage_225=HistoricalPixelCoverage225() if args.historical_pixels_225 else None
         combined_cohort_counts=collections.Counter()
         sis_counts=collections.Counter()
         sis_sums=collections.defaultdict(float)
@@ -269,6 +304,14 @@ def analyze(args):
             base=ok_s&forest&~undated
             v15=val["biomass2015"];v18=val["biomass2018"]
             base &= np.isfinite(v15)&np.isfinite(v18)&(v15>=0)&(v18>=0)
+            historical_values_225=None
+            if history_coverage_225 is not None:
+                historical_values_225={
+                    name:np.ma.asarray(src.read(1,window=w,masked=True),dtype="float64").filled(np.nan)
+                    for name,src in historical_views_225.items()
+                }
+                history_coverage_225.add("nmd2018_forest",inside&forest&~undated,historical_values_225)
+                history_coverage_225.add("paired_biomass_species",base,historical_values_225)
             counts["sample_paired_forest_biomass_and_species_cells"]+=int(base.sum())
             if not base.any():continue
             if structure_views:
@@ -336,6 +379,8 @@ def analyze(args):
                 if not (structure_views and sisviews):
                     raise ValueError("Five source product readers required for PR218")
                 mm=triple & sis_valid["pine"] & sis_valid["spruce"]
+                if history_coverage_225 is not None:
+                    history_coverage_225.add("five_structural_variables",mm,historical_values_225)
                 inputs=(target.transform,w,val["volume_total"],share,
                         raw["DGV_2015"],sis_values["pine"],sis_values["spruce"],
                         raw["basal_omdrev2"],v15,v18)
@@ -827,6 +872,13 @@ def analyze(args):
                 "raw_basal_class_edges":[0,5,10,15,20,25,30,40,None],
                 "rows":bands,
             }
+        historical_report_225=history_coverage_225.report(historical_sources_225) if history_coverage_225 else None
+        if historical_report_225 is not None:
+            assert joint_report is not None
+            if historical_report_225["cohorts"]["five_structural_variables"]["cells"]!=joint_report["joint_all_five_valid_cells"]:
+                raise ValueError("PR225 cell intersection differs from verified PR214 population")
+            if historical_report_225["cohorts"]["paired_biomass_species"]["cells"]!=counts["sample_paired_forest_biomass_and_species_cells"]:
+                raise ValueError("PR225 and baseline matched cohort differ")
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -849,6 +901,7 @@ def analyze(args):
             "harvest_strata_with_different_stand_history_not_combined_for_backcast":True,
             "source_2015_2018_biomass_component_equivalence_verified":False,
             "original_nmd_crop_metadata":nmd_meta,
+            "historical_pixelwise_coverage_225":historical_report_225,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
             "basal_biomass_five_product_profile":basal_biomass_report,
@@ -932,6 +985,8 @@ def analyze(args):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--timeline",required=True,type=Path)
+    p.add_argument("--biomass2010",type=Path)
+    p.add_argument("--historical-pixels-225",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)
     p.add_argument("--biomass2018",required=True,type=Path)
