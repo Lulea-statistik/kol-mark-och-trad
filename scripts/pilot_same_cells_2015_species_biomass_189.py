@@ -224,6 +224,7 @@ def analyze(args):
         basal_biomass_bins=collections.defaultdict(_new_basal_biomass_acc)
         basal_incremental_all=BasalIncrementalMoments() if args.basal_incremental_218 else None
         basal_incremental_control=BasalIncrementalMoments() if args.basal_incremental_218 else None
+        spatial_moments_220={size:{"all":BasalIncrementalMoments(),"no_harvest":BasalIncrementalMoments()} for size in (10000,20000)} if args.spatial_stability_220 else None
         combined_cohort_counts=collections.Counter()
         sis_counts=collections.Counter()
         sis_sums=collections.defaultdict(float)
@@ -338,6 +339,10 @@ def analyze(args):
                         raw["basal_omdrev2"],v15,v18)
                 update_basal_incremental(basal_incremental_all,mm,*inputs)
                 update_basal_incremental(basal_incremental_control,mm&(groups==0),*inputs)
+                if args.spatial_stability_220:
+                    for block_m,cohorts in spatial_moments_220.items():
+                        update_basal_incremental(cohorts["all"],mm,*inputs,block_m=block_m)
+                        update_basal_incremental(cohorts["no_harvest"],mm&(groups==0),*inputs,block_m=block_m)
             if args.basal_biomass_same_cells:
                 if not (structure_views and sisviews):
                     raise ValueError("Both source readers are required for basal biomass profile")
@@ -721,6 +726,9 @@ def analyze(args):
             }
         incremental_report=None
         variable_screen_219=None
+        spatial_stability_220=None
+        if args.spatial_stability_220 and not args.basal_variable_screen_219:
+            raise ValueError("PR220 requires same analysis as PR219")
         if args.basal_variable_screen_219 and not args.basal_incremental_218:
             raise ValueError("PR219 requires exact PR218 matching population")
         if args.basal_incremental_218:
@@ -730,6 +738,24 @@ def analyze(args):
                 raise ValueError("PR218 sample differs from PR214")
             if int(basal_incremental_control.n.sum())!=joint_report["joint_by_harvest_group"]["no_registered_2011_2018"]:
                 raise ValueError("PR218 control sample differs from PR214")
+            if args.spatial_stability_220:
+                for size,cohorts in spatial_moments_220.items():
+                    assert int(cohorts["all"].n.sum())==joint_report["joint_all_five_valid_cells"]
+                    assert int(cohorts["no_harvest"].n.sum())==joint_report["joint_by_harvest_group"]["no_registered_2011_2018"]
+                spatial_stability_220={
+                    "status":"REAL_GEOGRAPHIC_BLOCK_SENSITIVITY_OF_MODELED_BIOMASS",
+                    "EPSG":"EPSG:3006","cell_size_m":25,
+                    "same_joint_cells_as_214_218_219":True,
+                    "block_variants":{
+                        str(size):{
+                            "all_joint_cells":screen_biomass_variables_219(cohorts["all"]),
+                            "no_registered_2011_2018":screen_biomass_variables_219(cohorts["no_harvest"])
+                        }
+                        for size,cohorts in spatial_moments_220.items()
+                    },
+                    "no_independent_field_reference":True,
+                    "model_v2_created":False
+                }
             if args.basal_variable_screen_219:
                 variable_screen_219={
                     "all_joint_cells":screen_biomass_variables_219(basal_incremental_all),
@@ -813,6 +839,7 @@ def analyze(args):
             "basal_biomass_five_product_profile":basal_biomass_report,
             "basal_incremental_spatial_cv_218":incremental_report,
             "biomass_variable_screen_219":variable_screen_219,
+            "biomass_spatial_stability_220":spatial_stability_220,
             "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
@@ -902,6 +929,7 @@ def main():
     p.add_argument("--basal-biomass-same-cells",action="store_true")
     p.add_argument("--basal-incremental-218",action="store_true")
     p.add_argument("--basal-variable-screen-219",action="store_true")
+    p.add_argument("--spatial-stability-220",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
