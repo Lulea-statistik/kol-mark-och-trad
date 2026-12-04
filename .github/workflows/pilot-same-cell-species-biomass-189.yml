@@ -30,6 +30,9 @@ on:
       - "scripts/publish_basal_biomass_profile_215.py"
       - "scripts/audit_basal_incremental_218.py"
       - "scripts/publish_basal_incremental_218.py"
+      - "scripts/audit_biomass_variable_screen_219.py"
+      - "scripts/publish_biomass_variable_screen_219.py"
+      - "docs/rekonstruktion-variabelprövning-219.md"
       - "docs/rekonstruktion-grundyta-inkrementell-218.md"
       - "scripts/push_pr_result_with_rebase_216.sh"
       - "docs/rekonstruktion-race-safe-publish-216.md"
@@ -75,6 +78,8 @@ jobs:
           python -m py_compile scripts/publish_basal_biomass_profile_215.py
           python -m py_compile scripts/audit_basal_incremental_218.py scripts/publish_basal_incremental_218.py
           python scripts/audit_basal_incremental_218.py
+          python -m py_compile scripts/audit_biomass_variable_screen_219.py scripts/publish_biomass_variable_screen_219.py
+          python scripts/audit_biomass_variable_screen_219.py
           bash -n scripts/push_pr_result_with_rebase_216.sh
           python - <<'PY'
           import ast
@@ -305,6 +310,7 @@ jobs:
             --sis-basal-dgv-joint \
             --basal-biomass-same-cells \
             --basal-incremental-218 \
+            --basal-variable-screen-219 \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
       - name: Gate matching population, source CRS and absence of false model version
@@ -745,3 +751,30 @@ jobs:
           git show HEAD:docs/data/biomass_basal_incremental_218.json >/tmp/checked-in-incremental-218.json
           test -s /tmp/checked-in-incremental-218.json
           echo PASS_INCREMENTAL_BASAL_218_REAL_REPORT_CHECKED_IN_BEFORE_MERGE
+
+      - name: Validate source-based candidate variable models 219
+        run: |
+          python scripts/publish_biomass_variable_screen_219.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_variable_screen_219.json
+      - name: Upload source real candidate model comparison only
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-biomass-variable-screen-219
+          path: docs/data/biomass_variable_screen_219.json
+          retention-days: 30
+      - name: Commit only audited candidate model comparison
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_variable_screen_219.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real candidate biomass model comparison [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_variable_screen_219.json >/tmp/checked-in-screen-219.json
+          test -s /tmp/checked-in-screen-219.json
+          echo PASS_BIOMASS_VARIABLE_SELECTION_219_REAL_REPORT_CHECKED_IN_BEFORE_MERGE
