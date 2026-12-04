@@ -9,6 +9,7 @@ Strictly diagnostic. No 2010 biomass/species/age model input, historical
 growth, fitted physical carbon mass or version-v2 scenario claimed.
 """
 from __future__ import annotations
+from audit_basal_incremental_218 import Moments as BasalIncrementalMoments, update as update_basal_incremental, report as report_basal_incremental
 import argparse,collections,contextlib,json,math,zipfile
 from pathlib import Path
 import numpy as np
@@ -220,6 +221,8 @@ def analyze(args):
         structure_sums_sq=collections.defaultdict(float)
         structure_joint=collections.Counter()
         basal_biomass_bins=collections.defaultdict(_new_basal_biomass_acc)
+        basal_incremental_all=BasalIncrementalMoments() if args.basal_incremental_218 else None
+        basal_incremental_control=BasalIncrementalMoments() if args.basal_incremental_218 else None
         combined_cohort_counts=collections.Counter()
         sis_counts=collections.Counter()
         sis_sums=collections.defaultdict(float)
@@ -288,11 +291,13 @@ def analyze(args):
                 for h,label in enumerate(HARVEST_CLASSES):
                     structure_joint[("all_three",label)]+=int(np.count_nonzero(triple&(groups==h)))
             if sisviews:
+                sis_values={}
                 harvest_sis=harvest_class(yearbits)
                 sis_valid={}
                 for sp,src in sisviews.items():
                     sis_raw=np.ma.asarray(src.read(1,window=w,masked=True),
                                        dtype="float64").filled(np.nan)
+                    sis_values[sp]=sis_raw
                     ok=base&np.isfinite(sis_raw)&(sis_raw>=0)
                     sis_valid[sp]=ok
                     sis_counts[(sp,"valid")]+=int(ok.sum())
@@ -323,6 +328,15 @@ def analyze(args):
                 combined_cohort_counts["structure_all_three"]+=int(triple.sum())
                 for h,label in enumerate(HARVEST_CLASSES):
                     combined_cohort_counts[("both",label)]+=int(np.count_nonzero(joint&(groups==h)))
+            if args.basal_incremental_218:
+                if not (structure_views and sisviews):
+                    raise ValueError("Five source product readers required for PR218")
+                mm=triple & sis_valid["pine"] & sis_valid["spruce"]
+                inputs=(target.transform,w,val["volume_total"],share,
+                        raw["DGV_2015"],sis_values["pine"],sis_values["spruce"],
+                        raw["basal_omdrev2"],v15,v18)
+                update_basal_incremental(basal_incremental_all,mm,*inputs)
+                update_basal_incremental(basal_incremental_control,mm&(groups==0),*inputs)
             if args.basal_biomass_same_cells:
                 if not (structure_views and sisviews):
                     raise ValueError("Both source readers are required for basal biomass profile")
@@ -704,6 +718,21 @@ def analyze(args):
                "source_is_modelled_not_measured_tree_growth":True,
                "new_biomass_v2_created":False,
             }
+        incremental_report=None
+        if args.basal_incremental_218:
+            if joint_report is None:
+                raise ValueError("Five source products are required for matched comparison")
+            if int(basal_incremental_all.n.sum())!=joint_report["joint_all_five_valid_cells"]:
+                raise ValueError("PR218 sample differs from PR214")
+            if int(basal_incremental_control.n.sum())!=joint_report["joint_by_harvest_group"]["no_registered_2011_2018"]:
+                raise ValueError("PR218 control sample differs from PR214")
+            incremental_report={
+                "status":"REAL_SAME_CELL_INCREMENTAL_BASAL_PREDICTIVE_DIAGNOSTIC_NOT_GROWTH",
+                "all_joint_cells":report_basal_incremental(basal_incremental_all),
+                "no_registered_2011_2018":report_basal_incremental(basal_incremental_control),
+                "matched_with_PR214":True,"stand_age_not_controlled":True,
+                "no_model_v2":True
+            }
         basal_biomass_report=None
         if args.basal_biomass_same_cells:
             if joint_report is None:
@@ -773,6 +802,7 @@ def analyze(args):
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
             "basal_biomass_five_product_profile":basal_biomass_report,
+            "basal_incremental_spatial_cv_218":incremental_report,
             "basal_diameter_same_biomass_cohort":structure_report,
             "scan_vs_harvest_metadata_same_cells":scan_time_report,
             "harvest_vs_control_two_factor_reference":{
@@ -860,6 +890,7 @@ def main():
     p.add_argument("--sis-same-cohort",action="store_true")
     p.add_argument("--sis-basal-dgv-joint",action="store_true")
     p.add_argument("--basal-biomass-same-cells",action="store_true")
+    p.add_argument("--basal-incremental-218",action="store_true")
     a=p.parse_args()
     if not 1<=a.stride<=16:raise ValueError("Invalid spatial stride")
     a.workdir.mkdir(parents=True,exist_ok=True)
