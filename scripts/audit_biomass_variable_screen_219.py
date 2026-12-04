@@ -51,7 +51,7 @@ def evaluate(m:Moments,j,columns):
         scores.append({"fold":f,"test_cells":int(m.n[f]),"rmse":float(np.sqrt(sse/m.n[f]))})
     return {"status":"OK","cv_rmse":float(np.sqrt(total/n)),"folds":scores}
 
-def screen(m):
+def screen(m, allow_unfit_full=False, block_m=5000):
     n=int(m.n.sum())
     models={}
     for outcome_id,outcome in enumerate(("biomass2015","biomass2018")):
@@ -59,14 +59,20 @@ def screen(m):
         for name,cols in CANDIDATES.items():
             variants[name]={"variables":[FEATURES[k] for k in cols[1:]],**evaluate(m,outcome_id,cols)}
         reference=variants["all_variables"]
-        if reference["status"]!="OK":raise ValueError("Full model unfit for "+outcome)
+        if reference["status"]!="OK" and not allow_unfit_full:
+            raise ValueError("Full model unfit for "+outcome)
         for k,r in variants.items():
             if r["status"]=="OK":
-                r["relative_rmse_to_full_percent"]=float(100*(r["cv_rmse"]/reference["cv_rmse"]-1))
+                r["relative_rmse_to_full_percent"]=(float(100*(r["cv_rmse"]/reference["cv_rmse"]-1))
+                    if reference["status"]=="OK" and reference["cv_rmse"]>0 else None)
         models[outcome]=variants
     return {"status":"REAL_EXPLORATORY_MODEL_PRODUCT_VARIABLE_SCREEN_NOT_FIELD_CALIBRATION",
         "cells":n,"area_ha":n*.0625,"analysis_crs":"EPSG:3006","cell_size_m":25,
-        "fold_counts":m.n.tolist(),"geographic_block_m":5000,
+        "fold_counts":m.n.tolist(),"geographic_block_m":block_m,
+        "all_folds_nonempty":bool(np.all(m.n>0)),
+        "full_model_fit_status_by_outcome":{y:models[y]["all_variables"]["status"] for y in models},
+        "fully_validated_full_model":all(models[y]["all_variables"]["status"]=="OK" for y in models),
+        "exploratory_robustness_not_certified_when_incomplete":True,
         "same_geographic_blocks_for_all_models":True,"adjacent_blocks_not_buffered":True,
         "predictors_quality":{
           "volume2015":{"kind":"SLU_2015_model_product","physical_scale_verified_for_this_joint_comparison":False,"temporal_match_2015":True},
@@ -99,5 +105,11 @@ def synthetic_test():
     assert q["cells"]==1000
     assert q["outcomes"]["biomass2015"]["all_variables"]["status"]=="OK"
     assert q["outcomes"]["biomass2015"]["basal_only"]["cv_rmse"]<q["outcomes"]["biomass2015"]["volume_only"]["cv_rmse"]
-    print("PASS_SYNTHETIC_219_CANDIDATE_SELECTION")
+    # Synthetic sparse spatial fold: permit explicit failure diagnostics, no fake RMSE.
+    sparse=Moments();sparse.add(np.zeros(50,dtype=int),x[:50],np.stack((y[:50],y[:50]+1)))
+    q2=screen(sparse,allow_unfit_full=True,block_m=20000)
+    assert not q2["fully_validated_full_model"]
+    assert q2["outcomes"]["biomass2015"]["all_variables"]["status"]=="INSUFFICIENT_FOLDS"
+    assert "cv_rmse" not in q2["outcomes"]["biomass2015"]["all_variables"]
+    print("PASS_SYNTHETIC_219_CANDIDATE_SELECTION_AND_UNFIT_FOLD_DISCLOSURE")
 if __name__=="__main__":synthetic_test()

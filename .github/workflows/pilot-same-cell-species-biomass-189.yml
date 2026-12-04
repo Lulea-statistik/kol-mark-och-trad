@@ -32,6 +32,8 @@ on:
       - "scripts/publish_basal_incremental_218.py"
       - "scripts/audit_biomass_variable_screen_219.py"
       - "scripts/publish_biomass_variable_screen_219.py"
+      - "scripts/publish_spatial_stability_220.py"
+      - "docs/rekonstruktion-spatial-stability-220.md"
       - "docs/rekonstruktion-variabelprövning-219.md"
       - "docs/rekonstruktion-grundyta-inkrementell-218.md"
       - "scripts/push_pr_result_with_rebase_216.sh"
@@ -80,6 +82,7 @@ jobs:
           python scripts/audit_basal_incremental_218.py
           python -m py_compile scripts/audit_biomass_variable_screen_219.py scripts/publish_biomass_variable_screen_219.py
           python scripts/audit_biomass_variable_screen_219.py
+          python -m py_compile scripts/publish_spatial_stability_220.py
           bash -n scripts/push_pr_result_with_rebase_216.sh
           python - <<'PY'
           import ast
@@ -311,6 +314,7 @@ jobs:
             --basal-biomass-same-cells \
             --basal-incremental-218 \
             --basal-variable-screen-219 \
+            --spatial-stability-220 \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
       - name: Gate matching population, source CRS and absence of false model version
@@ -778,3 +782,30 @@ jobs:
           git show HEAD:docs/data/biomass_variable_screen_219.json >/tmp/checked-in-screen-219.json
           test -s /tmp/checked-in-screen-219.json
           echo PASS_BIOMASS_VARIABLE_SELECTION_219_REAL_REPORT_CHECKED_IN_BEFORE_MERGE
+
+      - name: Gate 10 and 20 km spatial robustness source results
+        run: |
+          python scripts/publish_spatial_stability_220.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_spatial_stability_220.json
+      - name: Upload audited multi-scale geographic model results
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-spatial-stability-models-220
+          path: docs/data/biomass_spatial_stability_220.json
+          retention-days: 30
+      - name: Publish only audited spatial stability aggregate
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_spatial_stability_220.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 10 and 20km spatial model robustness aggregates [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_spatial_stability_220.json >/tmp/checked-in-spatial-220.json
+          test -s /tmp/checked-in-spatial-220.json
+          echo PASS_SPATIAL_REGRESSION_STABILITY_220_REAL_REPORT_CHECKED_IN_BEFORE_MERGE
