@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install rasterio numpy pyproj
+      - run: python -m pip install rasterio numpy pyproj shapely
       - name: Static source audit and declared CRS test
         run: |
           python -m py_compile scripts/audit_historical_raster_headers_224.py
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install rasterio numpy pyproj
+      - run: python -m pip install rasterio numpy pyproj shapely
       - name: Inspect native remote source raster geometry without bulk downloading
         run: |
           python scripts/audit_historical_raster_headers_224.py \
