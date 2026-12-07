@@ -7,6 +7,7 @@ imputed. Only aggregate summaries are published, never coordinates.
 """
 from __future__ import annotations
 import argparse,collections,datetime as dt,hashlib,json,math
+from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 import numpy as np
 import rasterio,fiona
@@ -119,29 +120,37 @@ def run(args):
     for year,items in chosen.items():
         rec=collections.Counter()
         raw_total=0.;by_category=collections.defaultdict(list)
+        dated=[]
         for x,y,scan,bio in items:
             day=match_day((x,y),records,tree,year)
             if day is None:
                 rec["non_unique_or_unmatched_harvest_day"]+=1
                 continue
             rec["unique_harvest_day"]+=1
-            try:
-                obs=identify_imagedate(x,y)
-                if obs is None:
-                    rec["image_service_nodata"]+=1
+            dated.append((x,y,day,bio))
+        # Bounded concurrent requests to the official service, as in the
+        # preexisting #153 UnixDay pilot. No unbounded retries/raster downloads.
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            jobs={pool.submit(identify_imagedate,x,y):(day,bio) for x,y,day,bio in dated}
+            for job in as_completed(jobs):
+                day,bio=jobs[job]
+                try:
+                    obs=job.result()
+                    if obs is None:
+                        rec["image_service_nodata"]+=1
+                        continue
+                except Exception:
+                    failures+=1
+                    rec["image_service_error"]+=1
                     continue
-            except Exception:
-                failures+=1
-                rec["image_service_error"]+=1
-                continue
-            successful+=1
-            gap=(obs-day).days
-            # Explicitly separate image-service nominal date (not SGD2_BIO anchor).
-            klass="service_after_more_than_30d" if gap>30 else (
-                "service_before_more_than_30d" if gap < -30 else "within_30d")
-            rec[klass]+=1
-            by_category[klass].append(bio)
-            raw_total+=bio
+                successful+=1
+                gap=(obs-day).days
+                # A live image-service day is not proven to be SGD2_BIO's day.
+                klass="service_after_more_than_30d" if gap>30 else (
+                    "service_before_more_than_30d" if gap < -30 else "within_30d")
+                rec[klass]+=1
+                by_category[klass].append(bio)
+                raw_total+=bio
         summary[str(year)]={"eligible_event_cells_in_pilot_without_full_species_mask":all_cells[str(year)],
           "sampled_spatially_distinct_2_5km_cells":len(items),
           "counts":dict(rec),
@@ -166,7 +175,7 @@ def main():
     p=argparse.ArgumentParser()
     for key in ("timeline","flags","biomass","nmd","harvest","output"):
         p.add_argument("--"+key,type=Path,required=True)
-    p.add_argument("--max-per-year",type=int,default=10)
+    p.add_argument("--max-per-year",type=int,default=8)
     a=p.parse_args()
     if not 1<=a.max_per_year<=20:raise ValueError("Unsafe sampling limit")
     o=run(a)
