@@ -171,6 +171,12 @@ En framtida restbiomassafaktor måste definiera om den avser **stående levande 
 
 Den äldre **2010-analysen pausas**. [#235](rekonstruktion-cellvis-bakatrakning-235.md) ansluter en separat **cellvis känslighetsmodell** direkt till de verkliga ursprungliga 2015- och SGD2-rastren och den verifierade avverkningsmasken. En **fast gemensam 25m EPSG:3006-population utan registrerad avverkning 2003–2018** används för scenarier från respektive ankare tillbaka till **2003**. Tillväxttakterna är **uttryckligen antagna och inte biologiskt kalibrerade**; resultaten anges som **ankarnormaliserat index**, inte ton TS/ha. Modellen får inte registreras som fysikaliskt godkänd v2 eller tolkas som fältuppmätt tillväxt. Kontrollera den verkliga CI-rapporten innan någon numerisk slutsats dras.
 
+### Arbetsregister för 2015/SGD2-rekonstruktionen – #236
+
+**Läs [rekonstruktionens arbetsregister med tidigare färdigt arbete, kvarstående kunskapsluckor och tydliga stoppvillkor](rekonstruktion-arbetsregister-236.md) före en ny modell- eller rasteranalys.** Det redovisar vilka avverknings-, SIS-, grundyte-, diameter-, Riksskogstaxerings-, käll- och regressionskontroller som redan genomförts och hindrar att samma data hämtas/analyseras om.
+
+**Aktuell skillnad mellan populationer:** #235 har **180 126** fasta celler utan registrerad avverkning **2003–2018**; #214 har **132 527** SIS-/strukturkompletta celler varav **131 723** utan registrerad avverkning **2011–2018**. Dessa perioder och populationer är olika. Aggregaten ensamma tillåter en **matematisk möjlig överlappning på 128 442–131 723 celler**, inte ett uppmätt exakt antal. Se kontrollkod `scripts/reconcile_existing_backcast_evidence_236.py` och dess resultatrapport när real-JSON-kontrollen är godkänd. Den **enda** nödvändiga nya rasteroperationen på detta spår är en explicit gemensam 25m-cellmask för #235 och #214; därefter återstår källverifierad ålder och biologisk tillväxtfunktion. **2010-spåret förblir pausat.**
+
 ## 9. Spårbarhet, publicering och framtida ändringar
 
 - **Källor först:** hänvisa till namngiven faktisk JSON, kodfil, CRS, urval, datum och PR/Actions-körning i varje ny slutsats. Markera syntetiska kodtester som syntetiska.
