@@ -100,42 +100,42 @@
                   "rmse": 32.520721374990465
                 }
               ],
-              "relative_rmse_to_full_percent": 264.9459750748544
+              "relative_rmse_to_full_percent": 264.9459750748543
             },
             "volume_only": {
               "variables": [
                 "log1p_total_volume2015_div6"
               ],
               "status": "OK",
-              "cv_rmse": 14.909387859720523,
+              "cv_rmse": 14.909387859722873,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 14.714529500227906
+                  "rmse": 14.714529500228608
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 14.13230772299381
+                  "rmse": 14.13230772299423
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 16.2042689686429
+                  "rmse": 16.20426896864388
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 14.41174596497594
+                  "rmse": 14.411745964980271
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 13.513160946556615
+                  "rmse": 13.51316094655793
                 }
               ],
-              "relative_rmse_to_full_percent": 29.3280348218369
+              "relative_rmse_to_full_percent": 29.32803482185724
             },
             "volume_species": {
               "variables": [
@@ -143,35 +143,35 @@
                 "spruce_fraction2015"
               ],
               "status": "OK",
-              "cv_rmse": 14.627322739999048,
+              "cv_rmse": 14.627322740001093,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 14.65336637512211
+                  "rmse": 14.653366375122648
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 13.895609891560435
+                  "rmse": 13.895609891561291
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 15.85091852128656
+                  "rmse": 15.850918521287173
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 14.077017140092957
+                  "rmse": 14.077017140096828
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 12.988274138425618
+                  "rmse": 12.988274138426402
                 }
               ],
-              "relative_rmse_to_full_percent": 26.881326213234892
+              "relative_rmse_to_full_percent": 26.88132621325259
             },
             "volume_species_diameter": {
               "variables": [
@@ -180,35 +180,35 @@
                 "log1p_DGV2015"
               ],
               "status": "OK",
-              "cv_rmse": 11.787407813167757,
+              "cv_rmse": 11.787407813166801,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.88735205782619
+                  "rmse": 11.887352057825323
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.621254275174048
+                  "rmse": 11.621254275171031
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.699630673385395
+                  "rmse": 12.699630673381574
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.27212137264355
+                  "rmse": 11.272121372644737
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.273384317834461
+                  "rmse": 10.273384317836749
                 }
               ],
-              "relative_rmse_to_full_percent": 2.2471413624574943
+              "relative_rmse_to_full_percent": 2.24714136244919
             },
             "volume_species_SIS": {
               "variables": [
@@ -218,35 +218,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 14.587512665505962,
+              "cv_rmse": 14.587512665508752,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 14.58010925694742
+                  "rmse": 14.580109256948793
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 13.7228446847081
+                  "rmse": 13.722844684709962
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 15.705894299899485
+                  "rmse": 15.705894299900834
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 14.152785703368972
+                  "rmse": 14.15278570337352
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 12.56648590880819
+                  "rmse": 12.566485908807937
                 }
               ],
-              "relative_rmse_to_full_percent": 26.536002934456214
+              "relative_rmse_to_full_percent": 26.536002934480372
             },
             "volume_species_basal": {
               "variables": [
@@ -255,70 +255,70 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 13.53877684695035,
+              "cv_rmse": 13.538776846951542,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 13.133608662759613
+                  "rmse": 13.133608662759428
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 12.861428053043307
+                  "rmse": 12.861428053043863
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 14.238410257865352
+                  "rmse": 14.238410257865723
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 13.4792148058653
+                  "rmse": 13.479214805867652
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 11.645191994024232
+                  "rmse": 11.645191994025542
                 }
               ],
-              "relative_rmse_to_full_percent": 17.438986763357
+              "relative_rmse_to_full_percent": 17.438986763367303
             },
             "basal_only": {
               "variables": [
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 20.977155227861704,
+              "cv_rmse": 20.977155227861722,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 20.001663351907887
+                  "rmse": 20.00166335190792
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 19.175735857141035
+                  "rmse": 19.175735857141067
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 21.53956466998967
+                  "rmse": 21.53956466998963
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 21.379785469965416
+                  "rmse": 21.37978546996546
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 21.85555383396759
+                  "rmse": 21.8555538339675
                 }
               ],
-              "relative_rmse_to_full_percent": 81.96147872048387
+              "relative_rmse_to_full_percent": 81.96147872048397
             },
             "basal_species": {
               "variables": [
@@ -326,7 +326,7 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 21.078809627251445,
+              "cv_rmse": 21.078809627251466,
               "folds": [
                 {
                   "fold": 0,
@@ -336,7 +336,7 @@
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 19.227544122927668
+                  "rmse": 19.227544122927696
                 },
                 {
                   "fold": 2,
@@ -346,15 +346,15 @@
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 21.410928199905005
+                  "rmse": 21.41092819990505
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 21.717832352872392
+                  "rmse": 21.71783235287227
                 }
               ],
-              "relative_rmse_to_full_percent": 82.84325628424199
+              "relative_rmse_to_full_percent": 82.84325628424212
             },
             "basal_species_diameter": {
               "variables": [
@@ -363,35 +363,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 17.19857261800162,
+              "cv_rmse": 17.198572618001997,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 16.68497042698007
+                  "rmse": 16.68497042698098
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 15.960064704577729
+                  "rmse": 15.960064704577952
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 18.0775157475632
+                  "rmse": 18.077515747563737
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 17.201271089140942
+                  "rmse": 17.20127108914106
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 14.846883050645475
+                  "rmse": 14.846883050645047
                 }
               ],
-              "relative_rmse_to_full_percent": 49.18503826947178
+              "relative_rmse_to_full_percent": 49.185038269475
             },
             "basal_species_SIS": {
               "variables": [
@@ -401,35 +401,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 21.019201431809844,
+              "cv_rmse": 21.01920143180981,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 20.055530262885796
+                  "rmse": 20.055530262885767
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 19.218268414136293
+                  "rmse": 19.218268414136357
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 21.880737911513645
+                  "rmse": 21.880737911513606
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 21.252675095434714
+                  "rmse": 21.252675095434668
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 21.638864679131178
+                  "rmse": 21.63886467913112
                 }
               ],
-              "relative_rmse_to_full_percent": 82.32619878675982
+              "relative_rmse_to_full_percent": 82.32619878675949
             },
             "all_except_basal": {
               "variables": [
@@ -440,35 +440,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.739877297721494,
+              "cv_rmse": 11.739877297720309,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.78395888264457
+                  "rmse": 11.783958882640915
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.594394958171922
+                  "rmse": 11.594394958167001
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.588786274732549
+                  "rmse": 12.588786274727363
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.286895392248073
+                  "rmse": 11.28689539225119
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.085405973681047
+                  "rmse": 10.085405973682432
                 }
               ],
-              "relative_rmse_to_full_percent": 1.8348489052103956
+              "relative_rmse_to_full_percent": 1.8348489052000927
             },
             "all_except_volume": {
               "variables": [
@@ -479,35 +479,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 17.130780784585053,
+              "cv_rmse": 17.130780784585596,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 16.535024000924956
+                  "rmse": 16.53502400092602
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 15.803405311714188
+                  "rmse": 15.803405311714865
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 18.040244930583203
+                  "rmse": 18.04024493058389
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 17.16825716727307
+                  "rmse": 17.168257167273328
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 14.617873878078438
+                  "rmse": 14.617873878077438
                 }
               ],
-              "relative_rmse_to_full_percent": 48.596993698143656
+              "relative_rmse_to_full_percent": 48.59699369814834
             },
             "all_except_species": {
               "variables": [
@@ -518,35 +518,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.671102888564432,
+              "cv_rmse": 11.671102888564262,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.534626041757596
+                  "rmse": 11.534626041758436
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.593731241567086
+                  "rmse": 11.593731241563704
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.419783570482348
+                  "rmse": 12.419783570480856
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.335343592014855
+                  "rmse": 11.335343592015773
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.302907069813136
+                  "rmse": 10.302907069812457
                 }
               ],
-              "relative_rmse_to_full_percent": 1.238281207998293
+              "relative_rmse_to_full_percent": 1.238281207996783
             },
             "all_except_diameter": {
               "variables": [
@@ -557,35 +557,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 13.430228284081124,
+              "cv_rmse": 13.430228284082782,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 13.006069384257001
+                  "rmse": 13.006069384257609
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 12.713647499953051
+                  "rmse": 12.713647499955062
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 14.093804016111479
+                  "rmse": 14.093804016112168
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 13.410181997248259
+                  "rmse": 13.41018199725088
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 11.391379104978633
+                  "rmse": 11.391379104978242
                 }
               ],
-              "relative_rmse_to_full_percent": 16.49740737386791
+              "relative_rmse_to_full_percent": 16.497407373882254
             },
             "all_except_SIS_pine": {
               "variables": [
@@ -596,35 +596,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.735748029853264,
+              "cv_rmse": 11.73574802985245,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.555652716066646
+                  "rmse": 11.555652716067225
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.476799474300437
+                  "rmse": 11.476799474297433
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.343565682620216
+                  "rmse": 12.34356568261693
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.54642524694614
+                  "rmse": 11.546425246946612
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.15463676113211
+                  "rmse": 10.154636761135176
                 }
               ],
-              "relative_rmse_to_full_percent": 1.799030526637413
+              "relative_rmse_to_full_percent": 1.7990305266303297
             },
             "all_except_SIS_spruce": {
               "variables": [
@@ -635,35 +635,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.670333861435102,
+              "cv_rmse": 11.670333861434026,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.517808243446183
+                  "rmse": 11.517808243445131
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.432787069466675
+                  "rmse": 11.432787069462362
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.298880862660774
+                  "rmse": 12.298880862658192
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.453935224417428
+                  "rmse": 11.453935224417906
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.032571321763674
+                  "rmse": 10.032571321763482
                 }
               ],
-              "relative_rmse_to_full_percent": 1.2316104601247657
+              "relative_rmse_to_full_percent": 1.2316104601153954
             },
             "all_except_both_SIS": {
               "variables": [
@@ -673,35 +673,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.609723512002734,
+              "cv_rmse": 11.609723512000969,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.55482358209358
+                  "rmse": 11.554823582092478
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.47201932142529
+                  "rmse": 11.472019321420161
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.332935393818197
+                  "rmse": 12.332935393814978
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.270304331087758
+                  "rmse": 11.27030433108723
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.151060138516957
+                  "rmse": 10.151060138519211
                 }
               ],
-              "relative_rmse_to_full_percent": 0.7058600097571865
+              "relative_rmse_to_full_percent": 0.7058600097418211
             },
             "all_variables": {
               "variables": [
@@ -713,32 +713,32 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.528349503075484,
+              "cv_rmse": 11.528349503075487,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 11.42567450284121
+                  "rmse": 11.42567450283951
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 11.440882215161677
+                  "rmse": 11.44088221515934
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 12.218088457616206
+                  "rmse": 12.218088457613103
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 11.219839375386025
+                  "rmse": 11.219839375389116
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 10.011830724384062
+                  "rmse": 10.011830724384886
                 }
               ],
               "relative_rmse_to_full_percent": 0.0
@@ -776,42 +776,42 @@
                   "rmse": 37.50781925896875
                 }
               ],
-              "relative_rmse_to_full_percent": 438.9460854068438
+              "relative_rmse_to_full_percent": 438.9460854068348
             },
             "volume_only": {
               "variables": [
                 "log1p_total_volume2015_div6"
               ],
               "status": "OK",
-              "cv_rmse": 24.04059610243766,
+              "cv_rmse": 24.040596102438727,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 22.45702423971622
+                  "rmse": 22.457024239716166
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 20.884041485070032
+                  "rmse": 20.8840414850704
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 26.658862820909913
+                  "rmse": 26.65886282091031
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 23.679531253108006
+                  "rmse": 23.679531253110074
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 25.947985977193866
+                  "rmse": 25.94798597719433
                 }
               ],
-              "relative_rmse_to_full_percent": 190.97294906233282
+              "relative_rmse_to_full_percent": 190.9729490623409
             },
             "volume_species": {
               "variables": [
@@ -819,35 +819,35 @@
                 "spruce_fraction2015"
               ],
               "status": "OK",
-              "cv_rmse": 22.79942659543902,
+              "cv_rmse": 22.799426595440078,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 21.540733205521747
+                  "rmse": 21.540733205522
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 20.84857916552205
+                  "rmse": 20.84857916552259
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 25.086048071593282
+                  "rmse": 25.08604807159367
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 22.299684739649912
+                  "rmse": 22.299684739651845
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 24.197034672119383
+                  "rmse": 24.197034672119646
                 }
               ],
-              "relative_rmse_to_full_percent": 175.95057814445792
+              "relative_rmse_to_full_percent": 175.95057814446616
             },
             "volume_species_diameter": {
               "variables": [
@@ -856,35 +856,35 @@
                 "log1p_DGV2015"
               ],
               "status": "OK",
-              "cv_rmse": 20.524790035547777,
+              "cv_rmse": 20.524790035546154,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 18.889584991378157
+                  "rmse": 18.889584991378385
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 18.955924648794166
+                  "rmse": 18.955924648790248
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 22.497586174374387
+                  "rmse": 22.497586174371563
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 20.32062433112221
+                  "rmse": 20.320624331121063
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 20.44074224562428
+                  "rmse": 20.44074224562297
                 }
               ],
-              "relative_rmse_to_full_percent": 148.41974217614998
+              "relative_rmse_to_full_percent": 148.41974217612625
             },
             "volume_species_SIS": {
               "variables": [
@@ -894,35 +894,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 22.888329775600873,
+              "cv_rmse": 22.888329775601573,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 21.55700430245234
+                  "rmse": 21.557004302452565
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 20.612538005219175
+                  "rmse": 20.612538005219434
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 25.052864485768172
+                  "rmse": 25.052864485768527
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 22.56655852638888
+                  "rmse": 22.566558526390068
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 23.906120703790766
+                  "rmse": 23.906120703791615
                 }
               ],
-              "relative_rmse_to_full_percent": 177.02660888855797
+              "relative_rmse_to_full_percent": 177.02660888856184
             },
             "volume_species_basal": {
               "variables": [
@@ -931,42 +931,42 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.38172521953012,
+              "cv_rmse": 8.381725219530116,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.84143458556389
+                  "rmse": 7.8414345855639676
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.076393510596363
+                  "rmse": 8.07639351059651
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.910639468843367
+                  "rmse": 9.910639468843188
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.709169674923777
+                  "rmse": 7.709169674923841
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.739493875723063
+                  "rmse": 7.739493875722735
                 }
               ],
-              "relative_rmse_to_full_percent": 1.4473723931293758
+              "relative_rmse_to_full_percent": 1.447372393127666
             },
             "basal_only": {
               "variables": [
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.483519468155032,
+              "cv_rmse": 8.483519468155027,
               "folds": [
                 {
                   "fold": 0,
@@ -991,10 +991,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 8.400602366376104
+                  "rmse": 8.400602366375725
                 }
               ],
-              "relative_rmse_to_full_percent": 2.6794288942979083
+              "relative_rmse_to_full_percent": 2.679428894296132
             },
             "basal_species": {
               "variables": [
@@ -1002,22 +1002,22 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.47950235874353,
+              "cv_rmse": 8.479502358743478,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 8.017393354797383
+                  "rmse": 8.017393354797457
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.313507979665772
+                  "rmse": 8.313507979665701
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.849500301206264
+                  "rmse": 9.849500301206085
                 },
                 {
                   "fold": 3,
@@ -1027,10 +1027,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 8.255486828721683
+                  "rmse": 8.25548682872122
                 }
               ],
-              "relative_rmse_to_full_percent": 2.6308082125481524
+              "relative_rmse_to_full_percent": 2.630808212545821
             },
             "basal_species_diameter": {
               "variables": [
@@ -1039,7 +1039,7 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.455569073553868,
+              "cv_rmse": 8.455569073553924,
               "folds": [
                 {
                   "fold": 0,
@@ -1049,25 +1049,25 @@
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.15944058711673
+                  "rmse": 8.159440587116801
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.914697802867526
+                  "rmse": 9.914697802867614
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.818163225911138
+                  "rmse": 7.818163225911202
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.984982362642622
+                  "rmse": 7.984982362642224
                 }
               ],
-              "relative_rmse_to_full_percent": 2.3411340903794597
+              "relative_rmse_to_full_percent": 2.3411340903784605
             },
             "basal_species_SIS": {
               "variables": [
@@ -1077,17 +1077,17 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.412625337266679,
+              "cv_rmse": 8.412625337266894,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.833882978841354
+                  "rmse": 7.833882978841741
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.22085656176505
+                  "rmse": 8.220856561765267
                 },
                 {
                   "fold": 2,
@@ -1097,15 +1097,15 @@
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.916243763397361
+                  "rmse": 7.916243763397674
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 8.407408127029665
+                  "rmse": 8.40740812702921
                 }
               ],
-              "relative_rmse_to_full_percent": 1.8213688758234259
+              "relative_rmse_to_full_percent": 1.8213688758243363
             },
             "all_except_basal": {
               "variables": [
@@ -1116,35 +1116,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 20.615935024580406,
+              "cv_rmse": 20.61593502457838,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 18.902990172297176
+                  "rmse": 18.902990172296118
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 18.86485342635534
+                  "rmse": 18.86485342635118
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 22.46752536464779
+                  "rmse": 22.467525364643436
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 20.55613501167398
+                  "rmse": 20.556135011673426
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 20.341538791284986
+                  "rmse": 20.34153879128292
                 }
               ],
-              "relative_rmse_to_full_percent": 149.52290642956837
+              "relative_rmse_to_full_percent": 149.52290642953972
             },
             "all_except_volume": {
               "variables": [
@@ -1155,35 +1155,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.382357383060794,
+              "cv_rmse": 8.38235738306081,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.760344770267046
+                  "rmse": 7.760344770267279
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.061371004001748
+                  "rmse": 8.061371004002117
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.700137589378148
+                  "rmse": 9.700137589377874
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.886762027451254
+                  "rmse": 7.886762027451316
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 8.09779673534605
+                  "rmse": 8.097796735345735
                 }
               ],
-              "relative_rmse_to_full_percent": 1.45502372115911
+              "relative_rmse_to_full_percent": 1.4550237211576222
             },
             "all_except_species": {
               "variables": [
@@ -1194,35 +1194,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.298267962396414,
+              "cv_rmse": 8.298267962396444,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.63383028587071
+                  "rmse": 7.633830285870789
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.008707645785032
+                  "rmse": 8.008707645786146
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.75954077850338
+                  "rmse": 9.7595407785032
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.713693541088472
+                  "rmse": 7.713693541088408
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.927017784693638
+                  "rmse": 7.927017784693238
                 }
               ],
-              "relative_rmse_to_full_percent": 0.43725583339959684
+              "relative_rmse_to_full_percent": 0.4372558333982868
             },
             "all_except_diameter": {
               "variables": [
@@ -1233,35 +1233,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.308249300757355,
+              "cv_rmse": 8.308249300757574,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.671058373960974
+                  "rmse": 7.671058373961132
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 7.998407365959687
+                  "rmse": 7.998407365960058
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.69145008313578
+                  "rmse": 9.691450083135871
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.77465323974729
+                  "rmse": 7.774653239747608
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.838784430517858
+                  "rmse": 7.838784430517291
                 }
               ],
-              "relative_rmse_to_full_percent": 0.5580639633684381
+              "relative_rmse_to_full_percent": 0.5580639633694151
             },
             "all_except_SIS_pine": {
               "variables": [
@@ -1272,35 +1272,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.487620042376665,
+              "cv_rmse": 8.48762004237647,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.777947900430684
+                  "rmse": 7.777947900430606
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.177353536376469
+                  "rmse": 8.177353536377122
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.853357322892837
+                  "rmse": 9.853357322892567
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 8.007151688890035
+                  "rmse": 8.007151688889664
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.60538235252899
+                  "rmse": 7.605382352528572
                 }
               ],
-              "relative_rmse_to_full_percent": 2.7290597840243347
+              "relative_rmse_to_full_percent": 2.7290597840202713
             },
             "all_except_SIS_spruce": {
               "variables": [
@@ -1311,27 +1311,27 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.388611356800117,
+              "cv_rmse": 8.38861135679985,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.709702066386142
+                  "rmse": 7.709702066385907
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.089381235202689
+                  "rmse": 8.089381235203717
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.767744457113107
+                  "rmse": 9.767744457112745
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.879609896980561
+                  "rmse": 7.8796098969800585
                 },
                 {
                   "fold": 4,
@@ -1339,7 +1339,7 @@
                   "rmse": 7.656352056733904
                 }
               ],
-              "relative_rmse_to_full_percent": 1.530718066446357
+              "relative_rmse_to_full_percent": 1.5307180664414277
             },
             "all_except_both_SIS": {
               "variables": [
@@ -1349,35 +1349,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.319715250426544,
+              "cv_rmse": 8.319715250426244,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.789879149333532
+                  "rmse": 7.789879149333455
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.224859263624053
+                  "rmse": 8.224859263624776
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.863186823170636
+                  "rmse": 9.8631868231701
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.586492164569832
+                  "rmse": 7.586492164569375
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.597758767777733
+                  "rmse": 7.597758767777482
                 }
               ],
-              "relative_rmse_to_full_percent": 0.6968409377341445
+              "relative_rmse_to_full_percent": 0.6968409377288376
             },
             "all_variables": {
               "variables": [
@@ -1389,32 +1389,32 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.262141267739509,
+              "cv_rmse": 8.262141267739645,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24572,
-                  "rmse": 7.621632865674515
+                  "rmse": 7.621632865674674
                 },
                 {
                   "fold": 1,
                   "test_cells": 12537,
-                  "rmse": 8.179199567232075
+                  "rmse": 8.179199567233239
                 },
                 {
                   "fold": 2,
                   "test_cells": 33780,
-                  "rmse": 9.655278405749055
+                  "rmse": 9.655278405748962
                 },
                 {
                   "fold": 3,
                   "test_cells": 60172,
-                  "rmse": 7.674661278589087
+                  "rmse": 7.674661278589152
                 },
                 {
                   "fold": 4,
                   "test_cells": 1466,
-                  "rmse": 7.717933045426778
+                  "rmse": 7.717933045426697
                 }
               ],
               "relative_rmse_to_full_percent": 0.0
@@ -1517,42 +1517,42 @@
                   "rmse": 32.46683373168946
                 }
               ],
-              "relative_rmse_to_full_percent": 269.54463860635957
+              "relative_rmse_to_full_percent": 269.54463860646916
             },
             "volume_only": {
               "variables": [
                 "log1p_total_volume2015_div6"
               ],
               "status": "OK",
-              "cv_rmse": 14.88146512949849,
+              "cv_rmse": 14.881465129500294,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 14.691651954744822
+                  "rmse": 14.691651954743582
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 14.14998968268257
+                  "rmse": 14.149989682684867
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 16.20062221813138
+                  "rmse": 16.20062221813247
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 14.36085093046466
+                  "rmse": 14.360850930468137
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 13.063353182907338
+                  "rmse": 13.063353182907486
                 }
               ],
-              "relative_rmse_to_full_percent": 30.698088873944652
+              "relative_rmse_to_full_percent": 30.698088873999254
             },
             "volume_species": {
               "variables": [
@@ -1560,35 +1560,35 @@
                 "spruce_fraction2015"
               ],
               "status": "OK",
-              "cv_rmse": 14.603128274889906,
+              "cv_rmse": 14.603128274891523,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 14.637768511014752
+                  "rmse": 14.637768511013505
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 13.928908338600213
+                  "rmse": 13.928908338601941
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 15.847875262704584
+                  "rmse": 15.847875262705866
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 14.026772540900739
+                  "rmse": 14.026772540903801
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 12.571177480938744
+                  "rmse": 12.5711774809392
                 }
               ],
-              "relative_rmse_to_full_percent": 28.253565122824398
+              "relative_rmse_to_full_percent": 28.253565122876644
             },
             "volume_species_diameter": {
               "variables": [
@@ -1597,35 +1597,35 @@
                 "log1p_DGV2015"
               ],
               "status": "OK",
-              "cv_rmse": 11.762312856736083,
+              "cv_rmse": 11.762312856730343,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.873896232021071
+                  "rmse": 11.873896232006066
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.664653076318476
+                  "rmse": 11.66465307631858
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.699341096092185
+                  "rmse": 12.699341096085922
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 11.21142606286357
+                  "rmse": 11.211426062860719
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 10.058859874230864
+                  "rmse": 10.058859874234093
                 }
               ],
-              "relative_rmse_to_full_percent": 3.3037941986994612
+              "relative_rmse_to_full_percent": 3.303794198679677
             },
             "volume_species_SIS": {
               "variables": [
@@ -1635,35 +1635,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 14.558862898329961,
+              "cv_rmse": 14.558862898331732,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 14.568928578557289
+                  "rmse": 14.568928578556998
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 13.754319384600194
+                  "rmse": 13.754319384602953
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 15.700253578141627
+                  "rmse": 15.700253578143203
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 14.093782471604685
+                  "rmse": 14.093782471607307
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 12.119293963473007
+                  "rmse": 12.11929396347243
                 }
               ],
-              "relative_rmse_to_full_percent": 27.864799630359393
+              "relative_rmse_to_full_percent": 27.86479963041286
             },
             "volume_species_basal": {
               "variables": [
@@ -1672,52 +1672,52 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 13.165378131842504,
+              "cv_rmse": 13.1653781318436,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 12.982407213814884
+                  "rmse": 12.982407213814602
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 12.868021833302027
+                  "rmse": 12.868021833303244
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 14.041777883782757
+                  "rmse": 14.041777883783386
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 12.823980164506228
+                  "rmse": 12.823980164508175
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 11.447695535918404
+                  "rmse": 11.447695535918738
                 }
               ],
-              "relative_rmse_to_full_percent": 15.626367844913048
+              "relative_rmse_to_full_percent": 15.626367844956967
             },
             "basal_only": {
               "variables": [
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 19.556024962640297,
+              "cv_rmse": 19.556024962640315,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 19.641103981153513
+                  "rmse": 19.641103981153606
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 19.146615853563034
+                  "rmse": 19.146615853563066
                 },
                 {
                   "fold": 2,
@@ -1732,10 +1732,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 22.17204320329172
+                  "rmse": 22.172043203291633
                 }
               ],
-              "relative_rmse_to_full_percent": 71.75291991389948
+              "relative_rmse_to_full_percent": 71.75291991395056
             },
             "basal_species": {
               "variables": [
@@ -1743,22 +1743,22 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 19.60284198880515,
+              "cv_rmse": 19.60284198880517,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 19.746419169750926
+                  "rmse": 19.746419169750954
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 19.144492051081492
+                  "rmse": 19.144492051081524
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 21.054537595403264
+                  "rmse": 21.054537595403307
                 },
                 {
                   "fold": 3,
@@ -1768,10 +1768,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 22.095686806430415
+                  "rmse": 22.09568680643033
                 }
               ],
-              "relative_rmse_to_full_percent": 72.16409554702841
+              "relative_rmse_to_full_percent": 72.16409554707965
             },
             "basal_species_diameter": {
               "variables": [
@@ -1780,35 +1780,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 16.265560472989844,
+              "cv_rmse": 16.265560472990344,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 16.3048438235365
+                  "rmse": 16.304843823537546
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 15.871668124867774
+                  "rmse": 15.87166812486732
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 17.599693371028703
+                  "rmse": 17.599693371029154
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 15.558679472939344
+                  "rmse": 15.558679472939858
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 15.032241244462353
+                  "rmse": 15.032241244462524
                 }
               ],
-              "relative_rmse_to_full_percent": 42.854057028925794
+              "relative_rmse_to_full_percent": 42.85405702897256
             },
             "basal_species_SIS": {
               "variables": [
@@ -1818,22 +1818,22 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 19.583847546067503,
+              "cv_rmse": 19.583847546067506,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 19.65741853440682
+                  "rmse": 19.657418534406723
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 19.10367226763528
+                  "rmse": 19.103672267635247
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 21.134159694281752
+                  "rmse": 21.134159694281834
                 },
                 {
                   "fold": 3,
@@ -1843,10 +1843,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 21.999384911822762
+                  "rmse": 21.999384911822734
                 }
               ],
-              "relative_rmse_to_full_percent": 71.99727478419133
+              "relative_rmse_to_full_percent": 71.99727478424238
             },
             "all_except_basal": {
               "variables": [
@@ -1857,35 +1857,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.710268754340763,
+              "cv_rmse": 11.710268754335473,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.770402049221092
+                  "rmse": 11.7704020492073
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.635068611017605
+                  "rmse": 11.635068611019312
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.584093466878299
+                  "rmse": 12.584093466873313
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 11.220183553490484
+                  "rmse": 11.220183553487011
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 9.857444109497873
+                  "rmse": 9.857444109498713
                 }
               ],
-              "relative_rmse_to_full_percent": 2.84671119907296
+              "relative_rmse_to_full_percent": 2.846711199057017
             },
             "all_except_volume": {
               "variables": [
@@ -1896,35 +1896,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 16.263745202858352,
+              "cv_rmse": 16.263745202858708,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 16.19209242400177
+                  "rmse": 16.192092424002784
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 15.7387148845674
+                  "rmse": 15.738714884567132
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 17.568048821326727
+                  "rmse": 17.568048821327327
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 15.654898823202297
+                  "rmse": 15.65489882320236
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 14.857889678271432
+                  "rmse": 14.857889678270961
                 }
               ],
-              "relative_rmse_to_full_percent": 42.838114221217594
+              "relative_rmse_to_full_percent": 42.83811422126307
             },
             "all_except_species": {
               "variables": [
@@ -1935,35 +1935,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.485366470081447,
+              "cv_rmse": 11.485366470078423,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.448683489366058
+                  "rmse": 11.448683489356604
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.626441971168664
+                  "rmse": 11.626441971171822
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.31624609880846
+                  "rmse": 12.316246098807168
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 11.003760234126299
+                  "rmse": 11.00376023412353
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 10.206702536035168
+                  "rmse": 10.206702536033545
                 }
               ],
-              "relative_rmse_to_full_percent": 0.8714823838798402
+              "relative_rmse_to_full_percent": 0.8714823838831931
             },
             "all_except_diameter": {
               "variables": [
@@ -1974,35 +1974,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 13.096634989581366,
+              "cv_rmse": 13.096634989582766,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 12.861806766147815
+                  "rmse": 12.861806766147627
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 12.733093685659773
+                  "rmse": 12.733093685661997
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 13.924508279456909
+                  "rmse": 13.924508279457987
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 12.823596191983658
+                  "rmse": 12.823596191985802
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 11.221767264193087
+                  "rmse": 11.221767264191781
                 }
               ],
-              "relative_rmse_to_full_percent": 15.022623708261417
+              "relative_rmse_to_full_percent": 15.022623708307826
             },
             "all_except_SIS_pine": {
               "variables": [
@@ -2013,35 +2013,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.58515475284817,
+              "cv_rmse": 11.585154752844838,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.484974746764331
+                  "rmse": 11.484974746753636
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.524474792053711
+                  "rmse": 11.524474792055175
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.257252535406549
+                  "rmse": 12.257252535403593
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 11.278586856081887
+                  "rmse": 11.278586856080294
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 10.059198572003709
+                  "rmse": 10.059198572004279
                 }
               ],
-              "relative_rmse_to_full_percent": 1.7478838494701332
+              "relative_rmse_to_full_percent": 1.7478838494710436
             },
             "all_except_SIS_spruce": {
               "variables": [
@@ -2052,35 +2052,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.526829499541213,
+              "cv_rmse": 11.526829499537836,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.451267153534348
+                  "rmse": 11.451267153522773
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.47745281031401
+                  "rmse": 11.477452810315112
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.217211133492771
+                  "rmse": 12.21721113348995
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 11.197460069932298
+                  "rmse": 11.197460069931005
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 9.94268722555128
+                  "rmse": 9.942687225550895
                 }
               ],
-              "relative_rmse_to_full_percent": 1.235635957614556
+              "relative_rmse_to_full_percent": 1.2356359576149112
             },
             "all_except_both_SIS": {
               "variables": [
@@ -2090,35 +2090,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.453128723152352,
+              "cv_rmse": 11.453128723147692,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.483357163634608
+                  "rmse": 11.483357163622907
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.515234768457299
+                  "rmse": 11.515234768457926
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.243625071846678
+                  "rmse": 12.243625071844223
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 10.988375909671463
+                  "rmse": 10.98837590966719
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 10.047400181236792
+                  "rmse": 10.047400181236094
                 }
               ],
-              "relative_rmse_to_full_percent": 0.5883508590891262
+              "relative_rmse_to_full_percent": 0.5883508590780462
             },
             "all_variables": {
               "variables": [
@@ -2130,32 +2130,32 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 11.386138280760422,
+              "cv_rmse": 11.386138280757045,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 11.356765639364694
+                  "rmse": 11.356765639354363
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 11.477870182965168
+                  "rmse": 11.477870182965326
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 12.142230745562882
+                  "rmse": 12.142230745560262
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 10.963452268030123
+                  "rmse": 10.963452268028345
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 9.909545834541383
+                  "rmse": 9.909545834542861
                 }
               ],
               "relative_rmse_to_full_percent": 0.0
@@ -2193,42 +2193,42 @@
                   "rmse": 37.43961973526363
                 }
               ],
-              "relative_rmse_to_full_percent": 438.21859526860385
+              "relative_rmse_to_full_percent": 438.2185952685858
             },
             "volume_only": {
               "variables": [
                 "log1p_total_volume2015_div6"
               ],
               "status": "OK",
-              "cv_rmse": 23.258742536298424,
+              "cv_rmse": 23.258742536299255,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 22.235936867698022
+                  "rmse": 22.23593686769715
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 20.904744086680243
+                  "rmse": 20.904744086681536
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 26.385252892216965
+                  "rmse": 26.385252892217604
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 22.15259359485391
+                  "rmse": 22.15259359485551
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 25.885818618810863
+                  "rmse": 25.885818618810667
                 }
               ],
-              "relative_rmse_to_full_percent": 182.14480903562142
+              "relative_rmse_to_full_percent": 182.144809035622
             },
             "volume_species": {
               "variables": [
@@ -2236,35 +2236,35 @@
                 "spruce_fraction2015"
               ],
               "status": "OK",
-              "cv_rmse": 21.93932351725852,
+              "cv_rmse": 21.939323517259382,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 21.308098865536177
+                  "rmse": 21.30809886553555
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 20.87099962807717
+                  "rmse": 20.870999628078266
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 24.786431068291666
+                  "rmse": 24.7864310682922
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 20.598646187746706
+                  "rmse": 20.5986461877484
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 24.17195809382035
+                  "rmse": 24.171958093820585
                 }
               ],
-              "relative_rmse_to_full_percent": 166.13933382198906
+              "relative_rmse_to_full_percent": 166.1393338219906
             },
             "volume_species_diameter": {
               "variables": [
@@ -2273,35 +2273,35 @@
                 "log1p_DGV2015"
               ],
               "status": "OK",
-              "cv_rmse": 19.48710809853636,
+              "cv_rmse": 19.48710809853232,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 18.643431507117047
+                  "rmse": 18.64343150710648
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 18.962323199675524
+                  "rmse": 18.96232319967619
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 22.157706182074023
+                  "rmse": 22.157706182070672
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 18.25891546361066
+                  "rmse": 18.258915463607842
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 20.394076042978266
+                  "rmse": 20.394076042974206
                 }
               ],
-              "relative_rmse_to_full_percent": 136.3922462505179
+              "relative_rmse_to_full_percent": 136.39224625046097
             },
             "volume_species_SIS": {
               "variables": [
@@ -2311,35 +2311,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 21.91269473712709,
+              "cv_rmse": 21.91269473712789,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 21.36050328375535
+                  "rmse": 21.36050328375492
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 20.61157927018354
+                  "rmse": 20.611579270184418
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 24.62032092161144
+                  "rmse": 24.620320921612162
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 20.69149270190174
+                  "rmse": 20.69149270190312
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 23.781365419225263
+                  "rmse": 23.781365419225747
                 }
               ],
-              "relative_rmse_to_full_percent": 165.81630810065832
+              "relative_rmse_to_full_percent": 165.81630810065909
             },
             "volume_species_basal": {
               "variables": [
@@ -2348,17 +2348,17 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.345190286003511,
+              "cv_rmse": 8.345190286003545,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.830630750331927
+                  "rmse": 7.830630750332315
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.12127327677802
+                  "rmse": 8.121273276777945
                 },
                 {
                   "fold": 2,
@@ -2368,7 +2368,7 @@
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.6437919770188145
+                  "rmse": 7.64379197701875
                 },
                 {
                   "fold": 4,
@@ -2376,29 +2376,29 @@
                   "rmse": 7.804039052487031
                 }
               ],
-              "relative_rmse_to_full_percent": 1.232992967516866
+              "relative_rmse_to_full_percent": 1.2329929675138684
             },
             "basal_only": {
               "variables": [
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.387701816030194,
+              "cv_rmse": 8.387701816030265,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.939903187430863
+                  "rmse": 7.939903187431017
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.23832296106882
+                  "rmse": 8.23832296106904
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.841089055351345
+                  "rmse": 9.841089055351436
                 },
                 {
                   "fold": 3,
@@ -2408,10 +2408,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 8.41387293633387
+                  "rmse": 8.413872936333568
                 }
               ],
-              "relative_rmse_to_full_percent": 1.7486875499935994
+              "relative_rmse_to_full_percent": 1.748687549991046
             },
             "basal_species": {
               "variables": [
@@ -2419,22 +2419,22 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.392777112914942,
+              "cv_rmse": 8.392777112915093,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.974338753552726
+                  "rmse": 7.974338753553032
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.319658746218286
+                  "rmse": 8.319658746218503
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.79719526628535
+                  "rmse": 9.79719526628562
                 },
                 {
                   "fold": 3,
@@ -2444,10 +2444,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 8.287634173907223
+                  "rmse": 8.287634173906914
                 }
               ],
-              "relative_rmse_to_full_percent": 1.8102544497566209
+              "relative_rmse_to_full_percent": 1.8102544497550443
             },
             "basal_species_diameter": {
               "variables": [
@@ -2456,22 +2456,22 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.392693862140183,
+              "cv_rmse": 8.392693862140273,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.913406358812955
+                  "rmse": 7.9134063588131855
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.204205087591609
+                  "rmse": 8.204205087591903
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.852297324465981
+                  "rmse": 9.85229732446607
                 },
                 {
                   "fold": 3,
@@ -2481,10 +2481,10 @@
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 8.05012616148721
+                  "rmse": 8.050126161486814
                 }
               ],
-              "relative_rmse_to_full_percent": 1.809244559651435
+              "relative_rmse_to_full_percent": 1.8092445596491258
             },
             "basal_species_SIS": {
               "variables": [
@@ -2494,17 +2494,17 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.343244464124002,
+              "cv_rmse": 8.343244464124126,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.8019155970293825
+                  "rmse": 7.801915597029617
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.235938230018235
+                  "rmse": 8.2359382300186
                 },
                 {
                   "fold": 2,
@@ -2514,15 +2514,15 @@
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.7875970062482835
+                  "rmse": 7.7875970062484114
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 8.438438122451128
+                  "rmse": 8.438438122450675
                 }
               ],
-              "relative_rmse_to_full_percent": 1.209388787636767
+              "relative_rmse_to_full_percent": 1.2093887876348797
             },
             "all_except_basal": {
               "variables": [
@@ -2533,35 +2533,35 @@
                 "SIS_spruce_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 19.48289450483159,
+              "cv_rmse": 19.48289450482817,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 18.678976296671646
+                  "rmse": 18.678976296660352
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 18.884745673465698
+                  "rmse": 18.88474567346359
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 21.995604688972662
+                  "rmse": 21.995604688970573
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 18.365069539847887
+                  "rmse": 18.365069539846502
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 20.253366938548414
+                  "rmse": 20.253366938546684
                 }
               ],
-              "relative_rmse_to_full_percent": 136.34113241281455
+              "relative_rmse_to_full_percent": 136.34113241276506
             },
             "all_except_volume": {
               "variables": [
@@ -2572,35 +2572,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.33377187264445,
+              "cv_rmse": 8.33377187264459,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.739672100896846
+                  "rmse": 7.739672100897318
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.108297883094284
+                  "rmse": 8.10829788309473
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.649845751505099
+                  "rmse": 9.649845751505284
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.799614710418231
+                  "rmse": 7.799614710418167
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 8.15953911006368
+                  "rmse": 8.159539110062898
                 }
               ],
-              "relative_rmse_to_full_percent": 1.094479629934031
+              "relative_rmse_to_full_percent": 1.0944796299323434
             },
             "all_except_species": {
               "variables": [
@@ -2611,17 +2611,17 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.269550763684077,
+              "cv_rmse": 8.269550763684144,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.627130415734807
+                  "rmse": 7.627130415735206
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.04820510268389
+                  "rmse": 8.048205102684488
                 },
                 {
                   "fold": 2,
@@ -2631,15 +2631,15 @@
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.662936619149281
+                  "rmse": 7.662936619149152
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 7.990644800330867
+                  "rmse": 7.990644800330788
                 }
               ],
-              "relative_rmse_to_full_percent": 0.31543267606701786
+              "relative_rmse_to_full_percent": 0.31543267606448655
             },
             "all_except_diameter": {
               "variables": [
@@ -2650,35 +2650,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.278908332009063,
+              "cv_rmse": 8.278908332009243,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.660682473552294
+                  "rmse": 7.660682473552612
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.040341319407569
+                  "rmse": 8.040341319407792
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.650765826552238
+                  "rmse": 9.65076582655242
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.722773547831001
+                  "rmse": 7.722773547831131
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 7.89930183199782
+                  "rmse": 7.899301831997255
                 }
               ],
-              "relative_rmse_to_full_percent": 0.428946522482887
+              "relative_rmse_to_full_percent": 0.42894652248168796
             },
             "all_except_SIS_pine": {
               "variables": [
@@ -2689,7 +2689,7 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.470597298671423,
+              "cv_rmse": 8.47059729867143,
               "folds": [
                 {
                   "fold": 0,
@@ -2699,17 +2699,17 @@
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.20573938488215
+                  "rmse": 8.205739384882518
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.82522203009844
+                  "rmse": 9.82522203009817
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.976116683402049
+                  "rmse": 7.976116683402173
                 },
                 {
                   "fold": 4,
@@ -2717,7 +2717,7 @@
                   "rmse": 7.671374619191998
                 }
               ],
-              "relative_rmse_to_full_percent": 2.754267713376213
+              "relative_rmse_to_full_percent": 2.75426771337286
             },
             "all_except_SIS_spruce": {
               "variables": [
@@ -2728,35 +2728,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.37284309220404,
+              "cv_rmse": 8.372843092204,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.706415748002791
+                  "rmse": 7.70641574800287
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.115446903313645
+                  "rmse": 8.115446903313941
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.741095392254483
+                  "rmse": 9.741095392254392
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.850678965902081
+                  "rmse": 7.850678965901954
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 7.719601392507739
+                  "rmse": 7.719601392507822
                 }
               ],
-              "relative_rmse_to_full_percent": 1.5684408410453043
+              "relative_rmse_to_full_percent": 1.5684408410414186
             },
             "all_except_both_SIS": {
               "variables": [
@@ -2766,35 +2766,35 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.299982272375127,
+              "cv_rmse": 8.299982272375086,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.7850608879317
+                  "rmse": 7.785060887931856
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.24932386103581
+                  "rmse": 8.249323861036249
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.8331212967345
+                  "rmse": 9.83312129673459
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.549722650935896
+                  "rmse": 7.549722650935565
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 7.664681898506008
+                  "rmse": 7.664681898506091
                 }
               ],
-              "relative_rmse_to_full_percent": 0.684588153621446
+              "relative_rmse_to_full_percent": 0.6845881536175602
             },
             "all_variables": {
               "variables": [
@@ -2806,32 +2806,32 @@
                 "basal_raw_div20"
               ],
               "status": "OK",
-              "cv_rmse": 8.243547919877539,
+              "cv_rmse": 8.243547919877816,
               "folds": [
                 {
                   "fold": 0,
                   "test_cells": 24507,
-                  "rmse": 7.615743857419117
+                  "rmse": 7.615743857419437
                 },
                 {
                   "fold": 1,
                   "test_cells": 12373,
-                  "rmse": 8.200415818187144
+                  "rmse": 8.20041581818751
                 },
                 {
                   "fold": 2,
                   "test_cells": 33725,
-                  "rmse": 9.627377345147654
+                  "rmse": 9.627377345147746
                 },
                 {
                   "fold": 3,
                   "test_cells": 59656,
-                  "rmse": 7.641639128226794
+                  "rmse": 7.641639128227187
                 },
                 {
                   "fold": 4,
                   "test_cells": 1462,
-                  "rmse": 7.780295267003159
+                  "rmse": 7.78029526700275
                 }
               ],
               "relative_rmse_to_full_percent": 0.0
