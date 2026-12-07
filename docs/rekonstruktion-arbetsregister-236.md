@@ -46,6 +46,12 @@ I [#237](rekonstruktion-exakt-sis-overlapp-237.md) genomförs den tidigare **int
 
 `scripts/audit_age2025_product_identity_240.py` återanvänder endast de publicerade originalrapporterna #199, #238 och #239 för att redovisa redan mätta råvärdesintervall och förhindra felaktig åldersbakdatering. Nästa vetenskapligt nödvändiga beroende är **direkt läsning av rätt 2025-produktbeskrivning**, därefter oberoende daterad ålders-/tillväxtvalidering. **2010-analysen förblir pausad.**
 
+## #241 – Bekräftat officiellt tredje biomassalager (omdrev 3, 2025–)
+
+**Korrigering:** [Skogsstyrelsens nedladdningskatalog](https://www.skogsstyrelsen.se/laddanergeodata) visar uttryckligen **Skogliga grunddata Biomassa (omdrev 3, 2025–)**. Tidigare arbete #189–240 har inte visat någon **verifierad SGD3-biomasapixel** i Luleås urval; detta är en kvarvarande kontroll, **inte** ett bevis för att produkten saknas.
+
+Den gemensamma officiella **SkogligaGrunddata_3_1 ImageServer** använder **band 5 för ton TS/ha biomassa**, **band 8 för UnixDay**, och kan visa äldre omdrev där omdrev 3 inte finns. **Kräv explicit filter `Omdrev=3` och kontroll av verkliga tidsvärden** innan 2025 tillkommer som modellankare. [Käll- och analysplan #241](rekonstruktion-sgd3-biomassa-2025-241.md) och `scripts/audit_sgd3_2025_catalog_241.py` gör ny officiell källkatalogpreflight, återanvänder #237 (130 623) och #239 (109 651) som senare faktiska pixelurval. **Ingen tillväxtkurva eller fysisk v2 ännu.**
+
 ## Status per faktor för fysisk bakåträkning
 
 | Faktor | Status nu | Vad återstår – inte dubbelarbete |
