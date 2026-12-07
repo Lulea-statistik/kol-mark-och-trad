@@ -1,0 +1,77 @@
+{
+  "status": "REAL_EXACT_2003_2018_NO_RECORDED_HARVEST_AND_JOINT_SIS_STRUCTURE_SAME_CELL_OVERLAP_NOT_GROWTH",
+  "previous_evidence": "docs/data/biomass_backcast_evidence_reconciliation_236.json",
+  "prior_bounds_are_not_measured": true,
+  "result": {
+    "status": "REAL_EXACT_2003_2018_NO_RECORDED_HARVEST_AND_JOINT_SIS_STRUCTURE_SAME_CELL_OVERLAP_NOT_GROWTH",
+    "analysis_crs": "EPSG:3006",
+    "cell_size_m": 25,
+    "source_2015_native_crs": "EPSG:3006",
+    "source_2015_cell_size_m": 12.5,
+    "source_SGD2_native_crs": "EPSG:3006",
+    "source_SGD2_cell_size_m": 10,
+    "source_SIS_native_crs": "EPSG:3006",
+    "source_SIS_cell_size_m": 10,
+    "source_grids_already_fully_warped_to_same_target": true,
+    "joint_sources": "SIS_pine, SIS_spruce, basal_area_omdrev2, DGV_2015, DGV_SGD2",
+    "cohort_rule_fixed235": "same existing original valid paired biomass and species forest cells AND zero registered harvest yearbits 2003-2018",
+    "same_cell_measured_not_inferred_bounds": true,
+    "base_cells": 183407,
+    "fixed235_cells": 180126,
+    "joint214_cells": 132527,
+    "exact_joint_fixed_overlap_cells": 130623,
+    "exact_joint_fixed_overlap_ha": 8163.9375,
+    "fixed235_missing_joint_sources_cells": 49503,
+    "joint214_with_registered_event_2003_2018_cells": 1904,
+    "registered_event_excluded_from_original_baseline_cells": 3281,
+    "previous_mathematical_lower_bound": 129246,
+    "previous_mathematical_upper_bound": 132527,
+    "spruce_share_2015_bins": [
+      {
+        "min": 0,
+        "max": 0.2,
+        "cells": 45592
+      },
+      {
+        "min": 0.2,
+        "max": 0.4,
+        "cells": 37612
+      },
+      {
+        "min": 0.4,
+        "max": 0.6,
+        "cells": 30531
+      },
+      {
+        "min": 0.6,
+        "max": 0.8,
+        "cells": 12068
+      },
+      {
+        "min": 0.8,
+        "max": 1.0,
+        "cells": 4820
+      }
+    ],
+    "geographic_20km_block_cell_counts_sorted": [
+      33220,
+      28962,
+      28634,
+      12578,
+      11793,
+      9311,
+      4648,
+      1462,
+      15
+    ],
+    "spatial_block_positions_published": false,
+    "no_recorded_event_means_proven_unharvested": false,
+    "verified_age_2015_or_SGD2_observation_used": false,
+    "SIS_physical_units_or_observation_year_certified": false,
+    "biological_growth_2003_2018_estimated": false,
+    "no_2010_biomass_or_species_used": true,
+    "model_v2_created": false
+  },
+  "synthetic_data_used": false,
+  "no_new_growth_function_or_historical_biomass_reconstructed": true
+}
