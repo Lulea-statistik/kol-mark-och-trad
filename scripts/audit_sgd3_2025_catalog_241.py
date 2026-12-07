@@ -79,7 +79,10 @@ def run(boundary_path):
     query={"f":"json","where":where,"geometry":json.dumps(envelope),
            "geometryType":"esriGeometryEnvelope","inSR":3006,
            "spatialRel":"esriSpatialRelIntersects","returnIdsOnly":"true"}
-    result=get_json(service+"/query",query)
+    try:
+        result=get_json(service+"/query",query)
+    except PermissionError as e:
+        raise SourceAccessBlocked(failures+[{"service":service+"/query","error":str(e)}]) from e
     ids=result.get("objectIds")
     if ids is None:ids=[]
     if not isinstance(ids,list) or any(not isinstance(i,int) for i in ids):
@@ -87,7 +90,10 @@ def run(boundary_path):
     if len(set(ids))!=len(ids):
         raise ValueError("Duplicate mosaic item IDs")
     # Second independent query for count, same envelope, same Omdrev=3 filter.
-    count=get_json(service+"/query",{**query,"returnIdsOnly":"false","returnCountOnly":"true"})
+    try:
+        count=get_json(service+"/query",{**query,"returnIdsOnly":"false","returnCountOnly":"true"})
+    except PermissionError as e:
+        raise SourceAccessBlocked(failures+[{"service":service+"/query","error":str(e)}]) from e
     total=count.get("count")
     if not isinstance(total,int) or total!=len(ids):
         raise ValueError("Source returns inconsistent revolution-3 item count vs IDs")
