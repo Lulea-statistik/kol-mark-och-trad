@@ -1,0 +1,58 @@
+name: Audit SLU 2025 beta forest age source identity and historical eligibility 240
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_age2025_product_identity_240.py"
+      - ".github/workflows/audit-age2025-source-identity-240.yml"
+      - "docs/rekonstruktion-alderprodukt-metod-240.md"
+      - "docs/rekonstruktion-arbetsregister-236.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  source_audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify published original source evidence and product-identity guard
+        run: |
+          python -m py_compile scripts/audit_age2025_product_identity_240.py
+          python scripts/audit_age2025_product_identity_240.py \
+            --data-dir docs/data \
+            --output docs/data/biomass_age2025_beta_method_gate_240.json
+          python - <<'PY'
+          import json
+          o=json.load(open("docs/data/biomass_age2025_beta_method_gate_240.json"))
+          assert o["status"]=="SOURCE_DISTINCTION_SLU_AGE_2025_BETA_VS_2026_NATIONAL_UNVERIFIED_EQUIVALENCE_NOT_BACKCAST"
+          assert o["previous_verified_cohorts"]["both_age_valid_no_registered_2019_2025_cells"]==109651
+          assert o["previous_verified_cohorts"]["age_distribution_on_no_registered_2019_2025_subset_measured"] is False
+          assert o["source"]["project_beta_2025_age_products"]["product_specific_doc_contents_accessible_verified"] is False
+          assert o["source"]["different_national_age_product_2026"]["2026_national_map_proven_identical_to_beta2025_rasters"] is False
+          assert o["data_gate"]["unconditional_age_backdating_allowed"] is False
+          assert o["data_gate"]["physical_backcast_v2_released"] is False
+          print("PASS_NO_UNSUPPORTED_HISTORICAL_AGE_CALIBRATION_240")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-original-evidence-age2025-beta-identity-240
+          path: docs/data/biomass_age2025_beta_method_gate_240.json
+      - name: Commit only audited age source identity report to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_age2025_beta_method_gate_240.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real-source age2025 beta-method guard report 240 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_age2025_beta_method_gate_240.json >/tmp/checked-in-age-240.json
+          test -s /tmp/checked-in-age-240.json
+          echo PASS_ORIGINAL_2025_AGE_PRODUCT_GATE_240_COMMITTED
