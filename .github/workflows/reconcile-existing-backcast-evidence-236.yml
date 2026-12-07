@@ -1,0 +1,72 @@
+name: Reconcile existing biomass backcast evidence and prevent duplicate work 236
+on:
+  pull_request:
+    paths:
+      - "scripts/reconcile_existing_backcast_evidence_236.py"
+      - ".github/workflows/reconcile-existing-backcast-evidence-236.yml"
+      - "docs/rekonstruktion-arbetsregister-236.md"
+      - "docs/PROJEKTOVERSIKT-KUNSKAPSLAGE.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-only inventory and set-bound arithmetic
+        run: |
+          python -m py_compile scripts/reconcile_existing_backcast_evidence_236.py
+          python scripts/reconcile_existing_backcast_evidence_236.py --self-test
+  real:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconcile previously verified real JSON artifacts without raster or external network use
+        run: |
+          python scripts/reconcile_existing_backcast_evidence_236.py \
+            --data-dir docs/data \
+            --output docs/data/biomass_backcast_evidence_reconciliation_236.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("docs/data/biomass_backcast_evidence_reconciliation_236.json").read_text())
+          assert o["shared_base_source_cells"]==183407
+          assert o["fixed_no_registered_2003_2018_cells"]==180126
+          assert o["SIS_basal_DGV_all_valid_cells"]==132527
+          assert o["SIS_basal_DGV_no_registered_2011_2018_cells"]==131723
+          assert o["intersection_lower_bound_cells"]==128442
+          assert o["intersection_upper_bound_cells"]==131723
+          assert o["fixed_2003_2018_and_SIS_structure_intersection_measured"] is False
+          assert o["new_backcast_model_v2_created"] is False
+          assert o["age_SIS_to_net_biomass_growth_function_calibrated"] is False
+          print("PASS_REAL_EXISTING_SOURCES_NOT_FALSE_NEW_GROWTH_DATA")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-existing-backcast-evidence-register-236
+          path: docs/data/biomass_backcast_evidence_reconciliation_236.json
+          retention-days: 30
+      - name: Publish reconciled source evidence only on PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_backcast_evidence_reconciliation_236.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish reconciled original backcast model source evidence 236 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_backcast_evidence_reconciliation_236.json >/tmp/checked-in-evidence-236.json
+          test -s /tmp/checked-in-evidence-236.json
+          echo PASS_EXISTING_EVIDENCE_QA_236_PUBLISHED_TO_PR
