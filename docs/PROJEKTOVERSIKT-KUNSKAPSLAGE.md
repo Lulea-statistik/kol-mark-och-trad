@@ -167,6 +167,10 @@ En framtida restbiomassafaktor måste definiera om den avser **stående levande 
 3. **Pröva verklig kvarvarande stående biomassa på avverkade bestånd**, först för verifierade efteravverkningsdata. Redovisa beståndsviktade medelvärden/konfidensintervall, strata för trädslag och struktur och skillnad på avverkningsåtgärder, inte enbart pixelantal.
 4. **Först därefter** analysera om en restbiomassaparameter kan tillföras en biologiskt och statistiskt kontrollerad bakåträkningsmodell 2003–2018. Redovisa då vilken tidsserie som fortfarande är ett scenario och vad som faktiskt har validerats.
 
+### Återupptagen cellvis rekonstruktion från 2015 och SGD2 – #235 (pågående prövning)
+
+Den äldre **2010-analysen pausas**. [#235](rekonstruktion-cellvis-bakatrakning-235.md) ansluter en separat **cellvis känslighetsmodell** direkt till de verkliga ursprungliga 2015- och SGD2-rastren och den verifierade avverkningsmasken. En **fast gemensam 25m EPSG:3006-population utan registrerad avverkning 2003–2018** används för scenarier från respektive ankare tillbaka till **2003**. Tillväxttakterna är **uttryckligen antagna och inte biologiskt kalibrerade**; resultaten anges som **ankarnormaliserat index**, inte ton TS/ha. Modellen får inte registreras som fysikaliskt godkänd v2 eller tolkas som fältuppmätt tillväxt. Kontrollera den verkliga CI-rapporten innan någon numerisk slutsats dras.
+
 ## 9. Spårbarhet, publicering och framtida ändringar
 
 - **Källor först:** hänvisa till namngiven faktisk JSON, kodfil, CRS, urval, datum och PR/Actions-körning i varje ny slutsats. Markera syntetiska kodtester som syntetiska.
