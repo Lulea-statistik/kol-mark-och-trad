@@ -35,131 +35,131 @@
     "outcomes": {
       "biomass2015": {
         "without_basal": {
-          "cv_rmse": 11.479540272453253,
+          "cv_rmse": 11.479540272457475,
           "folds": [
             {
               "fold": 0,
               "test_cells": 21267,
-              "rmse": 12.391015154129732
+              "rmse": 12.391015154130015
             },
             {
               "fold": 1,
               "test_cells": 55039,
-              "rmse": 10.372762565538583
+              "rmse": 10.37276256554281
             },
             {
               "fold": 2,
               "test_cells": 7014,
-              "rmse": 12.350776724090714
+              "rmse": 12.350776724085899
             },
             {
               "fold": 3,
               "test_cells": 21969,
-              "rmse": 12.194305369935593
+              "rmse": 12.194305369940654
             },
             {
               "fold": 4,
               "test_cells": 27238,
-              "rmse": 12.027839045035288
+              "rmse": 12.027839045044429
             }
           ]
         },
         "plus_basal": {
-          "cv_rmse": 11.293035900144757,
+          "cv_rmse": 11.293035900147611,
           "folds": [
             {
               "fold": 0,
               "test_cells": 21267,
-              "rmse": 12.49254888897376
+              "rmse": 12.49254888896933
             },
             {
               "fold": 1,
               "test_cells": 55039,
-              "rmse": 10.113483996284229
+              "rmse": 10.113483996290226
             },
             {
               "fold": 2,
               "test_cells": 7014,
-              "rmse": 11.921497815042287
+              "rmse": 11.921497815039748
             },
             {
               "fold": 3,
               "test_cells": 21969,
-              "rmse": 12.047002767220027
+              "rmse": 12.047002767224026
             },
             {
               "fold": 4,
               "test_cells": 27238,
-              "rmse": 11.76128173761593
+              "rmse": 11.761281737619882
             }
           ]
         },
-        "rmse_improvement_absolute": 0.18650437230849626,
-        "rmse_improvement_percent": 1.6246676076048039
+        "rmse_improvement_absolute": 0.18650437230986405,
+        "rmse_improvement_percent": 1.6246676076161215
       },
       "biomass2018": {
         "without_basal": {
-          "cv_rmse": 20.545947657001555,
+          "cv_rmse": 20.5459476570048,
           "folds": [
             {
               "fold": 0,
               "test_cells": 21267,
-              "rmse": 26.031169117573228
+              "rmse": 26.031169117574038
             },
             {
               "fold": 1,
               "test_cells": 55039,
-              "rmse": 16.96645307836466
+              "rmse": 16.9664530783667
             },
             {
               "fold": 2,
               "test_cells": 7014,
-              "rmse": 20.639769134697246
+              "rmse": 20.639769134698792
             },
             {
               "fold": 3,
               "test_cells": 21969,
-              "rmse": 20.247435080094988
+              "rmse": 20.247435080100882
             },
             {
               "fold": 4,
               "test_cells": 27238,
-              "rmse": 22.423417795326007
+              "rmse": 22.423417795331957
             }
           ]
         },
         "plus_basal": {
-          "cv_rmse": 8.203622730463868,
+          "cv_rmse": 8.203622730463772,
           "folds": [
             {
               "fold": 0,
               "test_cells": 21267,
-              "rmse": 7.866020913516275
+              "rmse": 7.866020913518235
             },
             {
               "fold": 1,
               "test_cells": 55039,
-              "rmse": 7.656614250022703
+              "rmse": 7.6566142500222085
             },
             {
               "fold": 2,
               "test_cells": 7014,
-              "rmse": 7.6801591994129375
+              "rmse": 7.680159199411831
             },
             {
               "fold": 3,
               "test_cells": 21969,
-              "rmse": 7.821386708079589
+              "rmse": 7.821386708079502
             },
             {
               "fold": 4,
               "test_cells": 27238,
-              "rmse": 9.805482373221963
+              "rmse": 9.805482373221405
             }
           ]
         },
-        "rmse_improvement_absolute": 12.342324926537687,
-        "rmse_improvement_percent": 60.071821132726996
+        "rmse_improvement_absolute": 12.342324926541027,
+        "rmse_improvement_percent": 60.07182113273377
       }
     }
   },
@@ -198,131 +198,131 @@
     "outcomes": {
       "biomass2015": {
         "without_basal": {
-          "cv_rmse": 11.438185166472017,
+          "cv_rmse": 11.438185166476437,
           "folds": [
             {
               "fold": 0,
               "test_cells": 20795,
-              "rmse": 12.196174193747801
+              "rmse": 12.19617419375303
             },
             {
               "fold": 1,
               "test_cells": 54967,
-              "rmse": 10.346073628293983
+              "rmse": 10.346073628298646
             },
             {
               "fold": 2,
               "test_cells": 7003,
-              "rmse": 12.357179765265714
+              "rmse": 12.357179765268427
             },
             {
               "fold": 3,
               "test_cells": 21732,
-              "rmse": 12.222055908489748
+              "rmse": 12.222055908496143
             },
             {
               "fold": 4,
               "test_cells": 27226,
-              "rmse": 12.031291343046062
+              "rmse": 12.031291343048338
             }
           ]
         },
         "plus_basal": {
-          "cv_rmse": 11.143458425327651,
+          "cv_rmse": 11.14345842532931,
           "folds": [
             {
               "fold": 0,
               "test_cells": 20795,
-              "rmse": 11.798939090742921
+              "rmse": 11.798939090745352
             },
             {
               "fold": 1,
               "test_cells": 54967,
-              "rmse": 10.006421086836713
+              "rmse": 10.006421086837744
             },
             {
               "fold": 2,
               "test_cells": 7003,
-              "rmse": 11.877450275500825
+              "rmse": 11.877450275500198
             },
             {
               "fold": 3,
               "test_cells": 21732,
-              "rmse": 12.125742441156179
+              "rmse": 12.125742441159968
             },
             {
               "fold": 4,
               "test_cells": 27226,
-              "rmse": 11.775015260846976
+              "rmse": 11.775015260847999
             }
           ]
         },
-        "rmse_improvement_absolute": 0.29472674114436614,
-        "rmse_improvement_percent": 2.5766914668270875
+        "rmse_improvement_absolute": 0.2947267411471266,
+        "rmse_improvement_percent": 2.5766914668502254
       },
       "biomass2018": {
         "without_basal": {
-          "cv_rmse": 19.42219760239405,
+          "cv_rmse": 19.42219760239655,
           "folds": [
             {
               "fold": 0,
               "test_cells": 20795,
-              "rmse": 21.413571028062545
+              "rmse": 21.413571028064958
             },
             {
               "fold": 1,
               "test_cells": 54967,
-              "rmse": 16.697911606741858
+              "rmse": 16.697911606742604
             },
             {
               "fold": 2,
               "test_cells": 7003,
-              "rmse": 20.497747903680757
+              "rmse": 20.497747903685063
             },
             {
               "fold": 3,
               "test_cells": 21732,
-              "rmse": 19.80979342073116
+              "rmse": 19.80979342073538
             },
             {
               "fold": 4,
               "test_cells": 27226,
-              "rmse": 22.149347202006282
+              "rmse": 22.149347202009942
             }
           ]
         },
         "plus_basal": {
-          "cv_rmse": 8.201696870510835,
+          "cv_rmse": 8.201696870510945,
           "folds": [
             {
               "fold": 0,
               "test_cells": 20795,
-              "rmse": 7.817828975140177
+              "rmse": 7.81782897514201
             },
             {
               "fold": 1,
               "test_cells": 54967,
-              "rmse": 7.672916369314173
+              "rmse": 7.672916369314244
             },
             {
               "fold": 2,
               "test_cells": 7003,
-              "rmse": 7.685775730632008
+              "rmse": 7.6857757306314545
             },
             {
               "fold": 3,
               "test_cells": 21732,
-              "rmse": 7.8358572360064
+              "rmse": 7.835857236006225
             },
             {
               "fold": 4,
               "test_cells": 27226,
-              "rmse": 9.782810700835686
+              "rmse": 9.782810700835126
             }
           ]
         },
-        "rmse_improvement_absolute": 11.220500731883215,
-        "rmse_improvement_percent": 57.771530089366074
+        "rmse_improvement_absolute": 11.220500731885606,
+        "rmse_improvement_percent": 57.77153008937095
       }
     }
   },
