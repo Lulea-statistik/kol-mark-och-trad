@@ -36,6 +36,9 @@ on:
       - "scripts/audit_balanced_spatial_blocks_221.py"
       - "scripts/audit_historical_common_pixels_225.py"
       - "scripts/audit_biomass2010_missingness_226.py"
+      - "scripts/audit_postharvest_biomass_model_products_227.py"
+      - "scripts/publish_postharvest_model_products_227.py"
+      - "docs/rekonstruktion-kvarvarande-biomassa-efter-avverkning-227.md"
       - "scripts/publish_biomass2010_missingness_226.py"
       - "docs/rekonstruktion-bortfall-2010-226.md"
       - "scripts/publish_historical_common_pixels_225.py"
@@ -98,6 +101,8 @@ jobs:
           python scripts/audit_historical_common_pixels_225.py
           python -m py_compile scripts/audit_biomass2010_missingness_226.py scripts/publish_biomass2010_missingness_226.py
           python scripts/audit_biomass2010_missingness_226.py
+          python -m py_compile scripts/audit_postharvest_biomass_model_products_227.py scripts/publish_postharvest_model_products_227.py
+          python scripts/audit_postharvest_biomass_model_products_227.py
           bash -n scripts/push_pr_result_with_rebase_216.sh
           python - <<'PY'
           import ast
@@ -324,6 +329,7 @@ jobs:
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
             --historical-pixels-225 \
             --missing-biomass2010-226 \
+            --postharvest-modelled-biomass-227 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
             --basal-diameter-same-cohort \
@@ -909,3 +915,30 @@ jobs:
           git show HEAD:docs/data/biomass2010_missingness_226.json >/tmp/checked-in-biomass2010-missingness-226.json
           test -s /tmp/checked-in-biomass2010-missingness-226.json
           echo PASS_REAL_ORIGINAL_2010_BIOMASS_MISSINGNESS_226_COMMITTED_BEFORE_MERGE
+
+      - name: Gate true registered-event model biomass source density and timing strata 227
+        run: |
+          python scripts/publish_postharvest_model_products_227.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_postharvest_model_products_227.json
+      - name: Upload source modelled biomass on registered harvest pixels
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-harvest-model-biomass-spruce-timing-227
+          path: docs/data/biomass_postharvest_model_products_227.json
+          retention-days: 30
+      - name: Publish only audited modelled biomass and event-date strata 227
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_postharvest_model_products_227.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real harvest biomass product and species/timing strata 227 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_postharvest_model_products_227.json >/tmp/checked-in-harvest-biomass-227.json
+          test -s /tmp/checked-in-harvest-biomass-227.json
+          echo PASS_REAL_POSTHARVEST_MODEL_PRODUCTS_227_COMMITTED_BEFORE_MERGE
