@@ -2,6 +2,8 @@
 
 **Status 2026-12-01:** Källverifierad identifierbarhetsprövning för 25 m i EPSG:3006 implementerad. **Ingen biomassarekonstruktion är utförd**, och ingen fast minskningsprocent vid avverkning antas.
 
+> **Nytt källbesked från SLU (2026-12-07):** Mats Nilsson bekräftar att SLU Skogskarta 2010 och 2015 använder kNN, men att Landsat/SPOT (t.o.m. 2010) ersätts av Sentinel-2 + Lantmäteriets 3D-ytmodell (2015) samtidigt som cellstorleken går från 25 till 12,5 m. Den separat nämnda **SLU Skogskarta 2018** innehåller enbart **trädslagsandelar** och ska inte förväxlas med **Skogliga grunddata omdrev 2 / `SGD2_BIO.tif`**. Läs [separat källpromemoria #233](rekonstruktion-slu-metodskillnader-2010-2015-2018-233.md). Ingen kvantifierad bias eller kNN-koppling till SGD2 har styrkts.
+
 ## Faktiskt verifierade produktfakta
 
 | Källa | Faktiskt källlager i projektet | Upplösning / käll-CRS | Känd begränsning |

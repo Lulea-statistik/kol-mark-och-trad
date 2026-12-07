@@ -41,6 +41,14 @@ Detta är inte samma sak som att projektet saknar data. Tvärtom finns omfattand
 
 Detaljer: [källinventering](rekonstruktion-kallinventering-2015-2018.md), [källraster #224](rekonstruktion-kallraster-224.md), [original-SGD2 #231](rekonstruktion-original-sgd2-metadata-231.md), [riksskogstaxering #210](rekonstruktion-gruppvaliderad-marklund-modell-210.md).
 
+### Viktig primärkälla till metoddiskontinuitet – SLU-svar den 7 december 2026
+
+Mats Nilsson vid SLU uppgav i ett direkt svar till projektets användare att **SLU Skogskarta-versionerna använder k Nearest Neighbours (kNN)**, men att **versionerna fram till och med 2010** bygger på **Landsat/SPOT** medan **2015** använder **Sentinel-2 och Lantmäteriets 3D-ytmodeller**. Samtidigt ändrades originalcellstorleken från **25 m till 12,5 m**. Enligt svaret innehåller **SLU Skogskarta 2018 enbart trädslagsandelar**, framtagna från samma indata som 2015.
+
+**Produktskillnad som måste bevaras:** Den nämnda *SLU Skogskarta 2018-trädslagsprodukten* är **inte samma produkt** som projektets **`SGD2_BIO.tif` (Skogliga grunddata omdrev 2)**. Mats svar bekräftar varken kNN-metoden eller ursprungligt skanningsdatum för SGD2_BIO. Att en gemensam metodfamilj anges för SLU Skogskarta betyder heller inte att 2010 och 2015 har statistiskt utbytbara biomassaskattningar. Den stora skillnaden i indata kan skapa generationsspecifik bias; **riktning och storlek för äldre granskog är ännu inte verifierad**.
+
+Läs [källpromemorian med produktmatris, exakt vad Mats svar stödjer och förslag till separat känslighetsanalys #233](rekonstruktion-slu-metodskillnader-2010-2015-2018-233.md) **innan** fler tidsjämförelser eller modellerade avverkningseffekter tolkas.
+
 ## 4. Ja – skanningsdatum finns redan hämtade och analyserade
 
 **Detta avsnitt ska läsas före varje ny skanningsdatumsanalys.** Flera olika datamängder har olika urvalsdefinitioner. Följande två resultat är båda korrekta enligt *sina egna redovisade filter*, men de får inte summeras eller bytas mot varandra.
