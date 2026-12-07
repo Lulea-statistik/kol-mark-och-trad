@@ -1,0 +1,107 @@
+name: Archive official Norrbotten SGD Omdrev 3 biomass to GitHub Release 242
+on:
+  pull_request:
+    paths:
+      - "scripts/archive_sgd3_norrbotten_biomass_242.py"
+      - ".github/workflows/archive-official-sgd3-biomass-242.yml"
+      - "docs/rekonstruktion-sgd3-arkivering-242.md"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/archive_sgd3_norrbotten_biomass_242.py"
+      - ".github/workflows/archive-official-sgd3-biomass-242.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archive-official-sgd3-biomass-242
+  cancel-in-progress: false
+jobs:
+  source_and_archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: biomass-sgd3-omdrev3-lulea-v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install existing project geo dependencies
+        run: |
+          pip install -r requirements.txt
+      - name: Ensure source archive code parses
+        run: |
+          python -m py_compile scripts/archive_sgd3_norrbotten_biomass_242.py
+      - name: Verify live Skogsstyrelsen Atom link and official source GeoTIFF header
+        run: |
+          python scripts/archive_sgd3_norrbotten_biomass_242.py --preflight-only --out release-assets
+          python - <<'PY'
+          import json
+          p=json.load(open('release-assets/lulea_biomass_sgd3_omdrev3_source_preflight.json'))
+          assert p['status']=='ORIGINAL_SGD3_ZIP_AND_NATIVE_HEADER_VERIFIED_NO_PIXELS'
+          assert p['clip_is_from_official_omdrev3_zip_not_mixed_mosaic'] is True
+          assert p['pixel_acquisition_year_verified'] is False
+          assert p['source_crs']=='EPSG:3006' or '3006' in p['source_crs']
+          print('PASS_OFFICIAL_SGD3_NORRBOTTEN_GIS_SOURCE_HEADER_242')
+          PY
+      - name: Check GitHub Release for prior uploaded clip
+        id: existing
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          asset="lulea_biomass_sgd3_omdrev3_source_crs_clip.tif"
+          if gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null | grep -Fxq "$asset"; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Already exists; do not overwrite"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Clip actual official Norrbotten Omdrev3 raster to Lulea study boundary
+        if: github.event_name == 'pull_request' || steps.existing.outputs.exists != 'true'
+        run: |
+          python scripts/archive_sgd3_norrbotten_biomass_242.py --out release-assets
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          stem='lulea_biomass_sgd3_omdrev3'
+          p=json.loads(Path('release-assets/'+stem+'_provenance.json').read_text())
+          tif=Path('release-assets/'+stem+'_source_crs_clip.tif')
+          assert p['status']=='REAL_OFFICIAL_SGD3_OMDREV3_LULEA_SOURCE_CRS_RASTER_ARCHIVED'
+          assert p['clip_is_from_official_omdrev3_zip_not_mixed_mosaic'] is True
+          assert p['valid_pixels']>0 and p['asset_size_bytes']==tif.stat().st_size
+          assert p['asset_sha256']==hashlib.sha256(tif.read_bytes()).hexdigest()
+          assert p['pixel_acquisition_year_verified'] is False
+          print('PASS_REAL_SGD3_LULEA_ARCHIVED_SOURCE_PIXELS_242',p['valid_pixels'])
+          PY
+      - name: Upload source and derived clip diagnostics, including failed source fetches
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-sgd3-norrbotten-archive-diagnostics-242
+          path: |
+            release-assets/*_source_failure.json
+            release-assets/*_source_preflight.json
+            release-assets/*_provenance.json
+            release-assets/*_SHA256SUMS.txt
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Create separate official Omdrev3 source clip release if it does not exist
+        if: github.event_name != 'pull_request' && steps.existing.outputs.exists != 'true'
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "${{ github.sha }}" \
+              --title "Luleå – official Skogsstyrelsen SGD3 Omdrev 3 biomass (source-CRS clipped)" \
+              --notes "Boundary-clipped DERIVATIVE from official Skogsstyrelsen Norrbotten Omdrev3 biomass ZIP, not the combined ImageServer or older revolutions. Original source CRS and resolution preserved, outside study boundary is NoData. Contains original-sourced biomass model estimates, not measured 2025 ground truth. The Omdrev 3 product is labelled 2025-, but its individual source acquisition dates are not verified in this clip. Check sidecar provenance and SHA256."
+          fi
+      - name: Upload source-CRS clipped raster, provenance and SHA256 to GitHub Releases
+        if: github.event_name != 'pull_request' && steps.existing.outputs.exists != 'true'
+        run: |
+          gh release upload "$TAG" \
+            release-assets/lulea_biomass_sgd3_omdrev3_source_crs_clip.tif \
+            release-assets/lulea_biomass_sgd3_omdrev3_provenance.json \
+            release-assets/lulea_biomass_sgd3_omdrev3_SHA256SUMS.txt
+          gh release view "$TAG" --json assets --jq '.assets[].name'
