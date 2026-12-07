@@ -40,6 +40,12 @@ I [#237](rekonstruktion-exakt-sis-overlapp-237.md) genomförs den tidigare **int
 
 [PR #239](rekonstruktion-avverkning-2019-2025-alder-239.md) återanvänder den **samma temporära Skogsstyrelsen-GPKG** som hämtats i #189, men kompletterar med ett **separat registrerat Avvdatum-årsraster för 2019–2025**. Detta är den saknade tidskontrollen **efter 2018** för #238:s **120 344** celler med båda modellerade SLU-2025-åldrarna inom #237:s **130 623** avverkningsfria 2003–2018-kohort. Ingen ny geodatakälla behöver laddas ner, inga gamla 2003–2018-masker skrivs om. Originalprodukternas observationsdatum, åldersdefinition och registreringarnas fullständighet är fortfarande **inte** bevisade. Ingen ålder bakdateras, ingen faktisk biomassaförändring eller v2 beräknas.
 
+## Käll- och metodspärr för åldersprodukt 2025 – #240
+
+[PR #240](rekonstruktion-alderprodukt-metod-240.md) skiljer explicit på **SLU Skogsdatalabbets beta-`SLU_skogsalder_2025`**, vars verkliga `PINE_AGE_2025.tif` och `SPRUCE_AGE_2025.tif` användes i #238–239, och den **nya nationella åldersprodukt som SLU presenterade i oktober 2026**. SLU:s kända varning om underskattning av äldre skog i 2026 års produkt får **inte** användas som kalibreringsfaktor för vår 2025-beta utan verifierad produktidentitet. Den specifika `SLU_skogsalder_2025_produktbeskrivning.docx` är lokaliserad på SLU:s server men **dess innehåll har ännu inte direkt granskats**. Inga påståenden om 2025-beta-produktens exakta åldersdefinition, metodfel eller observationsdatum görs.
+
+`scripts/audit_age2025_product_identity_240.py` återanvänder endast de publicerade originalrapporterna #199, #238 och #239 för att redovisa redan mätta råvärdesintervall och förhindra felaktig åldersbakdatering. Nästa vetenskapligt nödvändiga beroende är **direkt läsning av rätt 2025-produktbeskrivning**, därefter oberoende daterad ålders-/tillväxtvalidering. **2010-analysen förblir pausad.**
+
 ## Status per faktor för fysisk bakåträkning
 
 | Faktor | Status nu | Vad återstår – inte dubbelarbete |
