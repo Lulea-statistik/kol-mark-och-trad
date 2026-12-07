@@ -1,0 +1,46 @@
+{
+  "status": "REAL_OFFICIAL_SKS_SGD3_OMDREV3_SCAN_INDEX_DATES_NOT_MATCHED_TO_BIOMASS_PIXEL",
+  "source": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogligaGrunddataMetadata/MapServer/0/query",
+  "source_where": "Omdrev = 'Omdrev 3'",
+  "source_boundary_crs": "EPSG:4326",
+  "raster_crs": "EPSG:3006",
+  "raster_cell_size_m": 25,
+  "official_sgd3_index_objects_in_bbox": 755,
+  "official_sgd3_valid_dated_index_polygons_intersect_study_polygon": 430,
+  "scanning_dates_distinct": 5,
+  "earliest_scan_date": "2025-08-12",
+  "latest_scan_date": "2025-09-25",
+  "index_polygons_by_scan_year": {
+    "2025": 430
+  },
+  "inside_boundary_25m_cells": 7926380,
+  "dated_unique_index_25m_cells": 3915874,
+  "ambiguous_overlapping_index_cells": 0,
+  "undated_or_uncovered_25m_cells": 4010506,
+  "dated_25m_cells_by_scan_year": {
+    "2025": 3915874,
+    "2026": 0
+  },
+  "invalid_source_rows": {},
+  "sample_source_index_ids": [
+    "726_82_2525",
+    "726_82_2550",
+    "726_82_2575",
+    "726_82_5000",
+    "726_82_5025",
+    "726_82_5050",
+    "726_82_5075",
+    "726_82_7525",
+    "726_82_7550",
+    "726_84_2500",
+    "726_84_2525",
+    "726_84_7525"
+  ],
+  "source_is_2_5km_tile_metadata_not_pixel_level_raster_date": true,
+  "match_to_archived_SGD3_biomass_pixel_performed": false,
+  "exact_237_239_cohort_coverage_measured": false,
+  "source_generation_mixed_with_SGD2": false,
+  "biomass_observation_2025_established_for_full_Lulea": false,
+  "backward_forward_growth_calibrated": false,
+  "next_step": "Cross-compare the archive SGD3 pixels with source 2.5km tile footprints and original band8/date where accessible; never assume generic Omdrev3 index implies pixel-level 2025 date."
+}
