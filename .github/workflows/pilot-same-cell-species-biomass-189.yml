@@ -42,6 +42,10 @@ on:
       - "scripts/audit_cellwise_noharvest_backcast_235.py"
       - "scripts/audit_fixed_joint_growth_sources_237.py"
       - "scripts/audit_age2025_on_fixed_growth_cohort_238.py"
+      - "scripts/build_post2018_harvest_timeline_239.py"
+      - "scripts/audit_post2018_harvest_age_239.py"
+      - "scripts/publish_post2018_harvest_age_239.py"
+      - "docs/rekonstruktion-avverkning-2019-2025-alder-239.md"
       - "scripts/publish_age2025_fixed_cohort_238.py"
       - "docs/rekonstruktion-alder-2025-pa-fast-kohort-238.md"
       - "scripts/publish_fixed_joint_growth_sources_237.py"
@@ -83,6 +87,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test 2019-2025 dated registered harvest overlay without age backdating 239
+        run: |
+          python -m py_compile scripts/build_post2018_harvest_timeline_239.py scripts/audit_post2018_harvest_age_239.py scripts/publish_post2018_harvest_age_239.py
+          python scripts/audit_post2018_harvest_age_239.py
       - name: Test original 2025 age source cohort partitioning without backdating 238
         run: |
           python -m py_compile scripts/audit_age2025_on_fixed_growth_cohort_238.py scripts/publish_age2025_fixed_cohort_238.py
@@ -339,6 +347,13 @@ jobs:
             --grid /tmp/lulea_25m_grid.tif \
             --output /tmp/harvest_timeline_private.tif \
             --report /tmp/harvest_event_raster_qa_189.json
+      - name: Rasterize registered 2019-2025 event dates from the same authorized source 239
+        run: |
+          python scripts/build_post2018_harvest_timeline_239.py \
+            --harvest /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_2019_2025_private_239.tif \
+            --report /tmp/harvest_2019_2025_qa_239.json
       - name: Retrieve official Omdrev2 scan metadata and actual harvest date overlay
         run: |
           python scripts/build_real_sgd2_scan_date_coverage.py \
@@ -374,6 +389,7 @@ jobs:
             --fixed-backcast-235 \
             --fixed-joint-237 \
             --age2025-fixed-cohort-238 \
+            --post2018-events-239 /tmp/harvest_2019_2025_private_239.tif \
             --postharvest-modelled-biomass-227 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
@@ -1135,3 +1151,33 @@ jobs:
           git show HEAD:docs/data/biomass_age2025_fixed_cohort_238.json >/tmp/checked-in-age-238.json
           test -s /tmp/checked-in-age-238.json
           echo PASS_REAL_ORIGINAL_2025_AGE_237_COHORT_REPORT_238_COMMITTED
+
+      - name: Verify genuine post2018 registered events and 2025 age source on exact original matched cohort 239
+        run: |
+          python scripts/publish_post2018_harvest_age_239.py \
+            --source /tmp/pilot_189_qa.json \
+            --original docs/data/biomass_fixed_joint_growth_sources_237.json \
+            --age docs/data/biomass_age2025_fixed_cohort_238.json \
+            --harvest-source /tmp/harvest_2019_2025_qa_239.json \
+            --output docs/data/biomass_post2018_harvest_age_239.json
+      - name: Upload real recent registered harvest and age continuity risk audit 239
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SKS-Avvdatum-2019-2025-age2025-screen-239
+          path: docs/data/biomass_post2018_harvest_age_239.json
+          retention-days: 30
+      - name: Commit only audited real aggregate 2019-2025 age screen 239
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_post2018_harvest_age_239.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SKS 2019-2025 date screen on original age2025 cohort 239 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_post2018_harvest_age_239.json >/tmp/checked-in-post2018-harvest-239.json
+          test -s /tmp/checked-in-post2018-harvest-239.json
+          echo PASS_REAL_POST2018_HARVEST_AGE_CONTEXT_239_COMMITTED
