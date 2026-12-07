@@ -1,0 +1,1069 @@
+{
+  "status": "REAL_SGD2_MODELLED_BIOMASS_AT_REGISTERED_HARVEST_SITES_STRATIFIED_BY_LIDAR_METADATA_NOT_VERIFIED_POSTHARVEST_MASS",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "source_products": "2015 SLU and SGD2 modelled above-stump biomass source products",
+  "sampling_is_systematic_not_aggregate_for_whole_Lulea": true,
+  "skanningsmetadata_are_2_5km_index_not_actual_raster_pixel_acquisition": true,
+  "true_SGD2_raster_after_harvest_day_verified": false,
+  "biomass_products_have_independent_comparable_physical_fractions_verified": false,
+  "postharvest_residual_tTS_ha_physically_calibrated": false,
+  "retained_fraction_or_removed_wood_mass_estimated": false,
+  "single_harvest_event_per_cell_verified": false,
+  "registered_harvest_absence_does_not_prove_no_event": true,
+  "minimum_reportable_stratum_cells": 20,
+  "years": {
+    "2016": {
+      "registered_event_summary": {
+        "cells": 17,
+        "area_ha": 1.0625,
+        "mean_model2015_source_density": 88.94117647058823,
+        "mean_model_SGD2_source_density": 49.407058253007776,
+        "mean_spruce_fraction2015": 0.22044559797871338,
+        "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.5555026390880504,
+        "model_products_are_not_field_weighed_postharvest_biomass": true
+      },
+      "timing_groups": {
+        "scan_after_event_nominal": {
+          "summary": {
+            "cells": 17,
+            "area_ha": 1.0625,
+            "mean_model2015_source_density": 88.94117647058823,
+            "mean_model_SGD2_source_density": 49.407058253007776,
+            "mean_spruce_fraction2015": 0.22044559797871338,
+            "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.5555026390880504,
+            "model_products_are_not_field_weighed_postharvest_biomass": true
+          },
+          "strata": {
+            "spruce_fraction_2015": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    0.2
+                  ],
+                  "cells": 9,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.2,
+                    0.4
+                  ],
+                  "cells": 6,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.4,
+                    0.6
+                  ],
+                  "cells": 1,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.6,
+                    0.8
+                  ],
+                  "cells": 1,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.8,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "total_volume_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    50
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    50,
+                    100
+                  ],
+                  "cells": 4,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    100,
+                    200
+                  ],
+                  "cells": 10,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    200,
+                    300
+                  ],
+                  "cells": 3,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    300,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "basal_SGD2_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 6,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    20
+                  ],
+                  "cells": 9,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    30
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    30,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "DGV_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    15
+                  ],
+                  "cells": 3,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    15,
+                    20
+                  ],
+                  "cells": 11,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    25
+                  ],
+                  "cells": 3,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    25,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            }
+          },
+          "post_event_SGD2_raster_timestamp_confirmed": false
+        }
+      }
+    },
+    "2017": {
+      "registered_event_summary": {
+        "cells": 193,
+        "area_ha": 12.0625,
+        "mean_model2015_source_density": 85.3678756476684,
+        "mean_model_SGD2_source_density": 76.67979289336526,
+        "mean_spruce_fraction2015": 0.23140796551655873,
+        "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.8982277269009161,
+        "model_products_are_not_field_weighed_postharvest_biomass": true
+      },
+      "timing_groups": {
+        "scan_after_event_nominal": {
+          "summary": {
+            "cells": 193,
+            "area_ha": 12.0625,
+            "mean_model2015_source_density": 85.3678756476684,
+            "mean_model_SGD2_source_density": 76.67979289336526,
+            "mean_spruce_fraction2015": 0.23140796551655873,
+            "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.8982277269009161,
+            "model_products_are_not_field_weighed_postharvest_biomass": true
+          },
+          "strata": {
+            "spruce_fraction_2015": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    0.2
+                  ],
+                  "cells": 85,
+                  "comparison": {
+                    "cells": 85,
+                    "area_ha": 5.3125,
+                    "mean_model2015_source_density": 72.4735294117647,
+                    "mean_model_SGD2_source_density": 71.9336472230799,
+                    "mean_spruce_fraction2015": 0.1100030023149308,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.9925506292702069,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    0.2,
+                    0.4
+                  ],
+                  "cells": 95,
+                  "comparison": {
+                    "cells": 95,
+                    "area_ha": 5.9375,
+                    "mean_model2015_source_density": 95.9578947368421,
+                    "mean_model_SGD2_source_density": 81.14063165564286,
+                    "mean_spruce_fraction2015": 0.2977946512940161,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.8455857840375244,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    0.4,
+                    0.6
+                  ],
+                  "cells": 9,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.6,
+                    0.8
+                  ],
+                  "cells": 3,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.8,
+                    null
+                  ],
+                  "cells": 1,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "total_volume_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    50
+                  ],
+                  "cells": 5,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    50,
+                    100
+                  ],
+                  "cells": 32,
+                  "comparison": {
+                    "cells": 32,
+                    "area_ha": 2.0,
+                    "mean_model2015_source_density": 50.546875,
+                    "mean_model_SGD2_source_density": 52.95875036716461,
+                    "mean_spruce_fraction2015": 0.14490444946689066,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 1.0477156177738902,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    100,
+                    200
+                  ],
+                  "cells": 124,
+                  "comparison": {
+                    "cells": 124,
+                    "area_ha": 7.75,
+                    "mean_model2015_source_density": 82.13709677419355,
+                    "mean_model_SGD2_source_density": 84.23838713861281,
+                    "mean_spruce_fraction2015": 0.24477669791800746,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 1.0255827201951877,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    200,
+                    300
+                  ],
+                  "cells": 25,
+                  "comparison": {
+                    "cells": 25,
+                    "area_ha": 1.5625,
+                    "mean_model2015_source_density": 131.21,
+                    "mean_model_SGD2_source_density": 89.01600048065185,
+                    "mean_spruce_fraction2015": 0.2931449968249538,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.6784239042805568,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    300,
+                    null
+                  ],
+                  "cells": 7,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "basal_SGD2_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 35,
+                  "comparison": {
+                    "cells": 35,
+                    "area_ha": 2.1875,
+                    "mean_model2015_source_density": 100.42142857142858,
+                    "mean_model_SGD2_source_density": 28.438857405526296,
+                    "mean_spruce_fraction2015": 0.2627952873132936,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.2831951089532457,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    20
+                  ],
+                  "cells": 74,
+                  "comparison": {
+                    "cells": 74,
+                    "area_ha": 4.625,
+                    "mean_model2015_source_density": 69.79054054054055,
+                    "mean_model_SGD2_source_density": 69.3556757746516,
+                    "mean_spruce_fraction2015": 0.21823449875765027,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.9937690013213705,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    30
+                  ],
+                  "cells": 80,
+                  "comparison": {
+                    "cells": 80,
+                    "area_ha": 5.0,
+                    "mean_model2015_source_density": 93.984375,
+                    "mean_model_SGD2_source_density": 106.02800016403198,
+                    "mean_spruce_fraction2015": 0.23636625643164955,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 1.1281449726513793,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    30,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 4
+            },
+            "DGV_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 3,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    15
+                  ],
+                  "cells": 24,
+                  "comparison": {
+                    "cells": 24,
+                    "area_ha": 1.5,
+                    "mean_model2015_source_density": 47.958333333333336,
+                    "mean_model_SGD2_source_density": 49.88333384195963,
+                    "mean_spruce_fraction2015": 0.14837176403491983,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 1.0401390201624945,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    15,
+                    20
+                  ],
+                  "cells": 106,
+                  "comparison": {
+                    "cells": 106,
+                    "area_ha": 6.625,
+                    "mean_model2015_source_density": 78.20518867924528,
+                    "mean_model_SGD2_source_density": 79.1807546435662,
+                    "mean_spruce_fraction2015": 0.22906684879157171,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 1.0124744403893986,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    25
+                  ],
+                  "cells": 59,
+                  "comparison": {
+                    "cells": 59,
+                    "area_ha": 3.6875,
+                    "mean_model2015_source_density": 116.08898305084746,
+                    "mean_model_SGD2_source_density": 86.32406818260581,
+                    "mean_spruce_fraction2015": 0.2785321987154247,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.7436025875495482,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    25,
+                    null
+                  ],
+                  "cells": 1,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            }
+          },
+          "post_event_SGD2_raster_timestamp_confirmed": false
+        }
+      }
+    },
+    "2018": {
+      "registered_event_summary": {
+        "cells": 1002,
+        "area_ha": 62.625,
+        "mean_model2015_source_density": 119.99126746506985,
+        "mean_model_SGD2_source_density": 14.139281439120898,
+        "mean_spruce_fraction2015": 0.44181668254506884,
+        "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.11783592037843024,
+        "model_products_are_not_field_weighed_postharvest_biomass": true
+      },
+      "timing_groups": {
+        "scan_after_event_nominal": {
+          "summary": {
+            "cells": 22,
+            "area_ha": 1.375,
+            "mean_model2015_source_density": 94.52272727272727,
+            "mean_model_SGD2_source_density": 33.51818201758645,
+            "mean_spruce_fraction2015": 0.45127047249471847,
+            "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.35460447433849573,
+            "model_products_are_not_field_weighed_postharvest_biomass": true
+          },
+          "strata": {
+            "spruce_fraction_2015": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    0.2
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.2,
+                    0.4
+                  ],
+                  "cells": 6,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.4,
+                    0.6
+                  ],
+                  "cells": 11,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.6,
+                    0.8
+                  ],
+                  "cells": 5,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    0.8,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "total_volume_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    50
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    50,
+                    100
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    100,
+                    200
+                  ],
+                  "cells": 14,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    200,
+                    300
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    300,
+                    null
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "basal_SGD2_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 16,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    20
+                  ],
+                  "cells": 5,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    30
+                  ],
+                  "cells": 1,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    30,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "DGV_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    15
+                  ],
+                  "cells": 2,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    15,
+                    20
+                  ],
+                  "cells": 15,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    25
+                  ],
+                  "cells": 3,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    25,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            }
+          },
+          "post_event_SGD2_raster_timestamp_confirmed": false
+        },
+        "within_30d_or_mixed": {
+          "summary": {
+            "cells": 980,
+            "area_ha": 61.25,
+            "mean_model2015_source_density": 120.56301020408164,
+            "mean_model_SGD2_source_density": 13.704244895522692,
+            "mean_spruce_fraction2015": 0.4416044546074236,
+            "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.11366873531379973,
+            "model_products_are_not_field_weighed_postharvest_biomass": true
+          },
+          "strata": {
+            "spruce_fraction_2015": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    0.2
+                  ],
+                  "cells": 76,
+                  "comparison": {
+                    "cells": 76,
+                    "area_ha": 4.75,
+                    "mean_model2015_source_density": 121.90789473684211,
+                    "mean_model_SGD2_source_density": 8.822631592813291,
+                    "mean_spruce_fraction2015": 0.14407056118043007,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.07237128991406477,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    0.2,
+                    0.4
+                  ],
+                  "cells": 323,
+                  "comparison": {
+                    "cells": 323,
+                    "area_ha": 20.1875,
+                    "mean_model2015_source_density": 107.85681114551083,
+                    "mean_model_SGD2_source_density": 12.704024771695536,
+                    "mean_spruce_fraction2015": 0.3111388107783796,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.11778602238254934,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    0.4,
+                    0.6
+                  ],
+                  "cells": 420,
+                  "comparison": {
+                    "cells": 420,
+                    "area_ha": 26.25,
+                    "mean_model2015_source_density": 124.36488095238096,
+                    "mean_model_SGD2_source_density": 13.915333325522287,
+                    "mean_spruce_fraction2015": 0.5004797190561164,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.11189118036345355,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    0.6,
+                    0.8
+                  ],
+                  "cells": 149,
+                  "comparison": {
+                    "cells": 149,
+                    "area_ha": 9.3125,
+                    "mean_model2015_source_density": 135.26845637583892,
+                    "mean_model_SGD2_source_density": 17.33664429307784,
+                    "mean_spruce_fraction2015": 0.6775287194518212,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.12816472337725618,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    0.8,
+                    null
+                  ],
+                  "cells": 12,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "total_volume_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    50
+                  ],
+                  "cells": 6,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    50,
+                    100
+                  ],
+                  "cells": 53,
+                  "comparison": {
+                    "cells": 53,
+                    "area_ha": 3.3125,
+                    "mean_model2015_source_density": 50.90094339622642,
+                    "mean_model_SGD2_source_density": 13.98566041577537,
+                    "mean_spruce_fraction2015": 0.387923065144865,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.2747623026730033,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    100,
+                    200
+                  ],
+                  "cells": 375,
+                  "comparison": {
+                    "cells": 375,
+                    "area_ha": 23.4375,
+                    "mean_model2015_source_density": 94.584,
+                    "mean_model_SGD2_source_density": 14.53973331896464,
+                    "mean_spruce_fraction2015": 0.43600811980953424,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.15372296920160533,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    200,
+                    300
+                  ],
+                  "cells": 492,
+                  "comparison": {
+                    "cells": 492,
+                    "area_ha": 30.75,
+                    "mean_model2015_source_density": 142.8668699186992,
+                    "mean_model_SGD2_source_density": 13.296991891795543,
+                    "mean_spruce_fraction2015": 0.45319679034607513,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.09307260598179565,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    300,
+                    null
+                  ],
+                  "cells": 54,
+                  "comparison": {
+                    "cells": 54,
+                    "area_ha": 3.375,
+                    "mean_model2015_source_density": 176.62037037037038,
+                    "mean_model_SGD2_source_density": 11.809629451345515,
+                    "mean_spruce_fraction2015": 0.4505827948528593,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.06686448129726424,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "basal_SGD2_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 954,
+                  "comparison": {
+                    "cells": 954,
+                    "area_ha": 59.625,
+                    "mean_model2015_source_density": 120.55765199161425,
+                    "mean_model_SGD2_source_density": 12.27928720395895,
+                    "mean_spruce_fraction2015": 0.44252674735692576,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.10185406733711994,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    20
+                  ],
+                  "cells": 25,
+                  "comparison": {
+                    "cells": 25,
+                    "area_ha": 1.5625,
+                    "mean_model2015_source_density": 119.76,
+                    "mean_model_SGD2_source_density": 64.6368000793457,
+                    "mean_spruce_fraction2015": 0.4059241617350377,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.5397194395402948,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    30
+                  ],
+                  "cells": 1,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    30,
+                    null
+                  ],
+                  "cells": 0,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            },
+            "DGV_2015_raw": {
+              "rows": [
+                {
+                  "raw_bin": [
+                    0,
+                    10
+                  ],
+                  "cells": 6,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                },
+                {
+                  "raw_bin": [
+                    10,
+                    15
+                  ],
+                  "cells": 46,
+                  "comparison": {
+                    "cells": 46,
+                    "area_ha": 2.875,
+                    "mean_model2015_source_density": 50.82065217391305,
+                    "mean_model_SGD2_source_density": 16.456521736538928,
+                    "mean_spruce_fraction2015": 0.38132327818581124,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.32381563464048363,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    15,
+                    20
+                  ],
+                  "cells": 333,
+                  "comparison": {
+                    "cells": 333,
+                    "area_ha": 20.8125,
+                    "mean_model2015_source_density": 97.24024024024024,
+                    "mean_model_SGD2_source_density": 14.462582583362991,
+                    "mean_spruce_fraction2015": 0.4566963968576466,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.14873042834563097,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    20,
+                    25
+                  ],
+                  "cells": 587,
+                  "comparison": {
+                    "cells": 587,
+                    "area_ha": 36.6875,
+                    "mean_model2015_source_density": 139.9927597955707,
+                    "mean_model_SGD2_source_density": 13.233594545463077,
+                    "mean_spruce_fraction2015": 0.44158866092536675,
+                    "SGD2_to_2015_product_mean_ratio_not_retention_fraction": 0.09453056404336835,
+                    "model_products_are_not_field_weighed_postharvest_biomass": true
+                  },
+                  "small_cohort_detail_suppressed": false
+                },
+                {
+                  "raw_bin": [
+                    25,
+                    null
+                  ],
+                  "cells": 8,
+                  "comparison": null,
+                  "small_cohort_detail_suppressed": true
+                }
+              ],
+              "unclassified_cells": 0
+            }
+          },
+          "post_event_SGD2_raster_timestamp_confirmed": false
+        }
+      }
+    }
+  },
+  "physical_biomass_backcast_v2_created": false
+}

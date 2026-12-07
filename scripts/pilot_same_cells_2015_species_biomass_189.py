@@ -14,6 +14,7 @@ from audit_biomass_variable_screen_219 import screen as screen_biomass_variables
 from audit_balanced_spatial_blocks_221 import GeographicBlocks as BalancedGeographicBlocks221, analyze as analyze_balanced_blocks_221
 from audit_historical_common_pixels_225 import CountOverlap as HistoricalPixelCoverage225
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
+from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
 from pathlib import Path
 import numpy as np
@@ -264,6 +265,9 @@ def analyze(args):
         balanced_blocks_221={"all":BalancedGeographicBlocks221(),"no_harvest":BalancedGeographicBlocks221()} if args.balanced_blocks_221 else None
         history_coverage_225=HistoricalPixelCoverage225() if args.historical_pixels_225 else None
         missingness_226=MissingBiomass2010Audit226() if args.missing_biomass2010_226 else None
+        postharvest_227=PostHarvestBiomass227() if args.postharvest_modelled_biomass_227 else None
+        if postharvest_227 is not None and (not args.scan_flags or not args.basal_diameter_same_cohort):
+            raise ValueError('PR227 requires scan metadata and actual paired basal/DGV source')
         if missingness_226 is not None and not args.historical_pixels_225:
             raise ValueError('PR226 requires original PR225 raster readers')
         combined_cohort_counts=collections.Counter()
@@ -447,6 +451,9 @@ def analyze(args):
                 # Only cells with a single recorded 2016-2018 year and no
                 # earlier/undated event are admitted (harvest group 2).
                 # Flags relate to 2.5km metadata, not necessarily SGD2 model.
+                if postharvest_227 is not None:
+                    postharvest_227.add(base,yearbits,harvest,scan_known,scan_flag,
+                        v15,v18,share,val["volume_total"],raw["basal_omdrev2"],raw["DGV_2015"])
                 for evt in (2016,2017,2018):
                     event_bit=np.uint32(1<<(evt-START))
                     selected=base&(harvest==2)&((yearbits&event_bit)!=0)
@@ -908,6 +915,14 @@ def analyze(args):
                 raise ValueError("PR225 cell intersection differs from verified PR214 population")
             if historical_report_225["cohorts"]["paired_biomass_species"]["cells"]!=counts["sample_paired_forest_biomass_and_species_cells"]:
                 raise ValueError("PR225 and baseline matched cohort differ")
+        postharvest_report_227=postharvest_227.report() if postharvest_227 else None
+        if postharvest_report_227 is not None:
+            for year in (2016,2017,2018):
+                if postharvest_report_227["years"][str(year)]["registered_event_summary"]["cells"]!=(
+                    sum(scan_counts[(str(year),label)] for label in (
+                        "missing_scan_metadata","scan_before_event_nominal",
+                        "scan_after_event_nominal","within_30d_or_mixed","no_matching_timing_flag"))):
+                    raise ValueError("PR227 harvest-by-scan strata differ from verified PR198 source population")
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -932,6 +947,7 @@ def analyze(args):
             "original_nmd_crop_metadata":nmd_meta,
             "historical_pixelwise_coverage_225":historical_report_225,
             "biomass2010_missingness_226":missingness_report_226,
+            "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
             "basal_biomass_five_product_profile":basal_biomass_report,
@@ -1018,6 +1034,7 @@ def main():
     p.add_argument("--biomass2010",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
     p.add_argument("--missing-biomass2010-226",action="store_true")
+    p.add_argument("--postharvest-modelled-biomass-227",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)
     p.add_argument("--biomass2018",required=True,type=Path)
