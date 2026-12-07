@@ -1,0 +1,66 @@
+name: Diagnose public Skogsstyrelsen ImageServer HTTP and UnixDay 230
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_imageserver_http_230.py"
+      - ".github/workflows/imageserver-http-diagnostic-230.yml"
+      - "docs/rekonstruktion-imageserver-diagnos-230.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate public documented request syntax offline
+        run: |
+          python -m py_compile scripts/audit_imageserver_http_230.py
+          python scripts/audit_imageserver_http_230.py --synthetic
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe public metadata and producer-documented GET vs POST
+        run: |
+          python scripts/audit_imageserver_http_230.py --out docs/data/biomass_imageserver_http_230.json
+          python - <<'PY'
+          import json
+          r=json.load(open("docs/data/biomass_imageserver_http_230.json"))
+          assert r["status"]=="LIVE_PUBLIC_IMAGESERVER_HTTP_DIAG_230_NOT_HISTORICAL_SGD2_BIO_VALIDATION"
+          assert len(r["response_by_request"])==3
+          assert not r["historical_harvest_coordinates_used"]
+          assert not r["source_2018_slu_sgd2_bio_version_matched_to_service"]
+          assert not r["pixelwise_harvest_date_verification_done"]
+          assert not r["postharvest_rest_biomass_physically_calibrated"]
+          print("PASS_REAL_HTTP_STATUS_SOURCE_FENCE_230")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-image-service-http-status-230
+          path: docs/data/biomass_imageserver_http_230.json
+          retention-days: 30
+      - name: Commit only audited safe service HTTP diagnostic
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_imageserver_http_230.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish original ImageServer HTTP metadata diagnostic 230 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_imageserver_http_230.json >/tmp/checked-in-imageserver-http-230.json
+          test -s /tmp/checked-in-imageserver-http-230.json
+          echo PASS_ORIGINAL_HTTP_DIAGNOSTIC_COMMITTED_230

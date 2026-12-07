@@ -1,0 +1,41 @@
+{
+  "status": "LIVE_PUBLIC_IMAGESERVER_HTTP_DIAG_230_NOT_HISTORICAL_SGD2_BIO_VALIDATION",
+  "generated_utc": "2026-12-07T09:12:37.073544+00:00",
+  "service": "https://geodata.skogsstyrelsen.se/arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer",
+  "producer_public_example_epsg": 3006,
+  "producer_public_example_used": true,
+  "requests_performed": [
+    "service_metadata_GET",
+    "public_doc_identify_GET",
+    "public_doc_identify_POST"
+  ],
+  "response_by_request": {
+    "service_metadata_GET": {
+      "outcome": "HTTP_FAILURE",
+      "http_status": 401,
+      "json_parsed": false,
+      "service_error_code": null
+    },
+    "public_doc_identify_GET": {
+      "outcome": "HTTP_FAILURE",
+      "http_status": 401,
+      "json_parsed": false,
+      "service_error_code": null
+    },
+    "public_doc_identify_POST": {
+      "outcome": "HTTP_FAILURE",
+      "http_status": 401,
+      "json_parsed": false,
+      "service_error_code": null
+    }
+  },
+  "http_status_counts": {
+    "401": 3
+  },
+  "historical_harvest_coordinates_used": false,
+  "source_2018_slu_sgd2_bio_version_matched_to_service": false,
+  "historical_SGD2_BIO_contains_unixday_band_verified": false,
+  "pixelwise_harvest_date_verification_done": false,
+  "postharvest_rest_biomass_physically_calibrated": false,
+  "next_step": "If GET/POST fail, inspect status code and service access; if succeed, verify source lineage against original SGD2_BIO before using dates."
+}
