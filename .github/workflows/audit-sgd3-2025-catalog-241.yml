@@ -35,13 +35,22 @@ jobs:
           python - <<'PY'
           import json
           o=json.load(open("docs/data/biomass_sgd3_2025_catalog_241.json"))
-          assert o["status"]=="OFFICIAL_SKS_SGD3_LULEA_CATALOG_PREFLIGHT_NOT_25M_BIOMASS_VALIDATION"
-          assert o["source_mosaic_revolution_filter_is_explicit"] is True
-          assert o["verified_target_crs"]=="EPSG:3006"
+          assert o["status"] in (
+              "OFFICIAL_SKS_SGD3_LULEA_CATALOG_PREFLIGHT_NOT_25M_BIOMASS_VALIDATION",
+              "OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED")
+          if o["status"]=="OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED":
+              assert len(o["official_sources_checked"])==2
+              assert all("HTTP 401" in v["error"] or "HTTP 403" in v["error"] for v in o["official_sources_checked"])
+              assert o["omdrev3_catalog_mosaic_items_intersecting_study_bbox"] is None
+              assert o["source_access_restored"] is False
+              print("SOURCE_BLOCKED_NOT_VALIDATED_NO_FALSE_COVERAGE_241")
+          else:
+              assert o["source_mosaic_revolution_filter_is_explicit"] is True
+              assert o["verified_target_crs"]=="EPSG:3006"
           assert o["omdrev3_per_pixel_coverage_on_fixed_237_cohort_verified"] is False
           assert o["omdrev3_band_5_values_and_band_8_dates_sampled"] is False
           assert o["backward_forward_growth_model_validated"] is False
-          print("PASS_REAL_SOURCE_NOT_FALSIFIED_AS_2025_BIOMASS_241")
+          print("PASS_SOURCE_REPORT_CORRECTLY_DISTINGUISHES_BLOCKED_FROM_VERIFIED_241")
           PY
       - uses: actions/upload-artifact@v4
         with:
