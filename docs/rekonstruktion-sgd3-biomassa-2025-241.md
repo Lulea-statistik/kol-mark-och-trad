@@ -21,6 +21,16 @@ Projektet har redan:
 
 Det **saknas fortfarande** en genomförd, källverifierad **SGD3-band-5-biomassapixel** tillsammans med dess **band-8-datum** på någon av dessa två populationsmasker. Vilken andel av Luleå som faktiskt täcks av omdrev 3 har **inte** visats.
 
+## Felsökning av GitHub Actions HTTP 401 – 2026-12-07
+
+**Faktiskt resultat från första körningen #47840578825:** `scripts/audit_sgd3_2025_catalog_241.py` klarade det syntetiska mosaiktestet men fick `urllib.error.HTTPError: HTTP Error 401` när den första REST-adressen skulle lämna bildtjänstens metadata. **Detta är ett åtkomstfel, INTE ett bevis för att SGD3 inte finns i Luleå.** Ingen giltig katalogsökning eller band-5/band-8-pixelanalys har då genomförts.
+
+Skogsstyrelsens [officiella tekniska beskrivning](https://skogsstyrelsen.se/globalassets/sjalvservice/karttjanster/geodatatjanster/teknisk-beskrivning/skogliga-grunddata---teknisk-beskrivning.pdf) dokumenterar både `/arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer` och ett exempel för `/arcgis/rest/services/SkogligaGrunddata_3_1/ImageServer/query` utan `Publikt`. Därför testar felsökningskoden **båda just dessa dokumenterade REST-sökvägar**, utan att pröva påhittade tredjepartskällor eller sända lösenord.
+
+Om anropen fortsatt ger 401/403 publicerar QA-körningen en explicit **`OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED`** med adresser, feltyper och `null` för antal inventerade SGD3-objekt. Denna rapport är en **verifierad felstatus**, inte en verifiering av att det finns eller saknas 2025-biomassapixlar. GitHub Actions kan då lyckas med **diagnostiken**, men resultatet är **inte** ett godkänt tredje biomassaankare eller en godkänd rumslig källverifiering. Rapporten ger inte `0` när sanningen är okänd.
+
+Om även dessa dokumenterade REST-sökvägar förblir blockerade bör nästa datainsamlingsväg vara **Skogsstyrelsens officiella nedladdningsprodukter eller bekräftelse från deras geodatastöd** om begränsningar för automatiska klienter, inte antagandet att mosaiken visar en verklig SGD3-produkt. GitHub Actions behöver inte och bör inte samla in personliga inloggningsuppgifter i detta steg.
+
 ## Ny operation – separat official-katalogpreflight
 
 `scripts/audit_sgd3_2025_catalog_241.py`:
