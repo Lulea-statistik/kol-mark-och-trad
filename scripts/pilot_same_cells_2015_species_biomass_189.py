@@ -266,7 +266,7 @@ def analyze(args):
             if not (args.age2025_fixed_cohort_238 and args.fixed_joint_237):
                 raise ValueError('PR239 must reuse age source #238 and exact same #237 fixed cohort')
             v=st.enter_context(rasterio.open(args.post2018_events_239))
-            if not matches_expected_crs(v.crs,3006) or v.res!=(25.,25.) or v.count!=1 or v.dtype(1)!='uint16':
+            if not matches_expected_crs(v.crs,3006) or v.res!=(25.,25.) or v.count!=1 or v.dtypes[0]!='uint16':
                 raise ValueError('Post2018 SKS events must be genuine 25m EPSG3006 uint16 yearbits')
             if v.transform!=target.transform or v.shape!=target.shape:
                 raise ValueError('Post2018 and original verified #189 timeline must be same grid')
