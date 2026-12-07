@@ -26,6 +26,10 @@
 
 Därför får ingen dra slutsatsen att vi redan har **131 723** SIS-/grundyteklarlagda celler **inom #235**. Enbart baserat på att båda populationerna ingår i samma 183 407-cellsuniversum kan storleken för skärningen begränsas till minst **128 442** och högst **131 723**: mängdteoretisk gräns, **inte ett uppmätt antal**. En framtida real rasterkörning behöver endast beräkna **den saknade korsmasken**, inte kontrollera om SIS-raster finns igen.
 
+## Exakt saknad överlagring – pågående #237
+
+I [#237](rekonstruktion-exakt-sis-overlapp-237.md) genomförs den tidigare **inte gjorda** mätningen av den exakta korsmasken: **#235:s fasta 180 126 celler utan registrerad avverkning 2003–2018** mot **#214:s 132 527 gemensamt giltiga SIS-/grundyta-/diameterceller**. Analysen återanvänder de faktiska rastermaskerna i befintliga #189-flödet och skall publicera det **uppmätta** antalet i `data/biomass_fixed_joint_growth_sources_237.json` först efter godkända realdatatester. De tidigare **128 442–131 723** cellerna är enbart en mängdteoretisk gräns och får inte förväxlas med utfallet i #237. SIS-tillväxt och 2025-års ålder är fortsatt *inte* kalibrerad historisk nettoförändring; ingen ny v2.
+
 ## Status per faktor för fysisk bakåträkning
 
 | Faktor | Status nu | Vad återstår – inte dubbelarbete |
