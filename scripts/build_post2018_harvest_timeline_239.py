@@ -64,7 +64,7 @@ def build(gpkg,grid,out,report):
         dst.set_band_description(1,"recorded_Avvdatum_2019_2025_year_bits")
         dst.update_tags(SOURCE="Skogsstyrelsen detected performed harvest",
             YEAR_FIELD="Avvdatum",YEAR_ZERO="2019",YEAR_LAST="2025",
-            "NO_OBSERVED_HARVEST_NOT_PROVEN":"TRUE")
+            NO_OBSERVED_HARVEST_NOT_PROVEN="TRUE")
     result={"status":"REAL_SKS_POST2018_REGISTERED_HARVEST_TIMELINE_NOT_COMPLETE_HISTORY",
             "source":"same authorized live SKS Harvest GeoPackage as #189",
             "date_field":"Avvdatum","not_date_field":"Arendear",
