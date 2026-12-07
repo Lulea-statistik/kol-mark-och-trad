@@ -36,6 +36,10 @@ I [#237](rekonstruktion-exakt-sis-overlapp-237.md) genomförs den tidigare **int
 
 **Ny tidsmässig spärr:** projektets tidigare registrerade avverkningsmask täcker **2003–2018**, så den kan **inte** utesluta avverkningar och föryngring **2019–2025**. Dessa händelser och åldersproduktens metod/datum måste verifieras **innan** ålder används i historisk tillväxt. Det finns inte ännu någon empiriskt kalibrerad biomassafunktion eller fysisk v2.
 
+## Pågående utökning av registrerad avverkningshistorik 2019–2025 – #239
+
+[PR #239](rekonstruktion-avverkning-2019-2025-alder-239.md) återanvänder den **samma temporära Skogsstyrelsen-GPKG** som hämtats i #189, men kompletterar med ett **separat registrerat Avvdatum-årsraster för 2019–2025**. Detta är den saknade tidskontrollen **efter 2018** för #238:s **120 344** celler med båda modellerade SLU-2025-åldrarna inom #237:s **130 623** avverkningsfria 2003–2018-kohort. Ingen ny geodatakälla behöver laddas ner, inga gamla 2003–2018-masker skrivs om. Originalprodukternas observationsdatum, åldersdefinition och registreringarnas fullständighet är fortfarande **inte** bevisade. Ingen ålder bakdateras, ingen faktisk biomassaförändring eller v2 beräknas.
+
 ## Status per faktor för fysisk bakåträkning
 
 | Faktor | Status nu | Vad återstår – inte dubbelarbete |
