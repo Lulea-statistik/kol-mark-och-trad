@@ -30,6 +30,12 @@ Därför får ingen dra slutsatsen att vi redan har **131 723** SIS-/grundytekla
 
 I [#237](rekonstruktion-exakt-sis-overlapp-237.md) genomförs den tidigare **inte gjorda** mätningen av den exakta korsmasken: **#235:s fasta 180 126 celler utan registrerad avverkning 2003–2018** mot **#214:s 132 527 gemensamt giltiga SIS-/grundyta-/diameterceller**. Analysen återanvänder de faktiska rastermaskerna i befintliga #189-flödet och skall publicera det **uppmätta** antalet i `data/biomass_fixed_joint_growth_sources_237.json` först efter godkända realdatatester. De tidigare **128 442–131 723** cellerna är enbart en mängdteoretisk gräns och får inte förväxlas med utfallet i #237. SIS-tillväxt och 2025-års ålder är fortsatt *inte* kalibrerad historisk nettoförändring; ingen ny v2.
 
+## Pågående åldersanalys #238 – ingen omanalys av gamla källor
+
+[PR #238:s dokumentation](rekonstruktion-alder-2025-pa-fast-kohort-238.md) avser **endast** verkliga pixelvärden i de två **redan #199-headerverifierade SLU skogsålder 2025-produkterna** på exakt den **130 623-cellskohort som #237 har mätt**. Ingen ny SIS-/grundyte-/diameterinventering. Ingen bakdatering av 2025-års modellvärden till 2015 eller SGD2.
+
+**Ny tidsmässig spärr:** projektets tidigare registrerade avverkningsmask täcker **2003–2018**, så den kan **inte** utesluta avverkningar och föryngring **2019–2025**. Dessa händelser och åldersproduktens metod/datum måste verifieras **innan** ålder används i historisk tillväxt. Det finns inte ännu någon empiriskt kalibrerad biomassafunktion eller fysisk v2.
+
 ## Status per faktor för fysisk bakåträkning
 
 | Faktor | Status nu | Vad återstår – inte dubbelarbete |
