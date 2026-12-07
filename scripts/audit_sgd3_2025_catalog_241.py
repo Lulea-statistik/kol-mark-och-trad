@@ -5,20 +5,31 @@ does NOT claim the exact #237/#239 forest pixels are covered, and does NOT
 conflate the service's 10-band image with historical single-band SGD2_BIO.
 """
 from __future__ import annotations
-import argparse,datetime,json,urllib.parse,urllib.request
+import argparse,datetime,json,urllib.parse,urllib.request,urllib.error
 from pathlib import Path
 from pyproj import CRS,Transformer
 from shapely.geometry import shape
 from shapely.ops import transform as transform_geom
 
 SERVICE="https://geodata.skogsstyrelsen.se/arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer"
+ALTERNATIVE_SERVICE="https://geodata.skogsstyrelsen.se/arcgis/rest/services/SkogligaGrunddata_3_1/ImageServer"
+BLOCKED_STATUS="OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED"
+class SourceAccessBlocked(Exception):
+    def __init__(self,failures):
+        super().__init__("Official source cannot be accessed; no actual coverage verified")
+        self.failures=failures
 STATUS="OFFICIAL_SKS_SGD3_LULEA_CATALOG_PREFLIGHT_NOT_25M_BIOMASS_VALIDATION"
 
 def get_json(url,query):
     u=url+"?"+urllib.parse.urlencode(query)
     req=urllib.request.Request(u,headers={"User-Agent":"Lulea-statistik-source-audit-241/1.0"})
-    with urllib.request.urlopen(req,timeout=75) as f:
-        out=json.load(f)
+    try:
+        with urllib.request.urlopen(req,timeout=45) as f:
+            out=json.load(f)
+    except urllib.error.HTTPError as e:
+        if e.code in (401,403):
+            raise PermissionError(f'HTTP {e.code} for {urllib.parse.urlsplit(url).path}') from e
+        raise
     if not isinstance(out,dict) or out.get("error"):
         raise ValueError(f"ArcGIS source request failed: {str(out)[:500]}")
     return out
@@ -48,15 +59,27 @@ def run(boundary_path):
     if gg.is_empty or not gg.is_valid:
         raise ValueError("Invalid correctly transformed EPSG3006 geometry")
     xmin,ymin,xmax,ymax=gg.bounds
-    metadata=get_json(SERVICE,{"f":"pjson"})
-    field=verify_service(metadata)
+    # Two distinct REST paths are present in Skogsstyrelsen's published
+    # technical description. Never interpret HTTP 401/403 as 'no Omdrev3'.
+    failures=[]
+    service=None
+    for candidate in (SERVICE,ALTERNATIVE_SERVICE):
+        try:
+            metadata=get_json(candidate,{"f":"pjson"})
+            field=verify_service(metadata)
+            service=candidate
+            break
+        except PermissionError as e:
+            failures.append({'service':candidate,'error':str(e)})
+    if service is None:
+        raise SourceAccessBlocked(failures)
     where=f"{field}=3"
     envelope={"xmin":xmin,"ymin":ymin,"xmax":xmax,"ymax":ymax,
               "spatialReference":{"wkid":3006}}
     query={"f":"json","where":where,"geometry":json.dumps(envelope),
            "geometryType":"esriGeometryEnvelope","inSR":3006,
            "spatialRel":"esriSpatialRelIntersects","returnIdsOnly":"true"}
-    result=get_json(SERVICE+"/query",query)
+    result=get_json(service+"/query",query)
     ids=result.get("objectIds")
     if ids is None:ids=[]
     if not isinstance(ids,list) or any(not isinstance(i,int) for i in ids):
@@ -64,7 +87,7 @@ def run(boundary_path):
     if len(set(ids))!=len(ids):
         raise ValueError("Duplicate mosaic item IDs")
     # Second independent query for count, same envelope, same Omdrev=3 filter.
-    count=get_json(SERVICE+"/query",{**query,"returnIdsOnly":"false","returnCountOnly":"true"})
+    count=get_json(service+"/query",{**query,"returnIdsOnly":"false","returnCountOnly":"true"})
     total=count.get("count")
     if not isinstance(total,int) or total!=len(ids):
         raise ValueError("Source returns inconsistent revolution-3 item count vs IDs")
@@ -72,7 +95,7 @@ def run(boundary_path):
     # prove that a TIFF pixel exists inside the original municipality polygon.
     report={
       "status":STATUS,
-      "source_service":SERVICE,
+      "source_service":service,
       "catalog_query_date_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
       "study_boundary_source":str(boundary_path),
       "study_boundary_crs":"EPSG:4326",
@@ -117,9 +140,31 @@ def main():
     args=p.parse_args()
     synthetic_test()
     if args.test_only:return
-    data=run(args.boundary)
+    try:
+        data=run(args.boundary)
+    except SourceAccessBlocked as e:
+        data={
+          "status":BLOCKED_STATUS,
+          "official_sources_checked":e.failures,
+          "last_source_check_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "source_is_undocumented_or_nonexistent":False,
+          "omdrev3_catalog_mosaic_items_intersecting_study_bbox":None,
+          "omdrev3_catalog_item_ids":None,
+          "omdrev3_per_pixel_coverage_on_Lulea_boundary_verified":False,
+          "omdrev3_per_pixel_coverage_on_fixed_237_cohort_verified":False,
+          "omdrev3_per_pixel_coverage_on_109651_age_and_noevent_cohort_verified":False,
+          "omdrev3_band_5_values_and_band_8_dates_sampled":False,
+          "source_access_restored":False,
+          "additional_authentication_needed":None,
+          "possible_causes":["server permission restriction","reverse proxy/endpoint policy","runner network access policy"],
+          "next_required_operation":"Verify official access through Skogsstyrelsen or use documented official download products. Do not infer Lulea SGD3 coverage.",
+        }
+        print("SOURCE_BLOCKED_OFFICIAL_SGD3_NO_FALSE_COVERAGE",json.dumps(e.failures))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
-    print("PASS_REAL_SKS_SGD3_OMDREV3_CATALOG_241",data["omdrev3_catalog_mosaic_items_intersecting_study_bbox"])
+    if data["status"]==BLOCKED_STATUS:
+        print("INCOMPLETE_NOT_VERIFIED_241_401_403_ACCESS_BLOCK")
+    else:
+        print("PASS_REAL_SKS_SGD3_OMDREV3_CATALOG_241",data["omdrev3_catalog_mosaic_items_intersecting_study_bbox"])
 
 if __name__=="__main__":main()
