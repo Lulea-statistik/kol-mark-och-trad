@@ -32,12 +32,13 @@ def validate(pilot,prior):
     hi=prior["intersection_upper_bound_cells"]
     if not lo<=x["exact_joint_fixed_overlap_cells"]<=hi:
         raise ValueError("Original report outside conservative #236 bounds")
-    if x["previous_mathematical_lower_bound"]!=lo or x["previous_mathematical_upper_bound"]!=min(180126,132527):
-        # #236 tightened bound also uses no registered recent harvest 2011-2018,
-        # whereas crude #237 generic set bound uses all #214 cells.
-        # The lower bounds are identical; upper #236 may be stricter.
-        if x["previous_mathematical_lower_bound"]!=lo:
-            raise ValueError("Unexpected lower bound")
+    # #237 derives a tighter generic bound for two masks using all 132527
+    # joint cells. #236 used the 131723 no-recent-event subset and a
+    # conservative universe bound, so the two lower bounds need not match.
+    if x["previous_mathematical_lower_bound"]<lo:
+        raise ValueError("Current calculated lower bound weaker than verified #236")
+    if x["previous_mathematical_upper_bound"]<hi:
+        raise ValueError("Current generic intersection upper bound cannot undercut #236")
     if x["exact_joint_fixed_overlap_cells"]+x["fixed235_missing_joint_sources_cells"]!=x["fixed235_cells"]:
         raise ValueError("Fixed population not partitioned")
     if x["exact_joint_fixed_overlap_cells"]+x["joint214_with_registered_event_2003_2018_cells"]!=x["joint214_cells"]:
