@@ -39,6 +39,10 @@
   },
   "successful_date_identifications": 0,
   "service_errors": 23,
+  "service_error_categories": {
+    "HTTPError": 23
+  },
+  "service_error_categories_sum_matches_errors": true,
   "sampling_is_systematic_stride3_and_max_one_point_per_2_5km_tile": true,
   "source_SGD2_BIO_raster_is_same_product_version_as_service_verified": false,
   "service_is_3_1_while_reference_SGD2_BIO_is_SLU_original": true,
