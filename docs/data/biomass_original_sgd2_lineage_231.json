@@ -1,0 +1,163 @@
+{
+  "status": "REAL_ORIGINAL_SLU_SGD2_RASTER_HEADER_AND_SKS_VECTOR_DATES_NO_PIXEL_LINEAGE_PROOF",
+  "analysis_crs": "EPSG:3006",
+  "original_raster_native_crs_expected": "EPSG:3006",
+  "working_metadata_crs": "EPSG:4326",
+  "SGD2_originals": {
+    "original_sgd2_biomass": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_BIO.tif",
+      "native_crs_verified": true,
+      "remote_status": "VERIFIED_ONE_BAND_ORIGINAL_GRID",
+      "observation_date_per_pixel_verified": false,
+      "is_same_version_as_live_3_1_imageserver_verified": false,
+      "actual_header": {
+        "crs_verified_EPSG3006": true,
+        "resolution_verified": true,
+        "native_resolution_m": [
+          10.0,
+          10.0
+        ],
+        "band_count": 1,
+        "nodata_present": true,
+        "native_cell_bounds": [
+          200000.0,
+          6100000.0,
+          1000000.0,
+          7700000.0
+        ],
+        "native_dimensions": [
+          80000,
+          160000
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "band_unit_tags": [
+          "None"
+        ],
+        "scale": [
+          1.0
+        ],
+        "offset": [
+          0.0
+        ],
+        "tiff_main_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        },
+        "tiff_band1_tags": {
+          "RepresentationType": "ATHEMATIC"
+        }
+      }
+    },
+    "original_sgd2_volume": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_VOL.tif",
+      "native_crs_verified": true,
+      "remote_status": "VERIFIED_ONE_BAND_ORIGINAL_GRID",
+      "observation_date_per_pixel_verified": false,
+      "is_same_version_as_live_3_1_imageserver_verified": false,
+      "actual_header": {
+        "crs_verified_EPSG3006": true,
+        "resolution_verified": true,
+        "native_resolution_m": [
+          10.0,
+          10.0
+        ],
+        "band_count": 1,
+        "nodata_present": true,
+        "native_cell_bounds": [
+          199999.99999999994,
+          6100000.0,
+          1000000.0,
+          7700000.0
+        ],
+        "native_dimensions": [
+          80000,
+          160000
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "band_unit_tags": [
+          "None"
+        ],
+        "scale": [
+          1.0
+        ],
+        "offset": [
+          0.0
+        ],
+        "tiff_main_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        },
+        "tiff_band1_tags": {
+          "RepresentationType": "ATHEMATIC"
+        }
+      }
+    },
+    "original_sgd2_height": {
+      "source_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_HGV.tif",
+      "native_crs_verified": true,
+      "remote_status": "VERIFIED_ONE_BAND_ORIGINAL_GRID",
+      "observation_date_per_pixel_verified": false,
+      "is_same_version_as_live_3_1_imageserver_verified": false,
+      "actual_header": {
+        "crs_verified_EPSG3006": true,
+        "resolution_verified": true,
+        "native_resolution_m": [
+          10.0,
+          10.0
+        ],
+        "band_count": 1,
+        "nodata_present": true,
+        "native_cell_bounds": [
+          200000.0,
+          6100000.0,
+          1000000.0,
+          7700000.0
+        ],
+        "native_dimensions": [
+          80000,
+          160000
+        ],
+        "band_descriptions": [
+          null
+        ],
+        "band_unit_tags": [
+          "None"
+        ],
+        "scale": [
+          1.0
+        ],
+        "offset": [
+          0.0
+        ],
+        "tiff_main_tags": {
+          "DataType": "Generic",
+          "AREA_OR_POINT": "Area"
+        },
+        "tiff_band1_tags": {
+          "RepresentationType": "ATHEMATIC"
+        }
+      }
+    }
+  },
+  "official_metadata_source": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogligaGrunddataMetadata/MapServer/0",
+  "official_2_5km_scanning_index_record_count": 540,
+  "scan_record_year_counts": {
+    "2018": 540
+  },
+  "invalid_scan_date_records": 0,
+  "all_observed_scan_records_nominally_2018": true,
+  "date_tiles_are_source_coverage_not_per_pixel_biomass_observation": true,
+  "original_SLU_SGD2_BIO_geotiff_single_band_verified": true,
+  "original_SLU_SGD2_BIO_contains_unixday_band": false,
+  "kssk_2_5km_scan_tiles_to_exact_SLU_BIO_pixel_provenance_verified": false,
+  "the_live_SGD3_1_image_server_same_product_version_verified": false,
+  "SGD2_BIO_biomass_product_2018_date_is_exact_for_each_pixel": false,
+  "verified_postharvest_biomass_density_tTS_per_ha": false,
+  "mean_biomass_on_harvest_sites_from_PR227_not_reinterpreted_as_postharvest": true,
+  "new_backcast_model_2003_2018_created": false,
+  "next_evidence": "Producer lineage documentation or original model-input tile identifiers matching official Omdrev2 scan metadata dates before adopting post-harvest density."
+}
