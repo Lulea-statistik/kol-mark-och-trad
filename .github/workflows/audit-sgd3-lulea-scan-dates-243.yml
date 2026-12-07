@@ -1,0 +1,68 @@
+name: Audit official SGD3 Omdrev 3 Lulea laser-scan index dates 243
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_sgd3_lulea_scan_metadata_243.py"
+      - ".github/workflows/audit-sgd3-lulea-scan-dates-243.yml"
+      - "docs/rekonstruktion-sgd3-skanningsdatum-243.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install existing project raster/CRS dependencies
+        run: |
+          pip install -r requirements.txt
+      - name: Read genuine official Omdrev3 scan-date index polygons, rasterize exact Lulea geometry
+        run: |
+          python -m py_compile scripts/audit_sgd3_lulea_scan_metadata_243.py
+          python scripts/audit_sgd3_lulea_scan_metadata_243.py \
+            --boundary docs/data/lulea_boundary.geojson \
+            --raster /tmp/sgd3_omdrev3_scan_index_dates_25m_243.tif \
+            --report docs/data/sgd3_lulea_scan_index_dates_243.json
+          python - <<'PY'
+          import json, rasterio, numpy as np
+          o=json.load(open("docs/data/sgd3_lulea_scan_index_dates_243.json"))
+          assert o["status"]=="REAL_OFFICIAL_SKS_SGD3_OMDREV3_SCAN_INDEX_DATES_NOT_MATCHED_TO_BIOMASS_PIXEL"
+          assert o["source_where"]=="Omdrev = 'Omdrev 3'"
+          assert o["source_generation_mixed_with_SGD2"] is False
+          assert o["match_to_archived_SGD3_biomass_pixel_performed"] is False
+          assert o["exact_237_239_cohort_coverage_measured"] is False
+          assert o["dated_unique_index_25m_cells"]+o["ambiguous_overlapping_index_cells"]+o["undated_or_uncovered_25m_cells"]==o["inside_boundary_25m_cells"]
+          with rasterio.open("/tmp/sgd3_omdrev3_scan_index_dates_25m_243.tif") as d:
+              assert d.crs.to_epsg()==3006 and d.res==(25.,25.)
+              assert d.count==2 and d.tags()["omdrev"]=="Omdrev 3"
+              assert np.count_nonzero(d.read(1))==o["dated_unique_index_25m_cells"]
+          print("PASS_REAL_SKS_OMDREV3_LASER_DATES_NOT_BIOMASS_ANCHOR_243")
+          PY
+      - name: Upload source-metadata-only result for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-Omdrev3-Lulea-scan-index-243
+          path: docs/data/sgd3_lulea_scan_index_dates_243.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit only audited aggregated official Omdrev3 scan-date report
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/sgd3_lulea_scan_index_dates_243.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SGD3 original scan tile metadata 243 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/sgd3_lulea_scan_index_dates_243.json >/tmp/checked-in-sgd3-scan-243.json
+          test -s /tmp/checked-in-sgd3-scan-243.json
