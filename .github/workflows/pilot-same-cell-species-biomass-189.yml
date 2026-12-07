@@ -37,6 +37,9 @@ on:
       - "scripts/audit_historical_common_pixels_225.py"
       - "scripts/audit_biomass2010_missingness_226.py"
       - "scripts/audit_postharvest_biomass_model_products_227.py"
+      - "scripts/pilot_harvest_imagedate_228.py"
+      - "scripts/publish_harvest_imagedate_228.py"
+      - "docs/rekonstruktion-biomassa-faktiska-skanningsdagar-228.md"
       - "scripts/publish_postharvest_model_products_227.py"
       - "docs/rekonstruktion-kvarvarande-biomassa-efter-avverkning-227.md"
       - "scripts/publish_biomass2010_missingness_226.py"
@@ -103,6 +106,16 @@ jobs:
           python scripts/audit_biomass2010_missingness_226.py
           python -m py_compile scripts/audit_postharvest_biomass_model_products_227.py scripts/publish_postharvest_model_products_227.py
           python scripts/audit_postharvest_biomass_model_products_227.py
+          python -m py_compile scripts/pilot_harvest_imagedate_228.py scripts/publish_harvest_imagedate_228.py
+          python - <<'PY'
+          import sys,datetime as dt
+          sys.path.insert(0,"scripts")
+          from pilot_harvest_imagedate_228 import parse_day,rank
+          assert parse_day("2018-07-12")==dt.date(2018,7,12)
+          assert parse_day("wrong") is None
+          assert rank(600000,7400000,2018)==rank(600000,7400000,2018)
+          print("PASS_SYNTHETIC_228_DAY_PARSING_AND_SAMPLE_HASH")
+          PY
           bash -n scripts/push_pr_result_with_rebase_216.sh
           python - <<'PY'
           import ast
@@ -942,3 +955,40 @@ jobs:
           git show HEAD:docs/data/biomass_postharvest_model_products_227.json >/tmp/checked-in-harvest-biomass-227.json
           test -s /tmp/checked-in-harvest-biomass-227.json
           echo PASS_REAL_POSTHARVEST_MODEL_PRODUCTS_227_COMMITTED_BEFORE_MERGE
+
+      - name: Probe actual omdrev2 ImageServer UnixDay on sampled registered harvest positions 228
+        run: |
+          python scripts/pilot_harvest_imagedate_228.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
+            --biomass /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --harvest /tmp/harvest_private.gpkg \
+            --max-per-year 8 \
+            --output /tmp/harvest_imagedate_228_unpublished.json
+      - name: Gate historical product lineage and publish bounded real point data 228
+        run: |
+          python scripts/publish_harvest_imagedate_228.py \
+            --source /tmp/harvest_imagedate_228_unpublished.json \
+            --output docs/data/biomass_harvest_imagedate_228.json
+      - name: Upload safe aggregate image-date harvest source check
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-harvest-imageserver-pixel-date-probe-228
+          path: docs/data/biomass_harvest_imagedate_228.json
+          retention-days: 30
+      - name: Publish explicitly non-calibrated UnixDay pilot 228
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_harvest_imagedate_228.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real harvest-day vs service UnixDay sample, lineage unverified 228 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_harvest_imagedate_228.json >/tmp/checked-in-imageserver-sample-228.json
+          test -s /tmp/checked-in-imageserver-sample-228.json
+          echo PASS_REAL_HARVEST_SERVICE_DATE_PILOT_228_COMMITTED_BEFORE_MERGE
