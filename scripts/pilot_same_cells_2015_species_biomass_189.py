@@ -13,6 +13,7 @@ from audit_basal_incremental_218 import Moments as BasalIncrementalMoments, upda
 from audit_biomass_variable_screen_219 import screen as screen_biomass_variables_219
 from audit_balanced_spatial_blocks_221 import GeographicBlocks as BalancedGeographicBlocks221, analyze as analyze_balanced_blocks_221
 from audit_historical_common_pixels_225 import CountOverlap as HistoricalPixelCoverage225
+from audit_slu_method_generation_234 import GenerationRanks234
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -265,6 +266,9 @@ def analyze(args):
         balanced_blocks_221={"all":BalancedGeographicBlocks221(),"no_harvest":BalancedGeographicBlocks221()} if args.balanced_blocks_221 else None
         history_coverage_225=HistoricalPixelCoverage225() if args.historical_pixels_225 else None
         missingness_226=MissingBiomass2010Audit226() if args.missing_biomass2010_226 else None
+        generation_234=GenerationRanks234() if args.slu_method_sensitivity_234 else None
+        if generation_234 is not None and not (args.historical_pixels_225 and args.basal_incremental_218):
+            raise ValueError('PR234 requires verified original 2010 and five-structure cohort')
         postharvest_227=PostHarvestBiomass227() if args.postharvest_modelled_biomass_227 else None
         if postharvest_227 is not None and (not args.scan_flags or not args.basal_diameter_same_cohort):
             raise ValueError('PR227 requires scan metadata and actual paired basal/DGV source')
@@ -404,6 +408,9 @@ def analyze(args):
                         "biomass_2015_model":v15,
                         "biomass_2018_model":v18
                     },groups,target.transform,w)
+                if generation_234 is not None:
+                    generation_234.add(mm,historical_values_225["biomass2010"],v15,
+                        share,val["volume_total"],groups,target.transform,w)
                 inputs=(target.transform,w,val["volume_total"],share,
                         raw["DGV_2015"],sis_values["pine"],sis_values["spruce"],
                         raw["basal_omdrev2"],v15,v18)
@@ -915,6 +922,14 @@ def analyze(args):
                 raise ValueError("PR225 cell intersection differs from verified PR214 population")
             if historical_report_225["cohorts"]["paired_biomass_species"]["cells"]!=counts["sample_paired_forest_biomass_and_species_cells"]:
                 raise ValueError("PR225 and baseline matched cohort differ")
+        generation_report_234=generation_234.report() if generation_234 else None
+        if generation_report_234 is not None:
+            assert historical_report_225 is not None
+            c=historical_report_225['cohorts']['five_structural_variables']['counts']
+            if generation_report_234['same_cell_pairs']!=c['biomass2010_valid']:
+                raise ValueError('PR234 ranks differ from PR225 genuine original 2010 pixel count')
+            if generation_report_234['same_cell_pairs']!=116935:
+                raise ValueError('PR234 source cohort unexpectedly changed; investigate before publish')
         postharvest_report_227=postharvest_227.report() if postharvest_227 else None
         if postharvest_report_227 is not None:
             for year in (2016,2017,2018):
@@ -947,6 +962,7 @@ def analyze(args):
             "original_nmd_crop_metadata":nmd_meta,
             "historical_pixelwise_coverage_225":historical_report_225,
             "biomass2010_missingness_226":missingness_report_226,
+            "slu_model_generation_ordinal_234":generation_report_234,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
@@ -1034,6 +1050,7 @@ def main():
     p.add_argument("--biomass2010",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
     p.add_argument("--missing-biomass2010-226",action="store_true")
+    p.add_argument("--slu-method-sensitivity-234",action="store_true")
     p.add_argument("--postharvest-modelled-biomass-227",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)

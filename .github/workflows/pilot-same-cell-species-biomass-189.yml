@@ -38,6 +38,9 @@ on:
       - "scripts/audit_biomass2010_missingness_226.py"
       - "scripts/audit_postharvest_biomass_model_products_227.py"
       - "scripts/pilot_harvest_imagedate_228.py"
+      - "scripts/audit_slu_method_generation_234.py"
+      - "scripts/publish_slu_method_generation_234.py"
+      - "docs/rekonstruktion-slu-metodkanslighet-234.md"
       - "scripts/publish_harvest_imagedate_228.py"
       - "docs/rekonstruktion-biomassa-faktiska-skanningsdagar-228.md"
       - "scripts/publish_postharvest_model_products_227.py"
@@ -71,6 +74,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Validate ordinal rank ties, minimum sample and source-only publication 234
+        run: |
+          python -m py_compile scripts/audit_slu_method_generation_234.py scripts/publish_slu_method_generation_234.py
+          python scripts/audit_slu_method_generation_234.py
       - name: Validate source, event strata and density-to-mass closure on synthetic cell arrays
         run: |
           python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
@@ -342,6 +349,7 @@ jobs:
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
             --historical-pixels-225 \
             --missing-biomass2010-226 \
+            --slu-method-sensitivity-234 \
             --postharvest-modelled-biomass-227 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
@@ -992,3 +1000,30 @@ jobs:
           git show HEAD:docs/data/biomass_harvest_imagedate_228.json >/tmp/checked-in-imageserver-sample-228.json
           test -s /tmp/checked-in-imageserver-sample-228.json
           echo PASS_REAL_HARVEST_SERVICE_DATE_PILOT_228_COMMITTED_BEFORE_MERGE
+
+      - name: Gate original SLU 2010 vs SLU 2015 rank sensitivity and publish 234
+        run: |
+          python scripts/publish_slu_method_generation_234.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_slu_model_generation_234.json
+      - name: Upload real product-generation sensitivity from paired original pixels 234
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SLU2010-vs-SLU2015-product-generation-ordinal-234
+          path: docs/data/biomass_slu_model_generation_234.json
+          retention-days: 30
+      - name: Commit only audited original SLU paired model rank contrasts 234
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_slu_model_generation_234.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SLU generation paired rank sensitivity 234 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_slu_model_generation_234.json >/tmp/checked-in-slu-generation-234.json
+          test -s /tmp/checked-in-slu-generation-234.json
+          echo PASS_REAL_SLU_GENERATION_ORDINAL_REPORT_234_COMMITTED_BEFORE_MERGE
