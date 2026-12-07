@@ -1,0 +1,117 @@
+{
+  "status": "REAL_2025_AGE_PRODUCT_PIXEL_COVERAGE_ON_FIXED_2003_2018_NO_RECORDED_HARVEST_AND_SIS_COHORT_NOT_HISTORIC_AGE",
+  "source_pr_237": "docs/data/biomass_fixed_joint_growth_sources_237.json",
+  "source_pr_199": "docs/data/biomass_age_si_readiness_199.json",
+  "synthetic_data_used": false,
+  "age_observed_at_model_anchors": false,
+  "result": {
+    "status": "REAL_2025_AGE_PRODUCT_PIXEL_COVERAGE_ON_FIXED_2003_2018_NO_RECORDED_HARVEST_AND_SIS_COHORT_NOT_HISTORIC_AGE",
+    "analysis_crs": "EPSG:3006",
+    "cell_size_m": 25,
+    "original_age_products": "SLU skogsålder 2025 PINE_AGE_2025.tif and SPRUCE_AGE_2025.tif; separate from SGD2 age",
+    "native_age_crs": "EPSG:3006",
+    "native_age_cell_m": 10,
+    "age_grid_fully_warped_to_actual_25m_analysis_grid": true,
+    "source_2025_is_2015_or_SGD2_observed_age": false,
+    "fixed_without_registered_2003_2018_event_2025_undisturbed": false,
+    "registered_2019_2025_harvests_checked": false,
+    "single_year_age_backcast_2015_or_2018_computed": false,
+    "age_model_units_and_semantics_verified_for_growth": false,
+    "source_nominal_year": 2025,
+    "matched_fixed_joint_237_cells": 130623,
+    "pine_and_spruce_valid_cells": 120344,
+    "pine_only_cells": 0,
+    "spruce_only_cells": 17,
+    "neither_valid_cells": 10262,
+    "both_by_2015_spruce_share_bin": [
+      40813,
+      34684,
+      28846,
+      11500,
+      4501
+    ],
+    "sources": {
+      "pine2025": {
+        "valid_cells": 120344,
+        "zeros": 0,
+        "missing_or_out_of_range": 10279,
+        "source_raw_mean": 74.53256498038955,
+        "source_raw_sd": 33.69588235009743,
+        "hist_edges_2025_age_product_raw": [
+          0.0,
+          10.0,
+          20.0,
+          40.0,
+          60.0,
+          80.0,
+          100.0,
+          120.0,
+          160.0,
+          250.0,
+          null
+        ],
+        "hist_cells": [
+          0,
+          0,
+          4629,
+          41364,
+          35125,
+          20175,
+          9074,
+          6496,
+          3051,
+          430
+        ],
+        "valid_by_2015_spruce_share_bin": [
+          40813,
+          34684,
+          28846,
+          11500,
+          4501
+        ]
+      },
+      "spruce2025": {
+        "valid_cells": 120361,
+        "zeros": 0,
+        "missing_or_out_of_range": 10262,
+        "source_raw_mean": 74.28668754829222,
+        "source_raw_sd": 27.438511378648766,
+        "hist_edges_2025_age_product_raw": [
+          0.0,
+          10.0,
+          20.0,
+          40.0,
+          60.0,
+          80.0,
+          100.0,
+          120.0,
+          160.0,
+          250.0,
+          null
+        ],
+        "hist_cells": [
+          0,
+          0,
+          2307,
+          39637,
+          36013,
+          24764,
+          10207,
+          5712,
+          1708,
+          13
+        ],
+        "valid_by_2015_spruce_share_bin": [
+          40815,
+          34687,
+          28850,
+          11505,
+          4504
+        ]
+      }
+    },
+    "no_2010_biomass_used": true,
+    "true_annual_biomass_growth_estimated": false,
+    "physical_v2_generated": false
+  }
+}

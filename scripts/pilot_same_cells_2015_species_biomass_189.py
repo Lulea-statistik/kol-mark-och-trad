@@ -16,6 +16,7 @@ from audit_historical_common_pixels_225 import CountOverlap as HistoricalPixelCo
 from audit_slu_method_generation_234 import GenerationRanks234
 from audit_cellwise_noharvest_backcast_235 import FixedNoHarvest235
 from audit_fixed_joint_growth_sources_237 import FixedJoint237
+from audit_age2025_on_fixed_growth_cohort_238 import Age2025Support238
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -244,6 +245,21 @@ def analyze(args):
                     "source_observation_year_verified":False,
                     "site_index_used_as_annual_growth_rate":False,
                 }
+        age2025_views_238={}
+        if args.age2025_fixed_cohort_238:
+            if not (args.sis_basal_dgv_joint and args.fixed_joint_237):
+                raise ValueError('PR238 requires exact #237 source mask already available in same real run')
+            for name,url in (
+                ('pine2025','https://gis.slu.se/data/skogsdatalabbet/SLU_skogsalder_2025/data/PINE_AGE_2025.tif'),
+                ('spruce2025','https://gis.slu.se/data/skogsdatalabbet/SLU_skogsalder_2025/data/SPRUCE_AGE_2025.tif')):
+                src=st.enter_context(rasterio.open('/vsicurl/'+url))
+                if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
+                    raise ValueError('2025 age source original 10m EPSG3006 header not verified: '+name)
+                if any(abs(float(v)-10)>.1 for v in src.res) or src.scales[0]!=1 or src.offsets[0]!=0:
+                    raise ValueError('Unexpected original age2025 cell size or scaling: '+name)
+                age2025_views_238[name]=st.enter_context(WarpedVRT(src,crs=target.crs,
+                     transform=target.transform,width=target.width,height=target.height,
+                     src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.nearest,dtype='float32'))
         scanview=None
         if args.scan_flags:
             src=st.enter_context(rasterio.open(args.scan_flags))
@@ -271,6 +287,7 @@ def analyze(args):
         generation_234=GenerationRanks234() if args.slu_method_sensitivity_234 else None
         fixed_backcast_235=FixedNoHarvest235() if args.fixed_backcast_235 else None
         fixed_joint_237=FixedJoint237() if args.fixed_joint_237 else None
+        age2025_cohort_238=Age2025Support238() if args.age2025_fixed_cohort_238 else None
         if fixed_joint_237 is not None and not (args.sis_basal_dgv_joint and args.fixed_backcast_235):
             raise ValueError('PR237 requires the already verified #214 and #235 masks')
         if generation_234 is not None and not (args.historical_pixels_225 and args.basal_incremental_218):
@@ -391,6 +408,10 @@ def analyze(args):
                 joint=triple & sis_valid["pine"] & sis_valid["spruce"]
                 if fixed_joint_237 is not None:
                     fixed_joint_237.add(base,yearbits,joint,share,target.transform,w)
+                if age2025_cohort_238 is not None:
+                    ag={name:np.ma.asarray(src.read(1,window=w,masked=True),dtype='float64').filled(np.nan)
+                        for name,src in age2025_views_238.items()}
+                    age2025_cohort_238.add(base,yearbits,joint,share,ag)
                 combined_cohort_counts["all_valid"]+=int(joint.sum())
                 combined_cohort_counts["missing_any"]+=int((base & ~joint).sum())
                 combined_cohort_counts["sis_only_both"]+=int((sis_valid["pine"] & sis_valid["spruce"]).sum())
@@ -934,6 +955,12 @@ def analyze(args):
                 raise ValueError("PR225 and baseline matched cohort differ")
         fixed_report_235=fixed_backcast_235.report() if fixed_backcast_235 else None
         fixed_joint_report_237=fixed_joint_237.report() if fixed_joint_237 else None
+        age2025_report_238=age2025_cohort_238.report() if age2025_cohort_238 else None
+        if age2025_report_238 is not None:
+            if fixed_joint_report_237 is None or age2025_report_238['matched_fixed_joint_237_cells']!=fixed_joint_report_237['exact_joint_fixed_overlap_cells']:
+                raise ValueError('PR238 2025 age pixel population differs from exact PR237 verified cohort')
+            if age2025_report_238['matched_fixed_joint_237_cells']!=130623:
+                raise ValueError('PR238 source population has changed versus verified PR237')
         if fixed_joint_report_237 is not None:
             if joint_report is None or fixed_report_235 is None:
                 raise ValueError('PR237 depends on source #214 and #235 reports')
@@ -991,6 +1018,7 @@ def analyze(args):
             "slu_model_generation_ordinal_234":generation_report_234,
             "cellwise_fixed_noharvest_backcast_235":fixed_report_235,
             "fixed_noharvest_joint_sis_structure_overlap_237":fixed_joint_report_237,
+            "age2025_fixed_joint_support_238":age2025_report_238,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
@@ -1081,6 +1109,7 @@ def main():
     p.add_argument("--slu-method-sensitivity-234",action="store_true")
     p.add_argument("--fixed-backcast-235",action="store_true")
     p.add_argument("--fixed-joint-237",action="store_true")
+    p.add_argument("--age2025-fixed-cohort-238",action="store_true")
     p.add_argument("--postharvest-modelled-biomass-227",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)
