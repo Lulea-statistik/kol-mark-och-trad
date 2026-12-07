@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install rasterio shapely
+      - run: python -m pip install rasterio shapely pyproj
       - name: Validate source-date semantics offline
         run: |
           python -m py_compile scripts/audit_original_sgd2_biomass_lineage_231.py
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install rasterio shapely
+      - run: python -m pip install rasterio shapely pyproj
       - name: Audit original SLU remote headers and official real 2.5km scanning records
         run: |
           python scripts/audit_original_sgd2_biomass_lineage_231.py \
