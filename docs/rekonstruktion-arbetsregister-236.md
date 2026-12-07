@@ -1,0 +1,51 @@
+# Rekonstruktion 2003–2018 – arbetsregister och kontroll mot dubbelarbete (#236)
+
+**Uppdaterat 2026-12-07. Detta dokument ska läsas före ett nytt kodsteg för cellvis biomassa.** Det kompletterar [projektöversikten](PROJEKTOVERSIKT-KUNSKAPSLAGE.md). 2010-spåret har pausats av användaren; modellen ska utgå från **2015 och SGD2 omdrev 2** som **skilda ankare**.
+
+## Vad vi har gjort – använd först befintliga resultat
+
+| Tidigare steg | Vad som faktiskt finns | Evidens, kod och vidare användning |
+|---|---|---|
+| #141–142, #194 | Registrerade avverkningar `Avvdatum` 2003–2018 rasteriserade i faktisk **EPSG:3006/25m-grid**. Årsvisa spärrar för registrerad avverkning | [#194](data/biomass_annual_harvest_eligibility_194.json); `scripts/pilot_same_cells_2015_species_biomass_189.py`. Avvdatum ger **inte** avverkad mängd |
+| #148, #151–154, #156–157 | Käll- och geometriverifiering för 2015 respektive SGD2 samt skogsmask; äldre 2010-referens prövad separat | Återuppta **inte** 2010-analyser i denna modellkedja |
+| #158–181, #200–201 | **SIS tall och gran finns redan** i officiella läns-ZIP:er, rasterhuvuden kontrollerade, ursprunglig **EPSG:3006/10 m** reprojicerad till exakt 25m-grid; källvärden lästa | [#200](data/biomass_sis_source_reconciliation_200.json), [#201](data/biomass_sis_same_cohort_201.json). **Inget behov att läsa om källfiler bara för att bevisa deras existens** |
+| #167–181, #203–214 | Grundyta, diameter och två SIS-lager har testats på **samma skogsceller** och i geografiska urval | [#214](data/biomass_sis_basal_dgv_joint_214.json): **132 527 gemensamt giltiga celler**. Detta är inte identiskt med #235:s fasta avverkningsfria urval |
+| #185–187 | Årliga **v1-scenarier** 2003–2018 baserade på antagen *absolut* nettotillväxt och historiska källkohorter | [Versionshistorik](data/backcast_model_versions.json). **V1 är inte biologiskt kalibrerad och ska inte raderas eller döpas om till v2** |
+| #188–198 | 2015-trädslagsandel från egna källraster, gemensamma celler, avverkningsjämförelser, officiell skanningsmetadata (2018) | [#198](data/biomass_harvest_scan_timing_198.json). Skanningsdatum från 2,5 km metadata är **inte** bevis för exakt observationsdag i varje `SGD2_BIO`-pixel |
+| #199, #202 | Verifiering av kandidatunderlag för ålder och SIS; 2025-års ålderslager har påträffats, men 2015/2018-års verkliga beståndsålder **inte fastställd** | [#199](data/biomass_age_si_readiness_199.json). 2025 års ålder får inte bakdateras till 2018 utan dokumenterad källa och händelsehistorik |
+| #206–213 | Riksskogstaxeringens provyterader och Marklund-**beräknad** biomassa har använts i grupp-/traktoberoende prognostiska jämförelser | [#210](data/biomass_nfi_marklund_grouped_benchmark_210.json). Det är **inte en verifierad biologisk årlig tillväxtfunktion** och inte oberoende uppvägd fysisk biomassa |
+| #218–223 | Variabelprövningar, 20 km-block, modellberoenden, regressionsdiagnostik och historisk beräkningsbarhet | [#223](data/biomass_historical_regression_readiness_223.json). Regressionssamband mellan modellerade raster får inte beskrivas som realiserad skogstillväxt |
+| #225–234 | Historiskt bortfall, produktjämförelser, original-SGD2-header, källkoppling, metodbrott mellan SLU 2010/2015 och kNN | Källfakta och produktproveniens finns i [huvudöversikten](PROJEKTOVERSIKT-KUNSKAPSLAGE.md). **2010-analyser är pausade** |
+| **#235** | **Första cellvisa känslighetsbanan från 2015 och SGD2**, fast urval utan registrerad avverkning **2003–2018**; två separata ankare, tre **antagna** årliga relativa nettotakter | [#235](data/biomass_cellwise_fixed_noharvest_backcast_235.json), [metod](rekonstruktion-cellvis-bakatrakning-235.md). **180 126 celler / 11 257,875 ha**, **3 281 exkluderade**. Index 100 vid ankaret; ingen fysisk v2 eller verifierad tillväxt |
+
+## Varför den nya SIS-/ålderskontrollen är ett annat steg
+
+`#235` är baserad på **183 407** giltiga skogsceller för båda biomassankarna och trädslag; därifrån exkluderas **3 281** celler med registrerad avverkning **2003–2018**, så den fasta populationen blir **180 126**.
+
+`#214` har på samma ursprungliga 183 407-cellspopulation **132 527** celler med samtidiga giltiga SIS tall/gran, grundyta och diameter. **131 723** av dessa saknar registrerad avverkning **2011–2018**. Denna senare klass är INTE identisk med `#235` (som exkluderar även **2003–2010**). Publicerade aggregerade rapporter innehåller inte full **cellvis korsklassning** av dessa två populationer.
+
+Därför får ingen dra slutsatsen att vi redan har **131 723** SIS-/grundyteklarlagda celler **inom #235**. Enbart baserat på att båda populationerna ingår i samma 183 407-cellsuniversum kan storleken för skärningen begränsas till minst **128 442** och högst **131 723**: mängdteoretisk gräns, **inte ett uppmätt antal**. En framtida real rasterkörning behöver endast beräkna **den saknade korsmasken**, inte kontrollera om SIS-raster finns igen.
+
+## Status per faktor för fysisk bakåträkning
+
+| Faktor | Status nu | Vad återstår – inte dubbelarbete |
+|---|---|---|
+| Gemensam 25m-geometri, skogsmask och ankare | **Ja, verifierat** | Ingenting om samma källversion och population återanvänds |
+| Registrerad avverkning 2003–2018 | **Ja, tidsklassad** | Uttagen biomassa, avverkningstyp och datumosäkerhet inte identifierade |
+| Trädslag/volym/diameter 2015 | **Ja, raster samlokaliserade** | Historisk trädslags- och beståndsutveckling, fysisk jämförbarhet |
+| SIS tall och gran, samt grundyta, samma celler | **Ja, #214-kohorten** | Exakt skärning mot #235 och SIS-definition, enhet, tidssamband |
+| Beståndsålder nära 2015 eller SGD2:s observationstid | **Nej, inte samdaterat verifierad** | Åldersdata med dokumenterad tid och föryngrings-/avverkningshistorik |
+| Ålders- och ståndortsberoende nettoökning av stående trädbiomassa | **Nej** | Vetenskaplig tillväxtfunktion, parametrar, käll- och komponentenheter samt oberoende validering |
+| Restbiomassa efter avverkning | **Nej** | Separat daterad producent-/observationsevidens och fysisk kalibrering |
+| Biologiskt validerad årsserie 2003–2018 | **Nej** | Skilj antagna scenarier från skattad verklig utveckling |
+
+## Förhindrad upprepning – bindande arbetsordning
+
+1. **Börja med befintliga JSON och kod från #194, #199–201, #210, #214, #223 och #235**, inte nya hämtningar av samma ZIP-raster, nya skanningsdatumkontroller eller nya jämförelser mot 2010.
+2. **Kör först en ren rapportavstämning**: verifiera samma 183 407-cellsuniversum, olika avverkningsperioder, dokumentera överlappsgränser, felaktiga antaganden och vad som faktiskt kräver en ny pixeloperation.
+3. **Nästa nya reala pixeloperation** är *endast* skärningsmasken mellan #235:s 2003–2018-avverkningsfria celler och #214:s redan verifierade SIS-/grundyta-/diameterceller. Lägg till exakt års-/tids-/produktproveniens och utfall med oförändrad analysgrid; läs inte åter källmetadata utan behov.
+4. **Åldersspärren måste lösas självständigt**. Sammanblanda inte höjd/diameter med beståndsålder och subtrahera inte mekaniskt 7 eller 10 år från 2025:s modellerade ålder.
+5. **Tillväxtfunktion efteråt**, inte före: validerade biologiska funktioner får först därefter ersätta #235:s antagna procenttal i en särskild modellversion. V1 och #235 behålls som jämförelsebanor.
+6. **Inga tTS/ha-korrigeringar eller v2** utan verifierad produktkomponent, fysiskt kalibrerad funktion och oberoende kontroll.
+
+**Spärr mot feltolkning:** En godkänd automatiserad kvalitetskontroll visar att beräkningar och källkonsistens har verifierats enligt testerna, inte att 2003 års historiska biomassa är oberoende observerad.
