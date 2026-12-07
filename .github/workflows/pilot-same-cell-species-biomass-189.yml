@@ -39,6 +39,9 @@ on:
       - "scripts/audit_postharvest_biomass_model_products_227.py"
       - "scripts/pilot_harvest_imagedate_228.py"
       - "scripts/audit_slu_method_generation_234.py"
+      - "scripts/audit_cellwise_noharvest_backcast_235.py"
+      - "scripts/publish_cellwise_noharvest_backcast_235.py"
+      - "docs/rekonstruktion-cellvis-bakatrakning-235.md"
       - "scripts/publish_slu_method_generation_234.py"
       - "docs/rekonstruktion-slu-metodkanslighet-234.md"
       - "scripts/publish_harvest_imagedate_228.py"
@@ -74,6 +77,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test no-harvest fixed-cohort cellwise scenario arithmetic 235
+        run: |
+          python -m py_compile scripts/audit_cellwise_noharvest_backcast_235.py scripts/publish_cellwise_noharvest_backcast_235.py
+          python scripts/audit_cellwise_noharvest_backcast_235.py
       - name: Validate ordinal rank ties, minimum sample and source-only publication 234
         run: |
           python -m py_compile scripts/audit_slu_method_generation_234.py scripts/publish_slu_method_generation_234.py
@@ -350,6 +357,7 @@ jobs:
             --historical-pixels-225 \
             --missing-biomass2010-226 \
             --slu-method-sensitivity-234 \
+            --fixed-backcast-235 \
             --postharvest-modelled-biomass-227 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
@@ -1027,3 +1035,30 @@ jobs:
           git show HEAD:docs/data/biomass_slu_model_generation_234.json >/tmp/checked-in-slu-generation-234.json
           test -s /tmp/checked-in-slu-generation-234.json
           echo PASS_REAL_SLU_GENERATION_ORDINAL_REPORT_234_COMMITTED_BEFORE_MERGE
+
+      - name: Gate no-registered-harvest fixed population with separate 2015 and SGD2 scenarios 235
+        run: |
+          python scripts/publish_cellwise_noharvest_backcast_235.py \
+            --source /tmp/pilot_189_qa.json \
+            --output docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json
+      - name: Upload real experimental cellwise no-harvest backcast 235
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-fixed-cohort-cellwise-relative-backcast-2003-2018-235
+          path: docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json
+          retention-days: 30
+      - name: Publish only audited fixed-cohort relative indices 235
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real cellwise fixed-population relative sensitivity 235 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json >/tmp/checked-in-backcast-235.json
+          test -s /tmp/checked-in-backcast-235.json
+          echo PASS_REAL_FIXED_COHORT_CELLWISE_ASSUMED_BACKCAST_235_COMMITTED
