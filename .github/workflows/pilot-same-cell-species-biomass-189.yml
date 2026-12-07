@@ -70,7 +70,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy rasterio pyproj shapely
+      - run: python -m pip install numpy rasterio pyproj shapely fiona
       - name: Validate source, event strata and density-to-mass closure on synthetic cell arrays
         run: |
           python -m py_compile scripts/pilot_same_cells_2015_species_biomass_189.py
