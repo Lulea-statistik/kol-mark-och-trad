@@ -1,0 +1,66 @@
+{
+  "status": "REAL_SGD3_ARCHIVED_BIOMASS_AND_2025_SCAN_INDEX_ON_EXACT_FIXED_COHORT_NOT_VALIDATED_BIOMASS_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_2015_SGD2_source_products_modelled_not_measured": true,
+  "SGD3_source": "Github Release biomass-sgd3-omdrev3-lulea-v1; official Norrbotten Omdrev3 ZIP derivative",
+  "scan_dates_source": "Skogsstyrelsen Omdrev 3 2.5km vector tile index 2025; not pixel-level acquisition band8",
+  "registered_event_absence_proves_no_harvest": false,
+  "SGD3_band8_date_used": false,
+  "index_scan_date_proves_exact_SGD3_pixel_provenance": false,
+  "three_product_biomass_component_equivalence_verified": false,
+  "2025_model_product_used_as_independent_ground_truth": false,
+  "historical_2010_reference_used": false,
+  "true_growth_rate_calibrated": false,
+  "physical_v2_generated": false,
+  "cohorts": {
+    "fixed237": {
+      "original_cells": 130623,
+      "total_area_ha": 8163.9375,
+      "matched_sgd3_and_2025_dated_index_cells": 89068,
+      "matched_sgd3_and_2025_dated_index_area_ha": 5566.75,
+      "SGD3_valid_but_no_dated_2025_index_cells": 0,
+      "dated_2025_index_but_SGD3_invalid_cells": 0,
+      "no_SGD3_and_no_dated_index_cells": 41555,
+      "SGD3_valid_total_cells": 89068,
+      "2025_index_dated_total_cells": 89068,
+      "modelled_biomass_density_raw_means_on_identical_matched_cells": {
+        "SLU2015": 90.25104975995944,
+        "SGD2": 97.04715090571011,
+        "SGD3": 90.04161890646625
+      },
+      "source_raw_difference_SGD3_minus_SLU2015": {
+        "mean": -0.20943085349318777,
+        "interpretation": "Different model generations, NOT observed 10-year growth"
+      },
+      "source_raw_difference_SGD3_minus_SGD2": {
+        "mean": -7.005531999243851,
+        "interpretation": "Different model generations, NOT observed 7-year growth"
+      }
+    },
+    "selected239": {
+      "original_cells": 109651,
+      "total_area_ha": 6853.1875,
+      "matched_sgd3_and_2025_dated_index_cells": 75423,
+      "matched_sgd3_and_2025_dated_index_area_ha": 4713.9375,
+      "SGD3_valid_but_no_dated_2025_index_cells": 0,
+      "dated_2025_index_but_SGD3_invalid_cells": 0,
+      "no_SGD3_and_no_dated_index_cells": 34228,
+      "SGD3_valid_total_cells": 75423,
+      "2025_index_dated_total_cells": 75423,
+      "modelled_biomass_density_raw_means_on_identical_matched_cells": {
+        "SLU2015": 90.27594036328505,
+        "SGD2": 97.97550393475373,
+        "SGD3": 98.62646413196009
+      },
+      "source_raw_difference_SGD3_minus_SLU2015": {
+        "mean": 8.350523768675055,
+        "interpretation": "Different model generations, NOT observed 10-year growth"
+      },
+      "source_raw_difference_SGD3_minus_SGD2": {
+        "mean": 0.6509601972063581,
+        "interpretation": "Different model generations, NOT observed 7-year growth"
+      }
+    }
+  }
+}
