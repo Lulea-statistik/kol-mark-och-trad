@@ -1,0 +1,33 @@
+{
+  "status": "OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED",
+  "official_sources_checked": [
+    {
+      "service": "https://geodata.skogsstyrelsen.se/arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer",
+      "error": "HTTP 401 for /arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer"
+    },
+    {
+      "service": "https://geodata.skogsstyrelsen.se/arcgis/rest/services/SkogligaGrunddata_3_1/ImageServer",
+      "error": "HTTP 401 for /arcgis/rest/services/SkogligaGrunddata_3_1/ImageServer"
+    }
+  ],
+  "last_source_check_utc": "2026-12-07T14:26:13.165470+00:00",
+  "source_is_undocumented_or_nonexistent": false,
+  "omdrev3_catalog_mosaic_items_intersecting_study_bbox": null,
+  "omdrev3_catalog_item_ids": null,
+  "omdrev3_per_pixel_coverage_on_Lulea_boundary_verified": false,
+  "omdrev3_per_pixel_coverage_on_fixed_237_cohort_verified": false,
+  "omdrev3_per_pixel_coverage_on_109651_age_and_noevent_cohort_verified": false,
+  "omdrev3_band_5_values_and_band_8_dates_sampled": false,
+  "source_access_restored": false,
+  "source_mosaic_revolution_filter_is_explicit": false,
+  "backward_forward_growth_model_validated": false,
+  "physical_v2_generated": false,
+  "2010_reference_used": false,
+  "additional_authentication_needed": null,
+  "possible_causes": [
+    "server permission restriction",
+    "reverse proxy/endpoint policy",
+    "runner network access policy"
+  ],
+  "next_required_operation": "Verify official access through Skogsstyrelsen or use documented official download products. Do not infer Lulea SGD3 coverage."
+}

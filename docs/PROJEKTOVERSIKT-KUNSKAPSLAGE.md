@@ -26,6 +26,12 @@ Detta är inte samma sak som att projektet saknar data. Tvärtom finns omfattand
 - Registrerad avverkning betyder att en händelse har identifierats/registrerats. **Ingen registrering betyder inte att avverkning säkert saknats.**
 - Biomassa över stubbskär, rötter, död ved, kvarliggande avverkningsrester, markkol och totalt ekosystemkol är **olika pooler**. Ton torrsubstans är inte utan vidare ton kol.
 
+### Komplettering #241: Omdrev 3-biomassa (2025–) finns officiellt
+
+**Väsentlig korrigering:** [Skogsstyrelsens aktuella datakatalog](https://www.skogsstyrelsen.se/laddanergeodata) innehåller **Skogliga grunddata Biomassa (omdrev 3, 2025–)**. Källan är inte ännu verifierad **på Luleås verkliga analysceller** och får inte blandas samman med våra äldre `SGD2_BIO.tif`-värden. Den offentliga ArcGIS-tjänsten `SkogligaGrunddata_3_1/ImageServer` har dokumenterat **band 5 biomassa (ton TS/ha)** och **band 8 UnixDay** för laserdata. Tjänstens standardmosaik kan blanda omdrev 1–3, så vi måste **aktivt filtrera mosaikkatalogen till `Omdrev=3`** för att undvika felaktigt '2025'-ankare.
+
+Se [separat officiell källkontroll #241](rekonstruktion-sgd3-biomassa-2025-241.md). Efter giltig utbredning i Luleå krävs samma EPSG:3006/25m-rutnät, verkliga SGD3-band5/band8-värden på #237/#239-cellerna, produkt- och tidskontroll samt först därefter blind framåt-/bakåtjämförelse. Ingen modell v2 eller 2010-referens har införts.
+
 ## 3. Datakällor och verifieringsstatus
 
 | Källa / begrepp | Underlag | Verifierat | Avgörande reservation |
