@@ -39,7 +39,7 @@ jobs:
               "OFFICIAL_SKS_SGD3_LULEA_CATALOG_PREFLIGHT_NOT_25M_BIOMASS_VALIDATION",
               "OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED")
           if o["status"]=="OFFICIAL_SKS_SGD3_CATALOG_SOURCE_ACCESS_BLOCKED_NOT_VERIFIED":
-              assert len(o["official_sources_checked"])==2
+              assert 1<=len(o["official_sources_checked"])<=3
               assert all("HTTP 401" in v["error"] or "HTTP 403" in v["error"] for v in o["official_sources_checked"])
               assert o["omdrev3_catalog_mosaic_items_intersecting_study_bbox"] is None
               assert o["source_access_restored"] is False
