@@ -1,0 +1,79 @@
+name: Audit original SLU SGD2 source lineage vs SKS scan vector metadata 231
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_original_sgd2_biomass_lineage_231.py"
+      - ".github/workflows/original-sgd2-lineage-231.yml"
+      - "docs/rekonstruktion-original-sgd2-metadata-231.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio
+      - name: Validate source-date semantics offline
+        run: |
+          python -m py_compile scripts/audit_original_sgd2_biomass_lineage_231.py
+          python scripts/audit_original_sgd2_biomass_lineage_231.py --synthetic
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio
+      - name: Audit original SLU remote headers and official real 2.5km scanning records
+        run: |
+          python scripts/audit_original_sgd2_biomass_lineage_231.py \
+            --metadata docs/data/sgd2_lulea_scan_years.json \
+            --harvest-timing docs/data/biomass_harvest_scan_timing_198.json \
+            --out docs/data/biomass_original_sgd2_lineage_231.json
+      - name: Ensure no metadata dates are mistaken for genuine biomass pixel observations
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("docs/data/biomass_original_sgd2_lineage_231.json",encoding="utf-8"))
+          assert r["status"]=="REAL_ORIGINAL_SLU_SGD2_RASTER_HEADER_AND_SKS_VECTOR_DATES_NO_PIXEL_LINEAGE_PROOF"
+          assert r["analysis_crs"]=="EPSG:3006"
+          assert r["official_2_5km_scanning_index_record_count"]==540
+          assert r["scan_record_year_counts"]=={"2018":540}
+          assert r["date_tiles_are_source_coverage_not_per_pixel_biomass_observation"]
+          assert not r["kssk_2_5km_scan_tiles_to_exact_SLU_BIO_pixel_provenance_verified"]
+          assert not r["the_live_SGD3_1_image_server_same_product_version_verified"]
+          assert not r["SGD2_BIO_biomass_product_2018_date_is_exact_for_each_pixel"]
+          assert not r["verified_postharvest_biomass_density_tTS_per_ha"]
+          assert not r["new_backcast_model_2003_2018_created"]
+          for x in r["SGD2_originals"].values():
+              assert x["remote_status"] in ("HEADER_UNAVAILABLE","VERIFIED_ONE_BAND_ORIGINAL_GRID","HEADER_SEMANTICS_NOT_EXPECTED")
+          print("PASS_REAL_ORIGINAL_SOURCE_LINEAGE_NO_FALSE_POSTHARVEST_CLAIM_231")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-original-SLU-SGD2-header-and-SKS-tile-dates-231
+          path: docs/data/biomass_original_sgd2_lineage_231.json
+          retention-days: 30
+      - name: Publish only audited original raster and SKS metadata lineage 231
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_original_sgd2_lineage_231.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real original SLU SGD2 and official scan tile lineage QA 231 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_original_sgd2_lineage_231.json >/tmp/checked-in-original-sgd2-lineage-231.json
+          test -s /tmp/checked-in-original-sgd2-lineage-231.json
+          echo PASS_ORIGINAL_SGD2_PROVENANCE_REPORT_COMMITTED_231
