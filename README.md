@@ -1,5 +1,7 @@
 # Kolförråd i mark och träd – Luleå kommun
 
+> **Samlad projektstatus och kunskapsöversikt:** [PROJEKTOVERSIKT-KUNSKAPSLAGE.md](docs/PROJEKTOVERSIKT-KUNSKAPSLAGE.md). Läs denna före nya analyser; den redovisar redan hämtade skanningsdatum (614 respektive 540 metadataindexposter i olika urval), avverkningsstudier, rasterproveniens, modellresultat och återstående vetenskapliga spärrar.
+
 GitHub Pages har två sidor: **Karta** (`docs/index.html`) och **Diagram och tabeller** (`docs/statistics.html`). Båda redovisar enbart rasterceller inom Luleå kommuns gräns. Endast ytan inom kommunpolygonen ingår vid summering. Delsummor för bristfälligt rastertäckt del redovisas inte som totalsiffror för hela kommunen.
 
 Första etappen: GitHub Pages-karta, geometri, kontrollerad modell för omräkning och lokal rasterpipeline. **Inga simulerade eller påhittade koldensiteter publiceras.** Kartan visar kommungränsen tills granskade källraster har importerats.
