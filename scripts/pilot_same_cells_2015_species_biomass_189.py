@@ -17,6 +17,7 @@ from audit_slu_method_generation_234 import GenerationRanks234
 from audit_cellwise_noharvest_backcast_235 import FixedNoHarvest235
 from audit_fixed_joint_growth_sources_237 import FixedJoint237
 from audit_age2025_on_fixed_growth_cohort_238 import Age2025Support238
+from audit_post2018_harvest_age_239 import Post2018Age239
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -260,6 +261,20 @@ def analyze(args):
                 age2025_views_238[name]=st.enter_context(WarpedVRT(src,crs=target.crs,
                      transform=target.transform,width=target.width,height=target.height,
                      src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.nearest,dtype='float32'))
+        post2018_event_view_239=None
+        if args.post2018_events_239:
+            if not (args.age2025_fixed_cohort_238 and args.fixed_joint_237):
+                raise ValueError('PR239 must reuse age source #238 and exact same #237 fixed cohort')
+            v=st.enter_context(rasterio.open(args.post2018_events_239))
+            if not matches_expected_crs(v.crs,3006) or v.res!=(25.,25.) or v.count!=1 or v.dtype(1)!='uint16':
+                raise ValueError('Post2018 SKS events must be genuine 25m EPSG3006 uint16 yearbits')
+            if v.transform!=target.transform or v.shape!=target.shape:
+                raise ValueError('Post2018 and original verified #189 timeline must be same grid')
+            if v.tags().get('SOURCE')!='Skogsstyrelsen detected performed harvest' or v.tags().get('YEAR_FIELD')!='Avvdatum':
+                raise ValueError('Unknown post2018 event source provenance')
+            if v.tags().get('YEAR_ZERO')!='2019' or v.tags().get('YEAR_LAST')!='2025':
+                raise ValueError('Post2018 years not exactly 2019-2025')
+            post2018_event_view_239=v
         scanview=None
         if args.scan_flags:
             src=st.enter_context(rasterio.open(args.scan_flags))
@@ -288,6 +303,7 @@ def analyze(args):
         fixed_backcast_235=FixedNoHarvest235() if args.fixed_backcast_235 else None
         fixed_joint_237=FixedJoint237() if args.fixed_joint_237 else None
         age2025_cohort_238=Age2025Support238() if args.age2025_fixed_cohort_238 else None
+        post2018_age_239=Post2018Age239() if args.post2018_events_239 else None
         if fixed_joint_237 is not None and not (args.sis_basal_dgv_joint and args.fixed_backcast_235):
             raise ValueError('PR237 requires the already verified #214 and #235 masks')
         if generation_234 is not None and not (args.historical_pixels_225 and args.basal_incremental_218):
@@ -412,6 +428,9 @@ def analyze(args):
                     ag={name:np.ma.asarray(src.read(1,window=w,masked=True),dtype='float64').filled(np.nan)
                         for name,src in age2025_views_238.items()}
                     age2025_cohort_238.add(base,yearbits,joint,share,ag)
+                    if post2018_age_239 is not None:
+                        newer=post2018_event_view_239.read(1,window=w)
+                        post2018_age_239.add(base,yearbits,joint,newer,ag)
                 combined_cohort_counts["all_valid"]+=int(joint.sum())
                 combined_cohort_counts["missing_any"]+=int((base & ~joint).sum())
                 combined_cohort_counts["sis_only_both"]+=int((sis_valid["pine"] & sis_valid["spruce"]).sum())
@@ -956,6 +975,14 @@ def analyze(args):
         fixed_report_235=fixed_backcast_235.report() if fixed_backcast_235 else None
         fixed_joint_report_237=fixed_joint_237.report() if fixed_joint_237 else None
         age2025_report_238=age2025_cohort_238.report() if age2025_cohort_238 else None
+        post2018_report_239=post2018_age_239.report() if post2018_age_239 else None
+        if post2018_report_239 is not None:
+            if fixed_joint_report_237 is None or age2025_report_238 is None:
+                raise ValueError('No verified original #237/#238 cohort to screen')
+            if post2018_report_239['original_pilot_fixed_joint_cells']!=130623 or post2018_report_239['original_pilot_fixed_joint_cells']!=fixed_joint_report_237['exact_joint_fixed_overlap_cells']:
+                raise ValueError('Post2018 history not matched to original #237 cells')
+            if post2018_report_239['both2025_age_on_fixed']!=age2025_report_238['pine_and_spruce_valid_cells'] or post2018_report_239['both2025_age_on_fixed']!=120344:
+                raise ValueError('Post2018 screened age not matched to verified original #238')
         if age2025_report_238 is not None:
             if fixed_joint_report_237 is None or age2025_report_238['matched_fixed_joint_237_cells']!=fixed_joint_report_237['exact_joint_fixed_overlap_cells']:
                 raise ValueError('PR238 2025 age pixel population differs from exact PR237 verified cohort')
@@ -1019,6 +1046,7 @@ def analyze(args):
             "cellwise_fixed_noharvest_backcast_235":fixed_report_235,
             "fixed_noharvest_joint_sis_structure_overlap_237":fixed_joint_report_237,
             "age2025_fixed_joint_support_238":age2025_report_238,
+            "post2018_registered_harvest_age_screen_239":post2018_report_239,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
@@ -1110,6 +1138,7 @@ def main():
     p.add_argument("--fixed-backcast-235",action="store_true")
     p.add_argument("--fixed-joint-237",action="store_true")
     p.add_argument("--age2025-fixed-cohort-238",action="store_true")
+    p.add_argument("--post2018-events-239",type=Path)
     p.add_argument("--postharvest-modelled-biomass-227",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)
