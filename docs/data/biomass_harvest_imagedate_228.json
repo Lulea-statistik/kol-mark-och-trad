@@ -1,0 +1,56 @@
+{
+  "status": "REAL_OMDREV2_IMAGESERVER_UNIXDAY_VS_AVVDATUM_POINT_PILOT_NOT_SGD2_BIO_PROVENANCE",
+  "image_server": "https://geodata.skogsstyrelsen.se/arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer/identify",
+  "service_mosaic_filter": "Omdrev=2",
+  "service_date_band": "zero-index BandIds=7, UnixDay",
+  "sampling_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "years": {
+    "2016": {
+      "eligible_event_cells_in_pilot_without_full_species_mask": 17,
+      "sampled_spatially_distinct_2_5km_cells": 8,
+      "counts": {
+        "unique_harvest_day": 8,
+        "image_service_error": 8
+      },
+      "source_model_SGD2_raw_density_means_by_service_day_class": {},
+      "minimum_samples_for_public_mean": 5
+    },
+    "2017": {
+      "eligible_event_cells_in_pilot_without_full_species_mask": 193,
+      "sampled_spatially_distinct_2_5km_cells": 8,
+      "counts": {
+        "unique_harvest_day": 8,
+        "image_service_error": 8
+      },
+      "source_model_SGD2_raw_density_means_by_service_day_class": {},
+      "minimum_samples_for_public_mean": 5
+    },
+    "2018": {
+      "eligible_event_cells_in_pilot_without_full_species_mask": 1002,
+      "sampled_spatially_distinct_2_5km_cells": 7,
+      "counts": {
+        "unique_harvest_day": 7,
+        "image_service_error": 7
+      },
+      "source_model_SGD2_raw_density_means_by_service_day_class": {},
+      "minimum_samples_for_public_mean": 5
+    }
+  },
+  "successful_date_identifications": 0,
+  "service_errors": 23,
+  "service_error_categories": {
+    "HTTPError": 23
+  },
+  "service_error_categories_sum_matches_errors": true,
+  "sampling_is_systematic_stride3_and_max_one_point_per_2_5km_tile": true,
+  "source_SGD2_BIO_raster_is_same_product_version_as_service_verified": false,
+  "service_is_3_1_while_reference_SGD2_BIO_is_SLU_original": true,
+  "point_service_date_is_proven_historical_biomass_observation_date": false,
+  "harvest_date_field": "Avvdatum",
+  "date_margin_days": 30,
+  "publishable_physical_rest_biomass_tTS_ha": false,
+  "all_source_density_results_are_product_proxies_not_felled_mass": true,
+  "new_physical_backcast_created": false,
+  "date_evidence_decision": "SERVICE_POINT_DATE_ACCESS_NOT_VERIFIED"
+}

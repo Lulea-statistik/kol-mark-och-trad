@@ -117,6 +117,7 @@ def run(args):
     records,tree=source_records(args.harvest)
     summary={}
     successful=0;failures=0
+    failure_categories=collections.Counter()
     for year,items in chosen.items():
         rec=collections.Counter()
         raw_total=0.;by_category=collections.defaultdict(list)
@@ -139,9 +140,25 @@ def run(args):
                     if obs is None:
                         rec["image_service_nodata"]+=1
                         continue
-                except Exception:
+                except Exception as exc:
                     failures+=1
                     rec["image_service_error"]+=1
+                    # Never log coordinates, harvest geometries or complete
+                    # server responses; keep only stable diagnostic categories.
+                    signature=type(exc).__name__
+                    msg=str(exc).lower()
+                    if "403" in msg or "forbidden" in msg:signature="HTTP_403_FORBIDDEN"
+                    elif "404" in msg:signature="HTTP_404_NOT_FOUND"
+                    elif "429" in msg:signature="HTTP_429_RATE_LIMIT"
+                    elif "500" in msg or "502" in msg or "503" in msg:
+                        signature="HTTP_5XX_SERVER"
+                    elif "timed out" in msg or "timeout" in msg:
+                        signature="TIMEOUT"
+                    elif "pixel value field" in msg:signature="MISSING_VALUE_FIELD"
+                    elif "unexpected scan year" in msg:signature="UNEXPECTED_OMDREV2_YEAR"
+                    elif "no data" in msg or "nodata" in msg:signature="NODATA_EXCEPTION"
+                    elif "imageserver" in msg:signature="IMAGESERVER_RESPONSE_ERROR"
+                    failure_categories[signature]+=1
                     continue
                 successful+=1
                 gap=(obs-day).days
@@ -162,6 +179,8 @@ def run(args):
       "service_mosaic_filter":"Omdrev=2","service_date_band":"zero-index BandIds=7, UnixDay",
       "sampling_crs":"EPSG:3006","cell_size_m":25,
       "years":summary,"successful_date_identifications":successful,"service_errors":failures,
+      "service_error_categories":dict(sorted(failure_categories.items())),
+      "service_error_categories_sum_matches_errors":sum(failure_categories.values())==failures,
       "sampling_is_systematic_stride3_and_max_one_point_per_2_5km_tile":True,
       "source_SGD2_BIO_raster_is_same_product_version_as_service_verified":False,
       "service_is_3_1_while_reference_SGD2_BIO_is_SLU_original":True,
