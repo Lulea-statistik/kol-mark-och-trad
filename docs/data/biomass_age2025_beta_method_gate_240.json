@@ -1,0 +1,76 @@
+{
+  "status": "SOURCE_DISTINCTION_SLU_AGE_2025_BETA_VS_2026_NATIONAL_UNVERIFIED_EQUIVALENCE_NOT_BACKCAST",
+  "source_data_derived_from_published_reality_not_synthetic": true,
+  "source": {
+    "project_beta_2025_age_products": {
+      "family": "SLU Skogsdatalabbet SLU_skogsalder_2025",
+      "rasters": [
+        "PINE_AGE_2025.tif",
+        "SPRUCE_AGE_2025.tif"
+      ],
+      "beta_caveat_supported_by_SLU_webpage": true,
+      "slu_catalog_url": "https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/betaversioner-av-data-och-kartor-fran-nationellt-skogsdatalabb-vid-slu/",
+      "product_specific_doc_exists": true,
+      "product_specific_doc_url": "https://gis.slu.se/data/skogsdatalabbet/SLU_skogsalder_2025/dokument/SLU_skogsalder_2025_produktbeskrivning.docx",
+      "product_specific_doc_contents_accessible_verified": false,
+      "exact_age_definition_independently_verified": false,
+      "reference_year_as_observation_date_verified": false,
+      "product_specific_old_age_error_quantified": false
+    },
+    "different_national_age_product_2026": {
+      "publisher": "SLU",
+      "national_map_news_url": "https://www.slu.se/nyheter/2026/10/nya-kartor-ger-besked-om-skogens-alder-och-produktionsformaga/",
+      "publication_date": "2026-10-05",
+      "slu_reports_old_stand_age_underestimation": true,
+      "can_apply_2026_warning_as_beta2025_numeric_calibration": false,
+      "2026_national_map_proven_identical_to_beta2025_rasters": false
+    }
+  },
+  "previous_verified_cohorts": {
+    "matched_fixed_joint_source_cells": 130623,
+    "both_beta2025_age_values_valid_cells": 120344,
+    "post2018_registered_harvest_overlaps_both_age_valid_cells": 10693,
+    "both_age_valid_no_registered_2019_2025_cells": 109651,
+    "age_distribution_on_no_registered_2019_2025_subset_measured": false
+  },
+  "original_2025_raw_age_histograms": {
+    "pine2025": {
+      "valid_cells": 120344,
+      "raw_modelled_values_below_80_cells": 81118,
+      "raw_modelled_values_at_least_80_cells": 39226,
+      "raw_modelled_values_at_least_80_fraction_of_valid": 0.3259489,
+      "raw_modelled_values_at_least_160_cells": 3481,
+      "raw_modelled_values_at_least_160_fraction_of_valid": 0.0289254,
+      "high_value_status": "descriptive_beta_2025_raw_values_not_independently_validated_age"
+    },
+    "spruce2025": {
+      "valid_cells": 120361,
+      "raw_modelled_values_below_80_cells": 77957,
+      "raw_modelled_values_at_least_80_cells": 42404,
+      "raw_modelled_values_at_least_80_fraction_of_valid": 0.3523068,
+      "raw_modelled_values_at_least_160_cells": 1721,
+      "raw_modelled_values_at_least_160_fraction_of_valid": 0.0142987,
+      "high_value_status": "descriptive_beta_2025_raw_values_not_independently_validated_age"
+    }
+  },
+  "data_gate": {
+    "native_beta_source_grid_header_verified": true,
+    "same_cell_mask_verified": true,
+    "post2018_recorded_harvest_mask_verified": true,
+    "no_registered_harvest_proves_actual_continuity": false,
+    "historical_2015_age_observed_or_validated": false,
+    "historical_SGD2_anchor_age_observed_or_validated": false,
+    "biological_growth_2003_2018_calibrated": false,
+    "unconditional_age_backdating_allowed": false,
+    "independent_field_validation_completed": false,
+    "physical_backcast_v2_released": false,
+    "slu2010_biomass_reference_used": false,
+    "required_next_evidence": [
+      "Read product-specific SLU_skogsalder_2025_produktbeskrivning.docx and quote exact documented age definition, observations and accuracy",
+      "Prove or disprove 2025 Skogsdatalabbet beta product identity versus 2026 national bestandsmedelalder product",
+      "Only then assess uncertainty for >80-year modelled beta cells with correct product-specific validation",
+      "Investigate 2019-2025 unknown harvests and non-registered disturbances before retrospective continuity assumptions",
+      "Find independently dated 2015/SGD2-age observations or defensible field calibrated model before biomass growth"
+    ]
+  }
+}
