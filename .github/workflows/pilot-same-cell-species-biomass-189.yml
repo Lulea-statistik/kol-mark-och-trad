@@ -47,6 +47,8 @@ on:
       - "scripts/audit_sgd3_same_cohort_244.py"
       - "scripts/audit_sgd3_harvest_age_strata_245.py"
       - "scripts/audit_sgd3_2025_scan_harvest_timing_246.py"
+      - "scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py"
+      - "docs/rekonstruktion-sgd3-avverkningsfri-struktur-247.md"
       - "scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py"
       - "docs/rekonstruktion-sgd3-avverkning-skanning-246.md"
       - "docs/rekonstruktion-sgd3-avverkning-alder-245.md"
@@ -94,6 +96,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test three-product 2025 SGD3 no-harvest 20km blocks and SIS strata 247
+        run: |
+          python -m py_compile scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py
+          python scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py
       - name: Test strict SGD3 pre versus post 2025 scan source classification 246
         run: |
           python -m py_compile scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py scripts/audit_sgd3_2025_scan_harvest_timing_246.py
@@ -497,6 +503,44 @@ jobs:
           for k,v in result['cohorts'].items():
               print('PASS_REAL_SGD3_O3_2025_MATCHED_COHORT_244',k,v['matched_sgd3_and_2025_dated_index_cells'])
           PY
+      - name: Publish actual three-source non-harvest age species SIS and spatial block stability 247
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json'))
+          r=o['sgd3_no_harvest_ages_sis_spatial_blocks_247']
+          assert r['status']=='REAL_SGD3_THREE_ANCHOR_NO_REGISTERED_HARVEST_AGE_SPECIES_SIS_BLOCK_DIAGNOSTIC_NOT_GROWTH'
+          assert r['original_matched_no_registered_2003_2025_cells']==75423
+          assert r['all']['cells']==75423
+          assert r['raw_biomass_differences_are_measured_net_growth'] is False
+          assert r['source_products_biomass_component_equivalence_verified'] is False
+          p=Path('docs/data/biomass_sgd3_nonharvest_age_sis_blocks_247.json')
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+          for k,v in r['geographic_block_summary'].items():
+              print('REAL_SGD3_2025_SPATIAL_STABILITY_247',k,v)
+          PY
+      - name: Upload real 2025 SGD3 no-harvest age SIS spatial block results 247
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-2025-nonharvest-SIS-age-block-stability-247
+          path: docs/data/biomass_sgd3_nonharvest_age_sis_blocks_247.json
+          retention-days: 30
+      - name: Commit only audited strata and block results 247 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sgd3_nonharvest_age_sis_blocks_247.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SGD3 nonharvest age-SIS 20km block analysis 247 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sgd3_nonharvest_age_sis_blocks_247.json >/tmp/checked-in-sgd3-247.json
+          test -s /tmp/checked-in-sgd3-247.json
       - name: Publish actual before/after 2025 Omdrev3 scanning harvest groups 246
         run: |
           python - <<'PY'
