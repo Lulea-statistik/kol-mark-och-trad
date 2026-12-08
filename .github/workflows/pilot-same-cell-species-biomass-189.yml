@@ -45,6 +45,8 @@ on:
       - "scripts/build_post2018_harvest_timeline_239.py"
       - "scripts/audit_post2018_harvest_age_239.py"
       - "scripts/audit_sgd3_same_cohort_244.py"
+      - "scripts/audit_sgd3_harvest_age_strata_245.py"
+      - "docs/rekonstruktion-sgd3-avverkning-alder-245.md"
       - "docs/rekonstruktion-sgd3-samma-celler-244.md"
       - "scripts/publish_post2018_harvest_age_239.py"
       - "docs/rekonstruktion-avverkning-2019-2025-alder-239.md"
@@ -89,6 +91,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test strict 2025 SGD3 age-availability and harvest four-way partitions 245
+        run: |
+          python -m py_compile scripts/audit_sgd3_harvest_age_strata_245.py
+          python scripts/audit_sgd3_harvest_age_strata_245.py
       - name: Test 2025 SGD3 and scan-index same-cell cross-classification 244
         run: |
           python -m py_compile scripts/audit_sgd3_same_cohort_244.py
@@ -465,6 +471,45 @@ jobs:
           for k,v in result['cohorts'].items():
               print('PASS_REAL_SGD3_O3_2025_MATCHED_COHORT_244',k,v['matched_sgd3_and_2025_dated_index_cells'])
           PY
+      - name: Publish real 2025 SGD3 registered events and age-availability decomposition 245
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json'))
+          r=o['sgd3_harvest_age_decomposition_245']
+          assert r['status']=='REAL_SGD3_AGE_AVAILABILITY_AND_REGISTERED_HARVEST_STRATIFIED_2025_NOT_CAUSAL_GROWTH'
+          assert r['original_fixed237_cells']==130623
+          assert r['original_matched237_cells']==89068
+          assert r['original_selected239_matched_cells']==75423
+          assert r['raw_differences_are_measured_growth'] is False
+          assert r['group_contrasts_are_causal_harvest_effect'] is False
+          p=Path('docs/data/biomass_sgd3_harvest_age_strata_245.json')
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+          for k,v in r['cohorts'].items():
+              print('REAL_SGD3_2025_DECOMPOSED_245',k,v['cells'],v['raw_mean_biomass'])
+          PY
+      - name: Upload actual SGD3 matched harvest and age controls 245
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-harvest-age-source-product-strata-245
+          path: docs/data/biomass_sgd3_harvest_age_strata_245.json
+          retention-days: 30
+      - name: Commit only audited decomposition 245 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sgd3_harvest_age_strata_245.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SGD3 event and age-strata results 245 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sgd3_harvest_age_strata_245.json >/tmp/checked-in-sgd3-245.json
+          test -s /tmp/checked-in-sgd3-245.json
       - name: Upload source matched overlap report 244
         uses: actions/upload-artifact@v4
         with:

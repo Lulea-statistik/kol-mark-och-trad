@@ -19,6 +19,7 @@ from audit_fixed_joint_growth_sources_237 import FixedJoint237
 from audit_age2025_on_fixed_growth_cohort_238 import Age2025Support238
 from audit_post2018_harvest_age_239 import Post2018Age239
 from audit_sgd3_same_cohort_244 import SGD3Overlap244
+from audit_sgd3_harvest_age_strata_245 import Decompose245
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -328,6 +329,7 @@ def analyze(args):
         age2025_cohort_238=Age2025Support238() if args.age2025_fixed_cohort_238 else None
         post2018_age_239=Post2018Age239() if args.post2018_events_239 else None
         sgd3_244=SGD3Overlap244() if args.sgd3_biomass_244 else None
+        sgd3_245=Decompose245() if args.sgd3_biomass_244 else None
         if fixed_joint_237 is not None and not (args.sis_basal_dgv_joint and args.fixed_backcast_235):
             raise ValueError('PR237 requires the already verified #214 and #235 masks')
         if generation_234 is not None and not (args.historical_pixels_225 and args.basal_incremental_218):
@@ -461,6 +463,8 @@ def analyze(args):
                             scan3=sgd3_index_view_244.read(1,window=w)
                             sgd3_244.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
                                 v15,v18,b3,scan3)
+                            sgd3_245.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
+                                v15,v18,b3,scan3,share)
                 combined_cohort_counts["all_valid"]+=int(joint.sum())
                 combined_cohort_counts["missing_any"]+=int((base & ~joint).sum())
                 combined_cohort_counts["sis_only_both"]+=int((sis_valid["pine"] & sis_valid["spruce"]).sum())
@@ -1049,6 +1053,7 @@ def analyze(args):
                         "scan_after_event_nominal","within_30d_or_mixed","no_matching_timing_flag"))):
                     raise ValueError("PR227 harvest-by-scan strata differ from verified PR198 source population")
         sgd3_report_244=sgd3_244.report() if sgd3_244 is not None else None
+        sgd3_report_245=sgd3_245.report() if sgd3_245 is not None else None
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -1079,6 +1084,7 @@ def analyze(args):
             "age2025_fixed_joint_support_238":age2025_report_238,
             "post2018_registered_harvest_age_screen_239":post2018_report_239,
             "sgd3_2025_scan_same_cells_244":sgd3_report_244,
+            "sgd3_harvest_age_decomposition_245":sgd3_report_245,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
