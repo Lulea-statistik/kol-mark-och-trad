@@ -22,6 +22,7 @@ from audit_sgd3_same_cohort_244 import SGD3Overlap244
 from audit_sgd3_harvest_age_strata_245 import Decompose245
 from audit_sgd3_2025_scan_harvest_timing_246 import ScanEvent246
 from audit_sgd3_nonharvest_age_sis_blocks_247 import Strata247
+from audit_biomass_model_decision_248 import Decision248
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -348,6 +349,7 @@ def analyze(args):
         sgd3_245=Decompose245() if args.sgd3_biomass_244 else None
         sgd3_246=ScanEvent246() if args.sgd3_timing_flags_246 else None
         sgd3_247=Strata247() if args.sgd3_timing_flags_246 else None
+        biomass_models_248=Decision248() if args.sgd3_timing_flags_246 else None
         if fixed_joint_237 is not None and not (args.sis_basal_dgv_joint and args.fixed_backcast_235):
             raise ValueError('PR237 requires the already verified #214 and #235 masks')
         if generation_234 is not None and not (args.historical_pixels_225 and args.basal_incremental_218):
@@ -488,6 +490,9 @@ def analyze(args):
                                 sgd3_246.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
                                     v15,v18,b3,scan3,flags3)
                                 sgd3_247.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
+                                    v15,v18,b3,scan3,share,sis_values['pine'],sis_values['spruce'],
+                                    target.transform,w)
+                                biomass_models_248.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
                                     v15,v18,b3,scan3,share,sis_values['pine'],sis_values['spruce'],
                                     target.transform,w)
                 combined_cohort_counts["all_valid"]+=int(joint.sum())
@@ -1081,6 +1086,7 @@ def analyze(args):
         sgd3_report_245=sgd3_245.report() if sgd3_245 is not None else None
         sgd3_report_246=sgd3_246.report() if sgd3_246 is not None else None
         sgd3_report_247=sgd3_247.report() if sgd3_247 is not None else None
+        biomass_models_report_248=biomass_models_248.report() if biomass_models_248 is not None else None
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -1114,6 +1120,7 @@ def analyze(args):
             "sgd3_harvest_age_decomposition_245":sgd3_report_245,
             "sgd3_2025_actual_harvest_vs_scan_index_246":sgd3_report_246,
             "sgd3_no_harvest_ages_sis_spatial_blocks_247":sgd3_report_247,
+            "biomass_2025_three_model_decision_248":biomass_models_report_248,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,

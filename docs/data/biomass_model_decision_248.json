@@ -1,0 +1,318 @@
+{
+  "status": "REAL_FIXED_M1_M2_M3_SGD3_PRODUCT_LOBO_BENCHMARK_NOT_BIOLOGICAL_GROWTH",
+  "population": "Exact same source pilot #239/#244/#247; no registered harvest 2003-2025",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_matched_cells": 75423,
+  "sample_area_ha": 4713.9375,
+  "historical_illustrative_v1_PR185_is_not_replaced": true,
+  "model_definitions": {
+    "M1": {
+      "inputs": [
+        "SGD2 model biomass"
+      ],
+      "method": "persistence_SGD2_to_2025",
+      "future_information_used": false,
+      "training_needed": false
+    },
+    "M2": {
+      "inputs": [
+        "SLU2015 model biomass",
+        "SGD2 model biomass",
+        "raw SIS pine",
+        "raw SIS spruce"
+      ],
+      "method": "ridge_predict_SGD3_source_product_lobo_20km",
+      "future_information_used": false,
+      "lambda_alpha": 10.0
+    },
+    "M3": {
+      "inputs": [
+        "SLU2015 model biomass",
+        "SGD2 model biomass",
+        "raw SIS pine",
+        "raw SIS spruce",
+        "SLU beta pine age 2025",
+        "SLU beta spruce age 2025",
+        "spruce share SLU2015"
+      ],
+      "method": "retrospective_ridge_diagnostic_only",
+      "future_information_used": true,
+      "eligible_for_prospective_selection": false,
+      "lambda_alpha": 10.0
+    }
+  },
+  "evaluation": "Leave-one-whole-20km-geographic-block-out (LOBO), all training except heldout block, source-product SGD3 target",
+  "blocks": [
+    {
+      "block_east_20km": 39,
+      "block_north_20km": 364,
+      "test_cells": 3903,
+      "trained_on_other_whole_blocks": 5,
+      "metrics": {
+        "M1": {
+          "cells": 3903,
+          "rmse": 22.87002296969745,
+          "mae": 14.331681558666185,
+          "signed_bias_pred_minus_SGD3": 3.4681198575574252,
+          "source_mean_SGD3": 122.4397403549421,
+          "predicted_mean_2025": 125.90786021249953
+        },
+        "M2": {
+          "cells": 3903,
+          "rmse": 20.9382946745528,
+          "mae": 13.305255751206518,
+          "signed_bias_pred_minus_SGD3": -1.3653918381961256,
+          "source_mean_SGD3": 122.4397403549421,
+          "predicted_mean_2025": 121.07434851674597
+        },
+        "M3": {
+          "cells": 3903,
+          "rmse": 20.69919173956442,
+          "mae": 12.50781525801995,
+          "signed_bias_pred_minus_SGD3": 0.23908873709979883,
+          "source_mean_SGD3": 122.4397403549421,
+          "predicted_mean_2025": 122.67882909204191
+        }
+      }
+    },
+    {
+      "block_east_20km": 40,
+      "block_north_20km": 364,
+      "test_cells": 27256,
+      "trained_on_other_whole_blocks": 5,
+      "metrics": {
+        "M1": {
+          "cells": 27256,
+          "rmse": 24.704355745184955,
+          "mae": 15.649906044162478,
+          "signed_bias_pred_minus_SGD3": -1.0621308964180467,
+          "source_mean_SGD3": 96.24377018698779,
+          "predicted_mean_2025": 95.18163929056975
+        },
+        "M2": {
+          "cells": 27256,
+          "rmse": 24.098330076354962,
+          "mae": 15.43929580772266,
+          "signed_bias_pred_minus_SGD3": -0.5706810528610435,
+          "source_mean_SGD3": 96.24377018698779,
+          "predicted_mean_2025": 95.67308913412674
+        },
+        "M3": {
+          "cells": 27256,
+          "rmse": 24.177671875184114,
+          "mae": 15.669101538564075,
+          "signed_bias_pred_minus_SGD3": -1.2275612604662258,
+          "source_mean_SGD3": 96.24377018698779,
+          "predicted_mean_2025": 95.01620892652157
+        }
+      }
+    },
+    {
+      "block_east_20km": 40,
+      "block_north_20km": 365,
+      "test_cells": 7501,
+      "trained_on_other_whole_blocks": 5,
+      "metrics": {
+        "M1": {
+          "cells": 7501,
+          "rmse": 26.594128277378356,
+          "mae": 16.682411523751142,
+          "signed_bias_pred_minus_SGD3": 8.500220993307014,
+          "source_mean_SGD3": 73.83642947213711,
+          "predicted_mean_2025": 82.33665046544412
+        },
+        "M2": {
+          "cells": 7501,
+          "rmse": 25.39189223126305,
+          "mae": 15.879840904498518,
+          "signed_bias_pred_minus_SGD3": 11.973241059617884,
+          "source_mean_SGD3": 73.83642947213711,
+          "predicted_mean_2025": 85.80967053175499
+        },
+        "M3": {
+          "cells": 7501,
+          "rmse": 24.9287122221572,
+          "mae": 15.398791084727543,
+          "signed_bias_pred_minus_SGD3": 11.345364263970717,
+          "source_mean_SGD3": 73.83642947213711,
+          "predicted_mean_2025": 85.18179373610782
+        }
+      }
+    },
+    {
+      "block_east_20km": 41,
+      "block_north_20km": 364,
+      "test_cells": 11150,
+      "trained_on_other_whole_blocks": 5,
+      "metrics": {
+        "M1": {
+          "cells": 11150,
+          "rmse": 21.460552445053622,
+          "mae": 15.855641208261652,
+          "signed_bias_pred_minus_SGD3": -11.285983902894863,
+          "source_mean_SGD3": 109.54995876390304,
+          "predicted_mean_2025": 98.26397486100817
+        },
+        "M2": {
+          "cells": 11150,
+          "rmse": 24.453365458286566,
+          "mae": 18.947676218820966,
+          "signed_bias_pred_minus_SGD3": -14.889276443263046,
+          "source_mean_SGD3": 109.54995876390304,
+          "predicted_mean_2025": 94.66068232063998
+        },
+        "M3": {
+          "cells": 11150,
+          "rmse": 24.03240286146047,
+          "mae": 18.666661736986253,
+          "signed_bias_pred_minus_SGD3": -14.628043205056109,
+          "source_mean_SGD3": 109.54995876390304,
+          "predicted_mean_2025": 94.92191555884692
+        }
+      }
+    },
+    {
+      "block_east_20km": 41,
+      "block_north_20km": 365,
+      "test_cells": 24610,
+      "trained_on_other_whole_blocks": 5,
+      "metrics": {
+        "M1": {
+          "cells": 24610,
+          "rmse": 21.814598476713407,
+          "mae": 14.704326695912206,
+          "signed_bias_pred_minus_SGD3": 1.3834652561317464,
+          "source_mean_SGD3": 100.19870295322242,
+          "predicted_mean_2025": 101.58216820935417
+        },
+        "M2": {
+          "cells": 24610,
+          "rmse": 20.249589197156475,
+          "mae": 12.970429052065908,
+          "signed_bias_pred_minus_SGD3": 3.3572344143560313,
+          "source_mean_SGD3": 100.19870295322242,
+          "predicted_mean_2025": 103.55593736757845
+        },
+        "M3": {
+          "cells": 24610,
+          "rmse": 20.063982768272346,
+          "mae": 12.770150407846524,
+          "signed_bias_pred_minus_SGD3": 3.328029571883627,
+          "source_mean_SGD3": 100.19870295322242,
+          "predicted_mean_2025": 103.52673252510604
+        }
+      }
+    },
+    {
+      "block_east_20km": 42,
+      "block_north_20km": 364,
+      "test_cells": 1003,
+      "trained_on_other_whole_blocks": 5,
+      "metrics": {
+        "M1": {
+          "cells": 1003,
+          "rmse": 21.693159550669105,
+          "mae": 16.095114662307328,
+          "signed_bias_pred_minus_SGD3": -5.635613312155513,
+          "source_mean_SGD3": 96.0938385205635,
+          "predicted_mean_2025": 90.45822520840798
+        },
+        "M2": {
+          "cells": 1003,
+          "rmse": 21.58176011543224,
+          "mae": 16.69492341947751,
+          "signed_bias_pred_minus_SGD3": -9.134014846432663,
+          "source_mean_SGD3": 96.0938385205635,
+          "predicted_mean_2025": 86.95982367413085
+        },
+        "M3": {
+          "cells": 1003,
+          "rmse": 21.247107099612908,
+          "mae": 16.08089557489551,
+          "signed_bias_pred_minus_SGD3": -8.371925996903592,
+          "source_mean_SGD3": 96.0938385205635,
+          "predicted_mean_2025": 87.72191252365991
+        }
+      }
+    }
+  ],
+  "overall_oof": {
+    "M1": {
+      "cells": 75423,
+      "rmse": 23.40024496691941,
+      "mae": 15.412174543145127,
+      "signed_bias_pred_minus_SGD3": -0.6509601972063581,
+      "source_mean_SGD3": 98.62646413196009,
+      "predicted_mean_2025": 97.97550393475373,
+      "mean_source_anchor_2015": 90.27594036328505,
+      "mean_source_anchor_SGD2": 97.97550393475373,
+      "out_of_fold_predicted_mass_2025_tTS": 461850.4020794332,
+      "source_SGD3_mass_2025_tTS": 464918.98776405165,
+      "evaluation_target_is_SGD3_model_product": true
+    },
+    "M2": {
+      "cells": 75423,
+      "rmse": 22.914151141467823,
+      "mae": 15.102454203065681,
+      "signed_bias_pred_minus_SGD3": -0.31326831641699926,
+      "source_mean_SGD3": 98.62646413196009,
+      "predicted_mean_2025": 98.3131958155431,
+      "mean_source_anchor_2015": 90.27594036328505,
+      "mean_source_anchor_SGD2": 97.97550393475373,
+      "out_of_fold_predicted_mass_2025_tTS": 463442.2604997317,
+      "source_SGD3_mass_2025_tTS": 464918.98776405165,
+      "evaluation_target_is_SGD3_model_product": true
+    },
+    "M3": {
+      "cells": 75423,
+      "rmse": 22.75873190480914,
+      "mae": 14.981334401705256,
+      "signed_bias_pred_minus_SGD3": -0.4908394624655137,
+      "source_mean_SGD3": 98.62646413196009,
+      "predicted_mean_2025": 98.13562466949459,
+      "mean_source_anchor_2015": 90.27594036328505,
+      "mean_source_anchor_SGD2": 97.97550393475373,
+      "out_of_fold_predicted_mass_2025_tTS": 462605.20121545566,
+      "source_SGD3_mass_2025_tTS": 464918.98776405165,
+      "evaluation_target_is_SGD3_model_product": true
+    }
+  },
+  "comparison": {
+    "M2_RMSE_relative_improvement_over_M1": 0.020773022937955153,
+    "M3_RMSE_relative_improvement_over_M1": 0.027414801127815896,
+    "block_wins_over_M1": {
+      "M2": 5,
+      "M3": 5
+    },
+    "M1_M2_equal_weight_ensemble": {
+      "cells": 75423,
+      "rmse": 22.806677777833197,
+      "mae": 14.846143554223769,
+      "signed_bias_pred_minus_SGD3": -0.48211425681167874,
+      "source_mean_SGD3": 98.62646413196009,
+      "predicted_mean_2025": 98.14434987514841
+    },
+    "ensemble_RMSE_improvement_over_best_prospective": 0.025365853644922488,
+    "ensemble_blocks_better_than_prospective": 5
+  },
+  "decision_rules_fixed_before_validation": {
+    "M2_selected_if_RMSE_gain_at_least": 0.05,
+    "M2_selected_if_block_wins_at_least": 4,
+    "ensemble_selected_if_extra_RMSE_gain_at_least": 0.02,
+    "ensemble_selected_if_block_wins_at_least": 4,
+    "low_incremental_gain_below": 0.02,
+    "new_M4_requires_clear_extra_out_of_block_gain_and_temporally_available_inputs": true
+  },
+  "recommended_diagnostic_choice": "M1_M2_50_50_ensemble",
+  "incremental_gain_is_small_not_proof_of_accuracy": false,
+  "further_version_M4_automatically_justified": false,
+  "M3_not_eligible_for_true_forward_forecast": true,
+  "predictions_are_biological_growth_estimates": false,
+  "source_products_biomass_component_equivalence_verified": false,
+  "raster_acquisition_year_exact_per_pixel_verified": false,
+  "field_validation_completed": false,
+  "selected_model_is_validated_physical_backcast_v2": false,
+  "2010_used_for_model_fit": false,
+  "warning": "Version selection applies ONLY to predicting modelled SGD3 values on a nonprobability pilot; retrospective 2025 ages leak future information. No 2003-2025 physical historical series derived."
+}
