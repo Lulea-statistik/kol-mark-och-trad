@@ -1,0 +1,39 @@
+name: Audit provisional Lulea NFI field-age spatial coverage 259
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_lulea_spatial_feasibility_259.py"
+      - ".github/workflows/audit-nfi-lulea-spatial-feasibility-259.yml"
+      - "docs/rekonstruktion-provyteoverlapp-259.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl shapely pyproj
+      - name: Audit SLU plot spatial availability without publishing coordinates
+        run: |
+          python -m py_compile scripts/audit_nfi_lulea_spatial_feasibility_259.py
+          python scripts/audit_nfi_lulea_spatial_feasibility_259.py --output /tmp/nfi_lulea_spatial_feasibility_259.json
+          python - <<'PY'
+          import json
+          o=json.load(open("/tmp/nfi_lulea_spatial_feasibility_259.json",encoding="utf-8"))
+          assert o["status"]=="PROVISIONAL_LULEA_NFI_POINT_COVERAGE_NOT_INDEPENDENT_AGE_VALIDATION"
+          assert o["boundary_reprojected_full_geometry_to"]=="EPSG:3006"
+          assert o["boundary_source_crs"]=="EPSG:4326"
+          assert o["field_coordinate_crs_independently_verified_from_exact_workbook"] is False
+          assert o["no_coordinates_or_plot_ids_exported"] is True
+          assert o["plot_to_age_raster_spatial_sample_performed"] is False
+          assert o["physical_biomass_v2_created"] is False
+          print("PASS_RESTRICTED_PLOT_COVERAGE_259")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: provisional-nfi-lulea-spatial-coverage-259
+          path: /tmp/nfi_lulea_spatial_feasibility_259.json
