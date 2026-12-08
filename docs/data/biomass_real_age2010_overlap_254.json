@@ -1,0 +1,109 @@
+{
+  "status": "REAL_SLU_2010_MODELED_AGE_ON_EXACT_248_CELLS_NOT_GROWTH",
+  "cohort": "Exactly same #248 selection using #189 real cell masks",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "source_age2010_native_crs": "EPSG:3021",
+  "source_age2010_native_cell_m": 25,
+  "full_raster_grid_reprojected_to_actual_25m_analysis_grid": true,
+  "age_resampling": "nearest",
+  "selected_cells": 75423,
+  "age_valid_cells": 61721,
+  "age_zero_cells": 93,
+  "age_negative_cells": 0,
+  "age_nodata_or_nonfinite_cells": 13609,
+  "age_above_or_equal_300_cells": 0,
+  "age_histogram_bins": [
+    {
+      "min_inclusive": 0,
+      "max_exclusive": 20,
+      "cells": 820
+    },
+    {
+      "min_inclusive": 20,
+      "max_exclusive": 40,
+      "cells": 11188
+    },
+    {
+      "min_inclusive": 40,
+      "max_exclusive": 60,
+      "cells": 8617
+    },
+    {
+      "min_inclusive": 60,
+      "max_exclusive": 80,
+      "cells": 15270
+    },
+    {
+      "min_inclusive": 80,
+      "max_exclusive": 100,
+      "cells": 14831
+    },
+    {
+      "min_inclusive": 100,
+      "max_exclusive": 140,
+      "cells": 9003
+    },
+    {
+      "min_inclusive": 140,
+      "max_exclusive": 200,
+      "cells": 1992
+    },
+    {
+      "min_inclusive": 200,
+      "max_exclusive": 300,
+      "cells": 0
+    },
+    {
+      "min_inclusive": 300,
+      "max_exclusive": null,
+      "cells": 0
+    }
+  ],
+  "mean_modelled_age2010_on_valid_cells": 73.14116751186792,
+  "blocks": [
+    {
+      "east_20km": 39,
+      "north_20km": 364,
+      "selected_cells": 3903,
+      "valid_2010_age_cells": 3473
+    },
+    {
+      "east_20km": 40,
+      "north_20km": 364,
+      "selected_cells": 27256,
+      "valid_2010_age_cells": 20957
+    },
+    {
+      "east_20km": 40,
+      "north_20km": 365,
+      "selected_cells": 7501,
+      "valid_2010_age_cells": 5519
+    },
+    {
+      "east_20km": 41,
+      "north_20km": 364,
+      "selected_cells": 11150,
+      "valid_2010_age_cells": 9676
+    },
+    {
+      "east_20km": 41,
+      "north_20km": 365,
+      "selected_cells": 24610,
+      "valid_2010_age_cells": 21127
+    },
+    {
+      "east_20km": 42,
+      "north_20km": 364,
+      "selected_cells": 1003,
+      "valid_2010_age_cells": 969
+    }
+  ],
+  "age_2010_observed_field_age": false,
+  "age_2010_is_2015_age": false,
+  "2025_age_used_only_to_define_existing_benchmark_mask": true,
+  "2025_age_admissible_as_2018_growth_predictor": false,
+  "independent_field_validation": false,
+  "physical_biomass_growth_model_created": false,
+  "not_full_municipality": true
+}
