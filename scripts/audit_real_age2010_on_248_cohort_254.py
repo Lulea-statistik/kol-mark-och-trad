@@ -107,7 +107,8 @@ def synthetic_test():
     a=np.ones((3,4),dtype=bool)
     z=np.zeros((3,4),dtype="uint32")
     age=np.array([[10,0,45,77],[np.nan,25,150,299],[80,90,200,-1]],dtype=float)
-    scan=np.full((3,4),20000,dtype="int32")
+    from datetime import date
+    scan=np.full((3,4),(date(2025,8,1)-date(1970,1,1)).days,dtype="int32")
     s.add(a,z,a,z,np.full((3,4),65.0),np.full((3,4),66.0),
           np.full((3,4),95.0),scan,age,t,Window(0,0,4,3))
     r=s.report(strict=False)
