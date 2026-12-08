@@ -1,0 +1,135 @@
+{
+  "status": "REAL_TRIPLE_COMMON_COHORT_2005_MIDPOINT_DIAGNOSTIC_NOT_CORRECTION",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_age_crs": "EPSG:3021",
+  "exact_benchmark_cells": 75423,
+  "valid_all_three_cells": 59224,
+  "midpoint_definition": "model_age2005 - (model_age2000 + model_age2010)/2",
+  "negative_midpoint_residual_cells": 44099,
+  "same_cell_period_statistics": {
+    "residual_2005": {
+      "cells": 59224,
+      "mean": -13.077181548021073,
+      "mean_absolute": 20.57307848169661,
+      "rmse": 26.085045158349704
+    },
+    "delta_2000_2005_minus_5": {
+      "cells": 59224,
+      "mean": -14.926161691206268,
+      "mean_absolute": 23.919407672565175,
+      "rmse": 30.67595035469068
+    },
+    "delta_2005_2010_minus_5": {
+      "cells": 59224,
+      "mean": 11.228201404835877,
+      "mean_absolute": 20.88658314196947,
+      "rmse": 27.220744817129777
+    },
+    "delta_2000_2010_minus_10": {
+      "cells": 59224,
+      "mean": -3.69796028637039,
+      "mean_absolute": 19.262967715790897,
+      "rmse": 25.34260115838381
+    }
+  },
+  "by_age2010": [
+    {
+      "age_min": 0,
+      "age_max_exclusive": 20,
+      "cells": 706,
+      "mean_2005_midpoint_residual": -6.90014164305949
+    },
+    {
+      "age_min": 20,
+      "age_max_exclusive": 40,
+      "cells": 10642,
+      "mean_2005_midpoint_residual": -6.186478105619244
+    },
+    {
+      "age_min": 40,
+      "age_max_exclusive": 60,
+      "cells": 8210,
+      "mean_2005_midpoint_residual": -8.266199756394641
+    },
+    {
+      "age_min": 60,
+      "age_max_exclusive": 80,
+      "cells": 14846,
+      "mean_2005_midpoint_residual": -15.100330055233734
+    },
+    {
+      "age_min": 80,
+      "age_max_exclusive": 100,
+      "cells": 14336,
+      "mean_2005_midpoint_residual": -13.865408761160714
+    },
+    {
+      "age_min": 100,
+      "age_max_exclusive": 140,
+      "cells": 8641,
+      "mean_2005_midpoint_residual": -16.338560351811132
+    },
+    {
+      "age_min": 140,
+      "age_max_exclusive": 200,
+      "cells": 1843,
+      "mean_2005_midpoint_residual": -38.944112859468255
+    },
+    {
+      "age_min": 200,
+      "age_max_exclusive": 300,
+      "cells": 0,
+      "mean_2005_midpoint_residual": null
+    },
+    {
+      "age_min": 300,
+      "age_max_exclusive": null,
+      "cells": 0,
+      "mean_2005_midpoint_residual": null
+    }
+  ],
+  "by_20km_block": [
+    {
+      "east_block": 39,
+      "north_block": 364,
+      "cells": 3463,
+      "mean_2005_midpoint_residual": -9.869477331793243
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "cells": 20815,
+      "mean_2005_midpoint_residual": -10.613451837617102
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "cells": 5509,
+      "mean_2005_midpoint_residual": -11.051370484661463
+    },
+    {
+      "east_block": 41,
+      "north_block": 364,
+      "cells": 8837,
+      "mean_2005_midpoint_residual": -16.653219418354645
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "cells": 19759,
+      "mean_2005_midpoint_residual": -14.872994584746191
+    },
+    {
+      "east_block": 42,
+      "north_block": 364,
+      "cells": 841,
+      "mean_2005_midpoint_residual": -20.76575505350773
+    }
+  ],
+  "comparison_preceding_2003_harvests_missing": true,
+  "source_products_are_not_field_observed_age": true,
+  "low_midpoint_does_not_prove_2005_product_is_wrong": true,
+  "retrospective_2025_selection_bias_possible": true,
+  "no_physical_biomass_growth_or_age_correction": true
+}
