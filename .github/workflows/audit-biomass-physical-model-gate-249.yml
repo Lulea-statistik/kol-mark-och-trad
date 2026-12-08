@@ -1,0 +1,72 @@
+name: Audit biomass version decision and historical source comparability 249
+on:
+  pull_request:
+    paths:
+      - "scripts/build_biomass_physical_version_gate_249.py"
+      - ".github/workflows/audit-biomass-physical-model-gate-249.yml"
+      - "docs/rekonstruktion-biomassa-beslutsgrind-249.md"
+      - "docs/biomass-model-decision.html"
+      - "docs/biomass-model-decision.js"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate actual existing model sources and strict 2003 to 2025 evidence separation
+        run: |
+          python -m py_compile scripts/build_biomass_physical_version_gate_249.py
+          python scripts/build_biomass_physical_version_gate_249.py
+          python - <<'PY'
+          import json,math
+          p='docs/data/biomass_physical_version_gate_249.json'
+          d=json.load(open(p))
+          assert d['status']=='AUDITED_MULTI_COHORT_BIOMASS_MODEL_DECISION_LEDGER_NOT_PHYSICAL_GROWTH'
+          assert len(d['models'])==7
+          assert d['not_a_single_2003_2025_time_series'] is True
+          assert d['cross_family_merging_prohibited'] is True
+          assert d['model_governance']['M2_passes_predetermined_5pct_and_4of6_gate'] is False
+          assert d['model_governance']['formal_reference_choice_under_consistent_rules']=='M1'
+          assert d['model_governance']['original_248_automatic_diagnostic_recommendation']=='M1_M2_50_50_ensemble'
+          assert d['model_governance']['new_physical_v2_published'] is False
+          for m in d['models']:
+              assert set(m['values_by_year'])=={'2003','2015','2018','2025'}
+              assert m['missing_years_not_extrapolated'] is True
+              if m['family']=='PR248_SOURCE_PRODUCT_CROSS_VALIDATION':
+                  assert m['values_by_year']['2003'] is None
+                  assert m['values_by_year']['2015'] is None
+                  assert m['values_by_year']['2018'] is None
+                  assert math.isfinite(m['values_by_year']['2025'])
+              else:
+                  assert m['values_by_year']['2025'] is None
+          print('PASS_REAL_HISTORICAL_GROWTH_MISSING_YEAR_AND_MODEL_GATE_249')
+          PY
+      - name: Check public website syntax
+        run: node --check docs/biomass-model-decision.js
+      - name: Upload source-only decision ledger
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-existing-biomass-model-comparability-gate-249
+          path: docs/data/biomass_physical_version_gate_249.json
+          retention-days: 30
+      - name: Commit only audited historical-version decision ledger on PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_physical_version_gate_249.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish source-grounded version comparability and model gate 249 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_physical_version_gate_249.json >/tmp/checked-in-gate-249.json
+          test -s /tmp/checked-in-gate-249.json
