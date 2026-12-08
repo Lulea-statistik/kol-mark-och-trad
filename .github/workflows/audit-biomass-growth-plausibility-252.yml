@@ -1,0 +1,37 @@
+name: Audit biomass product-change biological plausibility screen 252
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_growth_plausibility_252.py"
+      - "docs/rekonstruktion-biomassa-rimlighetsprov-252.md"
+      - ".github/workflows/audit-biomass-growth-plausibility-252.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce actual source difference and assumed independent illustrative rates
+        run: |
+          python -m py_compile scripts/audit_biomass_growth_plausibility_252.py
+          python scripts/audit_biomass_growth_plausibility_252.py
+          python - <<'PY'
+          import json,math
+          d=json.load(open("docs/data/biomass_growth_plausibility_screen_252.json",encoding="utf-8"))
+          assert d["status"]=="PRODUCT_DIFFERENCE_REQUIREMENT_SCREEN_NOT_BIOLOGICAL_GROWTH"
+          assert d["fixed_cohort_cells"]==75423 and d["analysis_crs"]=="EPSG:3006"
+          assert math.isclose(d["product_2018_to_2025_required_mean_per_nominal_year_tTS_ha"],0.6509601972063592/7,rel_tol=1e-9)
+          assert d["warnings"]["no_physical_v2"] and d["warnings"]["2025_age_is_retrospective_only"]
+          assert len(d["age_groups"]["pine_age_2025"]) >= 6
+          assert all(x["reference_rates_are_not_age_specific"] for x in d["age_groups"]["spruce_age_2025"])
+          print("PASS_GROWTH_PLAUSIBILITY_SOURCE_SCREEN_252")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biomass-growth-plausibility-252
+          path: docs/data/biomass_growth_plausibility_screen_252.json
