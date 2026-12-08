@@ -48,6 +48,10 @@ on:
       - "scripts/audit_sgd3_harvest_age_strata_245.py"
       - "scripts/audit_sgd3_2025_scan_harvest_timing_246.py"
       - "scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py"
+      - "scripts/audit_biomass_model_decision_248.py"
+      - "docs/rekonstruktion-modellstyrning-248.md"
+      - "docs/biomass-model-decision.html"
+      - "docs/biomass-model-decision.js"
       - "docs/rekonstruktion-sgd3-avverkningsfri-struktur-247.md"
       - "scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py"
       - "docs/rekonstruktion-sgd3-avverkning-skanning-246.md"
@@ -96,6 +100,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test fixed prospective M1-M2 and retrospective M3 model decision 248
+        run: |
+          python -m py_compile scripts/audit_biomass_model_decision_248.py
+          python scripts/audit_biomass_model_decision_248.py
       - name: Test three-product 2025 SGD3 no-harvest 20km blocks and SIS strata 247
         run: |
           python -m py_compile scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py
@@ -503,6 +511,57 @@ jobs:
           for k,v in result['cohorts'].items():
               print('PASS_REAL_SGD3_O3_2025_MATCHED_COHORT_244',k,v['matched_sgd3_and_2025_dated_index_cells'])
           PY
+      - name: Publish real three-model spatial-block SGD3 decision 248
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json'))
+          r=o['biomass_2025_three_model_decision_248']
+          assert r['status']=='REAL_FIXED_M1_M2_M3_SGD3_PRODUCT_LOBO_BENCHMARK_NOT_BIOLOGICAL_GROWTH'
+          assert r['original_matched_cells']==75423
+          assert r['historical_illustrative_v1_PR185_is_not_replaced'] is True
+          assert r['M3_not_eligible_for_true_forward_forecast'] is True
+          assert r['selected_model_is_validated_physical_backcast_v2'] is False
+          assert r['2010_used_for_model_fit'] is False
+          assert len(r['blocks'])==6
+          for m in ('M1','M2','M3'):
+              assert r['overall_oof'][m]['cells']==75423
+              assert math.isfinite(r['overall_oof'][m]['rmse'])
+          ref=json.load(open('docs/data/biomass_sgd3_nonharvest_age_sis_blocks_247.json'))
+          for m in ('M1','M2','M3'):
+              q=r['overall_oof'][m]
+              for key,source in (('mean_source_anchor_2015','SLU2015'),('mean_source_anchor_SGD2','SGD2'),('source_mean_SGD3','SGD3')):
+                  assert abs(q[key]-ref['all']['raw_mean_biomass'][source])<1e-6
+          out=Path('docs/data/biomass_model_decision_248.json')
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+          for k,v in r['overall_oof'].items():
+              print('REAL_SGD3_BLOCK_HELD_OUT_MODEL_248',k,'RMSE',v['rmse'],
+                    'predict2025',v['predicted_mean_2025'])
+          print('MODEL_SELECTION_248',r['recommended_diagnostic_choice'],
+                'NOT_PHYSICAL_GROWTH')
+          PY
+      - name: Upload real fixed M1-M2-M3 choice 248
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-M1-M2-M3-out-of-block-decision-248
+          path: docs/data/biomass_model_decision_248.json
+          retention-days: 30
+      - name: Commit only audited model governance decision 248 to PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_model_decision_248.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real three-model diagnostic SGD3 block decision 248 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_model_decision_248.json >/tmp/checked-in-biomass-decision-248.json
+          test -s /tmp/checked-in-biomass-decision-248.json
       - name: Publish actual three-source non-harvest age species SIS and spatial block stability 247
         run: |
           python - <<'PY'
