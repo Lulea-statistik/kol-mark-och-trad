@@ -1,0 +1,37 @@
+name: Audit biomass temporal feasibility 250
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_temporal_feasibility_250.py"
+      - ".github/workflows/audit-biomass-temporal-feasibility-250.yml"
+      - "docs/rekonstruktion-biomassa-genomforbarhet-250.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit strictly published same-cohort source data
+        run: |
+          python -m py_compile scripts/audit_biomass_temporal_feasibility_250.py
+          python scripts/audit_biomass_temporal_feasibility_250.py
+          python - <<'PY'
+          import json
+          p="docs/data/biomass_temporal_feasibility_250.json"
+          d=json.load(open(p,encoding="utf-8"))
+          assert d["matched_cells"]==75423 and d["crs"]=="EPSG:3006"
+          assert d["physical_growth_2015_2025_established"] is False
+          assert d["physical_growth_model_authorized"] is False
+          assert len(d["age_groups"]["pine_age_2025"]) > 4
+          assert len(d["age_groups"]["spruce_age_2025"]) > 4
+          print("PASS_TEMPORAL_SOURCE_COMPARABILITY_250")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biomass-temporal-feasibility-250
+          path: docs/data/biomass_temporal_feasibility_250.json
