@@ -91,7 +91,10 @@ class Strata247:
         for name,edges in (("pine_age_2025",AGE),("spruce_age_2025",AGE),
                           ("spruce_fraction_2015",SPR),
                           ("raw_SIS_pine",SIS),("raw_SIS_spruce",SIS)):
-            rows=[{"min_inclusive":lo,"max_exclusive":hi,**self._group((name,k))}
+            rows=[{"min_inclusive":lo,
+                   "max_exclusive":float(hi) if np.isfinite(hi) else None,
+                   "open_upper_bound":bool(not np.isfinite(hi)),
+                   **self._group((name,k))}
                    for k,(lo,hi) in enumerate(zip(edges[:-1],edges[1:]))]
             if sum(v["cells"] for v in rows)!=self.c["matched"]:
                 raise ValueError("Missing cells within stratum "+name)
@@ -146,5 +149,13 @@ def synthetic_test():
     assert r["all"]["cells"]==16
     assert r["all"]["paired_source_product_differences"]["SGD3_minus_SGD2"]==2
     assert r["geographic_block_summary"]["distinct_blocks"]==1
-    print("PASS_SYNTHETIC_247_STRATA_SIS_20KM_BLOCKS")
+    for variable in ("raw_SIS_pine","raw_SIS_spruce"):
+        final_bin=r["strata"][variable][-1]
+        assert final_bin["min_inclusive"]==40
+        assert final_bin["max_exclusive"] is None
+        assert final_bin["open_upper_bound"] is True
+    import json
+    serialized=json.dumps(r,allow_nan=False)
+    assert "\\\"max_exclusive\\\": null" in serialized
+    print("PASS_SYNTHETIC_247_STRATA_SIS_20KM_BLOCKS_JSON_STRICT")
 if __name__=="__main__":synthetic_test()
