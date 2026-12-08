@@ -17,6 +17,16 @@
 <h2>Beslut och marginalnytta</h2><p id="decisionChoice"></p>
 <table><caption>Blockvisa resultat – hela 20 km-block har utelämnats</caption><thead><tr><th>Block</th><th>Celler</th><th>M1 RMSE</th><th>M2 RMSE</th><th>M3 RMSE</th></tr></thead><tbody id="foldRows"></tbody></table>
 </div></section>
+<section id="model-249-historical-version-gate">
+<h2>Modellversioner – faktiska årsvärden och stoppgrind (#249)</h2>
+<p>Här redovisas <strong>2003, 2015, 2018 och 2025</strong> för varje befintligt modellspår. Tabellen är medvetet inte en sammanhängande tidsserie: historiska v1 från #185, relativa #235 och M1–M3 från #248 använder <strong>olika geografiska urval och enheter</strong>. Tomma värden betyder att en beräkning saknas – inte noll biomassa.</p>
+<p id="physicalGateStatus" role="status">Läser källkontrollerade modellversioner …</p>
+<table><caption>Modellberäknat värde eller källa, enhet och population per modell; tomma värden fylls inte i</caption>
+<thead><tr><th>Modell/spår</th><th>Celler</th><th>Enhet</th><th>2003</th><th>2015</th><th>2018</th><th>2025</th></tr></thead>
+<tbody id="physicalGateRows"></tbody></table>
+<p id="physicalGateDecision"></p>
+<p>Observera att M1–M3:s kända 2015- och 2018-värden redovisas i tabellen över <strong>källankare</strong> ovan; de är inte dessa kandidaters egna historiska prognoser. En fysisk årsserie 2003–2025 har ännu inte validerats.</p>
+</section>
 <section><h2>Viktig metodgräns</h2><p><strong>M3 använder modellerade åldrar från 2025</strong> och är därför en retrospektiv diagnostik med framtidsinformation från perspektivet 2018. Den får inte väljas som en verklig prognosmodell 2018→2025. Även M2:s SIS-metadata och källprodukternas jämförbarhet behöver kontrolleras för en fysisk rekonstruktion.</p>
 <p>De publicerade biomassakällorna är <strong>inte</strong> tre harmoniserade oberoende fältmätningar. Källdifferenser mellan modellgenerationerna är inte samma sak som nettotillväxt. Minskad prediktions-RMSE betyder bara bättre återskapande av modellerad SGD3-biomassa på de testade geografiska blocken.</p>
 <p>Metodik och fastställda stoppregler: <a href="rekonstruktion-modellstyrning-248.md">#248 – metodbeskrivning</a>. Historisk separat <a href="biomass-trend.html#backcast-model-version-history">v1-versionshistorik</a>.</p></section>

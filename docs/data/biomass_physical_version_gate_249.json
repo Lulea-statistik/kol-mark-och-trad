@@ -1,0 +1,192 @@
+{
+  "status": "AUDITED_MULTI_COHORT_BIOMASS_MODEL_DECISION_LEDGER_NOT_PHYSICAL_GROWTH",
+  "source_files": {
+    "historical_v1": "docs/data/backcast_model_versions.json",
+    "fixed_backcast_235": "docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json",
+    "candidate_248": "docs/data/biomass_model_decision_248.json"
+  },
+  "numeric_anchor_years": [
+    2003,
+    2015,
+    2018,
+    2025
+  ],
+  "models": [
+    {
+      "id": "historical_v1_central_anchor_2015",
+      "family": "PR185_ILLUSTRATIVE_ABSOLUTE_BACKCAST",
+      "description": "Historisk v1; antaget konstant årligt netto; ankare 2015; ålder >=20",
+      "cohort_cells": 1617197,
+      "cohort_area_ha": 101074.8125,
+      "unit": "illustrative_ton_TS_assumed_units_not_field_validated",
+      "data_role": "assumed_historical_scenario_not_model_accuracy",
+      "values_by_year": {
+        "2003": 6443157.956,
+        "2015": 8393612.057,
+        "2018": null,
+        "2025": null
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": false,
+      "notes": "2015 and SGD2 anchor branches are separate historical sources and must not be joined into one continuous physical series"
+    },
+    {
+      "id": "historical_v1_central_anchor_2018",
+      "family": "PR185_ILLUSTRATIVE_ABSOLUTE_BACKCAST",
+      "description": "Historisk v1; antaget konstant årligt netto; ankare 2018; ålder >=20",
+      "cohort_cells": 1617197,
+      "cohort_area_ha": 101074.8125,
+      "unit": "illustrative_ton_TS_assumed_units_not_field_validated",
+      "data_role": "assumed_historical_scenario_not_model_accuracy",
+      "values_by_year": {
+        "2003": 6686425.671,
+        "2015": 8636879.772,
+        "2018": 9124493.297,
+        "2025": null
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": false,
+      "notes": "2015 and SGD2 anchor branches are separate historical sources and must not be joined into one continuous physical series"
+    },
+    {
+      "id": "cellwise_235_central_anchor_2015",
+      "family": "PR235_SAME_CELL_RELATIVE_HYPOTHETICAL_BACKCAST",
+      "description": "Fast urval utan registrerad avverkning 2003–2018, relativ antagen central tillväxt från ankare 2015",
+      "cohort_cells": 180126,
+      "cohort_area_ha": 11257.875,
+      "unit": "index_100_at_selected_source_anchor_NOT_ton_TS",
+      "data_role": "assumed_relative_growth_sensitivity",
+      "values_by_year": {
+        "2003": 85.85695,
+        "2015": 100.0,
+        "2018": null,
+        "2025": null
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": false,
+      "notes": "Index 100 is anchored separately at 2015/2018, not a physical 2015-2025 trajectory"
+    },
+    {
+      "id": "cellwise_235_central_anchor_2018",
+      "family": "PR235_SAME_CELL_RELATIVE_HYPOTHETICAL_BACKCAST",
+      "description": "Fast urval utan registrerad avverkning 2003–2018, relativ antagen central tillväxt från ankare 2018",
+      "cohort_cells": 180126,
+      "cohort_area_ha": 11257.875,
+      "unit": "index_100_at_selected_source_anchor_NOT_ton_TS",
+      "data_role": "assumed_relative_growth_sensitivity",
+      "values_by_year": {
+        "2003": 82.63343,
+        "2015": 96.25643,
+        "2018": 100.0,
+        "2025": null
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": false,
+      "notes": "Index 100 is anchored separately at 2015/2018, not a physical 2015-2025 trajectory"
+    },
+    {
+      "id": "SGD3_benchmark_M1",
+      "family": "PR248_SOURCE_PRODUCT_CROSS_VALIDATION",
+      "description": "M1: 2025 target SGD3 product; 20km held-out block validation",
+      "cohort_cells": 75423,
+      "cohort_area_ha": 4713.9375,
+      "unit": "model_product_ton_TS_per_ha_not_verified_biological_growth",
+      "data_role": "2025_out_of_block_SGD3_product_prediction_only",
+      "values_by_year": {
+        "2003": null,
+        "2015": null,
+        "2018": null,
+        "2025": 97.97550393475373
+      },
+      "source_anchor_values_by_year": {
+        "2015": 90.27594036328505,
+        "2018": 97.97550393475373,
+        "2025": 98.62646413196009
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": true,
+      "modelled_future_age_used": false,
+      "physical_2003_2018_trajectory_exists": false,
+      "rmse_SGD3_held_out": 23.40024496691941,
+      "mae_SGD3_held_out": 15.412174543145127,
+      "notes": "2015 and 2018 values are common source anchors, NOT candidate's own modeled reconstruction of those years"
+    },
+    {
+      "id": "SGD3_benchmark_M2",
+      "family": "PR248_SOURCE_PRODUCT_CROSS_VALIDATION",
+      "description": "M2: 2025 target SGD3 product; 20km held-out block validation",
+      "cohort_cells": 75423,
+      "cohort_area_ha": 4713.9375,
+      "unit": "model_product_ton_TS_per_ha_not_verified_biological_growth",
+      "data_role": "2025_out_of_block_SGD3_product_prediction_only",
+      "values_by_year": {
+        "2003": null,
+        "2015": null,
+        "2018": null,
+        "2025": 98.3131958155431
+      },
+      "source_anchor_values_by_year": {
+        "2015": 90.27594036328505,
+        "2018": 97.97550393475373,
+        "2025": 98.62646413196009
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": true,
+      "modelled_future_age_used": false,
+      "physical_2003_2018_trajectory_exists": false,
+      "rmse_SGD3_held_out": 22.914151141467823,
+      "mae_SGD3_held_out": 15.102454203065681,
+      "notes": "2015 and 2018 values are common source anchors, NOT candidate's own modeled reconstruction of those years"
+    },
+    {
+      "id": "SGD3_benchmark_M3",
+      "family": "PR248_SOURCE_PRODUCT_CROSS_VALIDATION",
+      "description": "M3: 2025 target SGD3 product; 20km held-out block validation",
+      "cohort_cells": 75423,
+      "cohort_area_ha": 4713.9375,
+      "unit": "model_product_ton_TS_per_ha_not_verified_biological_growth",
+      "data_role": "2025_out_of_block_SGD3_product_prediction_only",
+      "values_by_year": {
+        "2003": null,
+        "2015": null,
+        "2018": null,
+        "2025": 98.13562466949459
+      },
+      "source_anchor_values_by_year": {
+        "2015": 90.27594036328505,
+        "2018": 97.97550393475373,
+        "2025": 98.62646413196009
+      },
+      "missing_years_not_extrapolated": true,
+      "comparable_to_M1_M2_M3_2025_mass": true,
+      "modelled_future_age_used": true,
+      "physical_2003_2018_trajectory_exists": false,
+      "rmse_SGD3_held_out": 22.75873190480914,
+      "mae_SGD3_held_out": 14.981334401705256,
+      "notes": "2015 and 2018 values are common source anchors, NOT candidate's own modeled reconstruction of those years"
+    }
+  ],
+  "model_governance": {
+    "original_248_automatic_diagnostic_recommendation": "M1_M2_50_50_ensemble",
+    "M2_RMSE_improvement_vs_M1": 0.020773022937955153,
+    "M3_RMSE_improvement_vs_M2": 0.006782674850102617,
+    "M2_block_wins_vs_M1": 5,
+    "M2_passes_predetermined_5pct_and_4of6_gate": false,
+    "ensemble_RMSE_improvement_vs_M1": 0.025365853644922488,
+    "ensemble_requires_both_individual_models_eligible_for_formal_adoption": true,
+    "ensemble_admissible_under_consistent_nesting": false,
+    "formal_reference_choice_under_consistent_rules": "M1",
+    "M3_retrospective_2025_age_leakage_excludes_prospective_use": true,
+    "physical_annual_biomass_2003_2025_accepted": false,
+    "new_physical_v2_published": false,
+    "new_M4_M5_authorized": false,
+    "next_action": "Obtain temporally valid comparable biomass components and independently validated growth/age observations before promoting a new 2003-2025 physical model",
+    "marginal_return_warning": "Lower RMSE gain from M2/M3 on same SGD3 modeled raster is not evidence that biological model has converged"
+  },
+  "cross_family_merging_prohibited": true,
+  "2010_used_for_model_fit": false,
+  "fixed_sample_crs": "EPSG:3006",
+  "fixed_sample_cell_m": 25,
+  "not_a_single_2003_2025_time_series": true,
+  "notes": "Historical v1, #235 indices and #248 M1-M3 refer to different cohorts and units; do not connect their points across years."
+}

@@ -46,3 +46,32 @@ fetch('data/biomass_model_decision_248.json',{cache:'no-store'}).then(async resp
  status.textContent='Verifierad resultatfil: '+sv(d.original_matched_cells,0)+' identiska 25 m-celler i '+d.blocks.length+' geografiska block.';
 }).catch(err=>{status.textContent='Ingen godkänd jämförelse kan visas ännu: '+err.message+' PR #248 måste först klara realdatatester och publicera resultatfilen.';});
 })();
+/* PR249: Do not join scenario populations or impute missing years. */
+(()=>{'use strict';
+const status=document.getElementById('physicalGateStatus');
+const tbody=document.getElementById('physicalGateRows');
+const decision=document.getElementById('physicalGateDecision');
+if(!status||!tbody||!decision)return;
+const nf=(v,d=2)=>Number.isFinite(v)?Number(v).toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d}):'–';
+fetch('data/biomass_physical_version_gate_249.json',{cache:'no-store'}).then(async r=>{
+ if(!r.ok)throw Error('Modellgrindens resultatfil har ännu inte publicerats.');
+ const d=await r.json();
+ if(d.status!=='AUDITED_MULTI_COHORT_BIOMASS_MODEL_DECISION_LEDGER_NOT_PHYSICAL_GROWTH'||!d.cross_family_merging_prohibited)throw Error('Inkonsekvent modellredovisning.');
+ for(const m of d.models){
+   const tr=document.createElement('tr');
+   const add=v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);};
+   add(m.description);add(nf(m.cohort_cells,0));
+   add(m.family==='PR185_ILLUSTRATIVE_ABSOLUTE_BACKCAST'?'Antagna ton TS'
+      :m.family==='PR235_SAME_CELL_RELATIVE_HYPOTHETICAL_BACKCAST'?'Index, ankare = 100'
+      :'Ton TS/ha, prediktion av SGD3');
+   for(const yr of ['2003','2015','2018','2025'])add(nf(m.values_by_year[yr]));
+   tbody.appendChild(tr);
+ }
+ const g=d.model_governance;
+ decision.textContent='Strikt modellbeslut: '+g.formal_reference_choice_under_consistent_rules+
+   '. Tidigare automatisk diagnostisk kandidat: '+g.original_248_automatic_diagnostic_recommendation+
+   '. M2 uppfyllde inte hela antagningsgrinden; därför är ett 50/50-medel inte formellt godkänt som fysisk eller framtidsmodell. '+
+   'En komplett, biologiskt validerad årsserie 2003–2025 saknas fortfarande. Ingen M4/M5 eller fysisk v2 godkänns i denna granskning.';
+ status.textContent='Källgranskade modeller: '+d.models.length+'. Olika populationer och enheter särhålls.';
+}).catch(err=>{status.textContent='Modellgrinden har ännu inte verifierade resultat: '+err.message;});
+})();
