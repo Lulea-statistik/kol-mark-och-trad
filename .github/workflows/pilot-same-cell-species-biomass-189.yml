@@ -52,6 +52,7 @@ on:
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
       - "scripts/audit_age2000_2005_2010_consistency_256.py"
+      - "scripts/audit_age2005_midpoint_257.py"
       - "docs/rekonstruktion-modellstyrning-248.md"
       - "docs/biomass-model-decision.html"
       - "docs/biomass-model-decision.js"
@@ -496,6 +497,10 @@ jobs:
           sha256sum --check lulea_forest_age_2005_SHA256SUMS.txt --ignore-missing
           test -s lulea_forest_age_2000_source_crs_clip.tif
           test -s lulea_forest_age_2005_source_crs_clip.tif
+      - name: Test matched 2005 midpoint diagnostic 257
+        run: |
+          python -m py_compile scripts/audit_age2005_midpoint_257.py
+          PYTHONPATH=scripts python scripts/audit_age2005_midpoint_257.py
       - name: Isolated historical three-age mask test 256
         run: |
           python -m py_compile scripts/audit_age2000_2005_2010_consistency_256.py
@@ -645,6 +650,43 @@ jobs:
           git add docs/data/biomass_age2000_2005_2010_consistency_256.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real 2000 2005 2010 age consistency 256 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish 2005 midpoint residual on exactly common triple-valid age cells 257
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          d=o['historical_2005_midpoint_same_cells_257']
+          previous=o['historical_age2000_2005_2010_consistency_256']
+          assert d['status']=='REAL_TRIPLE_COMMON_COHORT_2005_MIDPOINT_DIAGNOSTIC_NOT_CORRECTION'
+          assert d['exact_benchmark_cells']==previous['same_M1_M3_cohort_cells']==75423
+          assert d['valid_all_three_cells']==previous['valid_all_three_age_products_cells']==59224
+          assert sum(x['cells'] for x in d['by_age2010'])==59224
+          assert sum(x['cells'] for x in d['by_20km_block'])==59224
+          p=d['same_cell_period_statistics']
+          assert all(x['cells']==59224 for x in p.values())
+          assert math.isclose(p['residual_2005']['mean'],(p['delta_2000_2005_minus_5']['mean']-p['delta_2005_2010_minus_5']['mean'])/2,abs_tol=1e-8)
+          assert d['no_physical_biomass_growth_or_age_correction']
+          out=Path('docs/data/biomass_age2005_midpoint_diagnostic_257.json')
+          out.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_SAME_TRIPLE_2005_MIDPOINT_257',p['residual_2005'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-age-2005-midpoint-consistency-257
+          path: docs/data/biomass_age2005_midpoint_diagnostic_257.json
+      - name: Commit verified 2005 midpoint audit 257 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_age2005_midpoint_diagnostic_257.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real same-cohort 2005 age midpoint result 257 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
