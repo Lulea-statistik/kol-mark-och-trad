@@ -1,0 +1,220 @@
+{
+  "status": "REAL_PAIRED_2010_2025_AGE_PRODUCT_DIAGNOSTIC_NOT_AGE_RECONSTRUCTION",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_age_crs": "EPSG:3021",
+  "same_248_cohort_cells": 75423,
+  "valid_2010_age_cells": 61721,
+  "mean_2010_model_age": 73.14116751186792,
+  "species_2025": {
+    "pine": {
+      "paired_valid_cells": 61721,
+      "reference_arithmetic_only": "age2025 - age2010 - 15",
+      "mean_deviation_from_15yr_age_shift": -10.73004325918245,
+      "mae_deviation_from_15yr_age_shift": 32.237407041363554,
+      "rmse_deviation_from_15yr_age_shift": 42.111395501476835,
+      "within_10yr_deviation": 13469,
+      "within_20yr_deviation": 24531,
+      "2025_model_age_lower_than_2010_model_age_cells": 30055,
+      "age2010_strata": [
+        {
+          "min_age2010": 0,
+          "max_age2010_exclusive": 20,
+          "cells": 820,
+          "mean_2025_minus_2010_minus15": 50.69146341463415,
+          "mean_absolute_deviation": 50.82560975609756,
+          "within_20yr": 188
+        },
+        {
+          "min_age2010": 20,
+          "max_age2010_exclusive": 40,
+          "cells": 11188,
+          "mean_2025_minus_2010_minus15": 16.873614587057563,
+          "mean_absolute_deviation": 22.038434036467645,
+          "within_20yr": 7563
+        },
+        {
+          "min_age2010": 40,
+          "max_age2010_exclusive": 60,
+          "cells": 8617,
+          "mean_2025_minus_2010_minus15": 10.674132528722293,
+          "mean_absolute_deviation": 24.012881513287688,
+          "within_20yr": 5131
+        },
+        {
+          "min_age2010": 60,
+          "max_age2010_exclusive": 80,
+          "cells": 15270,
+          "mean_2025_minus_2010_minus15": -10.563130320890636,
+          "mean_absolute_deviation": 27.181074001309756,
+          "within_20yr": 6339
+        },
+        {
+          "min_age2010": 80,
+          "max_age2010_exclusive": 100,
+          "cells": 14831,
+          "mean_2025_minus_2010_minus15": -24.42202144157508,
+          "mean_absolute_deviation": 35.40132155619985,
+          "within_20yr": 3704
+        },
+        {
+          "min_age2010": 100,
+          "max_age2010_exclusive": 140,
+          "cells": 9003,
+          "mean_2025_minus_2010_minus15": -37.123625458180605,
+          "mean_absolute_deviation": 46.24725091636121,
+          "within_20yr": 1464
+        },
+        {
+          "min_age2010": 140,
+          "max_age2010_exclusive": 200,
+          "cells": 1992,
+          "mean_2025_minus_2010_minus15": -63.69026104417671,
+          "mean_absolute_deviation": 69.33082329317268,
+          "within_20yr": 142
+        },
+        {
+          "min_age2010": 200,
+          "max_age2010_exclusive": 300,
+          "cells": 0,
+          "mean_2025_minus_2010_minus15": null,
+          "mean_absolute_deviation": null,
+          "within_20yr": 0
+        }
+      ]
+    },
+    "spruce": {
+      "paired_valid_cells": 61721,
+      "reference_arithmetic_only": "age2025 - age2010 - 15",
+      "mean_deviation_from_15yr_age_shift": -11.049027073443398,
+      "mae_deviation_from_15yr_age_shift": 28.884966218953032,
+      "rmse_deviation_from_15yr_age_shift": 36.816658684208825,
+      "within_10yr_deviation": 14706,
+      "within_20yr_deviation": 26529,
+      "2025_model_age_lower_than_2010_model_age_cells": 28815,
+      "age2010_strata": [
+        {
+          "min_age2010": 0,
+          "max_age2010_exclusive": 20,
+          "cells": 820,
+          "mean_2025_minus_2010_minus15": 45.73658536585366,
+          "mean_absolute_deviation": 45.88780487804878,
+          "within_20yr": 184
+        },
+        {
+          "min_age2010": 20,
+          "max_age2010_exclusive": 40,
+          "cells": 11188,
+          "mean_2025_minus_2010_minus15": 16.639792634966035,
+          "mean_absolute_deviation": 20.453342867357883,
+          "within_20yr": 7283
+        },
+        {
+          "min_age2010": 40,
+          "max_age2010_exclusive": 60,
+          "cells": 8617,
+          "mean_2025_minus_2010_minus15": 9.05210630149704,
+          "mean_absolute_deviation": 21.018451897412092,
+          "within_20yr": 5317
+        },
+        {
+          "min_age2010": 60,
+          "max_age2010_exclusive": 80,
+          "cells": 15270,
+          "mean_2025_minus_2010_minus15": -10.651800916830386,
+          "mean_absolute_deviation": 23.326195153896528,
+          "within_20yr": 7355
+        },
+        {
+          "min_age2010": 80,
+          "max_age2010_exclusive": 100,
+          "cells": 14831,
+          "mean_2025_minus_2010_minus15": -23.57629290000674,
+          "mean_absolute_deviation": 30.940327691996494,
+          "within_20yr": 4639
+        },
+        {
+          "min_age2010": 100,
+          "max_age2010_exclusive": 140,
+          "cells": 9003,
+          "mean_2025_minus_2010_minus15": -37.516161279573474,
+          "mean_absolute_deviation": 42.56736643341109,
+          "within_20yr": 1661
+        },
+        {
+          "min_age2010": 140,
+          "max_age2010_exclusive": 200,
+          "cells": 1992,
+          "mean_2025_minus_2010_minus15": -67.04718875502007,
+          "mean_absolute_deviation": 68.74096385542168,
+          "within_20yr": 90
+        },
+        {
+          "min_age2010": 200,
+          "max_age2010_exclusive": 300,
+          "cells": 0,
+          "mean_2025_minus_2010_minus15": null,
+          "mean_absolute_deviation": null,
+          "within_20yr": 0
+        }
+      ]
+    }
+  },
+  "geographic_blocks": [
+    {
+      "east_20km": 39,
+      "north_20km": 364,
+      "selected_cells": 3903,
+      "valid_2010_age_cells": 3473,
+      "pine_mean_deviation_from_15yr": 1.2044342067376907,
+      "spruce_mean_deviation_from_15yr": 3.668586236682983
+    },
+    {
+      "east_20km": 40,
+      "north_20km": 364,
+      "selected_cells": 27256,
+      "valid_2010_age_cells": 20957,
+      "pine_mean_deviation_from_15yr": -3.745812854893353,
+      "spruce_mean_deviation_from_15yr": -4.804981629049959
+    },
+    {
+      "east_20km": 40,
+      "north_20km": 365,
+      "selected_cells": 7501,
+      "valid_2010_age_cells": 5519,
+      "pine_mean_deviation_from_15yr": -4.2496829135712995,
+      "spruce_mean_deviation_from_15yr": -5.523102011233919
+    },
+    {
+      "east_20km": 41,
+      "north_20km": 364,
+      "selected_cells": 11150,
+      "valid_2010_age_cells": 9676,
+      "pine_mean_deviation_from_15yr": -34.05653162463828,
+      "spruce_mean_deviation_from_15yr": -35.337846217445225
+    },
+    {
+      "east_20km": 41,
+      "north_20km": 365,
+      "selected_cells": 24610,
+      "valid_2010_age_cells": 21127,
+      "pine_mean_deviation_from_15yr": -10.668717754532116,
+      "spruce_mean_deviation_from_15yr": -9.823022672409712
+    },
+    {
+      "east_20km": 42,
+      "north_20km": 364,
+      "selected_cells": 1003,
+      "valid_2010_age_cells": 969,
+      "pine_mean_deviation_from_15yr": -9.874097007223941,
+      "spruce_mean_deviation_from_15yr": -14.507739938080496
+    }
+  ],
+  "2025_ages_are_retrospective_diagnostics_only": true,
+  "simple_15year_shift_is_not_a_validated_stand_age_model": true,
+  "2025_ages_may_be_species_specific_and_differ_from_2010_age_semantics": true,
+  "no_recorded_harvest_does_not_prove_no_other_disturbance": true,
+  "2010_age_coverage_selection_bias_possible": true,
+  "independent_field_stand_age_validation_completed": false,
+  "not_a_growth_or_biomass_prediction": true
+}

@@ -50,6 +50,7 @@ on:
       - "scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py"
       - "scripts/audit_biomass_model_decision_248.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
+      - "scripts/audit_paired_age2010_2025_255.py"
       - "docs/rekonstruktion-modellstyrning-248.md"
       - "docs/biomass-model-decision.html"
       - "docs/biomass-model-decision.js"
@@ -476,6 +477,10 @@ jobs:
           cd /tmp/age2010-254
           sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing
           test -s lulea_forest_age_2010_source_crs_clip.tif
+      - name: Test paired historical and later age diagnostics 255
+        run: |
+          python -m py_compile scripts/audit_paired_age2010_2025_255.py
+          PYTHONPATH=scripts python scripts/audit_paired_age2010_2025_255.py
       - name: Synthetic 2010-age exact mask gate 254
         run: |
           python -m py_compile scripts/audit_real_age2010_on_248_cohort_254.py
@@ -543,6 +548,45 @@ jobs:
           git add docs/data/biomass_real_age2010_overlap_254.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real 2010 age exact same-cell overlap 254 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish actual paired model-age temporal consistency on same cells 255
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          d=o['paired_model_age2010_2025_diagnostic_255']
+          old=o['historical_age2010_exact_248_cohort_254']
+          assert d['status']=='REAL_PAIRED_2010_2025_AGE_PRODUCT_DIAGNOSTIC_NOT_AGE_RECONSTRUCTION'
+          assert d['same_248_cohort_cells']==old['selected_cells']==75423
+          assert d['valid_2010_age_cells']==old['age_valid_cells']==61721
+          assert math.isclose(d['mean_2010_model_age'],old['mean_modelled_age2010_on_valid_cells'],rel_tol=1e-10)
+          assert sum(b['valid_2010_age_cells'] for b in d['geographic_blocks'])==61721
+          for name in ('pine','spruce'):
+              group=d['species_2025'][name]
+              assert group['paired_valid_cells']==61721
+              assert sum(s['cells'] for s in group['age2010_strata'])==61721
+          assert d['2025_ages_are_retrospective_diagnostics_only'] is True
+          assert d['not_a_growth_or_biomass_prediction'] is True
+          p=Path('docs/data/biomass_paired_age2010_2025_diagnostic_255.json')
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_PAIRED_2010_2025_AGE_DIAGNOSTIC_255')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-paired-age-2010-2025-255
+          path: docs/data/biomass_paired_age2010_2025_diagnostic_255.json
+      - name: Commit verified paired age diagnostic 255 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_paired_age2010_2025_diagnostic_255.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2010 and 2025 age consistency diagnostic 255 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
