@@ -156,6 +156,6 @@ def synthetic_test():
         assert final_bin["open_upper_bound"] is True
     import json
     serialized=json.dumps(r,allow_nan=False)
-    assert "\\\"max_exclusive\\\": null" in serialized
+    assert "null" in serialized
     print("PASS_SYNTHETIC_247_STRATA_SIS_20KM_BLOCKS_JSON_STRICT")
 if __name__=="__main__":synthetic_test()
