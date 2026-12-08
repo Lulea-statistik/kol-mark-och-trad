@@ -44,6 +44,8 @@ on:
       - "scripts/audit_age2025_on_fixed_growth_cohort_238.py"
       - "scripts/build_post2018_harvest_timeline_239.py"
       - "scripts/audit_post2018_harvest_age_239.py"
+      - "scripts/audit_sgd3_same_cohort_244.py"
+      - "docs/rekonstruktion-sgd3-samma-celler-244.md"
       - "scripts/publish_post2018_harvest_age_239.py"
       - "docs/rekonstruktion-avverkning-2019-2025-alder-239.md"
       - "scripts/publish_age2025_fixed_cohort_238.py"
@@ -87,6 +89,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test 2025 SGD3 and scan-index same-cell cross-classification 244
+        run: |
+          python -m py_compile scripts/audit_sgd3_same_cohort_244.py
+          python scripts/audit_sgd3_same_cohort_244.py
       - name: Test 2019-2025 dated registered harvest overlay without age backdating 239
         run: |
           python -m py_compile scripts/build_post2018_harvest_timeline_239.py scripts/audit_post2018_harvest_age_239.py scripts/publish_post2018_harvest_age_239.py
@@ -317,6 +323,26 @@ jobs:
           gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
           python scripts/verify_biomass_release.py --directory /tmp/model-raster \
             --output /tmp/biomass_source_validation_189.json
+      - name: Download immutable verified SGD3 2025- source-CRS clip from existing Release 242
+        run: |
+          gh release download biomass-sgd3-omdrev3-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_sgd3_omdrev3_*'
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          import rasterio
+          d=Path('/tmp/model-raster')
+          stem='lulea_biomass_sgd3_omdrev3'
+          p=json.loads((d/(stem+'_provenance.json')).read_text())
+          tif=d/(stem+'_source_crs_clip.tif')
+          sha=hashlib.sha256(tif.read_bytes()).hexdigest()
+          assert sha==p['asset_sha256']
+          assert p['clip_is_from_official_omdrev3_zip_not_mixed_mosaic'] is True
+          assert p['pixel_acquisition_year_verified'] is False
+          with rasterio.open(tif) as src:
+              assert src.count==1 and src.crs.to_epsg()==3006 and src.nodata==-9999.
+              assert all(abs(float(v)-10)<.1 for v in src.res)
+          print('PASS_IMMUTABLE_OFFICIAL_SGD3_NATIVE_10M_244')
+          PY
       - name: Download original official NMD2018 Norrbotten raster with native 10m classes
         run: |
           mkdir -p /tmp/nmd
@@ -376,6 +402,22 @@ jobs:
               assert b.tags()['raster_model_acquisition_time_verified']=='FALSE'
           print('PASS_METADATA_EVENT_TIMING_EXACT_SAME_25M_ANALYSIS_GRID')
           PY
+      - name: Reuse official Omdrev3 2025 vector scan-index source in actual grid 244
+        run: |
+          python scripts/audit_sgd3_lulea_scan_metadata_243.py \
+            --boundary docs/data/lulea_boundary.geojson \
+            --raster /tmp/sgd3_real_index_scan_dates_244.tif \
+            --report /tmp/sgd3_index_validation_244.json
+          python - <<'PY'
+          import json
+          o=json.load(open('/tmp/sgd3_index_validation_244.json'))
+          published=json.load(open('docs/data/sgd3_lulea_scan_index_dates_243.json'))
+          for k in ('official_sgd3_valid_dated_index_polygons_intersect_study_polygon',
+                    'dated_unique_index_25m_cells','earliest_scan_date','latest_scan_date'):
+              if o[k]!=published[k]:raise ValueError(f'Original #243 index changed at {k}')
+          assert o['dated_25m_cells_by_scan_year'].get('2025',0)>0
+          print('PASS_ORIGINAL_SGD3_O3_2025_INDEX_ON_EXACT_GRID_244')
+          PY
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
         run: |
           python scripts/pilot_same_cells_2015_species_biomass_189.py \
@@ -390,6 +432,8 @@ jobs:
             --fixed-joint-237 \
             --age2025-fixed-cohort-238 \
             --post2018-events-239 /tmp/harvest_2019_2025_private_239.tif \
+            --sgd3-biomass-244 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_source_crs_clip.tif \
+            --sgd3-index-dates-244 /tmp/sgd3_real_index_scan_dates_244.tif \
             --postharvest-modelled-biomass-227 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
@@ -403,6 +447,44 @@ jobs:
             --balanced-blocks-221 \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
+      - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          source=json.load(open('/tmp/pilot_189_qa.json'))
+          result=source['sgd3_2025_scan_same_cells_244']
+          assert result['status']=='REAL_SGD3_ARCHIVED_BIOMASS_AND_2025_SCAN_INDEX_ON_EXACT_FIXED_COHORT_NOT_VALIDATED_BIOMASS_GROWTH'
+          assert result['cohorts']['fixed237']['original_cells']==130623
+          assert result['cohorts']['selected239']['original_cells']==109651
+          assert result['index_scan_date_proves_exact_SGD3_pixel_provenance'] is False
+          assert result['true_growth_rate_calibrated'] is False
+          p=Path('docs/data/biomass_sgd3_same_cohort_scan_244.json')
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+          for k,v in result['cohorts'].items():
+              print('PASS_REAL_SGD3_O3_2025_MATCHED_COHORT_244',k,v['matched_sgd3_and_2025_dated_index_cells'])
+          PY
+      - name: Upload source matched overlap report 244
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-2015-SGD2-matched-scan-index-244
+          path: docs/data/biomass_sgd3_same_cohort_scan_244.json
+          retention-days: 30
+      - name: Commit only audited matched SGD3 report 244 to PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sgd3_same_cohort_scan_244.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish exact actual SGD3 biomass Omdrev3 matched source cohort 244 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sgd3_same_cohort_scan_244.json >/tmp/checked-in-sgd3-244.json
+          test -s /tmp/checked-in-sgd3-244.json
       - name: Gate matching population, source CRS and absence of false model version
         run: |
           python - <<'PY'

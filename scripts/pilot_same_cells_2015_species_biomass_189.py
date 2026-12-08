@@ -18,6 +18,7 @@ from audit_cellwise_noharvest_backcast_235 import FixedNoHarvest235
 from audit_fixed_joint_growth_sources_237 import FixedJoint237
 from audit_age2025_on_fixed_growth_cohort_238 import Age2025Support238
 from audit_post2018_harvest_age_239 import Post2018Age239
+from audit_sgd3_same_cohort_244 import SGD3Overlap244
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -275,6 +276,28 @@ def analyze(args):
             if v.tags().get('YEAR_ZERO')!='2019' or v.tags().get('YEAR_LAST')!='2025':
                 raise ValueError('Post2018 years not exactly 2019-2025')
             post2018_event_view_239=v
+        sgd3_biomass_view_244=None
+        sgd3_index_view_244=None
+        if args.sgd3_biomass_244 or args.sgd3_index_dates_244:
+            if not (args.sgd3_biomass_244 and args.sgd3_index_dates_244 and
+                    args.post2018_events_239 and args.age2025_fixed_cohort_238 and args.fixed_joint_237):
+                raise ValueError('PR244 requires both SGD3 sources AND exact original #237-239 masks')
+            src=st.enter_context(rasterio.open(args.sgd3_biomass_244))
+            if not matches_expected_crs(src.crs,3006) or src.count!=1 or src.nodata is None:
+                raise ValueError('Archived official Omdrev3 biomass source metadata invalid')
+            if any(abs(float(v)-10)>.1 for v in src.res) or src.scales[0]!=1 or src.offsets[0]!=0:
+                raise ValueError('Unexpected archived SGD3 native resolution/scale')
+            sgd3_biomass_view_244=st.enter_context(WarpedVRT(src,crs=target.crs,
+                transform=target.transform,width=target.width,height=target.height,
+                src_nodata=src.nodata,nodata=-9999.,resampling=Resampling.average,dtype='float32'))
+            dated_src=st.enter_context(rasterio.open(args.sgd3_index_dates_244))
+            if not matches_expected_crs(dated_src.crs,3006) or dated_src.res!=(25.,25.) or dated_src.count!=2:
+                raise ValueError('PR243 original Omdrev3 index must be EPSG3006 /25m 2-band')
+            if dated_src.tags().get('omdrev')!='Omdrev 3' or dated_src.tags().get('pixel_acquisition_identity_proven')!='FALSE':
+                raise ValueError('Unexpected source type: must be real Omdrev3 2.5km scanning index')
+            sgd3_index_view_244=st.enter_context(WarpedVRT(dated_src,crs=target.crs,
+                transform=target.transform,width=target.width,height=target.height,
+                src_nodata=0,nodata=0,resampling=Resampling.nearest))
         scanview=None
         if args.scan_flags:
             src=st.enter_context(rasterio.open(args.scan_flags))
@@ -304,6 +327,7 @@ def analyze(args):
         fixed_joint_237=FixedJoint237() if args.fixed_joint_237 else None
         age2025_cohort_238=Age2025Support238() if args.age2025_fixed_cohort_238 else None
         post2018_age_239=Post2018Age239() if args.post2018_events_239 else None
+        sgd3_244=SGD3Overlap244() if args.sgd3_biomass_244 else None
         if fixed_joint_237 is not None and not (args.sis_basal_dgv_joint and args.fixed_backcast_235):
             raise ValueError('PR237 requires the already verified #214 and #235 masks')
         if generation_234 is not None and not (args.historical_pixels_225 and args.basal_incremental_218):
@@ -431,6 +455,12 @@ def analyze(args):
                     if post2018_age_239 is not None:
                         newer=post2018_event_view_239.read(1,window=w)
                         post2018_age_239.add(base,yearbits,joint,newer,ag)
+                        if sgd3_244 is not None:
+                            b3=np.ma.asarray(sgd3_biomass_view_244.read(1,window=w,masked=True),
+                               dtype='float64').filled(np.nan)
+                            scan3=sgd3_index_view_244.read(1,window=w)
+                            sgd3_244.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
+                                v15,v18,b3,scan3)
                 combined_cohort_counts["all_valid"]+=int(joint.sum())
                 combined_cohort_counts["missing_any"]+=int((base & ~joint).sum())
                 combined_cohort_counts["sis_only_both"]+=int((sis_valid["pine"] & sis_valid["spruce"]).sum())
@@ -1018,6 +1048,7 @@ def analyze(args):
                         "missing_scan_metadata","scan_before_event_nominal",
                         "scan_after_event_nominal","within_30d_or_mixed","no_matching_timing_flag"))):
                     raise ValueError("PR227 harvest-by-scan strata differ from verified PR198 source population")
+        sgd3_report_244=sgd3_244.report() if sgd3_244 is not None else None
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -1047,6 +1078,7 @@ def analyze(args):
             "fixed_noharvest_joint_sis_structure_overlap_237":fixed_joint_report_237,
             "age2025_fixed_joint_support_238":age2025_report_238,
             "post2018_registered_harvest_age_screen_239":post2018_report_239,
+            "sgd3_2025_scan_same_cells_244":sgd3_report_244,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
@@ -1139,6 +1171,8 @@ def main():
     p.add_argument("--fixed-joint-237",action="store_true")
     p.add_argument("--age2025-fixed-cohort-238",action="store_true")
     p.add_argument("--post2018-events-239",type=Path)
+    p.add_argument("--sgd3-biomass-244",type=Path)
+    p.add_argument("--sgd3-index-dates-244",type=Path)
     p.add_argument("--postharvest-modelled-biomass-227",action="store_true")
     p.add_argument("--nmd",required=True,type=Path)
     p.add_argument("--biomass2015",required=True,type=Path)

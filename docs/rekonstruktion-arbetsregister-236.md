@@ -46,6 +46,12 @@ I [#237](rekonstruktion-exakt-sis-overlapp-237.md) genomförs den tidigare **int
 
 `scripts/audit_age2025_product_identity_240.py` återanvänder endast de publicerade originalrapporterna #199, #238 och #239 för att redovisa redan mätta råvärdesintervall och förhindra felaktig åldersbakdatering. Nästa vetenskapligt nödvändiga beroende är **direkt läsning av rätt 2025-produktbeskrivning**, därefter oberoende daterad ålders-/tillväxtvalidering. **2010-analysen förblir pausad.**
 
+## #244 – Faktiska omdrev 3-biomassaceller och 2025-skanningsindex på #237/#239-maskerna
+
+Det verifierade SGD3-originalutklippet från [GitHub Release #242](https://github.com/Lulea-statistik/kol-mark-och-trad/releases/tag/biomass-sgd3-omdrev3-lulea-v1) och den offentliga officiella indexkällan från [#243](data/sgd3_lulea_scan_index_dates_243.json) integreras **i samma befintliga verkliga #189-pipeline och cellmasker** via `scripts/audit_sgd3_same_cohort_244.py`. Populationerna **130 623** (#237) och **109 651** (#239) är fasta och skall reproduceras utan nya masker eller statistiskt konstlade urval. Ny fil efter godkänd riktig realdatakörning: `data/biomass_sgd3_same_cohort_scan_244.json`. [Metod och begränsningar](rekonstruktion-sgd3-samma-celler-244.md).
+
+**Viktigt:** skanningstid 2025 kommer från **2,5 km-vektorindex**, inte verifierad band-8-tidpunkt per faktisk SGD3-pixel. Jämförelse av de tre modellerade biomassaprodukternas råvärden på identiska celler är **inte uppmätt eller biologiskt kalibrerad nettotillväxt**. Inget v2 och fortsatt ingen SLU2010-kalibrering.
+
 ## Status per faktor för fysisk bakåträkning
 
 | Faktor | Status nu | Vad återstår – inte dubbelarbete |
