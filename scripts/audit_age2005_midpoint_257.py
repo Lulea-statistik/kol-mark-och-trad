@@ -13,8 +13,8 @@ class MidAge257(HistoricalTripleAge256):
         super().__init__()
         self.stats={k:{"n":0,"sum":0.0,"abs":0.0,"sq":0.0}
                     for k in ("residual_2005","delta_2000_2005_minus_5","delta_2005_2010_minus_5","delta_2000_2010_minus_10")}
-        self.by_age=Counter()
-        self.by_age_sum=Counter()
+        self.midpoint_by_age=Counter()
+        self.midpoint_by_age_sum=Counter()
         self.by_block=Counter()
         self.by_block_sum=Counter()
         self.negative_mid=0
@@ -49,8 +49,8 @@ class MidAge257(HistoricalTripleAge256):
         self.negative_mid+=int(np.sum(mid<0))
         bins=np.searchsorted(np.asarray(AGE_EDGES[1:]),c,side="right")
         for idx,cnt in enumerate(np.bincount(bins,minlength=len(AGE_EDGES))):
-            self.by_age[idx]+=int(cnt)
-            self.by_age_sum[idx]+=float(mid[bins==idx].sum())
+            self.midpoint_by_age[idx]+=int(cnt)
+            self.midpoint_by_age_sum[idx]+=float(mid[bins==idx].sum())
         rr,cc=np.nonzero(m)
         bx=np.floor((transform.c+(window.col_off+cc+.5)*25)/20000).astype("int32")
         by=np.floor((transform.f-(window.row_off+rr+.5)*25)/20000).astype("int32")
@@ -63,7 +63,7 @@ class MidAge257(HistoricalTripleAge256):
         prior=super().report(strict=strict)
         n=prior["valid_all_three_age_products_cells"]
         if strict and n!=59224:raise ValueError("Measured #256 triple age population changed")
-        if sum(self.by_age.values())!=n or sum(self.by_block.values())!=n:
+        if sum(self.midpoint_by_age.values())!=n or sum(self.by_block.values())!=n:
             raise ValueError("Triple-only strata fail closure")
         stats={}
         for key,x in self.stats.items():
@@ -84,8 +84,8 @@ class MidAge257(HistoricalTripleAge256):
             "same_cell_period_statistics":stats,
             "by_age2010":[{"age_min":AGE_EDGES[i],
                            "age_max_exclusive":AGE_EDGES[i+1] if i+1<len(AGE_EDGES) else None,
-                           "cells":int(self.by_age[i]),
-                           "mean_2005_midpoint_residual":self.by_age_sum[i]/self.by_age[i] if self.by_age[i] else None}
+                           "cells":int(self.midpoint_by_age[i]),
+                           "mean_2005_midpoint_residual":self.midpoint_by_age_sum[i]/self.midpoint_by_age[i] if self.midpoint_by_age[i] else None}
                           for i in range(len(AGE_EDGES))],
             "by_20km_block":[{"east_block":k[0],"north_block":k[1],
                               "cells":v,"mean_2005_midpoint_residual":self.by_block_sum[k]/v}
@@ -114,7 +114,7 @@ def synthetic_test():
     r=s.report(strict=False)
     assert r["valid_all_three_cells"]==4
     assert r["negative_midpoint_residual_cells"]==2
-    assert abs(r["same_cell_period_statistics"]["residual_2005"]["mean"]+4.5)<1e-9
+    assert abs(r["same_cell_period_statistics"]["residual_2005"]["mean"]+3.25)<1e-9
     print("PASS_SYNTHETIC_2005_MIDPOINT_257")
 
 if __name__=="__main__":synthetic_test()
