@@ -15,8 +15,8 @@ class MidAge257(HistoricalTripleAge256):
                     for k in ("residual_2005","delta_2000_2005_minus_5","delta_2005_2010_minus_5","delta_2000_2010_minus_10")}
         self.midpoint_by_age=Counter()
         self.midpoint_by_age_sum=Counter()
-        self.by_block=Counter()
-        self.by_block_sum=Counter()
+        self.midpoint_by_block=Counter()
+        self.midpoint_by_block_sum=Counter()
         self.negative_mid=0
     def add(self,base,oldbits,joint,newbits,pine2025,spruce2025,
             biomass2025,indexday,age2000,age2005,age2010,transform,window):
@@ -57,13 +57,13 @@ class MidAge257(HistoricalTripleAge256):
         for k in np.unique(np.column_stack((bx,by)),axis=0):
             chosen=(bx==k[0])&(by==k[1])
             key=tuple(map(int,k))
-            self.by_block[key]+=int(chosen.sum())
-            self.by_block_sum[key]+=float(mid[chosen].sum())
+            self.midpoint_by_block[key]+=int(chosen.sum())
+            self.midpoint_by_block_sum[key]+=float(mid[chosen].sum())
     def report(self,strict=True):
         prior=super().report(strict=strict)
         n=prior["valid_all_three_age_products_cells"]
         if strict and n!=59224:raise ValueError("Measured #256 triple age population changed")
-        if sum(self.midpoint_by_age.values())!=n or sum(self.by_block.values())!=n:
+        if sum(self.midpoint_by_age.values())!=n or sum(self.midpoint_by_block.values())!=n:
             raise ValueError("Triple-only strata fail closure")
         stats={}
         for key,x in self.stats.items():
@@ -88,8 +88,8 @@ class MidAge257(HistoricalTripleAge256):
                            "mean_2005_midpoint_residual":self.midpoint_by_age_sum[i]/self.midpoint_by_age[i] if self.midpoint_by_age[i] else None}
                           for i in range(len(AGE_EDGES))],
             "by_20km_block":[{"east_block":k[0],"north_block":k[1],
-                              "cells":v,"mean_2005_midpoint_residual":self.by_block_sum[k]/v}
-                             for k,v in sorted(self.by_block.items())],
+                              "cells":v,"mean_2005_midpoint_residual":self.midpoint_by_block_sum[k]/v}
+                             for k,v in sorted(self.midpoint_by_block.items())],
             "comparison_preceding_2003_harvests_missing":True,
             "source_products_are_not_field_observed_age":True,
             "low_midpoint_does_not_prove_2005_product_is_wrong":True,
@@ -114,6 +114,8 @@ def synthetic_test():
     r=s.report(strict=False)
     assert r["valid_all_three_cells"]==4
     assert r["negative_midpoint_residual_cells"]==2
+    assert sum(x["cells"] for x in r["by_20km_block"])==4
+    assert sum(x["cells"] for x in r["by_age2010"])==4
     assert abs(r["same_cell_period_statistics"]["residual_2005"]["mean"]+3.25)<1e-9
     print("PASS_SYNTHETIC_2005_MIDPOINT_257")
 
