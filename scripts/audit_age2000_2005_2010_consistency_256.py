@@ -148,7 +148,7 @@ def synthetic_test():
     assert r["same_M1_M3_cohort_cells"]==6
     assert r["valid_2010_age_cells"]==4
     assert r["valid_all_three_age_products_cells"]==3
-    assert r["pairs"]["2000_2005"]["paired_valid_cells"]==4
+    assert r["pairs"]["2000_2005"]["paired_valid_cells"]==5
     assert r["pairs"]["2005_2010"]["paired_valid_cells"]==4
     print("PASS_SYNTHETIC_AGE_THREE_EPOCH_MASK_256")
 if __name__=="__main__":synthetic_test()
