@@ -49,6 +49,7 @@ on:
       - "scripts/audit_sgd3_2025_scan_harvest_timing_246.py"
       - "scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py"
       - "scripts/audit_biomass_model_decision_248.py"
+      - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "docs/rekonstruktion-modellstyrning-248.md"
       - "docs/biomass-model-decision.html"
       - "docs/biomass-model-decision.js"
@@ -463,6 +464,22 @@ jobs:
               assert f.tags()['time_margin_days']=='30'
           print('PASS_REAL_SKS_2025_HARVEST_SCAN_TIMING_EXACT_GRID_246')
           PY
+      - name: Retrieve byte-verified archived 2010 age native-grid clip 254
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/age2010-254
+          gh release download forest-age-lulea-2010-v1 --repo Lulea-statistik/kol-mark-och-trad \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt' \
+            --dir /tmp/age2010-254
+          cd /tmp/age2010-254
+          sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing
+          test -s lulea_forest_age_2010_source_crs_clip.tif
+      - name: Synthetic 2010-age exact mask gate 254
+        run: |
+          python -m py_compile scripts/audit_real_age2010_on_248_cohort_254.py
+          python scripts/audit_real_age2010_on_248_cohort_254.py
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
         run: |
           python scripts/pilot_same_cells_2015_species_biomass_189.py \
@@ -470,6 +487,7 @@ jobs:
             --nmd /tmp/nmd/nmd2018_bd_source.tif \
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
+            --age2010-254 /tmp/age2010-254/lulea_forest_age_2010_source_crs_clip.tif \
             --historical-pixels-225 \
             --missing-biomass2010-226 \
             --slu-method-sensitivity-234 \
@@ -493,6 +511,40 @@ jobs:
             --balanced-blocks-221 \
             --workdir /tmp/pilot-189 \
             --stride 3 --report /tmp/pilot_189_qa.json
+      - name: Publish real 2010 age overlap on exact fixed 2025 model cohort 254
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          d=o['historical_age2010_exact_248_cohort_254']
+          assert d['status']=='REAL_SLU_2010_MODELED_AGE_ON_EXACT_248_CELLS_NOT_GROWTH'
+          assert d['selected_cells']==75423
+          assert d['analysis_crs']=='EPSG:3006' and d['source_age2010_native_crs']=='EPSG:3021'
+          assert d['age_valid_cells']+d['age_zero_cells']+d['age_negative_cells']+d['age_nodata_or_nonfinite_cells']+d['age_above_or_equal_300_cells']==75423
+          assert sum(b['cells'] for b in d['age_histogram_bins'])==d['age_valid_cells']
+          assert sum(b['selected_cells'] for b in d['blocks'])==75423
+          assert d['2025_age_admissible_as_2018_growth_predictor'] is False
+          f=Path('docs/data/biomass_real_age2010_overlap_254.json')
+          f.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_2010_AGE_EXACT_248_COHORT_254',d['age_valid_cells'],'of',d['selected_cells'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-2010-age-on-M1-M3-cohort-254
+          path: docs/data/biomass_real_age2010_overlap_254.json
+      - name: Commit verified 2010 age coverage 254 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_real_age2010_overlap_254.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2010 age exact same-cell overlap 254 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
         run: |
           python - <<'PY'
