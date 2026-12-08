@@ -1,0 +1,39 @@
+name: Audit temporally eligible biomass growth inputs 253
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_historical_age_eligibility_253.py"
+      - "docs/rekonstruktion-historisk-alder-underlag-253.md"
+      - ".github/workflows/audit-biomass-historical-age-eligibility-253.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-based cohorts and historical age feature policy
+        run: |
+          python -m py_compile scripts/audit_biomass_historical_age_eligibility_253.py
+          python scripts/audit_biomass_historical_age_eligibility_253.py
+          python - <<'PY'
+          import json
+          p="docs/data/biomass_historical_age_eligibility_253.json"
+          d=json.load(open(p,encoding="utf-8"))
+          assert [x["cells"] for x in d["joint_cohort_funnel"]]==[130623,120344,109651]
+          assert d["separate_M1_M3_2025_benchmark"]["cells"]==75423
+          assert d["source2010_age_expected_crs"]=="EPSG:3021"
+          assert d["analysis_crs"]=="EPSG:3006"
+          assert d["source2010_age_same_cell_overlap_with_final_75423_verified"] is False
+          assert d["2010_biomass_valid_count_116935_is_NOT_2010_age_valid_count"] is True
+          assert d["physical_v2_authorized"] is False
+          print("PASS_TEMPORAL_FEATURE_POLICY_253")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biomass-historical-age-eligibility-253
+          path: docs/data/biomass_historical_age_eligibility_253.json
