@@ -25,6 +25,7 @@ from audit_sgd3_nonharvest_age_sis_blocks_247 import Strata247
 from audit_biomass_model_decision_248 import Decision248
 from audit_real_age2010_on_248_cohort_254 import HistoricalAge254
 from audit_paired_age2010_2025_255 import PairedAge255
+from audit_age2000_2005_2010_consistency_256 import HistoricalTripleAge256
 from audit_biomass2010_missingness_226 import Missing2010 as MissingBiomass2010Audit226
 from audit_postharvest_biomass_model_products_227 import PostHarvestProduct as PostHarvestBiomass227
 import argparse,collections,contextlib,json,math,zipfile
@@ -147,6 +148,19 @@ def analyze(args):
             age2010_254_view=st.enter_context(WarpedVRT(srcage,crs=target.crs,
                 transform=target.transform,width=target.width,height=target.height,
                 src_nodata=srcage.nodata,nodata=-9999.,resampling=Resampling.nearest,dtype='float32'))
+        historical_age_256={}
+        if args.age2000_256 or args.age2005_256:
+            if not (args.age2000_256 and args.age2005_256 and args.age2010_254):
+                raise ValueError('PR256 requires all three original archived SLU ages')
+            for year,path in [('2000',args.age2000_256),('2005',args.age2005_256)]:
+                srcage=st.enter_context(rasterio.open(path))
+                if not matches_expected_crs(srcage.crs,3021) or srcage.count!=1 or srcage.nodata is None:
+                    raise ValueError('PR256 source '+year+' must be EPSG3021 single band nodata')
+                if any(abs(float(v)-25)>0.1 for v in srcage.res) or srcage.scales[0]!=1 or srcage.offsets[0]!=0:
+                    raise ValueError('PR256 source '+year+' must be original 25m identity scale')
+                historical_age_256[year]=st.enter_context(WarpedVRT(srcage,crs=target.crs,
+                    transform=target.transform,width=target.width,height=target.height,
+                    src_nodata=srcage.nodata,nodata=-9999.,resampling=Resampling.nearest,dtype='float32'))
         historical_views_225={}
         historical_sources_225={}
         if args.historical_pixels_225:
@@ -364,6 +378,7 @@ def analyze(args):
         biomass_models_248=Decision248() if args.sgd3_timing_flags_246 else None
         age2010_254=HistoricalAge254() if args.age2010_254 else None
         paired_age_255=PairedAge255() if args.age2010_254 else None
+        historical_triple_256=HistoricalTripleAge256() if historical_age_256 else None
         if age2010_254 is not None and not args.sgd3_timing_flags_246:
             raise ValueError('PR254 requires the complete #248 real mask')
         if fixed_joint_237 is not None and not (args.sis_basal_dgv_joint and args.fixed_backcast_235):
@@ -517,6 +532,11 @@ def analyze(args):
                                         b3,scan3,age10,target.transform,w)
                                     paired_age_255.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
                                         b3,scan3,age10,target.transform,w)
+                                    if historical_triple_256 is not None:
+                                        age00=np.ma.asarray(historical_age_256['2000'].read(1,window=w,masked=True),dtype='float64').filled(np.nan)
+                                        age05=np.ma.asarray(historical_age_256['2005'].read(1,window=w,masked=True),dtype='float64').filled(np.nan)
+                                        historical_triple_256.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
+                                            b3,scan3,age00,age05,age10,target.transform,w)
                 combined_cohort_counts["all_valid"]+=int(joint.sum())
                 combined_cohort_counts["missing_any"]+=int((base & ~joint).sum())
                 combined_cohort_counts["sis_only_both"]+=int((sis_valid["pine"] & sis_valid["spruce"]).sum())
@@ -1111,6 +1131,7 @@ def analyze(args):
         biomass_models_report_248=biomass_models_248.report() if biomass_models_248 is not None else None
         age2010_report_254=age2010_254.report() if age2010_254 is not None else None
         paired_age_report_255=paired_age_255.report() if paired_age_255 is not None else None
+        triple_age_report_256=historical_triple_256.report() if historical_triple_256 is not None else None
         report={
             "status":"REAL_SAME_CELL_2015_SPECIES_AND_2015_2018_BIOMASS_FOREST_PILOT",
             "analysis_crs":"EPSG:3006","cell_size_m":25,
@@ -1147,6 +1168,7 @@ def analyze(args):
             "biomass_2025_three_model_decision_248":biomass_models_report_248,
             "historical_age2010_exact_248_cohort_254":age2010_report_254,
             "paired_model_age2010_2025_diagnostic_255":paired_age_report_255,
+            "historical_age2000_2005_2010_consistency_256":triple_age_report_256,
             "postharvest_modelled_biomass_227":postharvest_report_227,
             "sis_raw_values_same_biomass_cohort":sis_report,
             "joint_sis_basal_dgv_cohort":joint_report,
@@ -1233,6 +1255,8 @@ def main():
     p.add_argument("--timeline",required=True,type=Path)
     p.add_argument("--biomass2010",type=Path)
     p.add_argument("--age2010-254",type=Path)
+    p.add_argument("--age2000-256",type=Path)
+    p.add_argument("--age2005-256",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
     p.add_argument("--missing-biomass2010-226",action="store_true")
     p.add_argument("--slu-method-sensitivity-234",action="store_true")

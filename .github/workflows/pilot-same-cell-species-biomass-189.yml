@@ -51,6 +51,7 @@ on:
       - "scripts/audit_biomass_model_decision_248.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
+      - "scripts/audit_age2000_2005_2010_consistency_256.py"
       - "docs/rekonstruktion-modellstyrning-248.md"
       - "docs/biomass-model-decision.html"
       - "docs/biomass-model-decision.js"
@@ -481,6 +482,24 @@ jobs:
         run: |
           python -m py_compile scripts/audit_paired_age2010_2025_255.py
           PYTHONPATH=scripts python scripts/audit_paired_age2010_2025_255.py
+      - name: Retrieve byte-verified SLU 2000 and 2005 age originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/age2000-2005-256
+          gh release download forest-age-lulea-2000-2005-v1 --repo Lulea-statistik/kol-mark-och-trad \
+            --pattern 'lulea_forest_age_*_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_*_SHA256SUMS.txt' \
+            --dir /tmp/age2000-2005-256
+          cd /tmp/age2000-2005-256
+          sha256sum --check lulea_forest_age_2000_SHA256SUMS.txt --ignore-missing
+          sha256sum --check lulea_forest_age_2005_SHA256SUMS.txt --ignore-missing
+          test -s lulea_forest_age_2000_source_crs_clip.tif
+          test -s lulea_forest_age_2005_source_crs_clip.tif
+      - name: Isolated historical three-age mask test 256
+        run: |
+          python -m py_compile scripts/audit_age2000_2005_2010_consistency_256.py
+          PYTHONPATH=scripts python scripts/audit_age2000_2005_2010_consistency_256.py
       - name: Synthetic 2010-age exact mask gate 254
         run: |
           python -m py_compile scripts/audit_real_age2010_on_248_cohort_254.py
@@ -493,6 +512,8 @@ jobs:
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
             --age2010-254 /tmp/age2010-254/lulea_forest_age_2010_source_crs_clip.tif \
+            --age2000-256 /tmp/age2000-2005-256/lulea_forest_age_2000_source_crs_clip.tif \
+            --age2005-256 /tmp/age2000-2005-256/lulea_forest_age_2005_source_crs_clip.tif \
             --historical-pixels-225 \
             --missing-biomass2010-226 \
             --slu-method-sensitivity-234 \
@@ -587,6 +608,43 @@ jobs:
           git add docs/data/biomass_paired_age2010_2025_diagnostic_255.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real 2010 and 2025 age consistency diagnostic 255 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish real 2000 2005 2010 paired historical age consistency 256
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          d=o['historical_age2000_2005_2010_consistency_256']
+          old=o['historical_age2010_exact_248_cohort_254']
+          assert d['status']=='REAL_SLU_2000_2005_2010_AGE_PRODUCT_CONSISTENCY_NOT_OBSERVED_GROWTH'
+          assert d['same_M1_M3_cohort_cells']==old['selected_cells']==75423
+          assert d['valid_2010_age_cells']==old['age_valid_cells']==61721
+          assert d['analysis_crs']=='EPSG:3006' and d['original_age_crs']=='EPSG:3021'
+          assert d['valid_all_three_age_products_cells']<=61721
+          assert d['2000_to_2002_harvests_not_excluded_by_2003_to_2025_mask'] is True
+          assert d['biomass_growth_or_physical_v2_estimated'] is False
+          for p in d['pairs'].values():
+              assert sum(b['cells'] for b in p['blocks'])==p['paired_valid_cells']
+          f=Path('docs/data/biomass_age2000_2005_2010_consistency_256.json')
+          f.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_THREE_EPOCH_AGE_PRODUCTS_256',d['valid_all_three_age_products_cells'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-age-2000-2005-2010-256
+          path: docs/data/biomass_age2000_2005_2010_consistency_256.json
+      - name: Commit verified historical age series 256 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_age2000_2005_2010_consistency_256.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2000 2005 2010 age consistency 256 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
