@@ -1,0 +1,38 @@
+name: Audit biomass component and observation lineage 251
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_component_time_lineage_251.py"
+      - ".github/workflows/audit-biomass-component-lineage-251.yml"
+      - "docs/rekonstruktion-biomassa-komponenter-tid-251.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit original evidence and preserve unknown flags
+        run: |
+          python -m py_compile scripts/audit_biomass_component_time_lineage_251.py
+          python scripts/audit_biomass_component_time_lineage_251.py
+          python - <<'PY'
+          import json
+          d=json.load(open("docs/data/biomass_component_time_lineage_251.json",encoding="utf-8"))
+          assert d["pilot_cells"]==75423
+          assert d["pilot_crs"]=="EPSG:3006"
+          assert d["not_a_growth_series"] is True
+          assert d["hard_gates"]["authorize_physical_v2"] is False
+          assert len(d["open_producer_questions"])==3
+          assert d["sources"]["SGD2_BIO"]["native_resolution_m"]==10
+          assert d["sources"]["SGD3_archived"]["local_acquisition_date_link_to_exact_raster"] is False
+          print("PASS_COMPONENT_TIME_LINEAGE_251")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biomass-component-time-lineage-251
+          path: docs/data/biomass_component_time_lineage_251.json
