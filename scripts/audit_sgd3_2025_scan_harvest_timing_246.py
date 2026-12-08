@@ -28,7 +28,7 @@ class ScanEvent246:
         matched=fixed&np.isfinite(b25)&(b25>=0)&scan
         self.n["matched237"]+=int(matched.sum())
         self.n["matched239"]+=int((matched&age&(newbits==0)).sum())
-        if np.any(matched&(flags.astype("uint16")&~15)!=0):
+        if np.any(matched & ((flags.astype("uint16") & np.uint16(0xfff0))!=0)):
             raise ValueError("Unexpected scan timing flag")
         groups={
           "no_registered_2019_2025":matched&(newbits==0),
@@ -36,8 +36,6 @@ class ScanEvent246:
           "after_scan_nominal_only":matched&(newbits!=0)&(flags==2),
           "within_30d_or_mixed":matched&(newbits!=0)&(((flags&4)!=0)|((flags&3)==3))
         }
-        # Explicit parentheses: numpy bitwise boolean precedence must not be implicit.
-        groups["within_30d_or_mixed"]=matched&(newbits!=0)&(((flags&4)!=0)|((flags&3)==3))
         assigned=groups["before_scan_nominal_only"]|groups["after_scan_nominal_only"]|groups["within_30d_or_mixed"]
         groups["undated_polygon_or_no_matching_timing_flag"]=matched&(newbits!=0)&~assigned
         if sum(int(m.sum()) for m in groups.values())!=int(matched.sum()):
