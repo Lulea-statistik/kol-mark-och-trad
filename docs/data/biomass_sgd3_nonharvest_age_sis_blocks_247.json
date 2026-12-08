@@ -1,0 +1,708 @@
+{
+  "status": "REAL_SGD3_THREE_ANCHOR_NO_REGISTERED_HARVEST_AGE_SPECIES_SIS_BLOCK_DIAGNOSTIC_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_matched_no_registered_2003_2025_cells": 75423,
+  "full_pilot_is_spatially_systematic_not_full_municipality": true,
+  "no_recorded_event_does_not_prove_undisturbed": true,
+  "SLU2025_ages_are_modeled_not_historical_observations": true,
+  "raw_SIS_units_and_observation_date_not_certified": true,
+  "source_products_biomass_component_equivalence_verified": false,
+  "SGD3_2025_scan_date_is_vector_index_not_raster_pixel": true,
+  "raw_biomass_differences_are_measured_net_growth": false,
+  "independent_field_validation_completed": false,
+  "annual_biomass_growth_model_fitted": false,
+  "all": {
+    "cells": 75423,
+    "area_ha": 4713.9375,
+    "raw_mean_biomass": {
+      "SLU2015": 90.27594036328505,
+      "SGD2": 97.97550393475373,
+      "SGD3": 98.62646413196009
+    },
+    "paired_source_product_differences": {
+      "SGD2_minus_SLU2015": 7.699563571468687,
+      "SGD3_minus_SGD2": 0.6509601972063592,
+      "SGD3_minus_SLU2015": 8.350523768675046
+    }
+  },
+  "strata": {
+    "pine_age_2025": [
+      {
+        "min_inclusive": 0,
+        "max_exclusive": 20.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 20,
+        "max_exclusive": 40.0,
+        "open_upper_bound": false,
+        "cells": 2927,
+        "area_ha": 182.9375,
+        "raw_mean_biomass": {
+          "SLU2015": 48.163961963113955,
+          "SGD2": 62.053881090168744,
+          "SGD3": 72.34503052101878
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 13.889919127054789,
+          "SGD3_minus_SGD2": 10.29114943085004,
+          "SGD3_minus_SLU2015": 24.18106855790483
+        }
+      },
+      {
+        "min_inclusive": 40,
+        "max_exclusive": 60.0,
+        "open_upper_bound": false,
+        "cells": 23565,
+        "area_ha": 1472.8125,
+        "raw_mean_biomass": {
+          "SLU2015": 69.15117052103746,
+          "SGD2": 80.72705645321435,
+          "SGD3": 83.80162631669243
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 11.575885932176888,
+          "SGD3_minus_SGD2": 3.0745698634780894,
+          "SGD3_minus_SLU2015": 14.650455795654977
+        }
+      },
+      {
+        "min_inclusive": 60,
+        "max_exclusive": 80.0,
+        "open_upper_bound": false,
+        "cells": 23559,
+        "area_ha": 1472.4375,
+        "raw_mean_biomass": {
+          "SLU2015": 97.5016448065343,
+          "SGD2": 105.37393962357828,
+          "SGD3": 104.61586226701289
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 7.872294817043979,
+          "SGD3_minus_SGD2": -0.7580773565653942,
+          "SGD3_minus_SLU2015": 7.114217460478585
+        }
+      },
+      {
+        "min_inclusive": 80,
+        "max_exclusive": 100.0,
+        "open_upper_bound": false,
+        "cells": 13040,
+        "area_ha": 815.0,
+        "raw_mean_biomass": {
+          "SLU2015": 109.79223543061818,
+          "SGD2": 113.98346503490319,
+          "SGD3": 112.53932220475016
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 4.191229604285013,
+          "SGD3_minus_SGD2": -1.4441428301530266,
+          "SGD3_minus_SLU2015": 2.7470867741319864
+        }
+      },
+      {
+        "min_inclusive": 100,
+        "max_exclusive": 140.0,
+        "open_upper_bound": false,
+        "cells": 8666,
+        "area_ha": 541.625,
+        "raw_mean_biomass": {
+          "SLU2015": 108.60299830829656,
+          "SGD2": 111.09653706482368,
+          "SGD3": 109.57581830542289
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 2.4935387565271157,
+          "SGD3_minus_SGD2": -1.5207187594007934,
+          "SGD3_minus_SLU2015": 0.9728199971263223
+        }
+      },
+      {
+        "min_inclusive": 140,
+        "max_exclusive": 300.0,
+        "open_upper_bound": false,
+        "cells": 3666,
+        "area_ha": 229.125,
+        "raw_mean_biomass": {
+          "SLU2015": 100.5110247336783,
+          "SGD2": 102.02673762935923,
+          "SGD3": 101.0427369349847
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 1.5157128956809345,
+          "SGD3_minus_SGD2": -0.9840006943745294,
+          "SGD3_minus_SLU2015": 0.5317122013064051
+        }
+      }
+    ],
+    "spruce_age_2025": [
+      {
+        "min_inclusive": 0,
+        "max_exclusive": 20.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 20,
+        "max_exclusive": 40.0,
+        "open_upper_bound": false,
+        "cells": 1686,
+        "area_ha": 105.375,
+        "raw_mean_biomass": {
+          "SLU2015": 41.934905100832545,
+          "SGD2": 53.60839855826481,
+          "SGD3": 63.160585775918385
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 11.673493457432265,
+          "SGD3_minus_SGD2": 9.552187217653575,
+          "SGD3_minus_SLU2015": 21.22568067508584
+        }
+      },
+      {
+        "min_inclusive": 40,
+        "max_exclusive": 60.0,
+        "open_upper_bound": false,
+        "cells": 21800,
+        "area_ha": 1362.5,
+        "raw_mean_biomass": {
+          "SLU2015": 62.34638761459146,
+          "SGD2": 73.86731383675829,
+          "SGD3": 77.92184611807039
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 11.520926222166828,
+          "SGD3_minus_SGD2": 4.054532281312106,
+          "SGD3_minus_SLU2015": 15.575458503478934
+        }
+      },
+      {
+        "min_inclusive": 60,
+        "max_exclusive": 80.0,
+        "open_upper_bound": false,
+        "cells": 24397,
+        "area_ha": 1524.8125,
+        "raw_mean_biomass": {
+          "SLU2015": 92.06564673235242,
+          "SGD2": 100.20100956746495,
+          "SGD3": 99.62732337127785
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 8.135362835112531,
+          "SGD3_minus_SGD2": -0.5736861961870972,
+          "SGD3_minus_SLU2015": 7.561676638925434
+        }
+      },
+      {
+        "min_inclusive": 80,
+        "max_exclusive": 100.0,
+        "open_upper_bound": false,
+        "cells": 16103,
+        "area_ha": 1006.4375,
+        "raw_mean_biomass": {
+          "SLU2015": 112.82403382471517,
+          "SGD2": 117.56730419039422,
+          "SGD3": 116.13344612258972
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 4.743270365679052,
+          "SGD3_minus_SGD2": -1.4338580678045076,
+          "SGD3_minus_SLU2015": 3.3094122978745446
+        }
+      },
+      {
+        "min_inclusive": 100,
+        "max_exclusive": 140.0,
+        "open_upper_bound": false,
+        "cells": 9176,
+        "area_ha": 573.5,
+        "raw_mean_biomass": {
+          "SLU2015": 116.25955390971791,
+          "SGD2": 119.5514660767087,
+          "SGD3": 117.76015487755953
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 3.291912166990798,
+          "SGD3_minus_SGD2": -1.7913111991491775,
+          "SGD3_minus_SLU2015": 1.5006009678416206
+        }
+      },
+      {
+        "min_inclusive": 140,
+        "max_exclusive": 300.0,
+        "open_upper_bound": false,
+        "cells": 2261,
+        "area_ha": 141.3125,
+        "raw_mean_biomass": {
+          "SLU2015": 110.260983342675,
+          "SGD2": 112.39303367763218,
+          "SGD3": 111.56432502214912
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 2.132050334957171,
+          "SGD3_minus_SGD2": -0.8287086554830552,
+          "SGD3_minus_SLU2015": 1.3033416794741157
+        }
+      }
+    ],
+    "spruce_fraction_2015": [
+      {
+        "min_inclusive": 0,
+        "max_exclusive": 0.2,
+        "open_upper_bound": false,
+        "cells": 14754,
+        "area_ha": 922.125,
+        "raw_mean_biomass": {
+          "SLU2015": 67.52572748650448,
+          "SGD2": 66.86335965946178,
+          "SGD3": 71.45259837874298
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": -0.6623678270427007,
+          "SGD3_minus_SGD2": 4.589238719281198,
+          "SGD3_minus_SLU2015": 3.9268708922384974
+        }
+      },
+      {
+        "min_inclusive": 0.2,
+        "max_exclusive": 0.4,
+        "open_upper_bound": false,
+        "cells": 24205,
+        "area_ha": 1512.8125,
+        "raw_mean_biomass": {
+          "SLU2015": 85.12964263577993,
+          "SGD2": 91.46954274946835,
+          "SGD3": 93.86149078611592
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 6.339900113688415,
+          "SGD3_minus_SGD2": 2.3919480366475767,
+          "SGD3_minus_SLU2015": 8.731848150335992
+        }
+      },
+      {
+        "min_inclusive": 0.4,
+        "max_exclusive": 0.6,
+        "open_upper_bound": false,
+        "cells": 23416,
+        "area_ha": 1463.5,
+        "raw_mean_biomass": {
+          "SLU2015": 98.80538236007456,
+          "SGD2": 111.34463212709603,
+          "SGD3": 109.92260989753022
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 12.539249767021474,
+          "SGD3_minus_SGD2": -1.4220222295658118,
+          "SGD3_minus_SLU2015": 11.117227537455662
+        }
+      },
+      {
+        "min_inclusive": 0.6,
+        "max_exclusive": 0.8,
+        "open_upper_bound": false,
+        "cells": 9264,
+        "area_ha": 579.0,
+        "raw_mean_biomass": {
+          "SLU2015": 110.64200129595477,
+          "SGD2": 123.72172279884984,
+          "SGD3": 119.83922319827096
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 13.079721502895069,
+          "SGD3_minus_SGD2": -3.882499600578882,
+          "SGD3_minus_SLU2015": 9.197221902316187
+        }
+      },
+      {
+        "min_inclusive": 0.8,
+        "max_exclusive": 1.00001,
+        "open_upper_bound": false,
+        "cells": 3784,
+        "area_ha": 236.5,
+        "raw_mean_biomass": {
+          "SLU2015": 109.25748766804347,
+          "SGD2": 115.1374727028873,
+          "SGD3": 113.22314645813081
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 5.879985034843827,
+          "SGD3_minus_SGD2": -1.9143262447564808,
+          "SGD3_minus_SLU2015": 3.965658790087346
+        }
+      }
+    ],
+    "raw_SIS_pine": [
+      {
+        "min_inclusive": 0,
+        "max_exclusive": 5.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 5,
+        "max_exclusive": 10.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 10,
+        "max_exclusive": 15.0,
+        "open_upper_bound": false,
+        "cells": 303,
+        "area_ha": 18.9375,
+        "raw_mean_biomass": {
+          "SLU2015": 31.226347636863977,
+          "SGD2": 35.62486241280836,
+          "SGD3": 31.52929960383047
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 4.398514775944385,
+          "SGD3_minus_SGD2": -4.095562808977892,
+          "SGD3_minus_SLU2015": 0.30295196696649285
+        }
+      },
+      {
+        "min_inclusive": 15,
+        "max_exclusive": 20.0,
+        "open_upper_bound": false,
+        "cells": 34271,
+        "area_ha": 2141.9375,
+        "raw_mean_biomass": {
+          "SLU2015": 82.59595090133651,
+          "SGD2": 88.69191043752802,
+          "SGD3": 87.91916792352416
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 6.095959536191515,
+          "SGD3_minus_SGD2": -0.7727425140038662,
+          "SGD3_minus_SLU2015": 5.323217022187649
+        }
+      },
+      {
+        "min_inclusive": 20,
+        "max_exclusive": 25.0,
+        "open_upper_bound": false,
+        "cells": 40738,
+        "area_ha": 2546.125,
+        "raw_mean_biomass": {
+          "SLU2015": 97.2091515705322,
+          "SGD2": 106.30523583266186,
+          "SGD3": 108.1641802455837
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 9.096084262129665,
+          "SGD3_minus_SGD2": 1.8589444129218293,
+          "SGD3_minus_SLU2015": 10.955028675051494
+        }
+      },
+      {
+        "min_inclusive": 25,
+        "max_exclusive": 30.0,
+        "open_upper_bound": false,
+        "cells": 88,
+        "area_ha": 5.5,
+        "raw_mean_biomass": {
+          "SLU2015": 82.5596590909124,
+          "SGD2": 81.24227285385132,
+          "SGD3": 91.23590906235304
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": -1.3173862370610863,
+          "SGD3_minus_SGD2": 9.993636208501727,
+          "SGD3_minus_SLU2015": 8.67624997144064
+        }
+      },
+      {
+        "min_inclusive": 30,
+        "max_exclusive": 40.0,
+        "open_upper_bound": false,
+        "cells": 23,
+        "area_ha": 1.4375,
+        "raw_mean_biomass": {
+          "SLU2015": 61.00724634931564,
+          "SGD2": 62.59217361781908,
+          "SGD3": 71.80381285625955
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 1.584927268503435,
+          "SGD3_minus_SGD2": 9.211639238440476,
+          "SGD3_minus_SLU2015": 10.796566506943911
+        }
+      },
+      {
+        "min_inclusive": 40,
+        "max_exclusive": null,
+        "open_upper_bound": true,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      }
+    ],
+    "raw_SIS_spruce": [
+      {
+        "min_inclusive": 0,
+        "max_exclusive": 5.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 5,
+        "max_exclusive": 10.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 10,
+        "max_exclusive": 15.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 15,
+        "max_exclusive": 20.0,
+        "open_upper_bound": false,
+        "cells": 58387,
+        "area_ha": 3649.1875,
+        "raw_mean_biomass": {
+          "SLU2015": 85.03303817661697,
+          "SGD2": 92.36038724108677,
+          "SGD3": 92.14522666539129
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 7.3273490644698,
+          "SGD3_minus_SGD2": -0.21516057569547797,
+          "SGD3_minus_SLU2015": 7.112188488774322
+        }
+      },
+      {
+        "min_inclusive": 20,
+        "max_exclusive": 25.0,
+        "open_upper_bound": false,
+        "cells": 17028,
+        "area_ha": 1064.25,
+        "raw_mean_biomass": {
+          "SLU2015": 108.26214176661455,
+          "SGD2": 117.2449790597494,
+          "SGD3": 120.86106030776132
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": 8.98283729313485,
+          "SGD3_minus_SGD2": 3.6160812480119233,
+          "SGD3_minus_SLU2015": 12.598918541146773
+        }
+      },
+      {
+        "min_inclusive": 25,
+        "max_exclusive": 30.0,
+        "open_upper_bound": false,
+        "cells": 8,
+        "area_ha": 0.5,
+        "raw_mean_biomass": {
+          "SLU2015": 71.3125,
+          "SGD2": 64.12499952316284,
+          "SGD3": 74.78999900817871
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": -7.187500476837158,
+          "SGD3_minus_SGD2": 10.66499948501587,
+          "SGD3_minus_SLU2015": 3.477499008178711
+        }
+      },
+      {
+        "min_inclusive": 30,
+        "max_exclusive": 40.0,
+        "open_upper_bound": false,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      },
+      {
+        "min_inclusive": 40,
+        "max_exclusive": null,
+        "open_upper_bound": true,
+        "cells": 0,
+        "area_ha": 0.0,
+        "raw_mean_biomass": {
+          "SLU2015": null,
+          "SGD2": null,
+          "SGD3": null
+        },
+        "paired_source_product_differences": {
+          "SGD2_minus_SLU2015": null,
+          "SGD3_minus_SGD2": null,
+          "SGD3_minus_SLU2015": null
+        }
+      }
+    ]
+  },
+  "geographic_block_width_m": 20000,
+  "blocks": [
+    {
+      "block_east_20km": 39,
+      "block_north_20km": 364,
+      "cells": 3903,
+      "SGD2_minus_SLU2015": 18.888879083285957,
+      "SGD3_minus_SGD2": -3.4681198575574257,
+      "SGD3_minus_SLU2015": 15.420759225728531
+    },
+    {
+      "block_east_20km": 40,
+      "block_north_20km": 364,
+      "cells": 27256,
+      "SGD2_minus_SLU2015": 9.243579780736482,
+      "SGD3_minus_SGD2": 1.06213089641804,
+      "SGD3_minus_SLU2015": 10.305710677154522
+    },
+    {
+      "block_east_20km": 40,
+      "block_north_20km": 365,
+      "cells": 7501,
+      "SGD2_minus_SLU2015": 3.691447602798263,
+      "SGD3_minus_SGD2": -8.50022099330701,
+      "SGD3_minus_SLU2015": -4.8087733905087475
+    },
+    {
+      "block_east_20km": 41,
+      "block_north_20km": 364,
+      "cells": 11150,
+      "SGD2_minus_SLU2015": -2.8590072017721013,
+      "SGD3_minus_SGD2": 11.28598390289487,
+      "SGD3_minus_SLU2015": 8.426976701122769
+    },
+    {
+      "block_east_20km": 41,
+      "block_north_20km": 365,
+      "cells": 24610,
+      "SGD2_minus_SLU2015": 10.20101217522165,
+      "SGD3_minus_SGD2": -1.3834652561317426,
+      "SGD3_minus_SLU2015": 8.817546919089907
+    },
+    {
+      "block_east_20km": 42,
+      "block_north_20km": 364,
+      "cells": 1003,
+      "SGD2_minus_SLU2015": 8.174825407806182,
+      "SGD3_minus_SGD2": 5.635613312155513,
+      "SGD3_minus_SLU2015": 13.810438719961695
+    }
+  ],
+  "geographic_block_summary": {
+    "distinct_blocks": 6,
+    "eligible_blocks_at_least_100_cells": 6,
+    "SGD2_minus_SLU2015": {
+      "blocks_ge_100_cells": 6,
+      "median_unweighted_block": 8.709202594271332,
+      "min_block": -2.8590072017721013,
+      "max_block": 18.888879083285957,
+      "share_blocks_positive": 0.8333333333333334,
+      "block_count_positive": 5
+    },
+    "SGD3_minus_SGD2": {
+      "blocks_ge_100_cells": 6,
+      "median_unweighted_block": -0.1606671798568513,
+      "min_block": -8.50022099330701,
+      "max_block": 11.28598390289487,
+      "share_blocks_positive": 0.5,
+      "block_count_positive": 3
+    }
+  },
+  "note": "Compare raw modelled source products; age and raw SIS strata confound source-method, regional coverage and actual stand growth."
+}
