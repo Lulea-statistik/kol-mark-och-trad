@@ -122,9 +122,9 @@ class Decision248:
         em=self.metrics(ensemble_obs,ensemble_pred)
         best_rmse=totals[preferred]["rmse"]
         ensemble_better=float((best_rmse-em["rmse"])/best_rmse)
-        ensemble_wins=sum(
-            np.sqrt(np.mean(((oof["M1"][i][1]+oof["M2"][i][1])/2-oof["M1"][i][0])**2))<
-            f["metrics"][preferred]["rmse"] for i,f in enumerate(folds))
+        ensemble_wins=int(sum(
+            bool(np.sqrt(np.mean(((oof["M1"][i][1]+oof["M2"][i][1])/2-oof["M1"][i][0])**2))<
+            f["metrics"][preferred]["rmse"]) for i,f in enumerate(folds)))
         choose_ensemble=ensemble_better>=.02 and ensemble_wins>=4
         selected="M1_M2_50_50_ensemble" if choose_ensemble else preferred
         diminishing=(gains["M2"]<.02 and wins["M2"]<4)
