@@ -46,6 +46,9 @@ on:
       - "scripts/audit_post2018_harvest_age_239.py"
       - "scripts/audit_sgd3_same_cohort_244.py"
       - "scripts/audit_sgd3_harvest_age_strata_245.py"
+      - "scripts/audit_sgd3_2025_scan_harvest_timing_246.py"
+      - "scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py"
+      - "docs/rekonstruktion-sgd3-avverkning-skanning-246.md"
       - "docs/rekonstruktion-sgd3-avverkning-alder-245.md"
       - "docs/rekonstruktion-sgd3-samma-celler-244.md"
       - "scripts/publish_post2018_harvest_age_239.py"
@@ -91,6 +94,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio pyproj shapely fiona
+      - name: Test strict SGD3 pre versus post 2025 scan source classification 246
+        run: |
+          python -m py_compile scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py scripts/audit_sgd3_2025_scan_harvest_timing_246.py
+          python scripts/audit_sgd3_2025_scan_harvest_timing_246.py
       - name: Test strict 2025 SGD3 age-availability and harvest four-way partitions 245
         run: |
           python -m py_compile scripts/audit_sgd3_harvest_age_strata_245.py
@@ -424,6 +431,24 @@ jobs:
           assert o['dated_25m_cells_by_scan_year'].get('2025',0)>0
           print('PASS_ORIGINAL_SGD3_O3_2025_INDEX_ON_EXACT_GRID_244')
           PY
+      - name: Screen actual SKS Avvdatum timing against original Omdrev3 scan index 246
+        run: |
+          python scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py \
+            --dates /tmp/sgd3_real_index_scan_dates_244.tif \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --margin-days 30 \
+            --flags-grid /tmp/sgd3_2025_harvest_timing_flags_246.tif \
+            --report /tmp/sgd3_harvest_vs_scan_qa_246.json
+          python - <<'PY'
+          import json, rasterio
+          r=json.load(open('/tmp/sgd3_harvest_vs_scan_qa_246.json'))
+          assert r['source_type']=='SGD3_OMDREV3_2025_2_5KM_VECTOR_SCAN_INDEX_NOT_BAND8'
+          with rasterio.open('/tmp/sgd3_2025_harvest_timing_flags_246.tif') as f, rasterio.open('/tmp/harvest_timeline_private.tif') as a:
+              assert f.crs==a.crs and f.transform==a.transform and f.shape==a.shape
+              assert f.res==(25.,25.)
+              assert f.tags()['time_margin_days']=='30'
+          print('PASS_REAL_SKS_2025_HARVEST_SCAN_TIMING_EXACT_GRID_246')
+          PY
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
         run: |
           python scripts/pilot_same_cells_2015_species_biomass_189.py \
@@ -440,6 +465,7 @@ jobs:
             --post2018-events-239 /tmp/harvest_2019_2025_private_239.tif \
             --sgd3-biomass-244 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_source_crs_clip.tif \
             --sgd3-index-dates-244 /tmp/sgd3_real_index_scan_dates_244.tif \
+            --sgd3-timing-flags-246 /tmp/sgd3_2025_harvest_timing_flags_246.tif \
             --postharvest-modelled-biomass-227 \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --scan-flags /tmp/sgd2_metadata_vs_harvest_flags_198.tif \
@@ -471,6 +497,44 @@ jobs:
           for k,v in result['cohorts'].items():
               print('PASS_REAL_SGD3_O3_2025_MATCHED_COHORT_244',k,v['matched_sgd3_and_2025_dated_index_cells'])
           PY
+      - name: Publish actual before/after 2025 Omdrev3 scanning harvest groups 246
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json'))
+          r=o['sgd3_2025_actual_harvest_vs_scan_index_246']
+          assert r['status']=='REAL_SGD3_REGISTERED_HARVEST_TIMING_VS_2025_VECTOR_SCAN_INDEX_ON_EXACT_EXISTING_COHORT_NOT_CAUSAL'
+          assert r['original_2025_scan_matched_cells']==89068
+          assert r['original_selected239_no_event_age_valid_cells']==75423
+          assert r['scan_dates_from_vector_2_5km_index_not_verified_SGD3_raster_pixel'] is True
+          assert r['model_bias_components_harmonized'] is False
+          p=Path('docs/data/biomass_sgd3_harvest_scan_timing_246.json')
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+          for k,v in r['groups']['age_valid_matched'].items():
+              print('REAL_SGD3_2025_HARVEST_TIMING_246',k,v['cells'],v['SGD3_minus_SGD2_raw_mean'])
+          PY
+      - name: Upload real dated harvest versus actual SGD3 2025 scan index groups 246
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-2025-event-time-relative-to-scan-246
+          path: docs/data/biomass_sgd3_harvest_scan_timing_246.json
+          retention-days: 30
+      - name: Commit only audited original harvest scan timing 246 to PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sgd3_harvest_scan_timing_246.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2025 SGD3 harvest date versus scanner index 246 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+          git show HEAD:docs/data/biomass_sgd3_harvest_scan_timing_246.json >/tmp/checked-in-sgd3-246.json
+          test -s /tmp/checked-in-sgd3-246.json
       - name: Publish real 2025 SGD3 registered events and age-availability decomposition 245
         run: |
           python - <<'PY'
