@@ -1,0 +1,37 @@
+name: Audit real SLU NFI age availability 258
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_field_age_availability_258.py"
+      - ".github/workflows/audit-nfi-field-age-258.yml"
+      - "docs/rekonstruktion-oberoende-faltalder-258.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl
+      - name: Audit original real SLU workbook
+        run: |
+          python -m py_compile scripts/audit_nfi_field_age_availability_258.py
+          python scripts/audit_nfi_field_age_availability_258.py --output /tmp/nfi_field_age_258.json
+          python - <<'PY'
+          import json
+          o=json.load(open("/tmp/nfi_field_age_258.json",encoding="utf-8"))
+          assert o["status"]=="REAL_SLU_NFI_TEMP_PLOTS_FIELD_AGE_AVAILABILITY_NOT_RASTER_VALIDATION"
+          assert o["total_plots_with_valid_age"]>0
+          assert o["stand_age_101_is_top_coded"] is True
+          assert o["no_coordinates_plot_IDs_or_rows_published"] is True
+          assert o["independent_of_GIS_training_proven"] is False
+          print("PASS_NFI_FIELD_AGE_READINESS_258")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-field-age-eligibility-258
+          path: /tmp/nfi_field_age_258.json
