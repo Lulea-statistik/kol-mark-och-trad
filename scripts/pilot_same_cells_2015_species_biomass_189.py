@@ -23,6 +23,7 @@ from audit_sgd3_harvest_age_strata_245 import Decompose245
 from audit_sgd3_2025_scan_harvest_timing_246 import ScanEvent246
 from audit_sgd3_nonharvest_age_sis_blocks_247 import Strata247
 from audit_biomass_model_decision_248 import Decision248
+from audit_real_marine_distance_261 import MarineCoast261
 from audit_real_age2010_on_248_cohort_254 import HistoricalAge254
 from audit_paired_age2010_2025_255 import PairedAge255
 from audit_age2000_2005_2010_consistency_256 import HistoricalTripleAge256
@@ -377,6 +378,9 @@ def analyze(args):
         sgd3_246=ScanEvent246() if args.sgd3_timing_flags_246 else None
         sgd3_247=Strata247() if args.sgd3_timing_flags_246 else None
         biomass_models_248=Decision248() if args.sgd3_timing_flags_246 else None
+        marine_coast_261=MarineCoast261(args.marine_coast_261) if args.marine_coast_261 else None
+        if marine_coast_261 is not None and not args.sgd3_timing_flags_246:
+            raise ValueError('PR261 requires exact real #248 mask, not a new selected cohort')
         age2010_254=HistoricalAge254() if args.age2010_254 else None
         paired_age_255=PairedAge255() if args.age2010_254 else None
         historical_triple_256=HistoricalTripleAge256() if historical_age_256 else None
@@ -528,6 +532,9 @@ def analyze(args):
                                 biomass_models_248.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
                                     v15,v18,b3,scan3,share,sis_values['pine'],sis_values['spruce'],
                                     target.transform,w)
+                                if marine_coast_261 is not None:
+                                    marine_coast_261.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
+                                        v15,v18,b3,scan3,share,sis_values['pine'],sis_values['spruce'],target.transform,w)
                                 if age2010_254 is not None:
                                     age10=np.ma.asarray(age2010_254_view.read(1,window=w,masked=True),dtype='float64').filled(np.nan)
                                     age2010_254.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
@@ -1133,6 +1140,7 @@ def analyze(args):
         sgd3_report_246=sgd3_246.report() if sgd3_246 is not None else None
         sgd3_report_247=sgd3_247.report() if sgd3_247 is not None else None
         biomass_models_report_248=biomass_models_248.report() if biomass_models_248 is not None else None
+        marine_coast_report_261=marine_coast_261.report() if marine_coast_261 is not None else None
         age2010_report_254=age2010_254.report() if age2010_254 is not None else None
         paired_age_report_255=paired_age_255.report() if paired_age_255 is not None else None
         triple_age_report_256=historical_triple_256.report() if historical_triple_256 is not None else None
@@ -1171,6 +1179,7 @@ def analyze(args):
             "sgd3_2025_actual_harvest_vs_scan_index_246":sgd3_report_246,
             "sgd3_no_harvest_ages_sis_spatial_blocks_247":sgd3_report_247,
             "biomass_2025_three_model_decision_248":biomass_models_report_248,
+            "marine_coast_distance_261":marine_coast_report_261,
             "historical_age2010_exact_248_cohort_254":age2010_report_254,
             "paired_model_age2010_2025_diagnostic_255":paired_age_report_255,
             "historical_age2000_2005_2010_consistency_256":triple_age_report_256,
@@ -1261,6 +1270,7 @@ def main():
     p.add_argument("--timeline",required=True,type=Path)
     p.add_argument("--biomass2010",type=Path)
     p.add_argument("--age2010-254",type=Path)
+    p.add_argument("--marine-coast-261",type=Path)
     p.add_argument("--age2000-256",type=Path)
     p.add_argument("--age2005-256",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
