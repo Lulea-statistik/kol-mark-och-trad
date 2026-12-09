@@ -45,6 +45,11 @@ def run(events,backcast):
                 eligible=None
                 blocked=None
                 event_status="UNVERIFIED_PRE_2003_HARVEST_HISTORY"
+            elif year==anchor:
+                require(not matches,"No intervening-year mask should exist for anchor itself")
+                eligible=n
+                blocked=0
+                event_status="AT_ANCHOR_NO_INTERVENING_INTERVAL"
             else:
                 require(len(matches)==1,"Missing or duplicate year/anchor harvest eligibility")
                 entry=matches[0]
