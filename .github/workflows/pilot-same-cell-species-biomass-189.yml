@@ -554,6 +554,17 @@ jobs:
         run: |
           python -m py_compile scripts/audit_real_marine_distance_261.py
           PYTHONPATH=scripts python scripts/audit_real_marine_distance_261.py
+      - name: Install exact coastline-distance grid dependency for full-coverage audit 265
+        run: |
+          python -m pip install "scipy>=1.14,<2"
+          python - <<'PY'
+          import scipy
+          from scipy.ndimage import distance_transform_edt
+          import numpy as np
+          x=distance_transform_edt(np.array([[0,1,1],[0,1,1]],dtype='uint8'))
+          assert np.allclose(x[:,2],[2,2])
+          print("PASS_SCIPY_265",scipy.__version__)
+          PY
       - name: Audit full 25m city-grid inland and north-south NMD forest availability 265
         run: |
           python -m py_compile scripts/audit_full_city_forest_coast_265.py
