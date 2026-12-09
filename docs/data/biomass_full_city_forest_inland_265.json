@@ -1,0 +1,447 @@
+{
+  "status": "REAL_FULL_25M_LULEA_GRID_STRICT_NMD_FOREST_COVERAGE_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "nmd_original_crs": "EPSG:3006",
+  "nmd_original_cell_m": 10,
+  "all_target_windows_processed_without_stride": true,
+  "no_2025_age_or_2025_biomass_selection": true,
+  "marine_coast_source": "GSHHG 2.3.7 high L1 (marine only)",
+  "coast_distance_method": "Euclidean marine L1 shoreline rasterized on 100m grid and EDT; approximate coast zone near thresholds",
+  "marine_distance_grid_m": 100,
+  "distance_calculation_full_projected_terrain": "EPSG:3006",
+  "coast_distance_not_exact": true,
+  "strict_land_is_legal_surveyed_land": false,
+  "municipal_target_grid_boundary_legally_certified": false,
+  "unknown_date_harvest_flags_excluded_from_no_registered_counts": true,
+  "strict_NMD_forest_ha": 89066.125,
+  "in_city_grid_cells": 7926380,
+  "strict_NMD2018_forest_cells": 1425058,
+  "strict_forest_no_registered_2003_2025_events": 1315639,
+  "zones": [
+    {
+      "zone": "0-1km",
+      "strict_forest_cells": 298205,
+      "strict_forest_ha": 18637.8125,
+      "strict_no_registered_events": 286356
+    },
+    {
+      "zone": "1-3km",
+      "strict_forest_cells": 199929,
+      "strict_forest_ha": 12495.5625,
+      "strict_no_registered_events": 184538
+    },
+    {
+      "zone": "3-10km",
+      "strict_forest_cells": 403508,
+      "strict_forest_ha": 25219.25,
+      "strict_no_registered_events": 362685
+    },
+    {
+      "zone": "10-25km",
+      "strict_forest_cells": 381826,
+      "strict_forest_ha": 23864.125,
+      "strict_no_registered_events": 348443
+    },
+    {
+      "zone": "25km+",
+      "strict_forest_cells": 141590,
+      "strict_forest_ha": 8849.375,
+      "strict_no_registered_events": 133617
+    }
+  ],
+  "north_south": [
+    {
+      "zone": "0-1km",
+      "half": "north",
+      "strict_cells": 88612,
+      "no_recorded_events": 83696
+    },
+    {
+      "zone": "0-1km",
+      "half": "south",
+      "strict_cells": 209593,
+      "no_recorded_events": 202660
+    },
+    {
+      "zone": "1-3km",
+      "half": "north",
+      "strict_cells": 85787,
+      "no_recorded_events": 79283
+    },
+    {
+      "zone": "1-3km",
+      "half": "south",
+      "strict_cells": 114142,
+      "no_recorded_events": 105255
+    },
+    {
+      "zone": "10-25km",
+      "half": "north",
+      "strict_cells": 282254,
+      "no_recorded_events": 256198
+    },
+    {
+      "zone": "10-25km",
+      "half": "south",
+      "strict_cells": 99572,
+      "no_recorded_events": 92245
+    },
+    {
+      "zone": "25km+",
+      "half": "north",
+      "strict_cells": 141590,
+      "no_recorded_events": 133617
+    },
+    {
+      "zone": "25km+",
+      "half": "south",
+      "strict_cells": 0,
+      "no_recorded_events": 0
+    },
+    {
+      "zone": "3-10km",
+      "half": "north",
+      "strict_cells": 258833,
+      "no_recorded_events": 238401
+    },
+    {
+      "zone": "3-10km",
+      "half": "south",
+      "strict_cells": 144675,
+      "no_recorded_events": 124284
+    }
+  ],
+  "geographic_20km_blocks": [
+    {
+      "east_block": 39,
+      "north_block": 364,
+      "zone": "10-25km",
+      "strict_cells": 43886,
+      "no_recorded_events": 40615
+    },
+    {
+      "east_block": 39,
+      "north_block": 365,
+      "zone": "10-25km",
+      "strict_cells": 2596,
+      "no_recorded_events": 2297
+    },
+    {
+      "east_block": 39,
+      "north_block": 365,
+      "zone": "3-10km",
+      "strict_cells": 72,
+      "no_recorded_events": 72
+    },
+    {
+      "east_block": 40,
+      "north_block": 363,
+      "zone": "0-1km",
+      "strict_cells": 3992,
+      "no_recorded_events": 3600
+    },
+    {
+      "east_block": 40,
+      "north_block": 363,
+      "zone": "1-3km",
+      "strict_cells": 9847,
+      "no_recorded_events": 8231
+    },
+    {
+      "east_block": 40,
+      "north_block": 363,
+      "zone": "3-10km",
+      "strict_cells": 13155,
+      "no_recorded_events": 12154
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "zone": "0-1km",
+      "strict_cells": 13926,
+      "no_recorded_events": 12801
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "zone": "1-3km",
+      "strict_cells": 34254,
+      "no_recorded_events": 30104
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "zone": "10-25km",
+      "strict_cells": 55686,
+      "no_recorded_events": 51630
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "zone": "3-10km",
+      "strict_cells": 117656,
+      "no_recorded_events": 98895
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "zone": "0-1km",
+      "strict_cells": 3881,
+      "no_recorded_events": 3620
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "zone": "1-3km",
+      "strict_cells": 17200,
+      "no_recorded_events": 15282
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "zone": "10-25km",
+      "strict_cells": 12950,
+      "no_recorded_events": 12427
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "zone": "3-10km",
+      "strict_cells": 45535,
+      "no_recorded_events": 43182
+    },
+    {
+      "east_block": 40,
+      "north_block": 366,
+      "zone": "10-25km",
+      "strict_cells": 50063,
+      "no_recorded_events": 46030
+    },
+    {
+      "east_block": 40,
+      "north_block": 366,
+      "zone": "25km+",
+      "strict_cells": 581,
+      "no_recorded_events": 534
+    },
+    {
+      "east_block": 40,
+      "north_block": 367,
+      "zone": "10-25km",
+      "strict_cells": 8542,
+      "no_recorded_events": 7725
+    },
+    {
+      "east_block": 40,
+      "north_block": 367,
+      "zone": "25km+",
+      "strict_cells": 28226,
+      "no_recorded_events": 26004
+    },
+    {
+      "east_block": 40,
+      "north_block": 368,
+      "zone": "25km+",
+      "strict_cells": 24275,
+      "no_recorded_events": 22964
+    },
+    {
+      "east_block": 41,
+      "north_block": 363,
+      "zone": "0-1km",
+      "strict_cells": 35541,
+      "no_recorded_events": 34700
+    },
+    {
+      "east_block": 41,
+      "north_block": 363,
+      "zone": "1-3km",
+      "strict_cells": 6353,
+      "no_recorded_events": 6249
+    },
+    {
+      "east_block": 41,
+      "north_block": 364,
+      "zone": "0-1km",
+      "strict_cells": 90176,
+      "no_recorded_events": 86289
+    },
+    {
+      "east_block": 41,
+      "north_block": 364,
+      "zone": "1-3km",
+      "strict_cells": 62453,
+      "no_recorded_events": 59436
+    },
+    {
+      "east_block": 41,
+      "north_block": 364,
+      "zone": "3-10km",
+      "strict_cells": 13864,
+      "no_recorded_events": 13235
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "zone": "0-1km",
+      "strict_cells": 46006,
+      "no_recorded_events": 42133
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "zone": "1-3km",
+      "strict_cells": 36678,
+      "no_recorded_events": 33958
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "zone": "10-25km",
+      "strict_cells": 20760,
+      "no_recorded_events": 18477
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "zone": "3-10km",
+      "strict_cells": 104927,
+      "no_recorded_events": 94687
+    },
+    {
+      "east_block": 41,
+      "north_block": 366,
+      "zone": "0-1km",
+      "strict_cells": 9688,
+      "no_recorded_events": 9098
+    },
+    {
+      "east_block": 41,
+      "north_block": 366,
+      "zone": "1-3km",
+      "strict_cells": 17014,
+      "no_recorded_events": 15941
+    },
+    {
+      "east_block": 41,
+      "north_block": 366,
+      "zone": "10-25km",
+      "strict_cells": 109074,
+      "no_recorded_events": 98961
+    },
+    {
+      "east_block": 41,
+      "north_block": 366,
+      "zone": "3-10km",
+      "strict_cells": 86761,
+      "no_recorded_events": 80590
+    },
+    {
+      "east_block": 41,
+      "north_block": 367,
+      "zone": "10-25km",
+      "strict_cells": 78208,
+      "no_recorded_events": 70222
+    },
+    {
+      "east_block": 41,
+      "north_block": 367,
+      "zone": "25km+",
+      "strict_cells": 66974,
+      "no_recorded_events": 64573
+    },
+    {
+      "east_block": 41,
+      "north_block": 368,
+      "zone": "25km+",
+      "strict_cells": 21534,
+      "no_recorded_events": 19542
+    },
+    {
+      "east_block": 42,
+      "north_block": 363,
+      "zone": "0-1km",
+      "strict_cells": 10231,
+      "no_recorded_events": 10231
+    },
+    {
+      "east_block": 42,
+      "north_block": 363,
+      "zone": "1-3km",
+      "strict_cells": 136,
+      "no_recorded_events": 136
+    },
+    {
+      "east_block": 42,
+      "north_block": 364,
+      "zone": "0-1km",
+      "strict_cells": 55617,
+      "no_recorded_events": 54929
+    },
+    {
+      "east_block": 42,
+      "north_block": 364,
+      "zone": "1-3km",
+      "strict_cells": 1099,
+      "no_recorded_events": 1099
+    },
+    {
+      "east_block": 42,
+      "north_block": 365,
+      "zone": "0-1km",
+      "strict_cells": 24030,
+      "no_recorded_events": 23885
+    },
+    {
+      "east_block": 42,
+      "north_block": 365,
+      "zone": "1-3km",
+      "strict_cells": 890,
+      "no_recorded_events": 863
+    },
+    {
+      "east_block": 42,
+      "north_block": 366,
+      "zone": "0-1km",
+      "strict_cells": 5007,
+      "no_recorded_events": 4960
+    },
+    {
+      "east_block": 42,
+      "north_block": 366,
+      "zone": "1-3km",
+      "strict_cells": 14005,
+      "no_recorded_events": 13239
+    },
+    {
+      "east_block": 42,
+      "north_block": 366,
+      "zone": "10-25km",
+      "strict_cells": 61,
+      "no_recorded_events": 59
+    },
+    {
+      "east_block": 42,
+      "north_block": 366,
+      "zone": "3-10km",
+      "strict_cells": 21538,
+      "no_recorded_events": 19870
+    },
+    {
+      "east_block": 43,
+      "north_block": 364,
+      "zone": "0-1km",
+      "strict_cells": 110,
+      "no_recorded_events": 110
+    }
+  ],
+  "all_25km_plus_zone_sample_possible": true,
+  "north_2025_model_age_not_required": true,
+  "no_registered_harvest_does_not_prove_undisturbed": true,
+  "forest_2018_not_proof_of_forest_in_2003_2015_2025": true,
+  "source_biomass_growth_estimated": false,
+  "source_biomass_product_coverage_not_tested": true,
+  "municipal_statistical_inference_not_approved": true,
+  "physical_v2_approved": false
+}
