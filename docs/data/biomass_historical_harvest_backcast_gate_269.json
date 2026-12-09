@@ -1,0 +1,780 @@
+{
+  "status": "VERIFIED_EXISTING_REAL_2015_2018_HARVEST_EVENT_BACKCAST_READINESS_269_NO_PHYSICAL_2000_ESTIMATE",
+  "evidence_files": [
+    "docs/data/biomass_annual_harvest_eligibility_194.json",
+    "docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json"
+  ],
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "pilot_is_unbiased_municipal_sample": false,
+  "pilot_source_cells": 183407,
+  "pilot_source_area_ha": 11462.9375,
+  "fixed_no_registered_2003_2018_cohort_cells": 180126,
+  "fixed_area_ha": 11257.875,
+  "excluded_registered_2003_2018_cut_cells": 3281,
+  "verified_registered_event_years_start": 2003,
+  "years_2000_2002_registered_events_verified": false,
+  "anchor_source_biomass_components_equivalent": false,
+  "2015_and_2018_products_treated_as_separate_anchors": true,
+  "fixed_cohort_2003_2018_indexes_are_only_assumed_sensitivity": true,
+  "harvest_polygons_measure_removed_biomass": false,
+  "harvest_polygons_pre_event_standing_stock_observed": false,
+  "harvest_clearance_proves_no_undocumented_cut": false,
+  "no_2010_used_for_calibration": true,
+  "no_2025_or_SGD3_used": true,
+  "physical_2000_biomass_reconstructed": false,
+  "annual_years": [
+    {
+      "year": 2000,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2000,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": null,
+          "blocked_by_registered_cut_cells": null,
+          "event_status": "UNVERIFIED_PRE_2003_HARVEST_HISTORY",
+          "fixed_no_registered_cut_common_cohort_cells": null,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": null,
+            "central": null,
+            "high": null
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2000,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": null,
+          "blocked_by_registered_cut_cells": null,
+          "event_status": "UNVERIFIED_PRE_2003_HARVEST_HISTORY",
+          "fixed_no_registered_cut_common_cohort_cells": null,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": null,
+            "central": null,
+            "high": null
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": true
+    },
+    {
+      "year": 2001,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2001,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": null,
+          "blocked_by_registered_cut_cells": null,
+          "event_status": "UNVERIFIED_PRE_2003_HARVEST_HISTORY",
+          "fixed_no_registered_cut_common_cohort_cells": null,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": null,
+            "central": null,
+            "high": null
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2001,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": null,
+          "blocked_by_registered_cut_cells": null,
+          "event_status": "UNVERIFIED_PRE_2003_HARVEST_HISTORY",
+          "fixed_no_registered_cut_common_cohort_cells": null,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": null,
+            "central": null,
+            "high": null
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": true
+    },
+    {
+      "year": 2002,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2002,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": null,
+          "blocked_by_registered_cut_cells": null,
+          "event_status": "UNVERIFIED_PRE_2003_HARVEST_HISTORY",
+          "fixed_no_registered_cut_common_cohort_cells": null,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": null,
+            "central": null,
+            "high": null
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2002,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": null,
+          "blocked_by_registered_cut_cells": null,
+          "event_status": "UNVERIFIED_PRE_2003_HARVEST_HISTORY",
+          "fixed_no_registered_cut_common_cohort_cells": null,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": null,
+            "central": null,
+            "high": null
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": true
+    },
+    {
+      "year": 2003,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2003,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 181509,
+          "blocked_by_registered_cut_cells": 1898,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 93.30838,
+            "central": 85.85695,
+            "high": 74.54003
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2003,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 180297,
+          "blocked_by_registered_cut_cells": 3110,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 91.69313,
+            "central": 82.63343,
+            "high": 69.2507
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2004,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2004,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 181796,
+          "blocked_by_registered_cut_cells": 1611,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 93.84838,
+            "central": 86.95483,
+            "high": 76.38768
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2004,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 180584,
+          "blocked_by_registered_cut_cells": 2823,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 92.22468,
+            "central": 83.69088,
+            "high": 70.96791
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2005,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2005,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 181980,
+          "blocked_by_registered_cut_cells": 1427,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 94.39153,
+            "central": 88.06677,
+            "high": 78.28115
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2005,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 180768,
+          "blocked_by_registered_cut_cells": 2639,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 92.75932,
+            "central": 84.76189,
+            "high": 72.72771
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2006,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2006,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182485,
+          "blocked_by_registered_cut_cells": 922,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 94.93784,
+            "central": 89.19294,
+            "high": 80.22156
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2006,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 181273,
+          "blocked_by_registered_cut_cells": 2134,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 93.29707,
+            "central": 85.84662,
+            "high": 74.53117
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2007,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2007,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182752,
+          "blocked_by_registered_cut_cells": 655,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 95.48733,
+            "central": 90.33353,
+            "high": 82.21009
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2007,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 181540,
+          "blocked_by_registered_cut_cells": 1867,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 93.83796,
+            "central": 86.94524,
+            "high": 76.37936
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2008,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2008,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183040,
+          "blocked_by_registered_cut_cells": 367,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 96.04002,
+            "central": 91.48873,
+            "high": 84.24792
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2008,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 181828,
+          "blocked_by_registered_cut_cells": 1579,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 94.38201,
+            "central": 88.05794,
+            "high": 78.2734
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2009,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2009,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183284,
+          "blocked_by_registered_cut_cells": 123,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 96.59593,
+            "central": 92.65871,
+            "high": 86.33628
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2009,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182072,
+          "blocked_by_registered_cut_cells": 1335,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 94.92922,
+            "central": 89.1849,
+            "high": 80.21441
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2010,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2010,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183306,
+          "blocked_by_registered_cut_cells": 101,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 97.15507,
+            "central": 93.84367,
+            "high": 88.47643
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2010,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182094,
+          "blocked_by_registered_cut_cells": 1313,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 95.47963,
+            "central": 90.32629,
+            "high": 82.20358
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2011,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2011,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183337,
+          "blocked_by_registered_cut_cells": 70,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 97.71747,
+            "central": 95.04381,
+            "high": 90.66965
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2011,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182125,
+          "blocked_by_registered_cut_cells": 1282,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 96.03325,
+            "central": 91.48231,
+            "high": 84.24209
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2012,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2012,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183356,
+          "blocked_by_registered_cut_cells": 51,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 98.28314,
+            "central": 96.25931,
+            "high": 92.91724
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2012,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182144,
+          "blocked_by_registered_cut_cells": 1263,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 96.59009,
+            "central": 92.65315,
+            "high": 86.33116
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2013,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2013,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183382,
+          "blocked_by_registered_cut_cells": 25,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 98.85211,
+            "central": 97.49038,
+            "high": 95.22058
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2013,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182170,
+          "blocked_by_registered_cut_cells": 1237,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 97.15018,
+            "central": 93.83898,
+            "high": 88.47206
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2014,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2014,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183389,
+          "blocked_by_registered_cut_cells": 18,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 99.42439,
+            "central": 98.73721,
+            "high": 97.58102
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2014,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182177,
+          "blocked_by_registered_cut_cells": 1230,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 97.71354,
+            "central": 95.04001,
+            "high": 90.66606
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2015,
+      "anchors": [
+        {
+          "anchor": 2015,
+          "target": 2015,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183407,
+          "blocked_by_registered_cut_cells": 0,
+          "event_status": "AT_ANCHOR_NO_INTERVENING_INTERVAL",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 100.0,
+            "central": 100.0,
+            "high": 100.0
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        },
+        {
+          "anchor": 2018,
+          "target": 2015,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182195,
+          "blocked_by_registered_cut_cells": 1212,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 98.28018,
+            "central": 96.25643,
+            "high": 92.91449
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2016,
+      "anchors": [
+        {
+          "anchor": 2018,
+          "target": 2016,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182212,
+          "blocked_by_registered_cut_cells": 1195,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 98.85012,
+            "central": 97.48843,
+            "high": 95.21869
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2017,
+      "anchors": [
+        {
+          "anchor": 2018,
+          "target": 2017,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 182405,
+          "blocked_by_registered_cut_cells": 1002,
+          "event_status": "RECORDED_EVENT_CLEARANCE_ONLY_NOT_STAND_VALIDATION",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 99.42339,
+            "central": 98.73622,
+            "high": 97.58006
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    },
+    {
+      "year": 2018,
+      "anchors": [
+        {
+          "anchor": 2018,
+          "target": 2018,
+          "same_original_pilot_cells": 183407,
+          "not_blocked_by_registered_cut_cells": 183407,
+          "blocked_by_registered_cut_cells": 0,
+          "event_status": "AT_ANCHOR_NO_INTERVENING_INTERVAL",
+          "fixed_no_registered_cut_common_cohort_cells": 180126,
+          "fixed_common_cohort_only_sensitivity_index_anchor100": {
+            "low": 100.0,
+            "central": 100.0,
+            "high": 100.0
+          },
+          "biomass_before_harvest_tonTSha": null,
+          "removed_biomass_tonTS": null,
+          "reconstructed_biomass_tonTSha": null,
+          "physical_growth_verified": false
+        }
+      ],
+      "pre2003_gap_not_closed": false
+    }
+  ],
+  "decision": {
+    "first_estimable_year_under_recorded_event_screen": 2003,
+    "year_2000": "INSUFFICIENT_2000_2002_HARVEST_EVIDENCE_AND_CALIBRATED_GROWTH",
+    "uncut_candidate": "Use separately anchored 2015 and SGD2 fixed-cell sensitivity series; next test calibrated age/SIS/structure increments",
+    "cut_candidate": "Need original event year and pre-event biomass / harvest intensity / residual biomass: event polygon alone insufficient",
+    "next_real_pixel_operation": "Apply annual Avvdatum masks to whole EPSG3006 25m strict-NMD cohort; select pre-/post-event anchor by actual dates, keep pre-2003 UNKNOWN; never assume recorded presence equals removed biomass",
+    "model_expansion_M4_M5": false
+  }
+}
