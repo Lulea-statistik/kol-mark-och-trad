@@ -203,6 +203,14 @@ def main():
           result["total"]["sgd3_valid"],result["total"]["sgd3_nodata_inside_envelope"])
 
 def synthetic_test_267():
+    import ast,inspect
+    # py_compile cannot detect when an escaped newline swallows an assignment into a comment.
+    source=ast.parse(inspect.getsource(main))
+    assignments=[node for node in ast.walk(source)
+                 if isinstance(node,ast.Assign)
+                 for target in node.targets
+                 if isinstance(target,ast.Name) and target.id=="original_bounds"]
+    assert len(assignments)==1,"Real archived SGD3 bounds initialization must be executable"
     inside=np.array([True,True,False,False])
     good25=np.array([True,False,False,False])
     good15=np.array([True,True,False,True])
