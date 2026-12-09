@@ -36,3 +36,32 @@ def make_water_indicators_263(source,reference,output):
         dst.update_tags(SOURCE="NMD2018 native 10m true class masks",
                         BAND_1="sea_62",BAND_2="lake_river_61",
                         CLASSES_BEFORE_REPROJECTION="TRUE",NATIVE_CRS="EPSG:3006")
+
+def synthetic_test_263():
+    """Exercise source crop and separate sea/lake codes before raster reprojection."""
+    import tempfile
+    from rasterio.transform import from_origin
+    with tempfile.TemporaryDirectory() as dirname:
+        folder=Path(dirname)
+        source_path=folder/"source.tif"
+        ref_path=folder/"ref.tif"
+        out=folder/"water.tif"
+        transform=from_origin(600000,7300000,10,10)
+        values=np.array([[62,61,111,62],[111,61,62,112],[62,61,111,62]],dtype="uint16")
+        with rasterio.open(source_path,"w",driver="GTiff",width=4,height=3,count=1,
+                           dtype="uint16",crs="EPSG:3006",transform=transform,nodata=0) as writer:
+            writer.write(values,1)
+        with rasterio.open(ref_path,"w",driver="GTiff",width=2,height=2,count=1,
+                           dtype="uint8",crs="EPSG:3006",
+                           transform=from_origin(600010,7299990,10,10)) as writer:
+            writer.write(np.zeros((2,2),dtype="uint8"),1)
+        with rasterio.open(source_path) as source,rasterio.open(ref_path) as ref:
+            make_water_indicators_263(source,ref,out)
+        with rasterio.open(out) as product:
+            assert product.crs.to_epsg()==3006 and product.count==2
+            assert np.array_equal(product.read(1),[[0,1],[0,0]])
+            assert np.array_equal(product.read(2),[[1,0],[1,0]])
+    print("PASS_NATIVE_NMD_SEA_LAKE_EXACT_SOURCE_CROP_263")
+
+if __name__=="__main__":
+    synthetic_test_263()
