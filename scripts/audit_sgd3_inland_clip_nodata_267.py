@@ -99,7 +99,9 @@ def main():
                     raise ValueError("Provenance original asset filename differs")
                 if origin.get("clip_dimensions")!=[src.width,src.height]:
                     raise ValueError("Provenance original clip dimensions differ")
-                # The official source nodata may legitimately differ from the\n                # canonical -9999 assigned to the archived clipped float32 GeoTIFF.\n                # The original source nodata and clip nodata are recorded separately.\n                original_bounds=tuple(float(x) for x in src.bounds)
+                # The native source nodata and the clipped raster nodata can differ.
+                # The archive normalizes the clip nodata to -9999.
+                original_bounds=tuple(float(x) for x in src.bounds)
                 original_transform=[float(src.transform.a),float(src.transform.b),
                                     float(src.transform.c),float(src.transform.d),
                                     float(src.transform.e),float(src.transform.f)]
