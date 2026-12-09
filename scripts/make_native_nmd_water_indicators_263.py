@@ -6,19 +6,22 @@ grid. Classify BEFORE area-average reprojection to the actual pilot grid.
 from pathlib import Path
 import numpy as np
 import rasterio
-from rasterio.windows import Window,transform as window_transform
+from rasterio.windows import Window
+from fetch_and_compare_biomass_native import matches_expected_crs
 
 def make_water_indicators_263(source,reference,output):
-    if source.crs is None or source.crs.to_epsg()!=3006 or source.res!=(10.,10.):
+    if not matches_expected_crs(source.crs,3006) or any(abs(float(v)-10.0)>1e-8 for v in source.res):
         raise ValueError("Original source NMD 10m EPSG:3006 required")
-    if reference.crs!=source.crs or reference.res!=source.res:
+    if not matches_expected_crs(reference.crs,3006) or any(abs(float(v)-10.0)>1e-8 for v in reference.res):
         raise ValueError("Native reference indicator must match NMD resolution and CRS")
     col,row=~source.transform*(reference.transform.c,reference.transform.f)
     col=int(round(col));row=int(round(row))
-    if (source.transform* (col,row))!=(reference.transform.c,reference.transform.f):
+    if any(abs(float(a)-float(b))>0.001 for a,b in zip(source.transform*(col,row),(reference.transform.c,reference.transform.f))):
         raise ValueError("Original NMD subgrid not exact")
     if col<0 or row<0 or col+reference.width>source.width or row+reference.height>source.height:
         raise ValueError("Native NMD water crop goes outside source raster")
+    if any(abs(float(a)-float(b))>1e-8 for a,b in zip((source.transform.a,source.transform.e),(reference.transform.a,reference.transform.e))):
+        raise ValueError("Original source and native reference pixel orientation/scale mismatch")
     profile=reference.profile.copy()
     profile.update(count=2,dtype="uint8",nodata=None)
     Path(output).parent.mkdir(parents=True,exist_ok=True)
