@@ -99,9 +99,7 @@ def main():
                     raise ValueError("Provenance original asset filename differs")
                 if origin.get("clip_dimensions")!=[src.width,src.height]:
                     raise ValueError("Provenance original clip dimensions differ")
-                if origin.get("source_nodata")!=src.nodata:
-                    raise ValueError("Official source nodata and archived nodata mismatch")
-                original_bounds=tuple(float(x) for x in src.bounds)
+                # The official source nodata may legitimately differ from the\n                # canonical -9999 assigned to the archived clipped float32 GeoTIFF.\n                # The original source nodata and clip nodata are recorded separately.\n                original_bounds=tuple(float(x) for x in src.bounds)
                 original_transform=[float(src.transform.a),float(src.transform.b),
                                     float(src.transform.c),float(src.transform.d),
                                     float(src.transform.e),float(src.transform.f)]
@@ -172,6 +170,8 @@ def main():
       "SGD3_archived_clip_transform":original_transform,
       "SGD3_archived_clip_dimensions":origin["clip_dimensions"],
       "SGD3_clip_valid_pixel_count_original_10m":origin.get("valid_pixels"),
+      "SGD3_original_native_source_nodata":origin.get("source_nodata"),
+      "SGD3_archived_clip_nodata":float(orig2025.nodata),
       "SGD3_clip_provenance_asset_sha256":origin.get("asset_sha256"),
       "SGD3_acquisition_year_verified":False,
       "class_method":"Area-averaged original NMD2018 10m forest/sea/lakes to 25m; clip envelope tested at 25m cell centers; products WarpedVRT fully reprojected to 25m",
