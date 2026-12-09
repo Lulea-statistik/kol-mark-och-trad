@@ -118,8 +118,11 @@ def main():
             rr,cc,e,n,classes=zone_for_grid(coastline_affine,coastgrid,target.transform,window,strict)
             # Original source native envelope, NOT a bounding box obtained by merely
             # projecting corners, since both target and original are verified EPSG:3006.
-            inside=(e>=original_bounds[0])&(e<original_bounds[2])&(
-                    n>=original_bounds[1])&(n<original_bounds[3])
+            # WarpedVRT area averaging can use partial source coverage even when
+            # a 25m cell CENTRE lies just outside the original clip envelope.
+            # Use positive-area pixel-footprint intersection instead.
+            inside=(e+12.5>original_bounds[0])&(e-12.5<original_bounds[2])&(
+                    n+12.5>original_bounds[1])&(n-12.5<original_bounds[3])
             values={year:np.ma.asarray(view.read(1,window=window,masked=True),dtype="float64").filled(np.nan)[rr,cc]
                     for year,view in products.items()}
             valid={year:np.isfinite(v)&(v>=0) for year,v in values.items()}
@@ -174,7 +177,7 @@ def main():
       "SGD3_archived_clip_nodata":float(orig2025.nodata),
       "SGD3_clip_provenance_asset_sha256":origin.get("asset_sha256"),
       "SGD3_acquisition_year_verified":False,
-      "class_method":"Area-averaged original NMD2018 10m forest/sea/lakes to 25m; clip envelope tested at 25m cell centers; products WarpedVRT fully reprojected to 25m",
+      "class_method":"Area-averaged original NMD2018 10m forest/sea/lakes to 25m; archived clip envelope intersected with full 25m cell FOOTPRINTS, not just centers; products WarpedVRT fully reprojected to 25m",
       "all_target_windows_no_stride":True,
       "strict_NMD2018_forest_population_exact_265":True,
       "all_three_product_coverage_exact_266":True,
