@@ -25,6 +25,8 @@ from audit_sgd3_nonharvest_age_sis_blocks_247 import Strata247
 from audit_biomass_model_decision_248 import Decision248
 from audit_real_marine_distance_261 import MarineCoast261
 from audit_coastal_common_support_262 import AdjustedCoast262
+from audit_nmd_land_north_south_263 import LandNorthSouth263
+from make_native_nmd_water_indicators_263 import make_water_indicators_263
 from audit_real_age2010_on_248_cohort_254 import HistoricalAge254
 from audit_paired_age2010_2025_255 import PairedAge255
 from audit_age2000_2005_2010_consistency_256 import HistoricalTripleAge256
@@ -126,6 +128,14 @@ def analyze(args):
         land=st.enter_context(WarpedVRT(indicator,crs=target.crs,
             transform=target.transform,width=target.width,height=target.height,
             resampling=Resampling.average,dtype="float32"))
+        water_view_263=None
+        if args.north_south_land_263:
+            water_native_path=args.workdir/'nmd_native_10m_water_263.tif'
+            make_water_indicators_263(nmd,indicator,water_native_path)
+            water_native=st.enter_context(rasterio.open(water_native_path))
+            water_view_263=st.enter_context(WarpedVRT(water_native,crs=target.crs,
+                transform=target.transform,width=target.width,height=target.height,
+                resampling=Resampling.average,dtype='float32'))
         views={}
         for name,path in (("biomass2015",args.biomass2015),
                           ("biomass2018",args.biomass2018)):
@@ -379,7 +389,9 @@ def analyze(args):
         sgd3_246=ScanEvent246() if args.sgd3_timing_flags_246 else None
         sgd3_247=Strata247() if args.sgd3_timing_flags_246 else None
         biomass_models_248=Decision248() if args.sgd3_timing_flags_246 else None
-        marine_coast_261=(AdjustedCoast262(args.marine_coast_261) if args.coastal_adjusted_262 else MarineCoast261(args.marine_coast_261)) if args.marine_coast_261 else None
+        marine_coast_261=(LandNorthSouth263(args.marine_coast_261) if args.north_south_land_263 else AdjustedCoast262(args.marine_coast_261) if args.coastal_adjusted_262 else MarineCoast261(args.marine_coast_261)) if args.marine_coast_261 else None
+        if args.north_south_land_263 and not (args.marine_coast_261 and args.coastal_adjusted_262):
+            raise ValueError('PR263 requires real marine coastline and coastal comparison pipeline')
         if args.coastal_adjusted_262 and not args.marine_coast_261:
             raise ValueError('PR262 requires verified PR261 marine coastline')
         if marine_coast_261 is not None and not args.sgd3_timing_flags_246:
@@ -538,6 +550,11 @@ def analyze(args):
                                 if marine_coast_261 is not None:
                                     marine_coast_261.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
                                         v15,v18,b3,scan3,share,sis_values['pine'],sis_values['spruce'],target.transform,w)
+                                    if args.north_south_land_263:
+                                        nativewater=water_view_263.read([1,2],window=w)
+                                        marine_coast_261.audit_add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
+                                            v15,v18,b3,scan3,share,sis_values['pine'],sis_values['spruce'],
+                                            target.transform,w,fractions[0],fractions[3],nativewater[0],nativewater[1])
                                 if age2010_254 is not None:
                                     age10=np.ma.asarray(age2010_254_view.read(1,window=w,masked=True),dtype='float64').filled(np.nan)
                                     age2010_254.add(base,yearbits,joint,newer,ag['pine2025'],ag['spruce2025'],
@@ -1144,6 +1161,7 @@ def analyze(args):
         sgd3_report_247=sgd3_247.report() if sgd3_247 is not None else None
         biomass_models_report_248=biomass_models_248.report() if biomass_models_248 is not None else None
         marine_coast_report_261=marine_coast_261.report() if marine_coast_261 is not None else None
+        north_south_land_report_263=marine_coast_261.report_land_north_south() if args.north_south_land_263 else None
         age2010_report_254=age2010_254.report() if age2010_254 is not None else None
         paired_age_report_255=paired_age_255.report() if paired_age_255 is not None else None
         triple_age_report_256=historical_triple_256.report() if historical_triple_256 is not None else None
@@ -1183,6 +1201,7 @@ def analyze(args):
             "sgd3_no_harvest_ages_sis_spatial_blocks_247":sgd3_report_247,
             "biomass_2025_three_model_decision_248":biomass_models_report_248,
             "marine_coast_distance_261":marine_coast_report_261,
+            "nmd_strict_land_north_south_263":north_south_land_report_263,
             "historical_age2010_exact_248_cohort_254":age2010_report_254,
             "paired_model_age2010_2025_diagnostic_255":paired_age_report_255,
             "historical_age2000_2005_2010_consistency_256":triple_age_report_256,
@@ -1275,6 +1294,7 @@ def main():
     p.add_argument("--age2010-254",type=Path)
     p.add_argument("--marine-coast-261",type=Path)
     p.add_argument("--coastal-adjusted-262",action="store_true")
+    p.add_argument("--north-south-land-263",action="store_true")
     p.add_argument("--age2000-256",type=Path)
     p.add_argument("--age2005-256",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
