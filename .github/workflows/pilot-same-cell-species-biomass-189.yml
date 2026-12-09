@@ -53,6 +53,7 @@ on:
       - "scripts/audit_coastal_common_support_262.py"
       - "scripts/audit_nmd_land_north_south_263.py"
       - "scripts/audit_north_south_block_robustness_264.py"
+      - "docs/rekonstruktion-nord-syd-blockrobusthet-264.md"
       - "scripts/make_native_nmd_water_indicators_263.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
