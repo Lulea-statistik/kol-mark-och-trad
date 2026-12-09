@@ -8,7 +8,8 @@ it is NOT a legal shoreline survey or proof of historical land.
 from collections import defaultdict, Counter
 from datetime import date
 import numpy as np
-from audit_real_marine_distance_261 import MarineCoast261, LABELS
+from audit_real_marine_distance_261 import LABELS
+from audit_coastal_common_support_262 import AdjustedCoast262
 
 NORTH_SPLIT_M=7300000
 MIN_ARM=20
@@ -16,7 +17,7 @@ FIELD_LIST=("SLU2015","SGD2","SGD3","SI_pine","spruce_share_2015")
 FIRST=(date(2025,1,1)-date(1970,1,1)).days
 LAST=(date(2026,1,1)-date(1970,1,1)).days
 
-class LandNorthSouth263(MarineCoast261):
+class LandNorthSouth263(AdjustedCoast262):
     def __init__(self,shapefile):
         super().__init__(shapefile)
         self.land_counts=defaultdict(Counter)
