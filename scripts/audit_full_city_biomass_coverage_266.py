@@ -193,4 +193,27 @@ def main():
     print("PASS_REAL_FULL_CITY_THREE_PRODUCT_COVERAGE_266",all_group["strict"],
           "valid",*[all_group["valid_"+y] for y in KEYS])
 
-if __name__=="__main__":main()
+def synthetic_test_266():
+    q=Counter()
+    valid=np.ones(5,dtype=bool)
+    vals={"2015":np.array([10.,20.,30.,np.nan,50.]),
+          "2018":np.array([11.,22.,33.,44.,55.]),
+          "2025":np.array([12.,24.,np.nan,48.,60.])}
+    old=np.array([0,0,0,1,0])
+    new=np.array([0,0,0,0,1])
+    undated=np.array([0,0,0,0,0])
+    fill_group(q,valid,vals,old,new,undated)
+    assert q["strict"]==5
+    assert q["valid_2015"]==4 and q["valid_2018"]==5 and q["valid_2025"]==4
+    assert q["all_three_valid"]==3
+    assert q["all_three_no_recorded_events"]==2
+    assert q["paired_2015_2018"]==4
+    assert q["paired_2018_2025"]==4
+    assert q["paired_2015_2025"]==3
+    assert q["no_recorded_events"]==3
+    print("PASS_SYNTHETIC_266_COMMON_CELLS_NODATA_HARVEST")
+
+if __name__=="__main__":
+    synthetic_test_266()
+    main()
+
