@@ -50,6 +50,7 @@ on:
       - "scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py"
       - "scripts/audit_biomass_model_decision_248.py"
       - "scripts/audit_real_marine_distance_261.py"
+      - "scripts/audit_coastal_common_support_262.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
       - "scripts/audit_age2000_2005_2010_consistency_256.py"
@@ -530,6 +531,10 @@ jobs:
               print('PASS_GSHHG_261_ARCHIVE',len(members))
           PY
           test -s /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp
+      - name: Test matched forest stratum calculations 262
+        run: |
+          python -m py_compile scripts/audit_coastal_common_support_262.py
+          PYTHONPATH=scripts python scripts/audit_coastal_common_support_262.py
       - name: Synthetic exact nearest coastline and zonal partition 261
         run: |
           python -m py_compile scripts/audit_real_marine_distance_261.py
@@ -542,6 +547,7 @@ jobs:
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
             --marine-coast-261 /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
+            --coastal-adjusted-262 \
             --age2010-254 /tmp/age2010-254/lulea_forest_age_2010_source_crs_clip.tif \
             --age2000-256 /tmp/age2000-2005-256/lulea_forest_age_2000_source_crs_clip.tif \
             --age2005-256 /tmp/age2000-2005-256/lulea_forest_age_2005_source_crs_clip.tif \
@@ -749,6 +755,47 @@ jobs:
           git add docs/data/biomass_real_marine_coast_distances_261.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real GSHHG coast-distance source comparison 261 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish real baseline-standardized coastal differences on common 20km blocks 262
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          full=o['marine_coast_distance_261']
+          d=full['common_support_diagnostic_262']
+          previous=json.load(open('docs/data/biomass_real_marine_coast_distances_261.json',encoding='utf-8'))
+          assert d['status']=='REAL_COMMON_SUPPORT_COAST_PRODUCT_DIFFERENCES_NOT_GROWTH'
+          assert d['same_fixed_pilot_cells']==full['exact_pilot_cells']==previous['exact_pilot_cells']==75423
+          assert len(d['comparisons'])==2
+          assert d['zones_10km_plus_excluded_due_to_single_block_and_no_25km_plus_sample']
+          assert d['2025_model_ages_not_used_as_adjustment_features'] is True
+          assert d['physical_v2_approved'] is False
+          assert d['observational_common_support_not_causal_effect']
+          for x in d['comparisons']:
+              assert x['near_cells_in_common_support']<=18116
+              assert x['common_support_20km_blocks']<=6
+              if x['common_support_20km_blocks']<3:
+                  assert x['sufficient_for_spatial_inference'] is False
+          target=Path('docs/data/biomass_coastal_common_support_262.json')
+          target.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_COAST_COMMON_SUPPORT_262',[(x['comparison_zone'],x['common_support_strata'],x['common_support_20km_blocks']) for x in d['comparisons']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-coastal-same-forest-strata-262
+          path: docs/data/biomass_coastal_common_support_262.json
+      - name: Commit verified coastal common support audit 262
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_coastal_common_support_262.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real coast matched-forest baseline contrasts 262 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244

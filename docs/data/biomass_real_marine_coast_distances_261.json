@@ -148,5 +148,58 @@
   "independent_field_validation_completed": false,
   "sample_is_unbiased_municipality": false,
   "2025_model_ages_retrospective_only": true,
-  "no_physical_v2": true
+  "no_physical_v2": true,
+  "common_support_diagnostic_262": {
+    "status": "REAL_COMMON_SUPPORT_COAST_PRODUCT_DIFFERENCES_NOT_GROWTH",
+    "same_fixed_pilot_cells": 75423,
+    "analysis_crs": "EPSG:3006",
+    "cell_size_m": 25,
+    "coastal_comparison_strata": {
+      "20km_geographic_block": "east/north integer grid EPSG3006",
+      "SLU2015_biomass_tonTSha_bins": "<75, 75-125, >=125",
+      "2015_spruce_fraction_bins": "<1/3, 1/3-2/3, >=2/3",
+      "raw_SIS_pine_bins": "<18, 18-24, >=24 (units not producer-certified)",
+      "min_cells_per_zone_in_each_matched_stratum": 20
+    },
+    "comparisons": [
+      {
+        "near_zone": "0-1km",
+        "comparison_zone": "1-3km",
+        "common_support_strata": 25,
+        "common_support_20km_blocks": 2,
+        "near_cells_in_common_support": 14773,
+        "comparison_cells_in_common_support": 13259,
+        "matched_min_count_weights_total": 7574,
+        "zone_difference_near_minus_comparison": {
+          "SGD2_minus_SLU2015": 1.1713665043729038,
+          "SGD3_minus_SGD2": 2.2058902857877003
+        },
+        "sufficient_for_spatial_inference": false,
+        "definition": "Weighted mean of within-exact-stratum differences; weight=min(n_near,n_comparison), NOT annual growth",
+        "calibrated_biological_growth": false
+      },
+      {
+        "near_zone": "0-1km",
+        "comparison_zone": "3-10km",
+        "common_support_strata": 15,
+        "common_support_20km_blocks": 1,
+        "near_cells_in_common_support": 6738,
+        "comparison_cells_in_common_support": 5194,
+        "matched_min_count_weights_total": 4713,
+        "zone_difference_near_minus_comparison": {
+          "SGD2_minus_SLU2015": 4.526378150993077,
+          "SGD3_minus_SGD2": 0.08776690533498965
+        },
+        "sufficient_for_spatial_inference": false,
+        "definition": "Weighted mean of within-exact-stratum differences; weight=min(n_near,n_comparison), NOT annual growth",
+        "calibrated_biological_growth": false
+      }
+    ],
+    "zones_10km_plus_excluded_due_to_single_block_and_no_25km_plus_sample": true,
+    "2025_model_ages_not_used_as_adjustment_features": true,
+    "source_years_and_biomass_component_equivalence_verified": false,
+    "observational_common_support_not_causal_effect": true,
+    "independent_field_growth_validation": false,
+    "physical_v2_approved": false
+  }
 }

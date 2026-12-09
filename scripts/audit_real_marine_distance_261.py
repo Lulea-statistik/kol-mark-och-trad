@@ -89,6 +89,8 @@ class MarineCoast261:
           "spruce_share_2015":share[rr,cc],
           "model_age_pine_2025":pine[rr,cc],
           "model_age_spruce_2025":spruce[rr,cc]}
+        if hasattr(self,"stratify_add"):
+            self.stratify_add(zone,bx,by,fields)
         self.n+=len(rr)
         for key,a in fields.items():
             self.sum_all[key]+=float(np.sum(a,dtype="float64"))
