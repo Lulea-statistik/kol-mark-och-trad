@@ -1,0 +1,99 @@
+{
+  "status": "REAL_NMD2018_STRICT_LAND_AND_COMPARABLE_NORTH_SOUTH_PRODUCT_DIAGNOSTIC",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_nmd_crs": "EPSG:3006",
+  "nmd_native_cell_m": 10,
+  "fixed_sample_cells": 75423,
+  "strict_land_cells": 54377,
+  "strict_land_rule": "NMD2018 native-class-before-reprojection forest>=99%,known>=99%, marine 62 and inland 61 each <=0.1% of 25m cell",
+  "strict_land_is_surveyed_legal_land": false,
+  "distance_to_coast_is_land_side_test": false,
+  "zones": [
+    {
+      "zone": "0-1km",
+      "selected": 18116,
+      "strict_land": 12897,
+      "nmd_water_overlap": 186,
+      "nmd_sea_overlap": 148,
+      "nmd_lake_overlap": 38,
+      "all_SGD2_minus_SLU2015": 3.347663374682829,
+      "all_SGD3_minus_SGD2": 6.248578090631138,
+      "strict_SGD2_minus_SLU2015": 4.02831664768991,
+      "strict_SGD3_minus_SGD2": 5.981632976002533
+    },
+    {
+      "zone": "1-3km",
+      "selected": 16258,
+      "strict_land": 12034,
+      "nmd_water_overlap": 123,
+      "nmd_sea_overlap": 1,
+      "nmd_lake_overlap": 122,
+      "all_SGD2_minus_SLU2015": 9.132183845228802,
+      "all_SGD3_minus_SGD2": -0.6440506711123776,
+      "strict_SGD2_minus_SLU2015": 9.974795395895672,
+      "strict_SGD3_minus_SGD2": -1.9442603324950287
+    },
+    {
+      "zone": "3-10km",
+      "selected": 37146,
+      "strict_land": 26319,
+      "nmd_water_overlap": 159,
+      "nmd_sea_overlap": 0,
+      "nmd_lake_overlap": 159,
+      "all_SGD2_minus_SLU2015": 8.019263811374962,
+      "all_SGD3_minus_SGD2": -1.0793846476333084,
+      "strict_SGD2_minus_SLU2015": 8.467963557198114,
+      "strict_SGD3_minus_SGD2": -2.7077172994282437
+    },
+    {
+      "zone": "10-25km",
+      "selected": 3903,
+      "strict_land": 3127,
+      "nmd_water_overlap": 14,
+      "nmd_sea_overlap": 0,
+      "nmd_lake_overlap": 14,
+      "all_SGD2_minus_SLU2015": 18.888879083285964,
+      "all_SGD3_minus_SGD2": -3.4681198575574252,
+      "strict_SGD2_minus_SLU2015": 20.739319306957025,
+      "strict_SGD3_minus_SGD2": -5.472294859585763
+    },
+    {
+      "zone": "25km+",
+      "selected": 0,
+      "strict_land": 0,
+      "nmd_water_overlap": 0,
+      "nmd_sea_overlap": 0,
+      "nmd_lake_overlap": 0,
+      "all_SGD2_minus_SLU2015": null,
+      "all_SGD3_minus_SGD2": null,
+      "strict_SGD2_minus_SLU2015": null,
+      "strict_SGD3_minus_SGD2": null
+    }
+  ],
+  "north_south": {
+    "split_northing_m": 7300000,
+    "north_definition": "EPSG3006 northing >=7300000m",
+    "south_definition": "EPSG3006 northing <7300000m",
+    "strata": "same EPSG3006 east 20km block, coast zone <=10km, 2015 biomass <75/75-125/>=125, spruce fraction <1/3/1/3-2/3/>=2/3, raw pine site index <18/18-24/>=24",
+    "min_cells_per_group_per_stratum": 20,
+    "matched_strata": 42,
+    "matched_east_20km_bands": 2,
+    "matched_coast_zones": 3,
+    "south_cells_in_matches": 23589,
+    "north_cells_in_matches": 11759,
+    "weighted_matched_count": 7923,
+    "north_minus_south_product_contrasts_ton_TS_ha": {
+      "SGD2_minus_SLU2015": -0.7361405584605741,
+      "SGD3_minus_SGD2": -13.008661658731603
+    },
+    "sufficient_geographic_replication": false,
+    "physical_growth_difference_proven": false
+  },
+  "nmd2018_not_proof_of_land_2015_or_2025": true,
+  "wind_exposure_measured": false,
+  "2025_age_used_as_adjustment": false,
+  "geographic_sample_not_full_inland": true,
+  "independent_biomass_growth_validation": false,
+  "physical_v2_approved": false
+}
