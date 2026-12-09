@@ -54,6 +54,10 @@ on:
       - "scripts/audit_nmd_land_north_south_263.py"
       - "scripts/audit_north_south_block_robustness_264.py"
       - "scripts/audit_full_city_forest_coast_265.py"
+      - "scripts/audit_full_city_biomass_coverage_266.py"
+      - "scripts/audit_sgd3_inland_clip_nodata_267.py"
+      - "docs/rekonstruktion-sgd3-inland-nodata-kallrevision-267.md"
+      - "docs/rekonstruktion-fullstandig-biomassatackning-266.md"
       - "docs/rekonstruktion-fullstandig-inlands-tackning-265.md"
       - "docs/rekonstruktion-nord-syd-blockrobusthet-264.md"
       - "scripts/make_native_nmd_water_indicators_263.py"
@@ -604,6 +608,103 @@ jobs:
           git add docs/data/biomass_full_city_forest_inland_265.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real full 25m municipal forest coastal inland coverage 265 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Audit full-city same-NMD 2015 2018 2025 biomass product support 266
+        run: |
+          python -m py_compile scripts/audit_full_city_biomass_coverage_266.py
+          PYTHONPATH=scripts python scripts/audit_full_city_biomass_coverage_266.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --post2018-events /tmp/harvest_2019_2025_private_239.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --biomass2025 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_source_crs_clip.tif \
+            --marine-coast /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
+            --prior-265 docs/data/biomass_full_city_forest_inland_265.json \
+            --workdir /tmp/full-lulea-biomass-266 \
+            --output /tmp/full_lulea_biomass_266.json
+          python - <<'PY'
+          import json
+          o=json.load(open('/tmp/full_lulea_biomass_266.json',encoding='utf-8'))
+          p=json.load(open('docs/data/biomass_full_city_forest_inland_265.json',encoding='utf-8'))
+          assert o['status']=='REAL_FULL_CITY_2015_2018_2025_BIOMASS_PRODUCT_COVERAGE_NOT_GROWTH'
+          assert o['same_full_city_NMD_strict_land_population_as_265']
+          assert o['all_city']['strict_forest_cells']==p['strict_NMD2018_forest_cells']==1425058
+          assert o['all_city']['no_recorded_events']==p['strict_forest_no_registered_2003_2025_events']==1315639
+          assert sum(z['strict_forest_cells'] for z in o['zones'])==1425058
+          assert sum(z['all_three_valid'] for z in o['zones'])==o['all_city']['all_three_valid']
+          assert o['no_stride_and_no_2025_age_or_scan_date_filter']
+          assert o['all_grid_coast_distance_is_100m_approximation']
+          assert o['all_three_product_means_reflect_model_generation_not_measured_growth']
+          assert o['model_selection_or_physical_biomass_v2_approved'] is False
+          print('PASS_FULL_CITY_ALL_THREE_PRODUCT_COVERAGE_266',
+                [(z['zone'],z['all_three_valid']) for z in o['zones']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-full-city-three-biomass-products-266
+          path: /tmp/full_lulea_biomass_266.json
+      - name: Publish real full-city paired product coverage 266
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/full_lulea_biomass_266.json docs/data/biomass_full_city_biomass_coverage_266.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_full_city_biomass_coverage_266.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real full-city 2015 2018 2025 biomass coverage 266 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Diagnose official SGD3 archive clip envelope vs NoData on whole city 267
+        run: |
+          python -m py_compile scripts/audit_sgd3_inland_clip_nodata_267.py
+          PYTHONPATH=scripts python scripts/audit_sgd3_inland_clip_nodata_267.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --biomass2025 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_source_crs_clip.tif \
+            --provenance2025 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_provenance.json \
+            --marine-coast /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
+            --prior265 docs/data/biomass_full_city_forest_inland_265.json \
+            --prior266 docs/data/biomass_full_city_biomass_coverage_266.json \
+            --workdir /tmp/sgd3-clip-nodata-267 \
+            --output /tmp/sgd3_clip_nodata_267.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/sgd3_clip_nodata_267.json',encoding='utf-8'))
+          a=json.load(open('docs/data/biomass_full_city_biomass_coverage_266.json',encoding='utf-8'))
+          assert r['status']=='REAL_SGD3_OFFICIAL_ARCHIVED_CLIP_ENVELOPE_VS_NODATA_DIAGNOSTIC_NOT_SOURCE_ABSENCE_PROOF'
+          assert r['total']['strict']==1425058
+          assert r['total']['sgd3_valid']==a['all_city']['individual_product_valid_counts']['2025']==916358
+          assert r['total']['slu2015_valid']==a['all_city']['individual_product_valid_counts']['2015']==1298054
+          assert r['total']['sgd2_valid']==a['all_city']['individual_product_valid_counts']['2018']==1425058
+          inland=next(z for z in r['zones'] if z['zone']=='25km+')
+          assert inland['strict']==141590 and inland['sgd3_valid']==0
+          assert r['all_target_windows_no_stride'] and r['original_Norrbotten_TIFF_pixel_by_pixel_test_completed'] is False
+          assert r['inside_clip_envelope_nodata_cause_not_verified_without_original_source']
+          assert r['physical_v2_approved'] is False
+          print('PASS_REAL_SGD3_267_DIAGNOSIS',r['total']['sgd3_nodata_inside_envelope'],
+                inland['inside_clip_envelope'],inland['outside_clip_envelope'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-original-clip-envelope-vs-nodata-267
+          path: /tmp/sgd3_clip_nodata_267.json
+      - name: Publish verifiable SGD3 official clip coverage diagnosis 267
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/sgd3_clip_nodata_267.json docs/data/biomass_sgd3_clip_nodata_inland_267.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sgd3_clip_nodata_inland_267.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real SGD3 original clip envelope vs inland nodata 267 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
