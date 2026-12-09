@@ -1,0 +1,37 @@
+name: Audit real geographic biomass contrasts and coastal hypothesis 260
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_geographic_coast_260.py"
+      - "docs/rekonstruktion-kust-inland-hypotes-260.md"
+      - ".github/workflows/audit-biomass-geographic-coast-260.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm real exact block comparisons and source contrasts
+        run: |
+          python -m py_compile scripts/audit_biomass_geographic_coast_260.py
+          python scripts/audit_biomass_geographic_coast_260.py
+          python - <<'PY'
+          import json,math
+          x=json.load(open("docs/data/biomass_geographic_coast_hypothesis_260.json",encoding="utf-8"))
+          assert x["exact_pilot_cells"]==75423
+          assert x["analysis_crs"]=="EPSG:3006"
+          assert len(x["blocks"])==6
+          assert math.isclose(x["contrasts"]["SGD3_minus_SGD2"]["cohort_mean_ton_TS_ha"],0.6509601972063592,abs_tol=1e-8)
+          assert x["actual_distance_to_marine_coast_computed"] is False
+          assert x["model_product_contrast_is_observed_biomass_growth"] is False
+          print("PASS_GEOGRAPHIC_NO_FALSE_COAST_GROWTH_CLAIM_260")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-geographic-biomass-coast-hypothesis-260
+          path: docs/data/biomass_geographic_coast_hypothesis_260.json
