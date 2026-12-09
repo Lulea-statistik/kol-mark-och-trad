@@ -95,5 +95,135 @@
   "2025_age_used_as_adjustment": false,
   "geographic_sample_not_full_inland": true,
   "independent_biomass_growth_validation": false,
-  "physical_v2_approved": false
+  "physical_v2_approved": false,
+  "north_south_robustness_264": {
+    "status": "REAL_PR263_NORTH_SOUTH_SPATIAL_SUPPORT_ROBUSTNESS_NOT_BIOLOGICAL_GROWTH",
+    "fixed_same_cohort_cells": 75423,
+    "strict_land_cells": 54377,
+    "analysis_crs": "EPSG:3006",
+    "cell_size_m": 25,
+    "same_NMD2018_strict_land_mask": true,
+    "same_263_northing_split_m": 7300000,
+    "same_263_matching_strata": "same EPSG3006 east 20km block, coast zone <=10km, 2015 biomass <75/75-125/>=125, spruce fraction <1/3/1/3-2/3/>=2/3, raw pine site index <18/18-24/>=24",
+    "overall_reproduces_263": {
+      "common_support_strata": 42,
+      "south_cells": 23589,
+      "north_cells": 11759,
+      "matched_weight": 7923,
+      "east_20km_bands": 2,
+      "coast_zones": 3,
+      "north_minus_south_product_contrasts_ton_TS_ha": {
+        "SGD2_minus_SLU2015": -0.7361405584605741,
+        "SGD3_minus_SGD2": -13.008661658731603
+      }
+    },
+    "per_east_20km_band": [
+      {
+        "east_20km": 40,
+        "common_support_strata": 23,
+        "south_cells": 18109,
+        "north_cells": 5453,
+        "matched_weight": 5072,
+        "east_20km_bands": 1,
+        "coast_zones": 2,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": -6.599103073121762,
+          "SGD3_minus_SGD2": -11.29194241251813
+        }
+      },
+      {
+        "east_20km": 41,
+        "common_support_strata": 19,
+        "south_cells": 5480,
+        "north_cells": 6306,
+        "matched_weight": 2851,
+        "east_20km_bands": 1,
+        "coast_zones": 2,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": 9.694215763658521,
+          "SGD3_minus_SGD2": -16.062747950136277
+        }
+      }
+    ],
+    "per_coast_zone": [
+      {
+        "coast_zone": "0-1km",
+        "common_support_strata": 13,
+        "south_cells": 4967,
+        "north_cells": 4782,
+        "matched_weight": 2398,
+        "east_20km_bands": 1,
+        "coast_zones": 1,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": 8.561100002466459,
+          "SGD3_minus_SGD2": -14.476593668367965
+        }
+      },
+      {
+        "coast_zone": "1-3km",
+        "common_support_strata": 12,
+        "south_cells": 1016,
+        "north_cells": 2214,
+        "matched_weight": 762,
+        "east_20km_bands": 2,
+        "coast_zones": 1,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": 3.9026293441141076,
+          "SGD3_minus_SGD2": -16.596488176423172
+        }
+      },
+      {
+        "coast_zone": "3-10km",
+        "common_support_strata": 17,
+        "south_cells": 17606,
+        "north_cells": 4763,
+        "matched_weight": 4763,
+        "east_20km_bands": 1,
+        "coast_zones": 1,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": -6.159093640733288,
+          "SGD3_minus_SGD2": -11.69561845789411
+        }
+      }
+    ],
+    "leave_one_east_band_out": [
+      {
+        "omitted_east_20km": 40,
+        "common_support_strata": 19,
+        "south_cells": 5480,
+        "north_cells": 6306,
+        "matched_weight": 2851,
+        "east_20km_bands": 1,
+        "coast_zones": 2,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": 9.694215763658521,
+          "SGD3_minus_SGD2": -16.062747950136277
+        }
+      },
+      {
+        "omitted_east_20km": 41,
+        "common_support_strata": 23,
+        "south_cells": 18109,
+        "north_cells": 5453,
+        "matched_weight": 5072,
+        "east_20km_bands": 1,
+        "coast_zones": 2,
+        "north_minus_south_product_contrasts_ton_TS_ha": {
+          "SGD2_minus_SLU2015": -6.599103073121762,
+          "SGD3_minus_SGD2": -11.29194241251813
+        }
+      }
+    ],
+    "all_observed_east_bands_same_sign_2018_2025": true,
+    "geographic_replication_min_3_east_bands_met": false,
+    "do_not_infer_p_value_or_95pct_CI_from_25m_cells": true,
+    "leave_one_east_band_out_is_not_independent_out_of_sample_validation": true,
+    "no_registered_harvest_does_not_prove_undisturbed": true,
+    "product_generation_bias_not_controlled": true,
+    "2025_modelled_age_is_not_historical_predictor": true,
+    "geographical_restriction_excludes_real_northern_inland": true,
+    "cannot_establish_physical_biomass_growth": true,
+    "physical_v2_approved": false,
+    "decision": "NO_GENERAL_NORTH_SOUTH_GROWTH_CLAIM_IF_FEWER_THAN_3_EAST_BANDS"
+  }
 }
