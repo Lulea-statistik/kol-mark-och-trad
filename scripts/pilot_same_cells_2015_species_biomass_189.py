@@ -24,6 +24,7 @@ from audit_sgd3_2025_scan_harvest_timing_246 import ScanEvent246
 from audit_sgd3_nonharvest_age_sis_blocks_247 import Strata247
 from audit_biomass_model_decision_248 import Decision248
 from audit_real_marine_distance_261 import MarineCoast261
+from audit_coastal_common_support_262 import AdjustedCoast262
 from audit_real_age2010_on_248_cohort_254 import HistoricalAge254
 from audit_paired_age2010_2025_255 import PairedAge255
 from audit_age2000_2005_2010_consistency_256 import HistoricalTripleAge256
@@ -378,7 +379,9 @@ def analyze(args):
         sgd3_246=ScanEvent246() if args.sgd3_timing_flags_246 else None
         sgd3_247=Strata247() if args.sgd3_timing_flags_246 else None
         biomass_models_248=Decision248() if args.sgd3_timing_flags_246 else None
-        marine_coast_261=MarineCoast261(args.marine_coast_261) if args.marine_coast_261 else None
+        marine_coast_261=(AdjustedCoast262(args.marine_coast_261) if args.coastal_adjusted_262 else MarineCoast261(args.marine_coast_261)) if args.marine_coast_261 else None
+        if args.coastal_adjusted_262 and not args.marine_coast_261:
+            raise ValueError('PR262 requires verified PR261 marine coastline')
         if marine_coast_261 is not None and not args.sgd3_timing_flags_246:
             raise ValueError('PR261 requires exact real #248 mask, not a new selected cohort')
         age2010_254=HistoricalAge254() if args.age2010_254 else None
@@ -1271,6 +1274,7 @@ def main():
     p.add_argument("--biomass2010",type=Path)
     p.add_argument("--age2010-254",type=Path)
     p.add_argument("--marine-coast-261",type=Path)
+    p.add_argument("--coastal-adjusted-262",action="store_true")
     p.add_argument("--age2000-256",type=Path)
     p.add_argument("--age2005-256",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
