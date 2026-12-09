@@ -56,6 +56,8 @@ on:
       - "scripts/audit_full_city_forest_coast_265.py"
       - "scripts/audit_full_city_biomass_coverage_266.py"
       - "scripts/audit_sgd3_inland_clip_nodata_267.py"
+      - "scripts/audit_original_sgd3_10m_norrbotten_268.py"
+      - "docs/rekonstruktion-sgd3-original-10m-kalltest-268.md"
       - "docs/rekonstruktion-sgd3-inland-nodata-kallrevision-267.md"
       - "docs/rekonstruktion-fullstandig-biomassatackning-266.md"
       - "docs/rekonstruktion-fullstandig-inlands-tackning-265.md"
@@ -705,6 +707,53 @@ jobs:
           git add docs/data/biomass_sgd3_clip_nodata_inland_267.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real SGD3 original clip envelope vs inland nodata 267 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Compare original Norrbotten native SGD3 10m sampled pixels against archive 268
+        run: |
+          python -m py_compile scripts/audit_original_sgd3_10m_norrbotten_268.py
+          PYTHONPATH=scripts python scripts/audit_original_sgd3_10m_norrbotten_268.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --archived2025 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_source_crs_clip.tif \
+            --provenance2025 /tmp/model-raster/lulea_biomass_sgd3_omdrev3_provenance.json \
+            --marine-coast /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
+            --prior265 docs/data/biomass_full_city_forest_inland_265.json \
+            --prior266 docs/data/biomass_full_city_biomass_coverage_266.json \
+            --prior267 docs/data/biomass_sgd3_clip_nodata_inland_267.json \
+            --workdir /tmp/sgd3-original-native-268 \
+            --output /tmp/sgd3-original-native-268.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/sgd3-original-native-268.json',encoding='utf-8'))
+          assert r['status']=='REAL_OFFICIAL_NORRBOTTEN_SGD3_NATIVE_10M_SAMPLE_VS_ARCHIVED_CLIP_268'
+          assert r['analysis_crs']=='EPSG:3006'
+          assert r['strict_NMD2018_full_cohort_cells']==1425058
+          assert r['archived_SGD3_25m_valid_cells']==916358
+          assert r['archived_SGD3_25m_missing_cells']==508700
+          assert r['samples_count']==len(r['samples'])>0
+          assert r['original_source_nodata']==-1 and r['archived_clip_nodata']==-9999
+          assert not r['sample_comparison_counts'].get('VALID_DIFFERENT',0)
+          assert not r['sample_comparison_counts'].get('SOURCE_NODATA_ARCHIVE_VALID',0)
+          assert r['sample_does_not_establish_population_wide_original_nodata'] is True
+          assert r['biological_growth_estimated'] is False
+          print('PASS_REAL_OFFICIAL_SOURCE_NATIVE_268',r['samples_count'],r['sample_comparison_counts'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-SGD3-original-Norrbotten-native-10m-sampled-268
+          path: /tmp/sgd3-original-native-268.json
+      - name: Publish independently source-tested original SGD3 samples 268
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/sgd3-original-native-268.json docs/data/biomass_sgd3_original_native_sample_268.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_sgd3_original_native_sample_268.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real original native Norrbotten SGD3 inland source spot-check 268 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
