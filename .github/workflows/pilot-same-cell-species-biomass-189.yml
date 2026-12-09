@@ -52,6 +52,7 @@ on:
       - "scripts/audit_real_marine_distance_261.py"
       - "scripts/audit_coastal_common_support_262.py"
       - "scripts/audit_nmd_land_north_south_263.py"
+      - "scripts/audit_north_south_block_robustness_264.py"
       - "scripts/make_native_nmd_water_indicators_263.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
@@ -533,6 +534,10 @@ jobs:
               print('PASS_GSHHG_261_ARCHIVE',len(members))
           PY
           test -s /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp
+      - name: Test exact matched north south block-support and block jackknife 264
+        run: |
+          python -m py_compile scripts/audit_north_south_block_robustness_264.py
+          PYTHONPATH=scripts python scripts/audit_north_south_block_robustness_264.py
       - name: Test strict NMD land and matched north south code 263
         run: |
           python -m py_compile scripts/audit_nmd_land_north_south_263.py scripts/make_native_nmd_water_indicators_263.py
@@ -556,6 +561,7 @@ jobs:
             --marine-coast-261 /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
             --coastal-adjusted-262 \
             --north-south-land-263 \
+            --north-south-block-264 \
             --age2010-254 /tmp/age2010-254/lulea_forest_age_2010_source_crs_clip.tif \
             --age2000-256 /tmp/age2000-2005-256/lulea_forest_age_2000_source_crs_clip.tif \
             --age2005-256 /tmp/age2000-2005-256/lulea_forest_age_2005_source_crs_clip.tif \
@@ -847,6 +853,52 @@ jobs:
           git add docs/data/biomass_nmd_land_north_south_263.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real NMD land and north south biomass contrasts 263 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish real north-south block decomposition and leave-one-east-band-out 264
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          original=o['nmd_strict_land_north_south_263']
+          d=original['north_south_robustness_264']
+          prior=json.load(open('docs/data/biomass_nmd_land_north_south_263.json',encoding='utf-8'))
+          assert d['status']=='REAL_PR263_NORTH_SOUTH_SPATIAL_SUPPORT_ROBUSTNESS_NOT_BIOLOGICAL_GROWTH'
+          assert d['fixed_same_cohort_cells']==prior['fixed_sample_cells']==75423
+          assert d['strict_land_cells']==prior['strict_land_cells']==54377
+          assert d['same_263_northing_split_m']==7300000
+          assert d['analysis_crs']=='EPSG:3006'
+          assert d['cannot_establish_physical_biomass_growth'] is True
+          a=d['overall_reproduces_263']
+          assert a['common_support_strata']==prior['north_south']['matched_strata']==42
+          assert a['matched_weight']==prior['north_south']['weighted_matched_count']==7923
+          for name,expected in prior['north_south']['north_minus_south_product_contrasts_ton_TS_ha'].items():
+              assert math.isclose(a['north_minus_south_product_contrasts_ton_TS_ha'][name],expected,rel_tol=1e-8,abs_tol=1e-8)
+          assert len(d['per_east_20km_band'])==a['east_20km_bands']
+          assert sum(x['matched_weight'] for x in d['per_east_20km_band'])==a['matched_weight']
+          assert sum(x['matched_weight'] for x in d['per_coast_zone'])==a['matched_weight']
+          if a['east_20km_bands']<3:
+              assert d['geographic_replication_min_3_east_bands_met'] is False
+          path=Path('docs/data/biomass_north_south_block_robustness_264.json')
+          path.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_NORTH_SOUTH_BLOCK_DIAGNOSTIC_264',
+                [(x['east_20km'],x['matched_weight']) for x in d['per_east_20km_band']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-north-south-block-robustness-264
+          path: docs/data/biomass_north_south_block_robustness_264.json
+      - name: Commit verified spatial sensitivity 264 to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_north_south_block_robustness_264.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real PR263 north-south geographic block robustness 264 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
