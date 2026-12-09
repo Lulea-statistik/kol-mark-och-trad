@@ -1,0 +1,152 @@
+{
+  "status": "REAL_GSHHG_MARINE_COAST_DISTANCES_EXACT_248_CELLS_PRODUCT_CONTRAST_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "source_coast_crs": "EPSG:4326",
+  "coast_source": "GSHHG 2.3.7 high L1 land-ocean boundary",
+  "marine_shoreline_source_url": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+  "source_license": "GNU LGPL, cite GSHHG Wessel & Smith; maintain notices",
+  "coastal_line_components": 2560,
+  "exact_pilot_cells": 75423,
+  "sample_area_ha": 4713.9375,
+  "distance_method": "nearest exact projected point-to-GSHHG-L1 shoreline, not lakes, not bbox",
+  "all_cohort_source_means": {
+    "SLU2015": 90.27594036328505,
+    "SGD2": 97.97550393475373,
+    "SGD3": 98.62646413196009
+  },
+  "coast_distance_zones": [
+    {
+      "coast_distance_zone": "0-1km",
+      "cells": 18116,
+      "area_ha": 1132.25,
+      "mean_distance_m": 440.07896006903513,
+      "source_means_ton_TS_per_ha": {
+        "SLU2015": 99.23858743652046,
+        "SGD2": 102.58625081120329,
+        "SGD3": 108.83482890183443
+      },
+      "source_product_differences_ton_TS_per_ha": {
+        "SGD2_minus_SLU2015": 3.347663374682824,
+        "SGD3_minus_SGD2": 6.248578090631142
+      },
+      "covariate_means": {
+        "SI_pine": 18.83765731949658,
+        "SI_spruce": 18.376407595495696,
+        "spruce_share_2015": 0.3657140531924566,
+        "model_age_pine_2025": 81.68635460366527,
+        "model_age_spruce_2025": 81.32705895341135
+      },
+      "20km_blocks_with_cells": 3,
+      "20km_blocks_with_at_least_100_cells": 3,
+      "insufficient_for_spatial_inference": false
+    },
+    {
+      "coast_distance_zone": "1-3km",
+      "cells": 16258,
+      "area_ha": 1016.125,
+      "mean_distance_m": 2028.1724239956977,
+      "source_means_ton_TS_per_ha": {
+        "SLU2015": 85.61632222198948,
+        "SGD2": 94.74850606721829,
+        "SGD3": 94.1044553961059
+      },
+      "source_product_differences_ton_TS_per_ha": {
+        "SGD2_minus_SLU2015": 9.132183845228809,
+        "SGD3_minus_SGD2": -0.6440506711123817
+      },
+      "covariate_means": {
+        "SI_pine": 19.621724689383687,
+        "SI_spruce": 18.653093861483576,
+        "spruce_share_2015": 0.41620746658299396,
+        "model_age_pine_2025": 72.73994341247386,
+        "model_age_spruce_2025": 72.77813999261902
+      },
+      "20km_blocks_with_cells": 4,
+      "20km_blocks_with_at_least_100_cells": 4,
+      "insufficient_for_spatial_inference": false
+    },
+    {
+      "coast_distance_zone": "3-10km",
+      "cells": 37146,
+      "area_ha": 2321.625,
+      "mean_distance_m": 5436.463551676925,
+      "source_means_ton_TS_per_ha": {
+        "SLU2015": 86.18507376265595,
+        "SGD2": 94.2043375740309,
+        "SGD3": 93.1249529263976
+      },
+      "source_product_differences_ton_TS_per_ha": {
+        "SGD2_minus_SLU2015": 8.019263811374955,
+        "SGD3_minus_SGD2": -1.0793846476333044
+      },
+      "covariate_means": {
+        "SI_pine": 19.269127227696117,
+        "SI_spruce": 18.449496581058526,
+        "spruce_share_2015": 0.40286997754840237,
+        "model_age_pine_2025": 73.39786248855866,
+        "model_age_spruce_2025": 72.66917030097453
+      },
+      "20km_blocks_with_cells": 3,
+      "20km_blocks_with_at_least_100_cells": 3,
+      "insufficient_for_spatial_inference": false
+    },
+    {
+      "coast_distance_zone": "10-25km",
+      "cells": 3903,
+      "area_ha": 243.9375,
+      "mean_distance_m": 18439.59039640285,
+      "source_means_ton_TS_per_ha": {
+        "SLU2015": 107.01898112921357,
+        "SGD2": 125.90786021249953,
+        "SGD3": 122.4397403549421
+      },
+      "source_product_differences_ton_TS_per_ha": {
+        "SGD2_minus_SLU2015": 18.888879083285957,
+        "SGD3_minus_SGD2": -3.4681198575574257
+      },
+      "covariate_means": {
+        "SI_pine": 19.91391237509608,
+        "SI_spruce": 18.67204714322316,
+        "spruce_share_2015": 0.5191868876481847,
+        "model_age_pine_2025": 84.96054317191904,
+        "model_age_spruce_2025": 87.12477581347682
+      },
+      "20km_blocks_with_cells": 1,
+      "20km_blocks_with_at_least_100_cells": 1,
+      "insufficient_for_spatial_inference": true
+    },
+    {
+      "coast_distance_zone": "25km+",
+      "cells": 0,
+      "area_ha": 0.0,
+      "mean_distance_m": null,
+      "source_means_ton_TS_per_ha": {
+        "SLU2015": null,
+        "SGD2": null,
+        "SGD3": null
+      },
+      "source_product_differences_ton_TS_per_ha": {
+        "SGD2_minus_SLU2015": null,
+        "SGD3_minus_SGD2": null
+      },
+      "covariate_means": {
+        "SI_pine": null,
+        "SI_spruce": null,
+        "spruce_share_2015": null,
+        "model_age_pine_2025": null,
+        "model_age_spruce_2025": null
+      },
+      "20km_blocks_with_cells": 0,
+      "20km_blocks_with_at_least_100_cells": 0,
+      "insufficient_for_spatial_inference": true
+    }
+  ],
+  "boundary_source_is_2017_GSHHG_not_survey_grade": true,
+  "wind_exposure_directly_measured": false,
+  "source_product_contrast_is_biological_growth": false,
+  "independent_field_validation_completed": false,
+  "sample_is_unbiased_municipality": false,
+  "2025_model_ages_retrospective_only": true,
+  "no_physical_v2": true
+}

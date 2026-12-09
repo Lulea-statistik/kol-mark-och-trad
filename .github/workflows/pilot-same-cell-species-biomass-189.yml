@@ -49,6 +49,7 @@ on:
       - "scripts/audit_sgd3_2025_scan_harvest_timing_246.py"
       - "scripts/audit_sgd3_nonharvest_age_sis_blocks_247.py"
       - "scripts/audit_biomass_model_decision_248.py"
+      - "scripts/audit_real_marine_distance_261.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
       - "scripts/audit_age2000_2005_2010_consistency_256.py"
@@ -509,6 +510,30 @@ jobs:
         run: |
           python -m py_compile scripts/audit_real_age2010_on_248_cohort_254.py
           python scripts/audit_real_age2010_on_248_cohort_254.py
+      - name: Fetch open GSHHG level-1 marine shoreline (2017)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gshhg-261
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 \
+            -o /tmp/gshhg-261/gshhg-shp-2.3.7.zip \
+            https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          path=Path('/tmp/gshhg-261/gshhg-shp-2.3.7.zip')
+          with ZipFile(path) as z:
+              members=[n for n in z.namelist() if n.endswith(('GSHHS_h_L1.shp','GSHHS_h_L1.shx','GSHHS_h_L1.dbf','GSHHS_h_L1.prj'))]
+              assert len(members)==4,members
+              for n in members:
+                  assert '..' not in Path(n).parts
+                  z.extract(n,'/tmp/gshhg-261')
+              print('PASS_GSHHG_261_ARCHIVE',len(members))
+          PY
+          test -s /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp
+      - name: Synthetic exact nearest coastline and zonal partition 261
+        run: |
+          python -m py_compile scripts/audit_real_marine_distance_261.py
+          PYTHONPATH=scripts python scripts/audit_real_marine_distance_261.py
       - name: Match original 2015 species and 2015/2018 biomass on NMD forest same cells
         run: |
           python scripts/pilot_same_cells_2015_species_biomass_189.py \
@@ -516,6 +541,7 @@ jobs:
             --nmd /tmp/nmd/nmd2018_bd_source.tif \
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
+            --marine-coast-261 /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
             --age2010-254 /tmp/age2010-254/lulea_forest_age_2010_source_crs_clip.tif \
             --age2000-256 /tmp/age2000-2005-256/lulea_forest_age_2000_source_crs_clip.tif \
             --age2005-256 /tmp/age2000-2005-256/lulea_forest_age_2005_source_crs_clip.tif \
@@ -687,6 +713,42 @@ jobs:
           git add docs/data/biomass_age2005_midpoint_diagnostic_257.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real same-cohort 2005 age midpoint result 257 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish real marine shoreline distance zones on original 75423 biomass cells 261
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          d=o['marine_coast_distance_261']
+          original=o['sgd3_no_harvest_ages_sis_spatial_blocks_247']
+          assert d['status']=='REAL_GSHHG_MARINE_COAST_DISTANCES_EXACT_248_CELLS_PRODUCT_CONTRAST_NOT_GROWTH'
+          assert d['analysis_crs']=='EPSG:3006' and d['source_coast_crs']=='EPSG:4326'
+          assert d['exact_pilot_cells']==original['all']['cells']==75423
+          assert sum(z['cells'] for z in d['coast_distance_zones'])==75423
+          for name,src in (('SLU2015','SLU2015'),('SGD2','SGD2'),('SGD3','SGD3')):
+              assert math.isclose(d['all_cohort_source_means'][name],original['all']['raw_mean_biomass'][src],rel_tol=1e-6,abs_tol=1e-6)
+          assert d['source_product_contrast_is_biological_growth'] is False
+          assert d['no_physical_v2'] is True
+          path=Path('docs/data/biomass_real_marine_coast_distances_261.json')
+          path.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_MARINE_COAST_PRODUCT_STRATA_261',[(z['coast_distance_zone'],z['cells']) for z in d['coast_distance_zones']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-marine-coast-biomass-distance-261
+          path: docs/data/biomass_real_marine_coast_distances_261.json
+      - name: Commit verified marine coast distance audit 261
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_real_marine_coast_distances_261.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real GSHHG coast-distance source comparison 261 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
