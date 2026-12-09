@@ -106,7 +106,8 @@ def main():
             old=target.read(1,window=window)
             new=recent.read(1,window=window)
             # Note: newer flags may be bit-coded events, so !=0 means registered event.
-            no_registered=eligible&(old==0)&(new==0)
+            undated=target.read(2,window=window)
+            no_registered=eligible&(old==0)&(new==0)&(undated==0)
             counts["strict_forest_without_registered_2003_2025_events"]+=int(no_registered.sum())
             rr,cc,e,n,zones=zone_for_grid(shoreline_affine,shoreline_dist,target.transform,window,eligible)
             no_events=no_registered[rr,cc]
@@ -143,6 +144,8 @@ def main():
       "distance_calculation_full_projected_terrain":"EPSG:3006",
       "coast_distance_not_exact":True,
       "strict_land_is_legal_surveyed_land":False,
+      "municipal_target_grid_boundary_legally_certified":False,
+      "unknown_date_harvest_flags_excluded_from_no_registered_counts":True,
       "strict_NMD_forest_ha":counts["strict_NMD2018_forest_ha"],
       "in_city_grid_cells":counts["in_city_grid_cells"],
       "strict_NMD2018_forest_cells":counts["strict_NMD2018_forest_cells"],
