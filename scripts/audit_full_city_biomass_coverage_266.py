@@ -24,7 +24,9 @@ def new_counter():
     return Counter()
 
 def fill_group(group,valid,vals,old,new,undated):
-    n=int(valid.shape[0])
+    n=len(old)
+    if len(new)!=n or len(undated)!=n or any(len(vals[y])!=n for y in KEYS):
+        raise ValueError("Group mask and already-sliced source arrays do not match")
     group["strict"]+=n
     group["no_recorded_events"]+=int(np.sum((old==0)&(new==0)&(undated==0)))
     finite={}
@@ -211,7 +213,19 @@ def synthetic_test_266():
     assert q["paired_2018_2025"]==4
     assert q["paired_2015_2025"]==3
     assert q["no_recorded_events"]==3
-    print("PASS_SYNTHETIC_266_COMMON_CELLS_NODATA_HARVEST")
+    # Regression: a subgroup is already sliced from a larger full-grid window.
+    # The length of its original boolean selection mask must NOT be counted.
+    subgroup=np.array([True,False,True,False,False])
+    selected={year:values[subgroup] for year,values in vals.items()}
+    coastal=Counter()
+    fill_group(coastal,subgroup,selected,old[subgroup],new[subgroup],undated[subgroup])
+    assert coastal["strict"]==2,coastal
+    assert coastal["all_three_valid"]==1,coastal
+    assert coastal["valid_2015"]==2 and coastal["valid_2018"]==2
+    assert coastal["valid_2025"]==1,coastal
+    assert coastal["no_recorded_events"]==2,coastal
+    assert coastal["paired_2018_2025"]==1,coastal
+    print("PASS_SYNTHETIC_266_COMMON_CELLS_NODATA_HARVEST_AND_ZONE_CLOSURE")
 
 if __name__=="__main__":
     synthetic_test_266()
