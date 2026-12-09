@@ -26,6 +26,7 @@ from audit_biomass_model_decision_248 import Decision248
 from audit_real_marine_distance_261 import MarineCoast261
 from audit_coastal_common_support_262 import AdjustedCoast262
 from audit_nmd_land_north_south_263 import LandNorthSouth263
+from audit_north_south_block_robustness_264 import NorthSouth264
 from make_native_nmd_water_indicators_263 import make_water_indicators_263
 from audit_real_age2010_on_248_cohort_254 import HistoricalAge254
 from audit_paired_age2010_2025_255 import PairedAge255
@@ -389,7 +390,9 @@ def analyze(args):
         sgd3_246=ScanEvent246() if args.sgd3_timing_flags_246 else None
         sgd3_247=Strata247() if args.sgd3_timing_flags_246 else None
         biomass_models_248=Decision248() if args.sgd3_timing_flags_246 else None
-        marine_coast_261=(LandNorthSouth263(args.marine_coast_261) if args.north_south_land_263 else AdjustedCoast262(args.marine_coast_261) if args.coastal_adjusted_262 else MarineCoast261(args.marine_coast_261)) if args.marine_coast_261 else None
+        marine_coast_261=(NorthSouth264(args.marine_coast_261) if args.north_south_block_264 else LandNorthSouth263(args.marine_coast_261) if args.north_south_land_263 else AdjustedCoast262(args.marine_coast_261) if args.coastal_adjusted_262 else MarineCoast261(args.marine_coast_261)) if args.marine_coast_261 else None
+        if args.north_south_block_264 and not args.north_south_land_263:
+            raise ValueError('PR264 requires exact PR263 strict NMD land and north south mask')
         if args.north_south_land_263 and not (args.marine_coast_261 and args.coastal_adjusted_262):
             raise ValueError('PR263 requires real marine coastline and coastal comparison pipeline')
         if args.coastal_adjusted_262 and not args.marine_coast_261:
@@ -1295,6 +1298,7 @@ def main():
     p.add_argument("--marine-coast-261",type=Path)
     p.add_argument("--coastal-adjusted-262",action="store_true")
     p.add_argument("--north-south-land-263",action="store_true")
+    p.add_argument("--north-south-block-264",action="store_true")
     p.add_argument("--age2000-256",type=Path)
     p.add_argument("--age2005-256",type=Path)
     p.add_argument("--historical-pixels-225",action="store_true")
