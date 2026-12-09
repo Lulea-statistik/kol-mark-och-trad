@@ -1,0 +1,80 @@
+name: Historical 2000-2018 harvest-anchored biomass decision ledger 269
+on:
+  pull_request:
+    paths:
+      - "scripts/build_historical_harvest_backcast_gate_269.py"
+      - ".github/workflows/historical-harvest-backcast-gate-269.yml"
+      - "docs/rekonstruktion-2000-avverkningar-ankare-269.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_historical_harvest_backcast_gate_269.py"
+      - ".github/workflows/historical-harvest-backcast-gate-269.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-based 2015/2018 backcast decisions and source cuts
+        run: |
+          python -m py_compile scripts/build_historical_harvest_backcast_gate_269.py
+          python scripts/build_historical_harvest_backcast_gate_269.py \
+            --events docs/data/biomass_annual_harvest_eligibility_194.json \
+            --backcast docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json \
+            --output /tmp/historical_harvest_gate_269.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/historical_harvest_gate_269.json',encoding='utf-8'))
+          assert x['status']=='VERIFIED_EXISTING_REAL_2015_2018_HARVEST_EVENT_BACKCAST_READINESS_269_NO_PHYSICAL_2000_ESTIMATE'
+          assert x['pilot_source_cells']==183407 and x['fixed_no_registered_2003_2018_cohort_cells']==180126
+          assert x['excluded_registered_2003_2018_cut_cells']==3281
+          assert len(x['annual_years'])==19
+          assert x['verified_registered_event_years_start']==2003
+          assert x['physical_2000_biomass_reconstructed'] is False
+          assert x['no_2010_used_for_calibration'] and x['no_2025_or_SGD3_used']
+          for y in x['annual_years']:
+            if y['year']<2003:
+              assert y['pre2003_gap_not_closed']
+              for a in y['anchors']:
+                assert a['not_blocked_by_registered_cut_cells'] is None
+                assert all(z is None for z in a['fixed_common_cohort_only_sensitivity_index_anchor100'].values())
+            else:
+              for a in y['anchors']:
+                assert a['not_blocked_by_registered_cut_cells']+a['blocked_by_registered_cut_cells']==183407
+                assert a['reconstructed_biomass_tonTSha'] is None
+                assert a['removed_biomass_tonTS'] is None
+          r=next(y for y in x['annual_years'] if y['year']==2003)
+          assert [a['blocked_by_registered_cut_cells'] for a in r['anchors']]==[1898,3110]
+          for year in (2015,2018):
+            row=next(y for y in x['annual_years'] if y['year']==year)
+            anchor=next(a for a in row['anchors'] if a['anchor']==year)
+            assert anchor['blocked_by_registered_cut_cells']==0
+            assert anchor['event_status']=='AT_ANCHOR_NO_INTERVENING_INTERVAL'
+            assert anchor['fixed_common_cohort_only_sensitivity_index_anchor100']['central']==100
+          print("PASS_REAL_EXISTING_2015_2018_HARVEST_269_NO_FAKE_2000_GROWTH")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-historical-harvest-anchor-gate-269
+          path: /tmp/historical_harvest_gate_269.json
+      - name: Publish decision ledger in pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/historical_harvest_gate_269.json docs/data/biomass_historical_harvest_backcast_gate_269.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_historical_harvest_backcast_gate_269.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2015/2018 anchored historic harvest feasibility 269 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
