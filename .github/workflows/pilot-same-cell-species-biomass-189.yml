@@ -51,6 +51,8 @@ on:
       - "scripts/audit_biomass_model_decision_248.py"
       - "scripts/audit_real_marine_distance_261.py"
       - "scripts/audit_coastal_common_support_262.py"
+      - "scripts/audit_nmd_land_north_south_263.py"
+      - "scripts/make_native_nmd_water_indicators_263.py"
       - "scripts/audit_real_age2010_on_248_cohort_254.py"
       - "scripts/audit_paired_age2010_2025_255.py"
       - "scripts/audit_age2000_2005_2010_consistency_256.py"
@@ -531,6 +533,10 @@ jobs:
               print('PASS_GSHHG_261_ARCHIVE',len(members))
           PY
           test -s /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp
+      - name: Test strict NMD land and matched north south code 263
+        run: |
+          python -m py_compile scripts/audit_nmd_land_north_south_263.py scripts/make_native_nmd_water_indicators_263.py
+          PYTHONPATH=scripts python scripts/audit_nmd_land_north_south_263.py
       - name: Test matched forest stratum calculations 262
         run: |
           python -m py_compile scripts/audit_coastal_common_support_262.py
@@ -548,6 +554,7 @@ jobs:
             --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
             --marine-coast-261 /tmp/gshhg-261/GSHHS_shp/h/GSHHS_h_L1.shp \
             --coastal-adjusted-262 \
+            --north-south-land-263 \
             --age2010-254 /tmp/age2010-254/lulea_forest_age_2010_source_crs_clip.tif \
             --age2000-256 /tmp/age2000-2005-256/lulea_forest_age_2000_source_crs_clip.tif \
             --age2005-256 /tmp/age2000-2005-256/lulea_forest_age_2005_source_crs_clip.tif \
@@ -796,6 +803,49 @@ jobs:
           git add docs/data/biomass_coastal_common_support_262.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real coast matched-forest baseline contrasts 262 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish actual NMD strict-land audit and matched north-south biomass contrasts 263
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.load(open('/tmp/pilot_189_qa.json',encoding='utf-8'))
+          d=o['nmd_strict_land_north_south_263']
+          prior=o['marine_coast_distance_261']
+          assert d['status']=='REAL_NMD2018_STRICT_LAND_AND_COMPARABLE_NORTH_SOUTH_PRODUCT_DIAGNOSTIC'
+          assert d['analysis_crs']=='EPSG:3006' and d['original_nmd_crs']=='EPSG:3006'
+          assert d['fixed_sample_cells']==prior['exact_pilot_cells']==75423
+          assert sum(z['selected'] for z in d['zones'])==75423
+          assert sum(z['strict_land'] for z in d['zones'])==d['strict_land_cells']
+          assert d['strict_land_cells']<=75423
+          assert d['strict_land_is_surveyed_legal_land'] is False
+          assert d['distance_to_coast_is_land_side_test'] is False
+          assert d['2025_age_used_as_adjustment'] is False
+          assert d['physical_v2_approved'] is False
+          north=d['north_south']
+          assert north['split_northing_m']==7300000
+          assert north['north_minus_south_product_contrasts_ton_TS_ha'].keys()=={'SGD2_minus_SLU2015','SGD3_minus_SGD2'}
+          if north['matched_east_20km_bands']<3 or north['matched_coast_zones']<2:
+              assert north['sufficient_geographic_replication'] is False
+          path=Path('docs/data/biomass_nmd_land_north_south_263.json')
+          path.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print('PASS_REAL_NMD_STRICT_LAND_NORTH_SOUTH_263',d['strict_land_cells'],north['matched_strata'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-nmd-strict-land-north-south-263
+          path: docs/data/biomass_nmd_land_north_south_263.json
+      - name: Commit verified strict land and matched north south audit 263
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_nmd_land_north_south_263.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real NMD land and north south biomass contrasts 263 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
       - name: Publish exact 2015 SGD2 SGD3 source biomass and 2025 scan index overlap 244
