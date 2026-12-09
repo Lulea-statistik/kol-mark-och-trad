@@ -537,6 +537,7 @@ jobs:
         run: |
           python -m py_compile scripts/audit_nmd_land_north_south_263.py scripts/make_native_nmd_water_indicators_263.py
           PYTHONPATH=scripts python scripts/audit_nmd_land_north_south_263.py
+          PYTHONPATH=scripts python scripts/make_native_nmd_water_indicators_263.py
       - name: Test matched forest stratum calculations 262
         run: |
           python -m py_compile scripts/audit_coastal_common_support_262.py
