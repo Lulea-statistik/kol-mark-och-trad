@@ -47,7 +47,7 @@
       "coverage_on_locked_cohort": 0.9997978296232477,
       "mean_native_product_structural_value": 137.94467141612014,
       "mean_anchor_biomass_product_on_paired_pixels": 100.11246874222641,
-      "same_product_cross_section_pearson_r_not_growth": 0.8168968917562198,
+      "same_product_cross_section_pearson_r_not_growth": 0.8168968917562291,
       "2018_structural_layer_is_omdrev2_not_verified_exact2018_scan": true
     },
     {
@@ -58,7 +58,7 @@
       "coverage_on_locked_cohort": 0.9997978296232477,
       "mean_native_product_structural_value": 17.216044111250522,
       "mean_anchor_biomass_product_on_paired_pixels": 100.11246874222641,
-      "same_product_cross_section_pearson_r_not_growth": 0.7060336923366883,
+      "same_product_cross_section_pearson_r_not_growth": 0.706033692336695,
       "2018_structural_layer_is_omdrev2_not_verified_exact2018_scan": true
     }
   ],
