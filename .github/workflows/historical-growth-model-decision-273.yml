@@ -1,0 +1,68 @@
+name: Historical biomass growth input decision from full-city #271 #272 - 273
+on:
+  pull_request:
+    paths:
+      - "scripts/decide_historic_growth_model_273.py"
+      - ".github/workflows/historical-growth-model-decision-273.yml"
+      - "docs/rekonstruktion-biomassa-modellval-273.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/decide_historic_growth_model_273.py"
+      - ".github/workflows/historical-growth-model-decision-273.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - name: Calculate numerical growth-input gates from verified real full-city analyses
+        run: |
+          python -m py_compile scripts/decide_historic_growth_model_273.py
+          python scripts/decide_historic_growth_model_273.py \
+            --anchor271 docs/data/biomass_full_forest_numeric_anchor_stock_271.json \
+            --ages272 docs/data/biomass_full_forest_historic_age_272.json \
+            --output /tmp/historical_growth_model_decision_273.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/historical_growth_model_decision_273.json',encoding='utf-8'))
+          assert x['status']=='REAL_FULL_CITY_HISTORIC_AGE_SOURCE_SELECTION_DECISION_273_NO_PHYSICAL_BACKCAST'
+          assert x['analysis_crs']=='EPSG:3006' and x['original_age_crs']=='EPSG:3021'
+          assert x['direct_age2000_2005_2010_differences_allowed_as_empirical_growth'] is False
+          assert x['independent_field_calibration_completed'] is False
+          assert x['actual_historical_biomass_for_2000_or_2003_estimated'] is False
+          assert x['physical_v2_approved'] is False
+          anchors={a['anchor']:a for a in x['anchor_results']}
+          assert sorted(anchors)==[2015,2018]
+          assert anchors[2015]['eligible_registered_nonharvest_cells']==1294522
+          assert anchors[2018]['eligible_registered_nonharvest_cells']==1413272
+          assert anchors[2015]['all_three_age_products_valid_cells']==1097877
+          assert anchors[2018]['all_three_age_products_valid_cells']==1198342
+          assert all(a['all_three_pair_consistency_gates_pass'] is False for a in anchors.values())
+          assert all(a['age_date_coherence']['age_2000_2005']['mean_abs_offset_years']>20 for a in anchors.values())
+          assert all(a['age_date_coherence']['age_2000_2005']['share_age_decreased']>0.6 for a in anchors.values())
+          for a in anchors.values():
+            assert sum(b['eligible_cells'] for b in a['regional_20km_blocks'])==a['eligible_registered_nonharvest_cells']
+          print('PASS_REAL_HISTORICAL_GROWTH_GATE_273',[(y,round(a['historical_age2010_coverage'],3)) for y,a in anchors.items()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-full-forest-historical-age-model-decision-273
+          path: /tmp/historical_growth_model_decision_273.json
+      - name: Publish decision in PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/historical_growth_model_decision_273.json docs/data/biomass_historical_growth_model_decision_273.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_historical_growth_model_decision_273.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real full-city historical age growth model decision 273 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
