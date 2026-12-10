@@ -74,14 +74,28 @@ jobs:
           gh release download biomass-source-clips-lulea-v1 --dir /tmp/historical_biomass_281 --pattern 'lulea_biomass_*'
           python scripts/verify_biomass_release.py --directory /tmp/historical_biomass_281 \
             --output /tmp/historical_biomass_281/biomass_archive_qa.json
-      - name: Retrieve genuine 2005 original kNN biomass GeoTIFF in native EPSG3021
+      - name: Inspect genuine 2005 kNN biomass URL and record 404 if unpublished
+        id: source2005
         run: |
           python -m py_compile scripts/fetch_historical_biomass_2005_281.py
           PYTHONPATH=scripts python scripts/fetch_historical_biomass_2005_281.py \
             --boundary docs/data/lulea_boundary.geojson \
             --output /tmp/historical_biomass_281/lulea_biomass_2005_source_crs_clip.tif \
             --report /tmp/historical_biomass_281/biomass_2005_native_source_qa.json
+          python - <<'PY'
+          import json,os
+          p='/tmp/historical_biomass_281/biomass_2005_native_source_qa.json'
+          d=json.load(open(p,encoding='utf-8'))
+          available=d['real_source_pixel_crop_succeeded']
+          if not available:
+              assert d['status']=='SOURCE_2005_BIOMASS_NOT_AVAILABLE_AT_CANDIDATE_URL_281'
+              assert d['direct_2005_2010_biomass_comparison'] is None
+              print('SOURCE_NOT_AVAILABLE_NO_HISTORIC_BIOMASS_INVENTED_281')
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+              f.write('available='+str(available).lower()+'\n')
+          PY
       - name: Analyse direct original 2005 and 2010 biomass on exact locked forest cells
+        if: steps.source2005.outputs.available == 'true'
         run: |
           python -m py_compile scripts/audit_locked_direct_historical_biomass_281.py
           PYTHONPATH=scripts python scripts/audit_locked_direct_historical_biomass_281.py \
@@ -118,11 +132,17 @@ jobs:
 
 
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-2005-biomass-source-audit-281
+          path: /tmp/historical_biomass_281/biomass_2005_native_source_qa.json
+      - uses: actions/upload-artifact@v4
+        if: steps.source2005.outputs.available == 'true'
         with:
           name: real-full-forest-locked-direct-biomass-281
           path: /tmp/historical_biomass_281.json
       - name: Publish direct historical 2005 and 2010 biomass comparison 281
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.source2005.outputs.available == 'true'
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
@@ -132,5 +152,18 @@ jobs:
           git add docs/data/biomass_full_forest_direct_historical_biomass_281.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish real native historical biomass 2005 2010 on locked forest 281 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
+      - name: Publish unavailable-source diagnostic without a false 2005 biomass estimate
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.source2005.outputs.available == 'false'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/historical_biomass_281/biomass_2005_native_source_qa.json docs/data/biomass_2005_source_access_281.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_2005_source_access_281.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2005 historical biomass source-unavailable evidence 281 [skip ci]"
             bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
           fi
