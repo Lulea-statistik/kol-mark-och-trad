@@ -1,0 +1,44 @@
+name: Verify dual-anchor model decision charts 290
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "docs/biomass-model-decision.html"
+      - "docs/biomass-anchor-decision-290.js"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+      - ".github/workflows/verify-anchor-charts-290.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: node --check docs/biomass-anchor-decision-290.js
+      - name: Verify published scenario data and explicit source caveats
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path('docs/data/biomass_full_forest_locked_anchor_backcast_275.json').read_text())
+          html=Path('docs/biomass-model-decision.html').read_text()
+          js=Path('docs/biomass-anchor-decision-290.js').read_text()
+          assert j['locked_2003_2018_no_registered_harvest_cells']==1286044
+          assert j['2015_and_2018_biomass_product_components_harmonized'] is False
+          assert {x['anchor'] for x in j['annual']}=={2015,2018}
+          assert all(set(x['scenarios'])=={'low','central','high'} for x in j['annual'])
+          assert all(x['locked_cells']==1286044 for x in j['annual'])
+          for k in ('newAnchorRMSE','newAnchorScenarios','newAnchorScenarioSelect'):
+            assert 'id="'+k+'"' in html
+          assert 'biomass-anchor-decision-290.js' in html
+          assert 'inte uppmätt tillväxt' in html
+          assert '2025' in html # keep original diagnostic context distinct
+          assert '48575088081' in html
+          assert '16.3721' in js and '6.9544' in js
+          print('PASS_ANCHOR_SCENARIO_SOURCE_DATA_290')
+          print('PASS_VISIBLE_CHART_AND_METHOD_WARNINGS_290')
+          PY
