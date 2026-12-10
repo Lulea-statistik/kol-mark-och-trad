@@ -4,6 +4,8 @@ on:
     paths:
       - "scripts/audit_locked_full_city_structure_276.py"
       - "scripts/fetch_locked_forest_structure_276.py"
+      - "scripts/load_structure_release_282.sh"
+      - "scripts/verify_structure_release_282.py"
       - "scripts/fetch_real_harvest_grid_2003_2018.py"
       - ".github/workflows/full-city-locked-structure-276.yml"
       - "docs/rekonstruktion-hojd-diameter-fast-skogsgrid-276.md"
@@ -68,13 +70,9 @@ jobs:
             --grid /tmp/lulea_25m_grid.tif \
             --output /tmp/harvest_timeline_private.tif \
             --report /tmp/harvest_event_raster_qa_189.json
-      - name: Retrieve genuine SLU 2015 and SGD2 original height and diameter raster windows
+      - name: Load verified native source clips from GitHub Releases (fall back to SLU on cache miss)
         run: |
-          python -m py_compile scripts/fetch_locked_forest_structure_276.py
-          PYTHONPATH=scripts python scripts/fetch_locked_forest_structure_276.py \
-            --boundary docs/data/lulea_boundary.geojson \
-            --workdir /tmp/original_structure_276 \
-            --report /tmp/original_structure_276_sources.json
+          bash scripts/load_structure_release_282.sh /tmp/original_structure_276
       - name: Audit native height and diameter on exact locked 2003-2018 full forest cells
         run: |
           python -m py_compile scripts/audit_locked_full_city_structure_276.py
