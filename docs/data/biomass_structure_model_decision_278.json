@@ -1,0 +1,399 @@
+{
+  "status": "REAL_20KM_BLOCK_STRUCTURE_MODEL_CHOICE_278_SOURCE_PRODUCT_SURROGATE_NOT_GROWTH",
+  "source": "docs/data/biomass_full_forest_structure_block_validation_277.json",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "minimum_relative_rmse_gain_for_second_predictor": 0.01,
+  "minimum_reliable_block_win_fraction": 0.75,
+  "minimum_reliable_block_cells": 1000,
+  "criteria_are_explicit_decision_thresholds_not_confidence_intervals": true,
+  "source_products_harmonized_to_same_biomass_definition": false,
+  "SGD2_exact_scan_date_known_per_cell": false,
+  "reconstructed_2003_or_2000_physical_biomass": false,
+  "fitted_biological_growth_function": false,
+  "independent_field_validation": false,
+  "2025_data_used": false,
+  "physical_v2_approved": false,
+  "results": [
+    {
+      "anchor": 2015,
+      "identical_valid_cells": 1284885,
+      "height_holdout_rmse": 16.526670710592132,
+      "height_diameter_holdout_rmse": 16.524790469076713,
+      "pooled_relative_rmse_improvement": 0.0001137701324328555,
+      "all_held_out_20km_blocks": 17,
+      "reliable_geographical_blocks_min1000cells": 15,
+      "reliable_blocks_height_diameter_wins": 9,
+      "reliable_win_fraction": 0.6,
+      "relative_rmse_gain_screen_pass": false,
+      "block_consistency_screen_pass": false,
+      "retain_second_structural_variable_for_product_surrogate": false,
+      "chosen_source_product_predictors": [
+        "height"
+      ],
+      "block_diagnostics": [
+        {
+          "east_block": 39,
+          "north_block": 364,
+          "cells": 43255,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 15.101926315872793,
+          "height_diameter_rmse": 15.174645151893355,
+          "relative_rmse_gain": -0.004815202676769159,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 39,
+          "north_block": 365,
+          "cells": 78,
+          "enough_cells_for_robustness": false,
+          "height_rmse": 18.659606557111648,
+          "height_diameter_rmse": 18.82922256604448,
+          "relative_rmse_gain": -0.00909000993207898,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 40,
+          "north_block": 363,
+          "cells": 26847,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 19.040167426426752,
+          "height_diameter_rmse": 19.10798732449155,
+          "relative_rmse_gain": -0.003561938114612806,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 40,
+          "north_block": 364,
+          "cells": 217685,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 17.7433811346846,
+          "height_diameter_rmse": 17.842534823157916,
+          "relative_rmse_gain": -0.005588207102167786,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 40,
+          "north_block": 365,
+          "cells": 77965,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 16.45341331294366,
+          "height_diameter_rmse": 16.4953143139401,
+          "relative_rmse_gain": -0.002546644893645089,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 40,
+          "north_block": 366,
+          "cells": 50484,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 17.454860141309197,
+          "height_diameter_rmse": 17.409225561953104,
+          "relative_rmse_gain": 0.0026144339734979205,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 40,
+          "north_block": 367,
+          "cells": 15845,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 16.431971503567095,
+          "height_diameter_rmse": 16.354574434984638,
+          "relative_rmse_gain": 0.004710151095725479,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 363,
+          "cells": 40844,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 16.193087034680314,
+          "height_diameter_rmse": 16.324526232810253,
+          "relative_rmse_gain": -0.008116994483413853,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 41,
+          "north_block": 364,
+          "cells": 165051,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 15.31500958314377,
+          "height_diameter_rmse": 15.512348501768544,
+          "relative_rmse_gain": -0.01288532779254492,
+          "dual_model_better": false
+        },
+        {
+          "east_block": 41,
+          "north_block": 365,
+          "cells": 206069,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 16.22888677210984,
+          "height_diameter_rmse": 16.173953714151747,
+          "relative_rmse_gain": 0.003384893784119325,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 366,
+          "cells": 220986,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 17.400101286652642,
+          "height_diameter_rmse": 17.305709961252695,
+          "relative_rmse_gain": 0.005424757238186473,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 367,
+          "cells": 89170,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 14.904446544197235,
+          "height_diameter_rmse": 14.859946076493944,
+          "relative_rmse_gain": 0.002985717555585188,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 363,
+          "cells": 10366,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 16.51143696249934,
+          "height_diameter_rmse": 16.427144471831106,
+          "relative_rmse_gain": 0.005105097203815578,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 364,
+          "cells": 55723,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 14.802010434212587,
+          "height_diameter_rmse": 14.520283440399258,
+          "relative_rmse_gain": 0.01903302224150316,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 365,
+          "cells": 23950,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 17.19134586867682,
+          "height_diameter_rmse": 16.85218996944637,
+          "relative_rmse_gain": 0.019728292468852104,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 366,
+          "cells": 40463,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 15.303683845477304,
+          "height_diameter_rmse": 15.138240445593155,
+          "relative_rmse_gain": 0.010810691174402587,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 43,
+          "north_block": 364,
+          "cells": 104,
+          "enough_cells_for_robustness": false,
+          "height_rmse": 12.691147718842767,
+          "height_diameter_rmse": 12.450643413178726,
+          "relative_rmse_gain": 0.01895055600897,
+          "dual_model_better": true
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "identical_valid_cells": 1285784,
+      "height_holdout_rmse": 22.962593624040196,
+      "height_diameter_holdout_rmse": 7.331143320393871,
+      "pooled_relative_rmse_improvement": 0.6807353977331774,
+      "all_held_out_20km_blocks": 17,
+      "reliable_geographical_blocks_min1000cells": 15,
+      "reliable_blocks_height_diameter_wins": 15,
+      "reliable_win_fraction": 1.0,
+      "relative_rmse_gain_screen_pass": true,
+      "block_consistency_screen_pass": true,
+      "retain_second_structural_variable_for_product_surrogate": true,
+      "chosen_source_product_predictors": [
+        "height",
+        "diameter"
+      ],
+      "block_diagnostics": [
+        {
+          "east_block": 39,
+          "north_block": 364,
+          "cells": 43252,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 22.227339454168114,
+          "height_diameter_rmse": 8.0729210948066,
+          "relative_rmse_gain": 0.6368021862691825,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 39,
+          "north_block": 365,
+          "cells": 78,
+          "enough_cells_for_robustness": false,
+          "height_rmse": 22.008838241550347,
+          "height_diameter_rmse": 9.862599728131876,
+          "relative_rmse_gain": 0.5518800392874743,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 40,
+          "north_block": 363,
+          "cells": 26852,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 19.174424110647255,
+          "height_diameter_rmse": 6.682556305879148,
+          "relative_rmse_gain": 0.6514859446460022,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 40,
+          "north_block": 364,
+          "cells": 217761,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 23.141323549369627,
+          "height_diameter_rmse": 7.745918262952036,
+          "relative_rmse_gain": 0.6652776473036679,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 40,
+          "north_block": 365,
+          "cells": 77947,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 22.879699674492826,
+          "height_diameter_rmse": 8.078478049929853,
+          "relative_rmse_gain": 0.6469150310160735,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 40,
+          "north_block": 366,
+          "cells": 50503,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 24.841852477585277,
+          "height_diameter_rmse": 9.24873167129469,
+          "relative_rmse_gain": 0.6276955722348085,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 40,
+          "north_block": 367,
+          "cells": 15867,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 23.78273386202302,
+          "height_diameter_rmse": 8.331282809221246,
+          "relative_rmse_gain": 0.6496919631882654,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 363,
+          "cells": 41027,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 21.6096294197348,
+          "height_diameter_rmse": 6.720540116602953,
+          "relative_rmse_gain": 0.6890025281754495,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 364,
+          "cells": 164955,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 25.05198795404155,
+          "height_diameter_rmse": 8.20655029334207,
+          "relative_rmse_gain": 0.6724191984924639,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 365,
+          "cells": 206119,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 23.21533705618478,
+          "height_diameter_rmse": 7.054299771324121,
+          "relative_rmse_gain": 0.6961362329458494,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 366,
+          "cells": 221000,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 22.30493231639079,
+          "height_diameter_rmse": 6.54623660589447,
+          "relative_rmse_gain": 0.7065117027463936,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 41,
+          "north_block": 367,
+          "cells": 89190,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 20.482230849628074,
+          "height_diameter_rmse": 6.663810816687765,
+          "relative_rmse_gain": 0.6746540518163933,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 363,
+          "cells": 10366,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 26.715568724118338,
+          "height_diameter_rmse": 6.455330238240959,
+          "relative_rmse_gain": 0.7583682269727163,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 364,
+          "cells": 55803,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 22.298049232567923,
+          "height_diameter_rmse": 5.943195681461927,
+          "relative_rmse_gain": 0.7334656669076927,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 365,
+          "cells": 24481,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 23.7979675118084,
+          "height_diameter_rmse": 6.295128273845409,
+          "relative_rmse_gain": 0.7354762220461977,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 42,
+          "north_block": 366,
+          "cells": 40479,
+          "enough_cells_for_robustness": true,
+          "height_rmse": 21.630760765429294,
+          "height_diameter_rmse": 6.045685654848222,
+          "relative_rmse_gain": 0.7205051768447019,
+          "dual_model_better": true
+        },
+        {
+          "east_block": 43,
+          "north_block": 364,
+          "cells": 104,
+          "enough_cells_for_robustness": false,
+          "height_rmse": 20.048323137152458,
+          "height_diameter_rmse": 5.119264798946664,
+          "relative_rmse_gain": 0.7446537167260676,
+          "dual_model_better": true
+        }
+      ]
+    }
+  ],
+  "next_step": "Apply source-specific predictor choice in a genuinely dated stand-growth hypothesis with historical site/stand structure and independent field validation; never convert cross-sectional internal product prediction into measured biomass increment."
+}
