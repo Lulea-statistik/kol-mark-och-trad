@@ -1,0 +1,133 @@
+name: Full-city historic age 2000 2005 2010 on 2015 2018 harvest cohorts 272
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_full_city_historic_age_272.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/full-city-historic-age-272.yml"
+      - "docs/rekonstruktion-historisk-alder-hela-skogsgridet-272.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_full_city_historic_age_272.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/full-city-historic-age-272.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Fetch official native SLU age 2000 2005 2010 with archived SHA256 checks
+        run: |
+          mkdir -p /tmp/age2010-272 /tmp/age2000-2005-272
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt' \
+            --dir /tmp/age2010-272
+          ( cd /tmp/age2010-272 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing )
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" \
+            --pattern 'lulea_forest_age_*_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_*_SHA256SUMS.txt' \
+            --dir /tmp/age2000-2005-272
+          ( cd /tmp/age2000-2005-272 && \
+            sha256sum --check lulea_forest_age_2000_SHA256SUMS.txt --ignore-missing && \
+            sha256sum --check lulea_forest_age_2005_SHA256SUMS.txt --ignore-missing )
+      - name: Audit full-city real historic age 2000 2005 2010 on 2015/2018 anchored cohorts
+        run: |
+          python -m py_compile scripts/audit_full_city_historic_age_272.py
+          PYTHONPATH=scripts python scripts/audit_full_city_historic_age_272.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --age2000 /tmp/age2000-2005-272/lulea_forest_age_2000_source_crs_clip.tif \
+            --age2005 /tmp/age2000-2005-272/lulea_forest_age_2005_source_crs_clip.tif \
+            --age2010 /tmp/age2010-272/lulea_forest_age_2010_source_crs_clip.tif \
+            --prior270 docs/data/biomass_full_forest_historical_harvest_270.json \
+            --workdir /tmp/historical-age-272 \
+            --output /tmp/historical_age_272.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/historical_age_272.json',encoding='utf-8'))
+          assert x['status']=='REAL_FULL_FOREST_2015_2018_ANCHOR_HISTORIC_AGE2000_2005_2010_COVERAGE_NOT_GROWTH_272'
+          assert x['strict_forest_cells']==1425058
+          assert x['age_native_crs']=='EPSG:3021'
+          assert x['analysis_crs']=='EPSG:3006'
+          assert x['source_age_grids_fully_reprojected_to_actual_analysis_grid']
+          assert x['2025_data_used'] is False
+          assert x['physical_historical_growth_model_approved'] is False
+          for anchor,n in ((2015,1294522),(2018,1413272)):
+            row=next(z for z in x['by_anchor_and_harvest_cohort'] if z['anchor']==anchor and z['group']=='clean_after_2003')
+            assert row['eligible_anchor_cells']==n
+            for age in (2000,2005,2010):
+              assert row['age_'+str(age)+'_valid']<=n
+          print('PASS_REAL_FULL_CITY_HISTORICAL_AGES_272')
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-full-forest-historic-age-272
+          path: /tmp/historical_age_272.json
+      - name: Publish real full-city historical age overlap 272
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/historical_age_272.json docs/data/biomass_full_forest_historic_age_272.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_full_forest_historic_age_272.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish full-city historic age2000/2005/2010 anchor cohort 272 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
