@@ -1,0 +1,68 @@
+name: Archive verified native SLU2015 and SGD2 structural GeoTIFF clips 282
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: forest-structure-release-v1
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: lulea-forest-structure-2015-sgd2-v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original raster source dependencies
+        run: python -m pip install numpy rasterio pyproj shapely
+      - name: Check script syntax and immutable source manifest policy
+        run: |
+          python -m py_compile scripts/fetch_locked_forest_structure_276.py scripts/verify_structure_release_282.py
+          PYTHONPATH=scripts python - <<'PY'
+          from verify_structure_release_282 import LAYERS,TAG
+          assert len(LAYERS)==4 and TAG.endswith('-v1')
+          assert {v[1] for v in LAYERS.values()}=={10.,12.5}
+          print('PASS_STRUCTURE_RELEASE_POLICY_282')
+          PY
+      - name: Prepare or verify already archived assets
+        run: |
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Immutable release exists; independently verify its assets"
+            mkdir -p /tmp/structure282
+            gh release download "$TAG" --repo "$GH_REPO" --dir /tmp/structure282 \
+              --pattern '*.tif' --pattern 'structure_release_manifest_282.json'
+            PYTHONPATH=scripts python scripts/verify_structure_release_282.py --directory /tmp/structure282 --verify
+            echo "Archive is complete; no upload or overwriting"
+          else
+            PYTHONPATH=scripts python scripts/fetch_locked_forest_structure_276.py \
+              --boundary docs/data/lulea_boundary.geojson \
+              --workdir /tmp/structure282 \
+              --report /tmp/structure282/original_source_provenance_276.json
+            PYTHONPATH=scripts python scripts/verify_structure_release_282.py --directory /tmp/structure282
+            gh release create "$TAG" --repo "$GH_REPO" --target "${{ github.sha }}" \
+              --title "Lulea native SLU2015 and SGD2 source structural rasters (v1)" \
+              --notes "Four native EPSG:3006 Lulea source-CRS clipped HGV/DGV rasters, 2015 12.5m and SGD2 10m. Source SHA256 checks recorded in structure_release_manifest_282.json. No historical biological growth inferred."
+            gh release upload "$TAG" --repo "$GH_REPO" \
+              /tmp/structure282/height2015.tif \
+              /tmp/structure282/diameter2015.tif \
+              /tmp/structure282/height2018.tif \
+              /tmp/structure282/diameter2018.tif \
+              /tmp/structure282/structure_release_manifest_282.json
+            mkdir -p /tmp/reverify282
+            gh release download "$TAG" --repo "$GH_REPO" --dir /tmp/reverify282 \
+              --pattern '*.tif' --pattern 'structure_release_manifest_282.json'
+            PYTHONPATH=scripts python scripts/verify_structure_release_282.py --directory /tmp/reverify282 --verify
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structure-release-source-manifest-282
+          path: |
+            /tmp/structure282/structure_release_manifest_282.json
+            /tmp/structure282/original_source_provenance_276.json
