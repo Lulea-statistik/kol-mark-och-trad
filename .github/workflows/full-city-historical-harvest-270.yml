@@ -3,12 +3,14 @@ on:
   pull_request:
     paths:
       - "scripts/audit_full_city_historical_harvest_270.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
       - ".github/workflows/full-city-historical-harvest-270.yml"
       - "docs/rekonstruktion-2003-2018-hela-skogen-270.md"
   push:
     branches: [main]
     paths:
       - "scripts/audit_full_city_historical_harvest_270.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
       - ".github/workflows/full-city-historical-harvest-270.yml"
   workflow_dispatch:
 permissions:
