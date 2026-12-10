@@ -6,6 +6,35 @@
 <header><h1>Biomassamodeller – styrning och modellval</h1><p>Luleå kommun · 2015, SGD2 och SGD3 · kontrollerad modelljämförelse, inte verifierad fysisk tillväxt</p></header>
 <nav class="site-nav" aria-label="Sidnavigation"><a href="index.html">Karta</a><a href="biomass-trend.html">Trend biomassa</a><a href="skog-rekonstruktion.html">Rekonstruktion</a><a href="biomass-model-decision.html" aria-current="page">Modellstyrning</a></nav>
 <main>
+<section id="model-290-dual-anchor">
+<h2>Aktuellt modellval – SLU2015 och SGD2 (#285–#289)</h2>
+<p><strong>Valt för fortsatt källproduktanalys:</strong> SLU2015: M1 (höjd). SGD2: M2 (höjd + diameter).
+M3 har testats på exakt samma celler per ankare men klarade inte den samlade blockrobusta stoppregeln.
+Observera att M1–M3 i detta avsnitt betyder <strong>strukturprediktorer för 2015/SGD2</strong>,
+inte de äldre M1–M3-modellerna för 2025 i avsnittet nedanför.</p>
+<h3>Modellernas fel – geografiska 20 km-block</h3>
+<p>RMSE på 934 876 gemensamma celler för SLU2015 och 935 200 för SGD2. Lägre är bättre.
+Värden från <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/48575088081">godkänd verklig körning #288</a>.
+Resultaten mäter hur väl modellerna återskapar <em>respektive biomassakartas modellvärden</em>, inte verklig biologisk tillväxt.</p>
+<div style="height:340px;max-width:1000px"><canvas id="newAnchorRMSE" role="img" aria-label="Blockvaliderad RMSE för M1 M2 M3 separat för SLU2015 och SGD2"></canvas></div>
+<table><caption>Sammanfattning av vald intern produktmodell</caption><thead><tr><th>Produktankare</th><th>M1 RMSE</th><th>M2 RMSE</th><th>M3 RMSE</th><th>Beslut</th></tr></thead>
+<tbody><tr><td>SLU2015</td><td>16,372</td><td>16,389</td><td>16,097</td><td>M1, begränsad marginalnytta av M3</td></tr>
+<tr><td>SGD2</td><td>23,015</td><td>6,954</td><td>6,844</td><td>M2, begränsad marginalnytta av M3</td></tr></tbody></table>
+<h3>Historiska antagandescenarier från biomassankarna</h3>
+<p>Detta är en <strong>känslighetsillustration av antagna tillväxttal</strong> från #275,
+inte en beräknad eller verifierad historisk biomassaserie. De två källprodukternas biomassakomponenter
+och exakta observationstider är inte harmoniserade, så nivåskillnader mellan linjerna är <strong>inte uppmätt tillväxt</strong>.
+Råproduktvärden per cell visas enbart på den låsta populationen 1 286 044 skogsceller (80 377,75 ha).
+Inga data för 2000 eller 2005 används som biomassankare.</p>
+<label for="newAnchorScenarioSelect">Antagen tillväxtnivå</label>
+<select id="newAnchorScenarioSelect"><option value="low">Låg</option><option value="central" selected>Central</option><option value="high">Hög</option></select>
+<div style="height:370px;max-width:1000px"><canvas id="newAnchorScenarios" role="img" aria-label="Historiska antagandescenarier per separat biomassankare 2015 och SGD2 med åren 2003 till 2018"></canvas></div>
+<p id="newAnchorStatus" role="status">Läser granskade data …</p>
+<p><strong>Källgrind (#289):</strong> ton TS/ha och delar av ovanmarksdefinitionen är dokumenterade,
+men barr/löv, metodlikvärdighet och biomassapixelns observationstid är inte fullt verifierade.
+Ingen fysisk historisk biomassaserie eller omräkning till ton C är därmed godkänd.</p>
+</section>
+
 <section><h2>Tre biomassakällor – gemensamma skogsceller</h2><p>Den befintliga <strong>historiska v1 från PR #185</strong> är illustrativ bakåträkning 2003–2018 och behålls separat. Här testas i stället tre <strong>diagnostiska alternativ M1–M3</strong> mot SGD3 i utelämnade geografiska 20 km-block.</p>
 <p id="decisionStatus" role="status">Läser resultaten från verklig datakörning …</p>
 <div id="decisionContent" hidden>
@@ -30,4 +59,4 @@
 <section><h2>Viktig metodgräns</h2><p><strong>M3 använder modellerade åldrar från 2025</strong> och är därför en retrospektiv diagnostik med framtidsinformation från perspektivet 2018. Den får inte väljas som en verklig prognosmodell 2018→2025. Även M2:s SIS-metadata och källprodukternas jämförbarhet behöver kontrolleras för en fysisk rekonstruktion.</p>
 <p>De publicerade biomassakällorna är <strong>inte</strong> tre harmoniserade oberoende fältmätningar. Källdifferenser mellan modellgenerationerna är inte samma sak som nettotillväxt. Minskad prediktions-RMSE betyder bara bättre återskapande av modellerad SGD3-biomassa på de testade geografiska blocken.</p>
 <p>Metodik och fastställda stoppregler: <a href="rekonstruktion-modellstyrning-248.md">#248 – metodbeskrivning</a>. Historisk separat <a href="biomass-trend.html#backcast-model-version-history">v1-versionshistorik</a>.</p></section>
-</main><script src="biomass-model-decision.js"></script></body></html>
+</main><script src="biomass-model-decision.js"></script><script src="biomass-anchor-decision-290.js"></script></body></html>
