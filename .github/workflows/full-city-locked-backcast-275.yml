@@ -75,7 +75,7 @@ jobs:
             --nmd /tmp/nmd/nmd2018_bd_source.tif \
             --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
-            --prior270 docs/data/biomass_full_forest_locked_anchor_backcast_275.json \
+            --prior270 docs/data/biomass_full_forest_historical_harvest_270.json \
             --assumptions235 docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json \
             --workdir /tmp/historical-locked-275 \
             --output /tmp/historical_locked_275.json
