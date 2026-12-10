@@ -1,0 +1,38 @@
+name: Numeric dual-anchor biomass model screening 285
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_numeric_dual_anchor_models_285.py"
+      - ".github/workflows/numeric-dual-anchor-models-285.yml"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+      - "docs/data/biomass_full_forest_structure_block_validation_277.json"
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Numeric source-based anchor and M1 M2 comparisons
+        run: |
+          python -m py_compile scripts/audit_numeric_dual_anchor_models_285.py
+          python scripts/audit_numeric_dual_anchor_models_285.py --output /tmp/biomass_numeric_dual_anchor_decision_285.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/biomass_numeric_dual_anchor_decision_285.json',encoding='utf-8'))
+          assert x['biomass_anchors']==[2015,2018]
+          assert len(x['scenarios_on_fixed_population'])==18
+          assert len(x['spatial_predictor_screening'])==2
+          assert x['spatial_predictor_screening'][0]['predictor_screening_decision']=='M1_height'
+          assert x['spatial_predictor_screening'][1]['predictor_screening_decision']=='M2_height_plus_diameter'
+          assert not x['physical_historical_backcast_authorized']
+          print('PASS_DECISION_SCREEN_2015_M1_SGD2_M2_285')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: numeric-dual-biomass-anchor-comparison-285
+          path: /tmp/biomass_numeric_dual_anchor_decision_285.json
