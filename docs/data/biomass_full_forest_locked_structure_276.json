@@ -1,0 +1,680 @@
+{
+  "status": "REAL_LOCKED_CITY_2015_OMDREV2_HEIGHT_DIAMETER_BIOMASS_ASSOCIATION_276_NOT_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "strict_NMD2018_forest_cells": 1425058,
+  "locked_2003_2018_same_cell_cohort": 1286044,
+  "2015_original_structural_pixel_m": 12.5,
+  "sgd2_original_structural_pixel_m": 10,
+  "whole_source_rasters_warped_to_actual_grid": true,
+  "structural_positive_values_and_scale_are_not_independent_field_unit_validation": true,
+  "2018_SGD2_assumed_exact_acquisition_year_verified": false,
+  "data_from_2025": false,
+  "growth_model_fitted": false,
+  "cross_product_differences_interpreted_as_growth": false,
+  "site_index_or_basal_area_used": false,
+  "unregistered_harvest_excluded_with_certainty": false,
+  "independent_field_validation_completed": false,
+  "physical_historical_backcast_authorized": false,
+  "summaries": [
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "locked_cohort_cells": 1286044,
+      "positive_finite_structural_cells": 1284885,
+      "coverage_on_locked_cohort": 0.9990987866667081,
+      "mean_native_product_structural_value": 135.3510270050506,
+      "mean_anchor_biomass_product_on_paired_pixels": 92.14286038568673,
+      "same_product_cross_section_pearson_r_not_growth": 0.8968105113137175,
+      "2018_structural_layer_is_omdrev2_not_verified_exact2018_scan": false
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "locked_cohort_cells": 1286044,
+      "positive_finite_structural_cells": 1284885,
+      "coverage_on_locked_cohort": 0.9990987866667081,
+      "mean_native_product_structural_value": 17.679223043307466,
+      "mean_anchor_biomass_product_on_paired_pixels": 92.14286038568673,
+      "same_product_cross_section_pearson_r_not_growth": 0.8767791414734571,
+      "2018_structural_layer_is_omdrev2_not_verified_exact2018_scan": false
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "locked_cohort_cells": 1286044,
+      "positive_finite_structural_cells": 1285784,
+      "coverage_on_locked_cohort": 0.9997978296232477,
+      "mean_native_product_structural_value": 137.94467141612014,
+      "mean_anchor_biomass_product_on_paired_pixels": 100.11246874222641,
+      "same_product_cross_section_pearson_r_not_growth": 0.8168968917562198,
+      "2018_structural_layer_is_omdrev2_not_verified_exact2018_scan": true
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "locked_cohort_cells": 1286044,
+      "positive_finite_structural_cells": 1285784,
+      "coverage_on_locked_cohort": 0.9997978296232477,
+      "mean_native_product_structural_value": 17.216044111250522,
+      "mean_anchor_biomass_product_on_paired_pixels": 100.11246874222641,
+      "same_product_cross_section_pearson_r_not_growth": 0.7060336923366883,
+      "2018_structural_layer_is_omdrev2_not_verified_exact2018_scan": true
+    }
+  ],
+  "blocks_20km": [
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 39,
+      "north_block": 364,
+      "cells": 43255,
+      "source_mean": 135.31348399037856,
+      "anchor_product_mean_on_paired_cells": 90.47347898094142
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 39,
+      "north_block": 365,
+      "cells": 78,
+      "source_mean": 122.07692307692308,
+      "anchor_product_mean_on_paired_cells": 80.46794871794872
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 363,
+      "cells": 26847,
+      "source_mean": 128.83883053361183,
+      "anchor_product_mean_on_paired_cells": 89.63196074063451
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 364,
+      "cells": 217685,
+      "source_mean": 135.60586397766158,
+      "anchor_product_mean_on_paired_cells": 94.4478991048243
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 365,
+      "cells": 77965,
+      "source_mean": 139.8724053531069,
+      "anchor_product_mean_on_paired_cells": 99.67419034184472
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 366,
+      "cells": 50484,
+      "source_mean": 143.302379632977,
+      "anchor_product_mean_on_paired_cells": 100.79208098995784
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 367,
+      "cells": 15845,
+      "source_mean": 138.06139686563057,
+      "anchor_product_mean_on_paired_cells": 93.80839907404655
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 363,
+      "cells": 40844,
+      "source_mean": 124.77078844697537,
+      "anchor_product_mean_on_paired_cells": 81.45931674987925
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 364,
+      "cells": 165051,
+      "source_mean": 142.32314102913784,
+      "anchor_product_mean_on_paired_cells": 99.8636572938069
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 365,
+      "cells": 206069,
+      "source_mean": 136.29367145633782,
+      "anchor_product_mean_on_paired_cells": 94.24528717724817
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 366,
+      "cells": 220986,
+      "source_mean": 132.81321328054872,
+      "anchor_product_mean_on_paired_cells": 89.30203346219041
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 367,
+      "cells": 89170,
+      "source_mean": 125.16501252286824,
+      "anchor_product_mean_on_paired_cells": 76.98630331590668
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 363,
+      "cells": 10366,
+      "source_mean": 133.98811016785646,
+      "anchor_product_mean_on_paired_cells": 84.30858093768089
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 364,
+      "cells": 55723,
+      "source_mean": 136.3724673833068,
+      "anchor_product_mean_on_paired_cells": 88.15150835382163
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 365,
+      "cells": 23950,
+      "source_mean": 139.52660751565804,
+      "anchor_product_mean_on_paired_cells": 90.71003479481756
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 366,
+      "cells": 40463,
+      "source_mean": 128.9397515419339,
+      "anchor_product_mean_on_paired_cells": 83.18869914060639
+    },
+    {
+      "anchor": 2015,
+      "variable": "height",
+      "east_block": 43,
+      "north_block": 364,
+      "cells": 104,
+      "source_mean": 116.26201923076923,
+      "anchor_product_mean_on_paired_cells": 62.04567307692308
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 39,
+      "north_block": 364,
+      "cells": 43255,
+      "source_mean": 17.66446075601507,
+      "anchor_product_mean_on_paired_cells": 90.47347898094142
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 39,
+      "north_block": 365,
+      "cells": 78,
+      "source_mean": 16.057692307692307,
+      "anchor_product_mean_on_paired_cells": 80.46794871794872
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 363,
+      "cells": 26847,
+      "source_mean": 17.096196347190205,
+      "anchor_product_mean_on_paired_cells": 89.63196074063451
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 364,
+      "cells": 217685,
+      "source_mean": 17.760915619701105,
+      "anchor_product_mean_on_paired_cells": 94.4478991048243
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 365,
+      "cells": 77965,
+      "source_mean": 17.993966309670956,
+      "anchor_product_mean_on_paired_cells": 99.67419034184472
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 366,
+      "cells": 50484,
+      "source_mean": 18.294596637752782,
+      "anchor_product_mean_on_paired_cells": 100.79208098995784
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 367,
+      "cells": 15845,
+      "source_mean": 17.84329967378438,
+      "anchor_product_mean_on_paired_cells": 93.80839907404655
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 363,
+      "cells": 40844,
+      "source_mean": 16.81692129404493,
+      "anchor_product_mean_on_paired_cells": 81.45931674987925
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 364,
+      "cells": 165051,
+      "source_mean": 18.575125264312444,
+      "anchor_product_mean_on_paired_cells": 99.8636572938069
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 365,
+      "cells": 206069,
+      "source_mean": 17.767983863007327,
+      "anchor_product_mean_on_paired_cells": 94.24528717724817
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 366,
+      "cells": 220986,
+      "source_mean": 17.36696857116286,
+      "anchor_product_mean_on_paired_cells": 89.30203346219041
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 367,
+      "cells": 89170,
+      "source_mean": 16.55007663262435,
+      "anchor_product_mean_on_paired_cells": 76.98630331590668
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 363,
+      "cells": 10366,
+      "source_mean": 17.577995369477136,
+      "anchor_product_mean_on_paired_cells": 84.30858093768089
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 364,
+      "cells": 55723,
+      "source_mean": 17.683878290831448,
+      "anchor_product_mean_on_paired_cells": 88.15150835382163
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 365,
+      "cells": 23950,
+      "source_mean": 18.02580027829138,
+      "anchor_product_mean_on_paired_cells": 90.71003479481756
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 366,
+      "cells": 40463,
+      "source_mean": 16.984732965990315,
+      "anchor_product_mean_on_paired_cells": 83.18869914060639
+    },
+    {
+      "anchor": 2015,
+      "variable": "diameter",
+      "east_block": 43,
+      "north_block": 364,
+      "cells": 104,
+      "source_mean": 15.45673076923077,
+      "anchor_product_mean_on_paired_cells": 62.04567307692308
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 39,
+      "north_block": 364,
+      "cells": 43252,
+      "source_mean": 138.8749243269231,
+      "anchor_product_mean_on_paired_cells": 102.55668004547691
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 39,
+      "north_block": 365,
+      "cells": 78,
+      "source_mean": 130.93726505377353,
+      "anchor_product_mean_on_paired_cells": 94.06042773907001
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 363,
+      "cells": 26852,
+      "source_mean": 131.71534505558853,
+      "anchor_product_mean_on_paired_cells": 94.03444234896537
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 364,
+      "cells": 217761,
+      "source_mean": 138.19832479667076,
+      "anchor_product_mean_on_paired_cells": 102.63462612625088
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 365,
+      "cells": 77947,
+      "source_mean": 142.16778389250172,
+      "anchor_product_mean_on_paired_cells": 107.26195971894896
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 366,
+      "cells": 50503,
+      "source_mean": 145.6646128267736,
+      "anchor_product_mean_on_paired_cells": 108.1890878299155
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 40,
+      "north_block": 367,
+      "cells": 15867,
+      "source_mean": 139.68699220118333,
+      "anchor_product_mean_on_paired_cells": 101.09938530536668
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 363,
+      "cells": 41027,
+      "source_mean": 125.98891292811516,
+      "anchor_product_mean_on_paired_cells": 85.47130630747064
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 364,
+      "cells": 164955,
+      "source_mean": 145.30527086807894,
+      "anchor_product_mean_on_paired_cells": 107.70916334555464
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 365,
+      "cells": 206119,
+      "source_mean": 139.1518914642072,
+      "anchor_product_mean_on_paired_cells": 102.70309974824872
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 366,
+      "cells": 221000,
+      "source_mean": 135.28195654947348,
+      "anchor_product_mean_on_paired_cells": 97.60902687494085
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 41,
+      "north_block": 367,
+      "cells": 89190,
+      "source_mean": 128.05216360778095,
+      "anchor_product_mean_on_paired_cells": 82.02198003839652
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 363,
+      "cells": 10366,
+      "source_mean": 135.95986110621752,
+      "anchor_product_mean_on_paired_cells": 90.57954466584427
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 364,
+      "cells": 55803,
+      "source_mean": 137.84152677347438,
+      "anchor_product_mean_on_paired_cells": 99.04361126734476
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 365,
+      "cells": 24481,
+      "source_mean": 141.42635321429165,
+      "anchor_product_mean_on_paired_cells": 99.83775272366853
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 42,
+      "north_block": 366,
+      "cells": 40479,
+      "source_mean": 132.18695827903872,
+      "anchor_product_mean_on_paired_cells": 92.12892704016606
+    },
+    {
+      "anchor": 2018,
+      "variable": "height",
+      "east_block": 43,
+      "north_block": 364,
+      "cells": 104,
+      "source_mean": 119.53615379333496,
+      "anchor_product_mean_on_paired_cells": 67.40615404569186
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 39,
+      "north_block": 364,
+      "cells": 43252,
+      "source_mean": 17.399204621802745,
+      "anchor_product_mean_on_paired_cells": 102.55668004547691
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 39,
+      "north_block": 365,
+      "cells": 78,
+      "source_mean": 16.41502731274336,
+      "anchor_product_mean_on_paired_cells": 94.06042773907001
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 363,
+      "cells": 26852,
+      "source_mean": 16.238570725733133,
+      "anchor_product_mean_on_paired_cells": 94.03444234896537
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 364,
+      "cells": 217761,
+      "source_mean": 17.232271440203757,
+      "anchor_product_mean_on_paired_cells": 102.63462612625088
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 365,
+      "cells": 77947,
+      "source_mean": 17.74924035673336,
+      "anchor_product_mean_on_paired_cells": 107.26195971894896
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 366,
+      "cells": 50503,
+      "source_mean": 18.312057895654604,
+      "anchor_product_mean_on_paired_cells": 108.1890878299155
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 40,
+      "north_block": 367,
+      "cells": 15867,
+      "source_mean": 17.514839515038336,
+      "anchor_product_mean_on_paired_cells": 101.09938530536668
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 363,
+      "cells": 41027,
+      "source_mean": 15.531891208140136,
+      "anchor_product_mean_on_paired_cells": 85.47130630747064
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 364,
+      "cells": 164955,
+      "source_mean": 18.22776927923192,
+      "anchor_product_mean_on_paired_cells": 107.70916334555464
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 365,
+      "cells": 206119,
+      "source_mean": 17.29598180283405,
+      "anchor_product_mean_on_paired_cells": 102.70309974824872
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 366,
+      "cells": 221000,
+      "source_mean": 16.825970484626577,
+      "anchor_product_mean_on_paired_cells": 97.60902687494085
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 41,
+      "north_block": 367,
+      "cells": 89190,
+      "source_mean": 16.14801720108188,
+      "anchor_product_mean_on_paired_cells": 82.02198003839652
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 363,
+      "cells": 10366,
+      "source_mean": 17.080798778160414,
+      "anchor_product_mean_on_paired_cells": 90.57954466584427
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 364,
+      "cells": 55803,
+      "source_mean": 17.166080684773956,
+      "anchor_product_mean_on_paired_cells": 99.04361126734476
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 365,
+      "cells": 24481,
+      "source_mean": 17.801709870061163,
+      "anchor_product_mean_on_paired_cells": 99.83775272366853
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 42,
+      "north_block": 366,
+      "cells": 40479,
+      "source_mean": 16.486483012385076,
+      "anchor_product_mean_on_paired_cells": 92.12892704016606
+    },
+    {
+      "anchor": 2018,
+      "variable": "diameter",
+      "east_block": 43,
+      "north_block": 364,
+      "cells": 104,
+      "source_mean": 15.078076949486366,
+      "anchor_product_mean_on_paired_cells": 67.40615404569186
+    }
+  ],
+  "decision": "Use actual coverage and same-product structure association to choose candidates; next seek verified dated basal area/site index and independent validation, without fitting 2015-vs-SGD2 difference as growth."
+}
