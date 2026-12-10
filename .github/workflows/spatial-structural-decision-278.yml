@@ -1,0 +1,64 @@
+name: Spatial structural complexity decision 278
+on:
+  pull_request:
+    paths:
+      - "scripts/decide_spatial_structure_278.py"
+      - ".github/workflows/spatial-structural-decision-278.yml"
+      - "docs/rekonstruktion-strukturmodell-beslut-278.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute and verify actual 20km spatial held-out model selection
+        run: |
+          python -m py_compile scripts/decide_spatial_structure_278.py
+          python scripts/decide_spatial_structure_278.py \
+            --source277 docs/data/biomass_full_forest_structure_block_validation_277.json \
+            --output /tmp/structure_model_decision_278.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/structure_model_decision_278.json',encoding='utf-8'))
+          assert x['status']=='REAL_20KM_BLOCK_STRUCTURE_MODEL_CHOICE_278_SOURCE_PRODUCT_SURROGATE_NOT_GROWTH'
+          assert x['analysis_crs']=='EPSG:3006' and x['cell_size_m']==25
+          assert x['fitted_biological_growth_function'] is False
+          assert x['independent_field_validation'] is False
+          assert x['physical_v2_approved'] is False
+          assert x['2025_data_used'] is False
+          a={r['anchor']:r for r in x['results']}
+          assert sorted(a)==[2015,2018]
+          assert a[2015]['chosen_source_product_predictors']==['height']
+          assert a[2018]['chosen_source_product_predictors']==['height','diameter']
+          assert a[2015]['pooled_relative_rmse_improvement'] <.001
+          assert a[2018]['pooled_relative_rmse_improvement'] >.6
+          for y,z in a.items():
+            assert z['all_held_out_20km_blocks']==17
+            assert sum(b['cells'] for b in z['block_diagnostics'])==z['identical_valid_cells']
+            assert z['reliable_geographical_blocks_min1000cells']>=10
+          print('PASS_REAL_BLOCK_DECISION_278')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-city-20km-structure-selection-278
+          path: /tmp/structure_model_decision_278.json
+      - name: Publish auditable model decision on PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/structure_model_decision_278.json docs/data/biomass_structure_model_decision_278.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_structure_model_decision_278.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real spatial structural model choice 278 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
