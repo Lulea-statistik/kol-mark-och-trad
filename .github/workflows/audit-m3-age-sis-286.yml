@@ -1,0 +1,39 @@
+name: Audit M3 historic age and site index readiness 286
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_m3_age_sis_readiness_286.py"
+      - ".github/workflows/audit-m3-age-sis-286.yml"
+      - "docs/data/biomass_full_forest_historic_age_272.json"
+      - "docs/data/biomass_sis_same_cohort_201.json"
+      - "docs/data/biomass_historical_regression_readiness_223.json"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+      - "docs/data/biomass_full_forest_structure_block_validation_277.json"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Numeric eligibility audit on existing real-source outputs
+        run: |
+          python -m py_compile scripts/audit_m3_age_sis_readiness_286.py
+          python scripts/audit_m3_age_sis_readiness_286.py --output /tmp/m3_age_sis_readiness_286.json
+          python - <<'PY'
+          import json
+          r=json.load(open("/tmp/m3_age_sis_readiness_286.json"))
+          assert r["biomass_anchors"]==[2015,2018]
+          assert r["locked_parent_cells"]==1286044
+          assert not r["M3_RMSE_calculated"] and not r["M3_approved"]
+          assert len(r["age_cohort_coverage_diagnostics"]) == 6
+          print("PASS_M3_GATE_286")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m3-age-sis-numeric-readiness-286
+          path: /tmp/m3_age_sis_readiness_286.json
