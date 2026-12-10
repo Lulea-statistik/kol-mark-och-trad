@@ -1,0 +1,115 @@
+name: Full-city historical 2015-2018 biomass anchor and harvest cohorts 270
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_full_city_historical_harvest_270.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/full-city-historical-harvest-270.yml"
+      - "docs/rekonstruktion-2003-2018-hela-skogen-270.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_full_city_historical_harvest_270.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/full-city-historical-harvest-270.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Audit complete strict forest historical 2015/2018 anchor and dated events
+        run: |
+          python -m py_compile scripts/audit_full_city_historical_harvest_270.py
+          PYTHONPATH=scripts python scripts/audit_full_city_historical_harvest_270.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --prior265 docs/data/biomass_full_city_forest_inland_265.json \
+            --workdir /tmp/historical-full-forest-270 \
+            --output /tmp/historical_full_forest_270.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/historical_full_forest_270.json',encoding='utf-8'))
+          assert r['status']=='REAL_FULL_CITY_2015_2018_HISTORICAL_HARVEST_BACKCAST_STRATA_270_NOT_BIOMASS'
+          assert r['full_strict_NMD2018_forest_cells']==1425058
+          assert r['valid_original_2015_cells']==1298054
+          assert r['valid_original_2018_cells']==1425058
+          assert r['joint_valid_original_cells']==1298054
+          assert len(r['annual'])==29
+          for line in r['annual']:
+            assert line['anchor_valid']+line['anchor_invalid']==1425058
+            assert line['no_registered_intervening_cut']+line['registered_cut_between']+line['undated_unknown']==line['anchor_valid']
+            if line['target_year']==line['anchor']:
+              assert line['registered_cut_between']==0
+          assert r['no_2025_or_SGD3_inputs'] and r['no_2010_reference_used']
+          assert r['2000_2002_harvest_history_unknown'] and not r['physical_version_2_approved']
+          print('PASS_REAL_FULL_CITY_2015_2018_HISTORICAL_HARVEST_270',r['full_strict_NMD2018_forest_cells'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-full-forest-2015-2018-harvest-cohorts-270
+          path: /tmp/historical_full_forest_270.json
+      - name: Publish real full municipality historic harvest anchor cohorts
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/historical_full_forest_270.json docs/data/biomass_full_forest_historical_harvest_270.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_full_forest_historical_harvest_270.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real full-city historical forest harvest cohorts 270 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
