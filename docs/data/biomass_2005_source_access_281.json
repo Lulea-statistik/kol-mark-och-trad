@@ -1,0 +1,15 @@
+{
+  "source_vintage": 2005,
+  "source_url": "https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/BIOMASS_XX_P_05.tif",
+  "source_is_original_kNN_biomass_not_volume": true,
+  "biomass_definition_cross_year_verified": false,
+  "sources": {},
+  "status": "SOURCE_2005_BIOMASS_NOT_AVAILABLE_AT_CANDIDATE_URL_281",
+  "http_status": 404,
+  "real_source_pixel_crop_succeeded": false,
+  "observed_2005_raster_biomass": null,
+  "direct_2005_2010_biomass_comparison": null,
+  "publication_is_not_a_2005_biomass_estimate": true,
+  "verified_catalogue_url": "https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/",
+  "note": "SLU's live 2005 Rt90 catalogue lists volume, age and height but no BIOMASS_XX_P_05.tif. kNN product documentation mentions biomass but this specific raster is not downloadable here."
+}
