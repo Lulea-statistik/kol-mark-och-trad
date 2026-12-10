@@ -1,0 +1,38 @@
+name: Audit SLU2015 SGD2 component and time gate 289
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_component_time_gate_289.py"
+      - ".github/workflows/audit-component-time-gate-289.yml"
+      - "scripts/audit_biomass_component_comparability.py"
+      - "docs/data/biomass_original_sgd2_lineage_231.json"
+      - "docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm original-source components and date gates
+        run: |
+          python -m py_compile scripts/audit_component_time_gate_289.py
+          PYTHONPATH=scripts python scripts/audit_component_time_gate_289.py --output /tmp/biomass_component_time_gate_289.json
+          python - <<'PY'
+          import json
+          r=json.load(open("/tmp/biomass_component_time_gate_289.json",encoding="utf-8"))
+          assert r["biomass_anchors"] == [2015,2018]
+          assert r["locked_cells"] == 1286044
+          assert not r["product_components"]["physically_harmonized_product_series"]
+          assert not r["observation_time"]["SGD2_BIO_per_pixel_observation_date_verified"]
+          assert not r["limitations"]["physical_historical_backcast_authorized"]
+          print("PASS_HISTORICAL_BIOMASS_STOP_RULE_289")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-biomass-component-time-decision-289
+          path: /tmp/biomass_component_time_gate_289.json
