@@ -1,0 +1,1299 @@
+{
+  "status": "REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "strict_NMD2018_forest_cells": 1425058,
+  "joint_valid_biomass_product_cells": 1298054,
+  "locked_2003_2018_no_registered_harvest_cells": 1286044,
+  "locked_area_ha": 80377.75,
+  "locked_cohort_definition": "strict NMD2018 forest; both model products valid; NO recorded Avvdatum 2003 through 2018; NO undated event polygons",
+  "locked_2015_model_product_raw_sum": 118392979.1666631,
+  "locked_2018_model_product_raw_sum": 128723010.50925484,
+  "locked_2015_model_product_raw_mean": 92.0598200113395,
+  "locked_2018_model_product_raw_mean": 100.09222896670319,
+  "same_cells_2018_minus_2015_raw_product_sum_not_growth": 10330031.34259171,
+  "same_cells_2018_minus_2015_raw_product_mean_not_growth": 8.032408955363666,
+  "year_2003_harvest_polygons_excluded_even_for_2003_end_year": true,
+  "cohort_is_fixed_across_all_target_years": true,
+  "annual": [
+    {
+      "anchor": 2015,
+      "year": 2003,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 100200638.51994269,
+          "upper_raw_product_sum": 102602938.50535284,
+          "lower_raw_product_mean": 77.91384938613507,
+          "upper_raw_product_mean": 79.7818258981441,
+          "lower_index_anchor100": 84.63393625637983,
+          "upper_index_anchor100": 86.6630261587704
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 87007686.22186492,
+          "upper_raw_product_sum": 89068978.03995726,
+          "lower_raw_product_mean": 67.65529501468451,
+          "upper_raw_product_mean": 69.25811095106953,
+          "lower_index_anchor100": 73.49057928459023,
+          "upper_index_anchor100": 75.23163845262638
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 108886064.77755974,
+          "upper_raw_product_sum": 111514979.25603588,
+          "lower_raw_product_mean": 84.66744899673708,
+          "upper_raw_product_mean": 86.7116360373641,
+          "lower_index_anchor100": 91.97003533822696,
+          "upper_index_anchor100": 94.1905339665919
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2004,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 101603447.45922187,
+          "upper_raw_product_sum": 103834173.76741706,
+          "lower_raw_product_mean": 79.00464327754095,
+          "upper_raw_product_mean": 80.73920780892182,
+          "lower_index_anchor100": 85.81881136396913,
+          "upper_index_anchor100": 87.70298247267563
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 89269886.0636334,
+          "upper_raw_product_sum": 91206633.51291624,
+          "lower_raw_product_mean": 69.4143326850663,
+          "upper_raw_product_mean": 70.9203056138952,
+          "lower_index_anchor100": 75.40133434598955,
+          "upper_index_anchor100": 77.03719777548943
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 109648267.23100264,
+          "upper_raw_product_sum": 112072554.15231605,
+          "lower_raw_product_mean": 85.26012113971423,
+          "upper_raw_product_mean": 87.14519421755091,
+          "lower_index_anchor100": 92.61382558559454,
+          "upper_index_anchor100": 94.66148663642485
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2005,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 103025895.72365098,
+          "upper_raw_product_sum": 105080183.85262607,
+          "lower_raw_product_mean": 80.11070828342652,
+          "upper_raw_product_mean": 81.70807830262889,
+          "lower_index_anchor100": 87.02027472306469,
+          "upper_index_anchor100": 88.75541826234776
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 91590903.10128789,
+          "upper_raw_product_sum": 93395592.71722622,
+          "lower_raw_product_mean": 71.21910533487804,
+          "upper_raw_product_mean": 72.62239294862869,
+          "lower_index_anchor100": 77.3617690389853,
+          "upper_index_anchor100": 78.88609052210116
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 110415805.10161966,
+          "upper_raw_product_sum": 112632916.92307761,
+          "lower_raw_product_mean": 85.85694198769222,
+          "upper_raw_product_mean": 87.58092018863866,
+          "lower_index_anchor100": 93.26212236469371,
+          "upper_index_anchor100": 95.13479406960697
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2006,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 104468258.2637821,
+          "upper_raw_product_sum": 106341146.05885758,
+          "lower_raw_product_mean": 81.2322581993945,
+          "upper_raw_product_mean": 82.68857524226043,
+          "lower_index_anchor100": 88.2385585691876,
+          "upper_index_anchor100": 89.82048328149592
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 93972266.58192137,
+          "upper_raw_product_sum": 95637086.94243965,
+          "lower_raw_product_mean": 73.07080207358486,
+          "upper_raw_product_mean": 74.36533037939576,
+          "lower_index_anchor100": 79.37317503399892,
+          "upper_index_anchor100": 80.77935669463159
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 111188715.737331,
+          "upper_raw_product_sum": 113196081.50769301,
+          "lower_raw_product_mean": 86.45794058160608,
+          "upper_raw_product_mean": 88.01882478958186,
+          "lower_index_anchor100": 93.91495722124657,
+          "upper_index_anchor100": 95.61046803995501
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2007,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 105930813.87947504,
+          "upper_raw_product_sum": 107617239.81156386,
+          "lower_raw_product_mean": 82.36950981418602,
+          "upper_raw_product_mean": 83.68083814516756,
+          "lower_index_anchor100": 89.47389838915623,
+          "upper_index_anchor100": 90.89832908087388
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 96415545.51305132,
+          "upper_raw_product_sum": 97932377.02905822,
+          "lower_raw_product_mean": 74.97064292749806,
+          "upper_raw_product_mean": 76.15009830850128,
+          "lower_index_anchor100": 81.43687758488288,
+          "upper_index_anchor100": 82.71806125530277
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 111967036.7474923,
+          "upper_raw_product_sum": 113762061.91523145,
+          "lower_raw_product_mean": 87.0631461656773,
+          "upper_raw_product_mean": 88.45891891352974,
+          "lower_index_anchor100": 94.57236192179526,
+          "upper_index_anchor100": 96.08852038015476
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2008,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 107413845.27378769,
+          "upper_raw_product_sum": 108908646.68930264,
+          "lower_raw_product_mean": 83.52268295158463,
+          "upper_raw_product_mean": 84.68500820290957,
+          "lower_index_anchor100": 90.72653296660441,
+          "upper_index_anchor100": 91.98910902984436
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 98922349.69639066,
+          "upper_raw_product_sum": 100282754.07775562,
+          "lower_raw_product_mean": 76.91987964361302,
+          "upper_raw_product_mean": 77.97770066790531,
+          "lower_index_anchor100": 83.55423640208984,
+          "upper_index_anchor100": 84.70329472543004
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 112750806.00472473,
+          "upper_raw_product_sum": 114330872.22480759,
+          "lower_raw_product_mean": 87.67258818883703,
+          "upper_raw_product_mean": 88.90121350809738,
+          "lower_index_anchor100": 95.23436845524783,
+          "upper_index_anchor100": 96.56896298205552
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2009,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 108917639.10762075,
+          "upper_raw_product_sum": 110215550.44957428,
+          "lower_raw_product_mean": 84.69200051290683,
+          "upper_raw_product_mean": 85.70122830134449,
+          "lower_index_anchor100": 91.99670442813691,
+          "upper_index_anchor100": 93.0929783382025
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 101494330.78849682,
+          "upper_raw_product_sum": 102689540.17562175,
+          "lower_raw_product_mean": 78.91979651434696,
+          "upper_raw_product_mean": 79.84916548393504,
+          "lower_index_anchor100": 85.72664654854418,
+          "upper_index_anchor100": 86.73617379884035
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 113540061.6467578,
+          "upper_raw_product_sum": 114902526.58593161,
+          "lower_raw_product_mean": 88.28629630615889,
+          "upper_raw_product_mean": 89.34571957563786,
+          "lower_index_anchor100": 95.90100903443455,
+          "upper_index_anchor100": 97.05180779696578
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2010,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 110442486.05512741,
+          "upper_raw_product_sum": 111538137.05496916,
+          "lower_raw_product_mean": 85.8776885200875,
+          "upper_raw_product_mean": 86.72964304096062,
+          "lower_index_anchor100": 93.28465829013079,
+          "upper_index_anchor100": 94.21009407826092
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 104133183.38899775,
+          "upper_raw_product_sum": 105154089.13983667,
+          "lower_raw_product_mean": 80.97171122371999,
+          "upper_raw_product_mean": 81.76554545554947,
+          "lower_index_anchor100": 87.95553935880633,
+          "upper_index_anchor100": 88.81784197001252
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 114334842.07828508,
+          "upper_raw_product_sum": 115477039.21886128,
+          "lower_raw_product_mean": 88.90430038030198,
+          "upper_raw_product_mean": 89.79244817351605,
+          "lower_index_anchor100": 96.57231609767558,
+          "upper_index_anchor100": 97.53706683595063
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2011,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 111988680.85989921,
+          "upper_raw_product_sum": 112876594.6996288,
+          "lower_raw_product_mean": 87.07997615936874,
+          "upper_raw_product_mean": 87.77039875745216,
+          "lower_index_anchor100": 94.59064350619265,
+          "upper_index_anchor100": 95.34061520720006
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 106840646.15711167,
+          "upper_raw_product_sum": 107677787.27919275,
+          "lower_raw_product_mean": 83.07697571553669,
+          "upper_raw_product_mean": 83.72791854648266,
+          "lower_index_anchor100": 90.2423833821353,
+          "upper_index_anchor100": 90.94947017729282
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 115135185.97283308,
+          "upper_raw_product_sum": 116054424.41495557,
+          "lower_raw_product_mean": 89.5266304829641,
+          "upper_raw_product_mean": 90.24141041438362,
+          "lower_index_anchor100": 97.24832231035931,
+          "upper_index_anchor100": 98.02475217013037
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2012,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 113556522.3919378,
+          "upper_raw_product_sum": 114231113.83602434,
+          "lower_raw_product_mean": 88.2990958255999,
+          "upper_raw_product_mean": 88.82364354254157,
+          "lower_index_anchor100": 95.91491251527934,
+          "upper_index_anchor100": 96.48470258968646
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 109618502.95719658,
+          "upper_raw_product_sum": 110262054.17389338,
+          "lower_raw_product_mean": 85.23697708414065,
+          "upper_raw_product_mean": 85.73738859159825,
+          "lower_index_anchor100": 92.5886853500708,
+          "upper_index_anchor100": 93.13225746154784
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 115941132.27464288,
+          "upper_raw_product_sum": 116634696.53703034,
+          "lower_raw_product_mean": 90.15331689634482,
+          "upper_raw_product_mean": 90.69261746645553,
+          "lower_index_anchor100": 97.9290605665318,
+          "upper_index_anchor100": 98.514875930981
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2013,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 115146313.70542492,
+          "upper_raw_product_sum": 115601887.20205665,
+          "lower_raw_product_mean": 89.5352831671583,
+          "upper_raw_product_mean": 89.88952726505208,
+          "lower_index_anchor100": 97.25772129049324,
+          "upper_index_anchor100": 97.64251902076272
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 112468584.03408371,
+          "upper_raw_product_sum": 112908343.47406682,
+          "lower_raw_product_mean": 87.45313848832832,
+          "upper_raw_product_mean": 87.79508591779661,
+          "lower_index_anchor100": 94.99599116917267,
+          "upper_index_anchor100": 95.367431640625
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 116752720.20056538,
+          "upper_raw_product_sum": 117217870.01971547,
+          "lower_raw_product_mean": 90.78439011461924,
+          "upper_raw_product_mean": 91.1460805537878,
+          "lower_index_anchor100": 98.61456399049752,
+          "upper_index_anchor100": 99.0074503106359
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2014,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 116758362.09730089,
+          "upper_raw_product_sum": 116989109.84848131,
+          "lower_raw_product_mean": 90.78877713149852,
+          "upper_raw_product_mean": 90.9682015922327,
+          "lower_index_anchor100": 98.61932938856016,
+          "upper_index_anchor100": 98.81422924901185
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 115392767.21896988,
+          "upper_raw_product_sum": 115618143.71744442,
+          "lower_raw_product_mean": 89.72692008902486,
+          "upper_raw_product_mean": 89.90216797982372,
+          "lower_index_anchor100": 97.46588693957115,
+          "upper_index_anchor100": 97.65624999999999
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 117569989.24196932,
+          "upper_raw_product_sum": 117803959.36981404,
+          "lower_raw_product_mean": 91.41988084542156,
+          "upper_raw_product_mean": 91.60181095655673,
+          "lower_index_anchor100": 99.30486593843099,
+          "upper_index_anchor100": 99.50248756218906
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "year": 2015,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 118392979.1666631,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 118392979.1666631,
+          "upper_raw_product_sum": 118392979.1666631,
+          "lower_raw_product_mean": 92.0598200113395,
+          "upper_raw_product_mean": 92.0598200113395,
+          "lower_index_anchor100": 100.0,
+          "upper_index_anchor100": 100.0
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 118392979.1666631,
+          "upper_raw_product_sum": 118392979.1666631,
+          "lower_raw_product_mean": 92.0598200113395,
+          "upper_raw_product_mean": 92.0598200113395,
+          "lower_index_anchor100": 100.0,
+          "upper_index_anchor100": 100.0
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 118392979.1666631,
+          "upper_raw_product_sum": 118392979.1666631,
+          "lower_raw_product_mean": 92.0598200113395,
+          "upper_raw_product_mean": 92.0598200113395,
+          "lower_index_anchor100": 100.0,
+          "upper_index_anchor100": 100.0
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2003,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 104492919.47837955,
+          "upper_raw_product_sum": 107633757.23526461,
+          "lower_raw_product_mean": 81.25143422649579,
+          "upper_raw_product_mean": 83.69368173660047,
+          "lower_index_anchor100": 81.17656591854399,
+          "upper_index_anchor100": 83.61656304451178
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 87588235.34666774,
+          "upper_raw_product_sum": 90189678.47494303,
+          "lower_raw_product_mean": 68.10671745808676,
+          "upper_raw_product_mean": 70.12954337094456,
+          "lower_index_anchor100": 68.04396121575354,
+          "upper_index_anchor100": 70.06492321624084
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 115934883.50661197,
+          "upper_raw_product_sum": 119444253.87878497,
+          "lower_raw_product_mean": 90.14845798947157,
+          "upper_raw_product_mean": 92.87726849064649,
+          "lower_index_anchor100": 90.06539160943301,
+          "upper_index_anchor100": 92.79168767591652
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2004,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 105955820.35107687,
+          "upper_raw_product_sum": 108925362.3220878,
+          "lower_raw_product_mean": 82.38895430566673,
+          "upper_raw_product_mean": 84.69800591743967,
+          "lower_index_anchor100": 82.3130378414036,
+          "upper_index_anchor100": 84.61996180104595
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 89865529.4656811,
+          "upper_raw_product_sum": 92354230.75834166,
+          "lower_raw_product_mean": 69.87749211199703,
+          "upper_raw_product_mean": 71.81265241184722,
+          "lower_index_anchor100": 69.81310420736315,
+          "upper_index_anchor100": 71.74648137343061
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 116746427.69115824,
+          "upper_raw_product_sum": 120041475.14817889,
+          "lower_raw_product_mean": 90.77949719539785,
+          "upper_raw_product_mean": 93.34165483309971,
+          "lower_index_anchor100": 90.69584935069902,
+          "upper_index_anchor100": 93.25564611429611
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2005,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 107439201.83599195,
+          "upper_raw_product_sum": 110232466.66995285,
+          "lower_raw_product_mean": 83.54239966594606,
+          "upper_raw_product_mean": 85.71438198844896,
+          "lower_index_anchor100": 83.46542037118326,
+          "upper_index_anchor100": 85.63540134265848
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 92202033.23178881,
+          "upper_raw_product_sum": 94570732.29654185,
+          "lower_raw_product_mean": 71.69430690690895,
+          "upper_raw_product_mean": 73.53615606973156,
+          "lower_index_anchor100": 71.62824491675458,
+          "upper_index_anchor100": 73.46839692639296
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 117563652.68499634,
+          "upper_raw_product_sum": 120641682.52391976,
+          "lower_raw_product_mean": 91.41495367576563,
+          "upper_raw_product_mean": 93.8083631072652,
+          "lower_index_anchor100": 91.3307202961539,
+          "upper_index_anchor100": 93.72192434486757
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2006,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 108943350.66169584,
+          "upper_raw_product_sum": 111555256.2699923,
+          "lower_raw_product_mean": 84.71199326126931,
+          "upper_raw_product_mean": 86.74295457231037,
+          "lower_index_anchor100": 84.63393625637983,
+          "upper_index_anchor100": 86.6630261587704
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 94599286.09581533,
+          "upper_raw_product_sum": 96840429.87165886,
+          "lower_raw_product_mean": 73.55835888648859,
+          "upper_raw_product_mean": 75.30102381540512,
+          "lower_index_anchor100": 73.49057928459023,
+          "upper_index_anchor100": 75.23163845262637
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 118386598.2537913,
+          "upper_raw_product_sum": 121244890.93653935,
+          "lower_raw_product_mean": 92.05485835149598,
+          "upper_raw_product_mean": 94.27740492280151,
+          "lower_index_anchor100": 91.97003533822696,
+          "upper_index_anchor100": 94.1905339665919
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2007,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 110468557.57095958,
+          "upper_raw_product_sum": 112893919.3452322,
+          "lower_raw_product_mean": 85.89796116692709,
+          "upper_raw_product_mean": 87.78387002717808,
+          "lower_index_anchor100": 85.81881136396915,
+          "upper_index_anchor100": 87.70298247267564
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 97058867.53430651,
+          "upper_raw_product_sum": 99164600.18857868,
+          "lower_raw_product_mean": 75.47087621753728,
+          "upper_raw_product_mean": 77.10824838697485,
+          "lower_index_anchor100": 75.40133434598955,
+          "upper_index_anchor100": 77.03719777548942
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 119215304.44156782,
+          "upper_raw_product_sum": 121851115.39122203,
+          "lower_raw_product_mean": 92.69924235995644,
+          "upper_raw_product_mean": 94.74879194741551,
+          "lower_index_anchor100": 92.61382558559455,
+          "upper_index_anchor100": 94.66148663642485
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2008,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 112015117.376953,
+          "upper_raw_product_sum": 114248646.37737499,
+          "lower_raw_product_mean": 87.10053262326406,
+          "upper_raw_product_mean": 88.83727646750421,
+          "lower_index_anchor100": 87.0202747230647,
+          "upper_index_anchor100": 88.75541826234776
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 99582398.0901985,
+          "upper_raw_product_sum": 101544550.59310457,
+          "lower_raw_product_mean": 77.43311899919327,
+          "upper_raw_product_mean": 78.95884634826224,
+          "lower_index_anchor100": 77.36176903898529,
+          "upper_index_anchor100": 78.88609052210117
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 120049811.57265878,
+          "upper_raw_product_sum": 122460370.96817814,
+          "lower_raw_product_mean": 93.34813705647612,
+          "upper_raw_product_mean": 95.22253590715259,
+          "lower_index_anchor100": 93.26212236469368,
+          "upper_index_anchor100": 95.13479406960697
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2009,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 113583329.02023037,
+          "upper_raw_product_sum": 115619630.13390349,
+          "lower_raw_product_mean": 88.31994007998978,
+          "upper_raw_product_mean": 89.90332378511427,
+          "lower_index_anchor100": 88.23855856918762,
+          "upper_index_anchor100": 89.82048328149592
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 102171540.44054367,
+          "upper_raw_product_sum": 103981619.80733907,
+          "lower_raw_product_mean": 79.4463800931723,
+          "upper_raw_product_mean": 80.85385866062053,
+          "lower_index_anchor100": 79.37317503399892,
+          "upper_index_anchor100": 80.77935669463159
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 120890160.2536674,
+          "upper_raw_product_sum": 123072672.82301903,
+          "lower_raw_product_mean": 94.00157401587147,
+          "upper_raw_product_mean": 95.69864858668835,
+          "lower_index_anchor100": 93.91495722124655,
+          "upper_index_anchor100": 95.61046803995501
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2010,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 115173495.62651357,
+          "upper_raw_product_sum": 117007065.69551033,
+          "lower_raw_product_mean": 89.55641924110961,
+          "upper_raw_product_mean": 90.98216367053563,
+          "lower_index_anchor100": 89.47389838915623,
+          "upper_index_anchor100": 90.89832908087388
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 104828000.4919978,
+          "upper_raw_product_sum": 106477178.68271522,
+          "lower_raw_product_mean": 81.51198597559477,
+          "upper_raw_product_mean": 82.79435126847544,
+          "lower_index_anchor100": 81.43687758488288,
+          "upper_index_anchor100": 82.71806125530276
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 121736391.37544306,
+          "upper_raw_product_sum": 123688036.18713409,
+          "lower_raw_product_mean": 94.65958503398255,
+          "upper_raw_product_mean": 96.17714182962176,
+          "lower_index_anchor100": 94.57236192179528,
+          "upper_index_anchor100": 96.08852038015476
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2011,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 116785924.56528477,
+          "upper_raw_product_sum": 118411150.48385647,
+          "lower_raw_product_mean": 90.81020911048516,
+          "upper_raw_product_mean": 92.07394963458208,
+          "lower_index_anchor100": 90.72653296660442,
+          "upper_index_anchor100": 91.98910902984437
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 107553528.50478974,
+          "upper_raw_product_sum": 109032630.97110039,
+          "lower_raw_product_mean": 83.63129761096023,
+          "upper_raw_product_mean": 84.78141569891885,
+          "lower_index_anchor100": 83.55423640208984,
+          "upper_index_anchor100": 84.70329472543003
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 122588546.11507113,
+          "upper_raw_product_sum": 124306476.36806975,
+          "lower_raw_product_mean": 95.32220212922041,
+          "upper_raw_product_mean": 96.65802753876987,
+          "lower_index_anchor100": 95.23436845524782,
+          "upper_index_anchor100": 96.56896298205552
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2012,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 118420927.50919877,
+          "upper_raw_product_sum": 119832084.28966275,
+          "lower_raw_product_mean": 92.08155203803196,
+          "upper_raw_product_mean": 93.17883703019706,
+          "lower_index_anchor100": 91.9967044281369,
+          "upper_index_anchor100": 93.0929783382025
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 110349920.24591428,
+          "upper_raw_product_sum": 111649414.11440681,
+          "lower_raw_product_mean": 85.80571134884521,
+          "upper_raw_product_mean": 86.8161696756929,
+          "lower_index_anchor100": 85.72664654854418,
+          "upper_index_anchor100": 86.73617379884035
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 123446665.93787664,
+          "upper_raw_product_sum": 124928008.74991009,
+          "lower_raw_product_mean": 95.98945754412496,
+          "upper_raw_product_mean": 97.1413176764637,
+          "lower_index_anchor100": 95.90100903443457,
+          "upper_index_anchor100": 97.05180779696579
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2013,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 120078820.49432755,
+          "upper_raw_product_sum": 121270069.30113868,
+          "lower_raw_product_mean": 93.3706937665644,
+          "upper_raw_product_mean": 94.2969830745594,
+          "lower_index_anchor100": 93.2846582901308,
+          "upper_index_anchor100": 94.21009407826092
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 113219018.17230806,
+          "upper_raw_product_sum": 114329000.05315258,
+          "lower_raw_product_mean": 88.03665984391519,
+          "upper_raw_product_mean": 88.89975774790953,
+          "lower_index_anchor100": 87.95553935880633,
+          "upper_index_anchor100": 88.81784197001252
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 124310792.59944175,
+          "upper_raw_product_sum": 125552648.79365964,
+          "lower_raw_product_mean": 96.66138374693382,
+          "upper_raw_product_mean": 97.62702426484603,
+          "lower_index_anchor100": 96.5723160976756,
+          "upper_index_anchor100": 97.53706683595063
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2014,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 121759923.98124814,
+          "upper_raw_product_sum": 122725310.13275237,
+          "lower_raw_product_mean": 94.67788347929631,
+          "upper_raw_product_mean": 95.42854687145415,
+          "lower_index_anchor100": 94.59064350619263,
+          "upper_index_anchor100": 95.34061520720007
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 116162712.64478806,
+          "upper_raw_product_sum": 117072896.05442822,
+          "lower_raw_product_mean": 90.32561299985697,
+          "upper_raw_product_mean": 91.03335193385935,
+          "lower_index_anchor100": 90.24238338213529,
+          "upper_index_anchor100": 90.94947017729281
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 125180968.14763784,
+          "upper_raw_product_sum": 126180412.03762792,
+          "lower_raw_product_mean": 97.33801343316235,
+          "upper_raw_product_mean": 98.11515938617023,
+          "lower_index_anchor100": 97.24832231035931,
+          "upper_index_anchor100": 98.02475217013037
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2015,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 123464562.91698562,
+          "upper_raw_product_sum": 124198013.8543454,
+          "lower_raw_product_mean": 96.00337384800646,
+          "upper_raw_product_mean": 96.5736894339116,
+          "lower_index_anchor100": 95.91491251527934,
+          "upper_index_anchor100": 96.48470258968648
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 119182943.17355256,
+          "upper_raw_product_sum": 119882645.55973451,
+          "lower_raw_product_mean": 92.67407893785327,
+          "upper_raw_product_mean": 93.21815238027199,
+          "lower_index_anchor100": 92.58868535007082,
+          "upper_index_anchor100": 93.13225746154785
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 126057234.92467128,
+          "upper_raw_product_sum": 126811314.09781605,
+          "lower_raw_product_mean": 98.01937952719446,
+          "upper_raw_product_mean": 98.60573518310109,
+          "lower_index_anchor100": 97.9290605665318,
+          "upper_index_anchor100": 98.514875930981
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2016,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 125193066.7978234,
+          "upper_raw_product_sum": 125688390.02059755,
+          "lower_raw_product_mean": 97.34742108187854,
+          "upper_raw_product_mean": 97.73257370711853,
+          "lower_index_anchor100": 97.25772129049324,
+          "upper_index_anchor100": 97.64251902076272
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 122281699.69606493,
+          "upper_raw_product_sum": 122759829.05316815,
+          "lower_raw_product_mean": 95.08360499023745,
+          "upper_raw_product_mean": 95.45538803739852,
+          "lower_index_anchor100": 94.99599116917267,
+          "upper_index_anchor100": 95.367431640625
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 126939635.56914397,
+          "upper_raw_product_sum": 127445370.66830511,
+          "lower_raw_product_mean": 98.70551518388481,
+          "upper_raw_product_mean": 99.09876385901657,
+          "lower_index_anchor100": 98.61456399049752,
+          "upper_index_anchor100": 99.00745031063589
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2017,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 126945769.73299295,
+          "upper_raw_product_sum": 127196650.7008447,
+          "lower_raw_product_mean": 98.71028497702486,
+          "upper_raw_product_mean": 98.90536459160394,
+          "lower_index_anchor100": 98.61932938856016,
+          "upper_index_anchor100": 98.81422924901186
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 125461023.88816261,
+          "upper_raw_product_sum": 125706064.95044418,
+          "lower_raw_product_mean": 97.55577871998362,
+          "upper_raw_product_mean": 97.74631735029608,
+          "lower_index_anchor100": 97.46588693957115,
+          "upper_index_anchor100": 97.65625
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 127828213.01812796,
+          "upper_raw_product_sum": 128082597.52164662,
+          "lower_raw_product_mean": 99.396453790172,
+          "upper_raw_product_mean": 99.59425767831165,
+          "lower_index_anchor100": 99.30486593843099,
+          "upper_index_anchor100": 99.50248756218906
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "year": 2018,
+      "locked_cells": 1286044,
+      "fixed_area_ha": 80377.75,
+      "same_source_anchor_sum_all_years": 128723010.50925484,
+      "scenarios": {
+        "central": {
+          "source_assumed_rate_min": 0.012,
+          "source_assumed_rate_max": 0.014,
+          "lower_raw_product_sum": 128723010.50925484,
+          "upper_raw_product_sum": 128723010.50925484,
+          "lower_raw_product_mean": 100.09222896670319,
+          "upper_raw_product_mean": 100.09222896670319,
+          "lower_index_anchor100": 100.0,
+          "upper_index_anchor100": 100.0
+        },
+        "high": {
+          "source_assumed_rate_min": 0.024,
+          "source_assumed_rate_max": 0.026,
+          "lower_raw_product_sum": 128723010.50925484,
+          "upper_raw_product_sum": 128723010.50925484,
+          "lower_raw_product_mean": 100.09222896670319,
+          "upper_raw_product_mean": 100.09222896670319,
+          "lower_index_anchor100": 100.0,
+          "upper_index_anchor100": 100.0
+        },
+        "low": {
+          "source_assumed_rate_min": 0.005,
+          "source_assumed_rate_max": 0.007,
+          "lower_raw_product_sum": 128723010.50925484,
+          "upper_raw_product_sum": 128723010.50925484,
+          "lower_raw_product_mean": 100.09222896670319,
+          "upper_raw_product_mean": 100.09222896670319,
+          "lower_index_anchor100": 100.0,
+          "upper_index_anchor100": 100.0
+        }
+      }
+    }
+  ],
+  "geographic_20km_blocks": [
+    {
+      "east_block": 39,
+      "north_block": 364,
+      "cells": 43258,
+      "sum2015": 3913430.3333206214,
+      "sum2018": 4435781.525326967,
+      "paired_delta": 522351.1920063461
+    },
+    {
+      "east_block": 39,
+      "north_block": 365,
+      "cells": 78,
+      "sum2015": 6276.5,
+      "sum2018": 7336.713363647461,
+      "paired_delta": 1060.213363647461
+    },
+    {
+      "east_block": 40,
+      "north_block": 363,
+      "cells": 26852,
+      "sum2015": 2406349.2500038147,
+      "sum2018": 2525012.845954418,
+      "paired_delta": 118663.59595060349
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "cells": 217773,
+      "sum2015": 20559890.916633677,
+      "sum2018": 22349818.81987852,
+      "paired_delta": 1789927.9032448404
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "cells": 77980,
+      "sum2015": 7771098.250001924,
+      "sum2018": 8360747.974212915,
+      "paired_delta": 589649.7242109904
+    },
+    {
+      "east_block": 40,
+      "north_block": 366,
+      "cells": 50503,
+      "sum2015": 5088387.416697032,
+      "sum2018": 5463873.502674222,
+      "paired_delta": 375486.0859771898
+    },
+    {
+      "east_block": 40,
+      "north_block": 367,
+      "cells": 15868,
+      "sum2015": 1486394.0833282676,
+      "sum2018": 1604143.946640253,
+      "paired_delta": 117749.86331198557
+    },
+    {
+      "east_block": 41,
+      "north_block": 363,
+      "cells": 41028,
+      "sum2015": 3327124.3333320683,
+      "sum2018": 3506631.283876598,
+      "paired_delta": 179506.9505445298
+    },
+    {
+      "east_block": 41,
+      "north_block": 364,
+      "cells": 165115,
+      "sum2015": 16482596.500000123,
+      "sum2018": 17767165.039665967,
+      "paired_delta": 1284568.5396658424
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "cells": 206132,
+      "sum2015": 19421032.083328355,
+      "sum2018": 21169060.217009276,
+      "paired_delta": 1748028.1336809208
+    },
+    {
+      "east_block": 41,
+      "north_block": 366,
+      "cells": 221020,
+      "sum2015": 19734499.16667561,
+      "sum2018": 21571594.93936193,
+      "paired_delta": 1837095.7726863227
+    },
+    {
+      "east_block": 41,
+      "north_block": 367,
+      "cells": 89197,
+      "sum2015": 6864868.666679399,
+      "sum2018": 7315540.399624586,
+      "paired_delta": 450671.7329451875
+    },
+    {
+      "east_block": 42,
+      "north_block": 363,
+      "cells": 10367,
+      "sum2015": 873942.75,
+      "sum2018": 938947.5600061417,
+      "paired_delta": 65004.81000614166
+    },
+    {
+      "east_block": 42,
+      "north_block": 364,
+      "cells": 55803,
+      "sum2015": 4912066.500000003,
+      "sum2018": 5526930.63955164,
+      "paired_delta": 614864.1395516366
+    },
+    {
+      "east_block": 42,
+      "north_block": 365,
+      "cells": 24483,
+      "sum2015": 2172505.3333358807,
+      "sum2018": 2444128.024428129,
+      "paired_delta": 271622.6910922484
+    },
+    {
+      "east_block": 42,
+      "north_block": 366,
+      "cells": 40483,
+      "sum2015": 3366064.3333263565,
+      "sum2018": 3729286.837658882,
+      "paired_delta": 363222.50433252554
+    },
+    {
+      "east_block": 43,
+      "north_block": 364,
+      "cells": 104,
+      "sum2015": 6452.75,
+      "sum2018": 7010.240020751953,
+      "paired_delta": 557.4900207519531
+    }
+  ],
+  "2015_and_2018_biomass_product_components_harmonized": false,
+  "2025_data_used": false,
+  "2000_2002_harvest_history_verified": false,
+  "historical_year2000_numeric_result": null,
+  "registered_harvest_absence_proves_no_harvest": false,
+  "model_input_net_growth_rates_are_assumptions_not_validated": true,
+  "same_cell_raw_product_difference_is_observed_biological_growth": false,
+  "physical_historical_biomass_tonnes_calibrated": false,
+  "physical_v2_approved": false,
+  "next_step": "Compare model-specific structural covariates on exact locked common cells and independent historical source; no 2018-vs-2015 product difference as training label"
+}
