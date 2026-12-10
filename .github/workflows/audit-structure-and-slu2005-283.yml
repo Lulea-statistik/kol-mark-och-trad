@@ -1,0 +1,59 @@
+name: Audit archived forest structure and SLU 2005 biomass sources 283
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_slu_2005_biomass_source_283.py"
+      - ".github/workflows/audit-structure-and-slu2005-283.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install rasterio numpy pyproj shapely
+      - name: Verify the immutable release via the production loader
+        run: |
+          set -euo pipefail
+          gh release view lulea-forest-structure-2015-sgd2-v1 --repo "$GH_REPO" >/dev/null
+          bash scripts/load_structure_release_282.sh /tmp/forest-structure-283
+          test -f /tmp/forest-structure-283/structure_release_manifest_282.json
+          python scripts/verify_structure_release_282.py --directory /tmp/forest-structure-283 --verify
+          for f in height2015 diameter2015 height2018 diameter2018; do
+            test -s "/tmp/forest-structure-283/${f}.tif"
+          done
+          echo PASS_ARCHIVED_SOURCE_REUSED_283
+      - name: Confirm both historical workflows use the same verified loader
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for n in (276,277):
+              paths = sorted(Path('.github/workflows').glob(f'*{n}.yml'))
+              assert len(paths) == 1, paths
+              text = paths[0].read_text()
+              assert 'bash scripts/load_structure_release_282.sh /tmp/original_structure_276' in text
+          print("PASS_BOTH_PRODUCTION_WORKFLOWS_USE_RELEASE_LOADER_283")
+          PY
+      - name: Audit SLU 2005 directory evidence without downloading full datasets
+        run: |
+          python scripts/audit_slu_2005_biomass_source_283.py --output /tmp/slu_2005_biomass_discovery_283.json
+          python - <<'PY'
+          import json
+          r=json.load(open("/tmp/slu_2005_biomass_discovery_283.json"))
+          assert r["verified_original_biomass_raster"] is False
+          assert len(r["directory_checks"])==5
+          print("PASS_NO_FABRICATED_2005_BIOMASS_283")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structure-release-and-slu2005-source-audit-283
+          path: /tmp/slu_2005_biomass_discovery_283.json
