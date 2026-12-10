@@ -228,7 +228,11 @@ def main():
       "decision":"Use spatial out-of-block results only for predictor screening; no year-to-year growth coefficient or physical historical backcast follows from internal source-product regression."
     }
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\\n",encoding="utf-8")
+    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    # Catch accidentally serialized literal backslash-n suffixes before CI gate.
+    reread=json.loads(a.output.read_text(encoding="utf-8"))
+    if reread["status"]!=result["status"] or len(reread["anchors"])!=2:
+        raise ValueError("Invalid complete JSON output from spatial validation")
     print("PASS_REAL_SPATIAL_SOURCE_SURROGATE_277",[(z["anchor"],z["lowest_spatial_holdout_rmse_model"]) for z in output])
 
 if __name__=="__main__":main()
