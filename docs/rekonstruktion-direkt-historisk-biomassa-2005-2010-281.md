@@ -26,3 +26,11 @@ En GitHub Action `.github/workflows/full-city-historical-biomass-281.yml` kör o
 
 ### Beslutsstyrt nästa steg
 Om direkt historisk 2005/2010-biomassa faktiskt finns och summeringarna klarar QA, använd den som **ny historisk referens** och jämför dess diskontinuitet med volymseriens. Prioritera produktkomponenter och oberoende tidig skogsinventering framför fler interna 2015/SGD2-regressioner. Metodbrottet 2005–2010 kan inte korrigeras bara genom att anta en årlig biomassatillväxt.
+
+## Verifierad källbrist och korrigering efter misslyckad körning
+
+Det ursprungliga antagandet om adressen `https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/BIOMASS_XX_P_05.tif` var **felaktigt som verifierad tillgänglig nedladdningsväg**. Den verkliga GitHub Action-körningen fick **HTTP 404**. SLU:s publicerade katalog `https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/` listar AGE, HEIGHT, TOTALVOL och trädslagsvisa volymraster, men **inte BIOMASS** för 2005. Dokumentationen anger att biomassaskattning finns som variabel; den visar däremot inte att just den här enskilda GeoTIFF-filen är öppet åtkomlig på den aktuella webbservern.
+
+En äldre inventering av en FTP-server (2015) nämner `/download/skogskarta/2005/_Swedenxx/Biomass_XX_P_05.tif`. Det är **historisk arkivreferens, inte en verifierad aktuell nedladdningsväg**. Vi ska inte gissa en ny URL, kalla 2010 års biomassa för 2005 eller ersätta 2005-biomassa med virkesvolym utan godkänd konvertering.
+
+#281 har därför en villkorad källa: vid faktiskt verifierad 2005-rasterhämtning får den jämförande realdataanalysen köras; vid 404 publiceras **endast** `docs/data/biomass_2005_source_access_281.json`, med explicit `null` för biomassa och jämförelser, och den numeriska `docs/data/biomass_full_forest_direct_historical_biomass_281.json` skapas **inte**. Denna källstatus är ett **källåtkomstresultat, inte slutförd biomassa- eller tillväxtrekonstruktion**. För att få direkt 2005-biomassa krävs ett återfinnbart original i annan officiell datakatalog, ett arkiv eller leverans från SLU.
