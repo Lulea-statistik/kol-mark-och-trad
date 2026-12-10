@@ -19,11 +19,12 @@ KNOWN_MIN=.99
 WATER_MAX=.001
 
 def check_coordinate_system(src,size,label):
-    if (src.crs is None or src.crs.to_epsg()!=3006
+    if (not matches_expected_crs(src.crs,3006)
             or any(abs(float(v)-size)>0.01 for v in src.res)):
         raise ValueError(f"{label} must use verified EPSG:3006 {size}m raster grid")
 from join_nmd2018_to_2010_2003_eligibility import make_indicators
 from make_native_nmd_water_indicators_263 import make_water_indicators_263
+from fetch_and_compare_biomass_native import matches_expected_crs
 
 YEAR_ZERO=2003
 YEARS=tuple(range(YEAR_ZERO,2019))
