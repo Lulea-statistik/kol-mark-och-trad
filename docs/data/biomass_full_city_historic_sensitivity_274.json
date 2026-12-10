@@ -1,0 +1,1364 @@
+{
+  "status": "REAL_FULL_CITY_2015_2018_SOURCE_ANCHORED_NUMERIC_SENSITIVITY_274_NOT_CALIBRATED_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "full_strict_NMD2018_forest_cells": 1425058,
+  "underlying_published_sources": [
+    "docs/data/biomass_full_forest_numeric_anchor_stock_271.json",
+    "docs/data/biomass_historical_growth_model_decision_273.json",
+    "docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json"
+  ],
+  "growth_parameter_provenance": "Assumed PR235 pine/spruce relative net annual growth rates only; NOT calibrated to Lulea and NOT species-weighted at cell level",
+  "assumption_name": "constant compounded relative net biomass change on registered-event-clear stands",
+  "species_fraction_on_full_city_eligible_cells_verified": false,
+  "scenario_bound_interpretation": "Pine/spruce growth-rate extrema bound each sensitivity scenario, midpoint is arithmetic corridor midpoint NOT an independently fit growth estimate",
+  "source_biomass_product_2015_2018_components_harmonized": false,
+  "source_units_physically_verified_tonTS_ha": false,
+  "event_clear_proves_no_harvest": false,
+  "age2000_2005_2010_differences_used_as_growth": false,
+  "year2000_2002_harvest_history_verified": false,
+  "results_for_years_2000_2002": null,
+  "year2003_biomass_physical_validation_done": false,
+  "independent_field_plot_validation_done": false,
+  "same_pixels_across_different_targets": false,
+  "no_harvested_stand_pre_cut_biomass_invented": true,
+  "2025_data_used": false,
+  "physical_v2_approved": false,
+  "annual": [
+    {
+      "anchor": 2015,
+      "target_year": 2003,
+      "only_registered_event_clear_anchor_cells": 1294522,
+      "eligible_area_ha": 80907.625,
+      "recorded_cut_cells_excluded": 3498,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119424918.4166631,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.25406630143257,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 109835139.67045377,
+          "model_raw_source_density_sum_upper": 112486968.34582172,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 111161054.00813775,
+          "model_raw_density_mean_lower": 84.84609737837887,
+          "model_raw_density_mean_upper": 86.89459765521306,
+          "anchor_normalized_index_range_low": 91.97003533822696,
+          "anchor_normalized_index_range_high": 94.1905339665919
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 101074009.32699224,
+          "model_raw_source_density_sum_upper": 103497248.28752296,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 102285628.8072576,
+          "model_raw_density_mean_lower": 78.07824766747281,
+          "model_raw_density_mean_upper": 79.95016561133991,
+          "anchor_normalized_index_range_low": 84.63393625637981,
+          "anchor_normalized_index_range_high": 86.66302615877042
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 87766064.35455498,
+          "model_raw_source_density_sum_upper": 89845322.845568,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 88805693.60006149,
+          "model_raw_density_mean_lower": 67.79804773851274,
+          "model_raw_density_mean_upper": 69.40424561773999,
+          "anchor_normalized_index_range_low": 73.49057928459023,
+          "anchor_normalized_index_range_high": 75.23163845262638
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2004,
+      "only_registered_event_clear_anchor_cells": 1295066,
+      "eligible_area_ha": 80941.625,
+      "recorded_cut_cells_excluded": 2954,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119453501.16666311,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.23738494151118,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 110630457.22637953,
+          "model_raw_source_density_sum_upper": 113076460.0436224,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 111853458.63500097,
+          "model_raw_density_mean_lower": 85.42457081444462,
+          "model_raw_density_mean_upper": 87.31327982019634,
+          "anchor_normalized_index_range_low": 92.61382558559455,
+          "anchor_normalized_index_range_high": 94.66148663642484
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 102513574.83387528,
+          "model_raw_source_density_sum_upper": 104764283.19119595,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 103638929.01253562,
+          "model_raw_density_mean_lower": 79.15702739001355,
+          "model_raw_density_mean_upper": 80.89493754850791,
+          "anchor_normalized_index_range_low": 85.81881136396913,
+          "anchor_normalized_index_range_high": 87.70298247267564
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 90069533.80266619,
+          "model_raw_source_density_sum_upper": 92023629.94350882,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 91046581.8730875,
+          "model_raw_density_mean_lower": 69.54821901174627,
+          "model_raw_density_mean_upper": 71.05709666033145,
+          "anchor_normalized_index_range_low": 75.40133434598955,
+          "anchor_normalized_index_range_high": 77.03719777548942
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2005,
+      "only_registered_event_clear_anchor_cells": 1295371,
+      "eligible_area_ha": 80960.6875,
+      "recorded_cut_cells_excluded": 2649,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119466964.99999899,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.2260611052733,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 111417427.08368485,
+          "model_raw_source_density_sum_upper": 113654651.13395847,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 112536039.10882166,
+          "model_raw_density_mean_lower": 86.01198196013718,
+          "model_raw_density_mean_upper": 87.73907331101165,
+          "anchor_normalized_index_range_low": 93.2621223646937,
+          "anchor_normalized_index_range_high": 95.13479406960697
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 103960481.14630666,
+          "model_raw_source_density_sum_upper": 106033404.47108169,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 104996942.80869418,
+          "model_raw_density_mean_lower": 80.25537174007034,
+          "model_raw_density_mean_upper": 81.85562628087374,
+          "anchor_normalized_index_range_low": 87.0202747230647,
+          "anchor_normalized_index_range_high": 88.75541826234775
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 92421757.54118462,
+          "model_raw_source_density_sum_upper": 94242818.1539061,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 93332287.84754536,
+          "model_raw_density_mean_lower": 71.34771238601499,
+          "model_raw_density_mean_upper": 72.75353404847422,
+          "anchor_normalized_index_range_low": 77.3617690389853,
+          "anchor_normalized_index_range_high": 78.88609052210114
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2006,
+      "only_registered_event_clear_anchor_cells": 1296113,
+      "eligible_area_ha": 81007.0625,
+      "recorded_cut_cells_excluded": 1907,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119507295.99999899,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.20438032794902,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 112235225.91466756,
+          "model_raw_source_density_sum_upper": 114261485.04749346,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 113248355.4810805,
+          "model_raw_density_mean_lower": 86.5937043411088,
+          "model_raw_density_mean_upper": 88.15703958489226,
+          "anchor_normalized_index_range_low": 93.91495722124658,
+          "anchor_normalized_index_range_high": 95.61046803995501
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 105451515.37541151,
+          "model_raw_source_density_sum_upper": 107342030.82384694,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 106396773.09962922,
+          "model_raw_density_mean_lower": 81.3598161390338,
+          "model_raw_density_mean_upper": 82.81842001727236,
+          "anchor_normalized_index_range_low": 88.23855856918762,
+          "anchor_normalized_index_range_high": 89.82048328149592
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 94856735.23247838,
+          "model_raw_source_density_sum_upper": 96537224.91194837,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 95696980.07221338,
+          "model_raw_density_mean_lower": 73.18554418671704,
+          "model_raw_density_mean_upper": 74.48210527318865,
+          "anchor_normalized_index_range_low": 79.3731750339989,
+          "anchor_normalized_index_range_high": 80.77935669463159
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2007,
+      "only_registered_event_clear_anchor_cells": 1296708,
+      "eligible_area_ha": 81044.25,
+      "recorded_cut_cells_excluded": 1312,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119546631.49999899,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.19240684872692,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 113058073.00749396,
+          "model_raw_source_density_sum_upper": 114870589.37266503,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 113964331.1900795,
+          "model_raw_density_mean_lower": 87.188536669392,
+          "model_raw_density_mean_upper": 88.58631964379416,
+          "anchor_normalized_index_range_low": 94.57236192179528,
+          "anchor_normalized_index_range_high": 96.08852038015475
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 106963031.59596813,
+          "model_raw_source_density_sum_upper": 108665890.5059687,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 107814461.05096841,
+          "model_raw_density_mean_lower": 82.48814042634743,
+          "model_raw_density_mean_upper": 83.80135736493389,
+          "anchor_normalized_index_range_low": 89.47389838915623,
+          "anchor_normalized_index_range_high": 90.89832908087388
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 97355043.95150521,
+          "model_raw_source_density_sum_upper": 98886655.87282023,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 98120849.91216272,
+          "model_raw_density_mean_lower": 75.07861750795493,
+          "model_raw_density_mean_upper": 76.25977156986787,
+          "anchor_normalized_index_range_low": 81.4368775848829,
+          "anchor_normalized_index_range_high": 82.71806125530276
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2008,
+      "only_registered_event_clear_anchor_cells": 1297138,
+      "eligible_area_ha": 81071.125,
+      "recorded_cut_cells_excluded": 882,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119573877.49999902,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.18284985868814,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 113875427.07457574,
+          "model_raw_source_density_sum_upper": 115471253.49918248,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 114673340.2868791,
+          "model_raw_density_mean_lower": 87.78975488697095,
+          "model_raw_density_mean_upper": 89.02002215584038,
+          "anchor_normalized_index_range_low": 95.23436845524782,
+          "anchor_normalized_index_range_high": 96.56896298205552
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 108485233.3894838,
+          "model_raw_source_density_sum_upper": 109994944.54468665,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 109240088.96708521,
+          "model_raw_density_mean_lower": 83.63430366659816,
+          "model_raw_density_mean_upper": 84.79818226332637,
+          "anchor_normalized_index_range_low": 90.72653296660442,
+          "anchor_normalized_index_range_high": 91.98910902984437
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 99909040.28149448,
+          "model_raw_source_density_sum_upper": 101283013.87344883,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 100596027.07747166,
+          "model_raw_density_mean_lower": 77.02267629311183,
+          "model_raw_density_mean_upper": 78.08191100210527,
+          "anchor_normalized_index_range_low": 83.55423640208983,
+          "anchor_normalized_index_range_high": 84.70329472543003
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2009,
+      "only_registered_event_clear_anchor_cells": 1297750,
+      "eligible_area_ha": 81109.375,
+      "recorded_cut_cells_excluded": 270,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119616187.74999903,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.17198054324719,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 114713131.02077278,
+          "model_raw_source_density_sum_upper": 116089672.6291868,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 115401401.82497978,
+          "model_raw_density_mean_lower": 88.39385938799676,
+          "model_raw_density_mean_upper": 89.45457339948895,
+          "anchor_normalized_index_range_low": 95.90100903443457,
+          "anchor_normalized_index_range_high": 97.05180779696579
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 110042950.69257191,
+          "model_raw_source_density_sum_upper": 111354271.75109023,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 110698611.22183107,
+          "model_raw_density_mean_lower": 84.79518450593096,
+          "model_raw_density_mean_upper": 85.80564188101732,
+          "anchor_normalized_index_range_low": 91.9967044281369,
+          "anchor_normalized_index_range_high": 93.09297833820249
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 102542946.48728468,
+          "model_raw_source_density_sum_upper": 103750504.49838634,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 103146725.4928355,
+          "model_raw_density_mean_lower": 79.01594797710243,
+          "model_raw_density_mean_upper": 79.94644923782418,
+          "anchor_normalized_index_range_low": 85.72664654854418,
+          "anchor_normalized_index_range_high": 86.73617379884035
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2010,
+      "only_registered_event_clear_anchor_cells": 1297818,
+      "eligible_area_ha": 81113.625,
+      "recorded_cut_cells_excluded": 202,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119617743.24999905,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.16834968385324,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 115517625.12029508,
+          "model_raw_source_density_sum_upper": 116671638.18140739,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 116094631.65085123,
+          "model_raw_density_mean_lower": 89.00910999870173,
+          "model_raw_density_mean_upper": 89.89830483273262,
+          "anchor_normalized_index_range_low": 96.5723160976756,
+          "anchor_normalized_index_range_high": 97.53706683595063
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 111585003.04512762,
+          "model_raw_source_density_sum_upper": 112691988.45011671,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 112138495.74762216,
+          "model_raw_density_mean_lower": 85.97893005423535,
+          "model_raw_density_mean_upper": 86.83188894753864,
+          "anchor_normalized_index_range_low": 93.2846582901308,
+          "anchor_normalized_index_range_high": 94.21009407826092
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 105210431.24436882,
+          "model_raw_source_density_sum_upper": 106241898.16787946,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 105726164.70612414,
+          "model_raw_density_mean_lower": 81.0671690825438,
+          "model_raw_density_mean_upper": 81.8619391685733,
+          "anchor_normalized_index_range_low": 87.95553935880633,
+          "anchor_normalized_index_range_high": 88.81784197001252
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2011,
+      "only_registered_event_clear_anchor_cells": 1297926,
+      "eligible_area_ha": 81120.375,
+      "recorded_cut_cells_excluded": 94,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119620711.24999905,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.16296711060495,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 116329134.82634331,
+          "model_raw_source_density_sum_upper": 117257905.7469588,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 116793520.28665106,
+          "model_raw_density_mean_lower": 89.62693930651155,
+          "model_raw_density_mean_upper": 90.34252010280926,
+          "anchor_normalized_index_range_low": 97.24832231035931,
+          "anchor_normalized_index_range_high": 98.02475217013036
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 113150000.53805867,
+          "model_raw_source_density_sum_upper": 114047122.02097748,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 113598561.27951807,
+          "model_raw_density_mean_lower": 87.1775436643219,
+          "model_raw_density_mean_upper": 87.86873983646024,
+          "anchor_normalized_index_range_low": 94.59064350619263,
+          "anchor_normalized_index_range_high": 95.34061520720007
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 107948580.85066117,
+          "model_raw_source_density_sum_upper": 108794403.10418342,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 108371491.9774223,
+          "model_raw_density_mean_lower": 83.17005811630338,
+          "model_raw_density_mean_upper": 83.82173028676783,
+          "anchor_normalized_index_range_low": 90.24238338213529,
+          "anchor_normalized_index_range_high": 90.94947017729281
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2012,
+      "only_registered_event_clear_anchor_cells": 1297935,
+      "eligible_area_ha": 81120.9375,
+      "recorded_cut_cells_excluded": 85,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119621391.24999905,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.16285195329431,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 117144104.68773954,
+          "model_raw_source_density_sum_upper": 117844865.17684993,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 117494484.93229473,
+          "model_raw_density_mean_lower": 90.25421510918461,
+          "model_raw_density_mean_upper": 90.79411925624159,
+          "anchor_normalized_index_range_low": 97.9290605665318,
+          "anchor_normalized_index_range_high": 98.514875930981
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 114734752.7669966,
+          "model_raw_source_density_sum_upper": 115416343.58120681,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 115075548.17410171,
+          "model_raw_density_mean_lower": 88.39791882258865,
+          "model_raw_density_mean_upper": 88.92305360530906,
+          "anchor_normalized_index_range_low": 95.91491251527935,
+          "anchor_normalized_index_range_high": 96.48470258968648
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 110755873.55583876,
+          "model_raw_source_density_sum_upper": 111406102.07803458,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 111080987.81693667,
+          "model_raw_density_mean_lower": 85.33237300468727,
+          "model_raw_density_mean_upper": 85.83334456504723,
+          "anchor_normalized_index_range_low": 92.58868535007082,
+          "anchor_normalized_index_range_high": 93.13225746154784
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2013,
+      "only_registered_event_clear_anchor_cells": 1297939,
+      "eligible_area_ha": 81121.1875,
+      "recorded_cut_cells_excluded": 81,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119621543.24999905,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.16268503373351,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 117964263.31469098,
+          "model_raw_source_density_sum_upper": 118434239.99405864,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 118199251.65437481,
+          "model_raw_density_mean_lower": 90.88583000795182,
+          "model_raw_density_mean_upper": 91.24792458972158,
+          "anchor_normalized_index_range_low": 98.61456399049752,
+          "anchor_normalized_index_range_high": 99.0074503106359
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 116341187.1374709,
+          "model_raw_source_density_sum_upper": 116801488.12081021,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 116571337.62914056,
+          "model_raw_density_mean_lower": 89.63532734394367,
+          "model_raw_density_mean_upper": 89.98996726410887,
+          "anchor_normalized_index_range_low": 97.25772129049324,
+          "anchor_normalized_index_range_high": 97.6425190207627
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 113635670.66219716,
+          "model_raw_source_density_sum_upper": 114079993.48640351,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 113857832.07430033,
+          "model_raw_density_mean_lower": 87.55085613591791,
+          "model_raw_density_mean_upper": 87.89318564771034,
+          "anchor_normalized_index_range_low": 94.99599116917267,
+          "anchor_normalized_index_range_high": 95.367431640625
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2014,
+      "only_registered_event_clear_anchor_cells": 1298015,
+      "eligible_area_ha": 81125.9375,
+      "recorded_cut_cells_excluded": 5,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119623764.74999905,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.15900028119786,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 118792219.21549062,
+          "model_raw_source_density_sum_upper": 119028621.6417901,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 118910420.42864037,
+          "model_raw_density_mean_lower": 91.51837167944178,
+          "model_raw_density_mean_upper": 91.70049779223669,
+          "anchor_normalized_index_range_low": 99.30486593843099,
+          "anchor_normalized_index_range_high": 99.50248756218906
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 117972154.58579788,
+          "model_raw_source_density_sum_upper": 118205301.13636269,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 118088727.86108029,
+          "model_raw_density_mean_lower": 90.8865880485186,
+          "model_raw_density_mean_upper": 91.06620581146034,
+          "anchor_normalized_index_range_low": 98.61932938856016,
+          "anchor_normalized_index_range_high": 98.81422924901185
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 116592363.30409263,
+          "model_raw_source_density_sum_upper": 116820082.76367094,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 116706223.03388178,
+          "model_raw_density_mean_lower": 89.82358701871136,
+          "model_raw_density_mean_upper": 89.99902371210729,
+          "anchor_normalized_index_range_low": 97.46588693957115,
+          "anchor_normalized_index_range_high": 97.65625
+        }
+      }
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2015,
+      "only_registered_event_clear_anchor_cells": 1298020,
+      "eligible_area_ha": 81126.25,
+      "recorded_cut_cells_excluded": 0,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 119623974.49999905,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 92.15880687508593,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 119623974.49999905,
+          "model_raw_source_density_sum_upper": 119623974.49999905,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 119623974.49999905,
+          "model_raw_density_mean_lower": 92.15880687508593,
+          "model_raw_density_mean_upper": 92.15880687508593,
+          "anchor_normalized_index_range_low": 100.0,
+          "anchor_normalized_index_range_high": 100.0
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 119623974.49999905,
+          "model_raw_source_density_sum_upper": 119623974.49999905,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 119623974.49999905,
+          "model_raw_density_mean_lower": 92.15880687508593,
+          "model_raw_density_mean_upper": 92.15880687508593,
+          "anchor_normalized_index_range_low": 100.0,
+          "anchor_normalized_index_range_high": 100.0
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 119623974.49999905,
+          "model_raw_source_density_sum_upper": 119623974.49999905,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 119623974.49999905,
+          "model_raw_density_mean_lower": 92.15880687508593,
+          "model_raw_density_mean_upper": 92.15880687508593,
+          "anchor_normalized_index_range_low": 100.0,
+          "anchor_normalized_index_range_high": 100.0
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2003,
+      "only_registered_event_clear_anchor_cells": 1413272,
+      "eligible_area_ha": 88329.5,
+      "recorded_cut_cells_excluded": 11752,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138305119.0031909,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.86164234711428,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 124565047.04611622,
+          "model_raw_source_density_sum_upper": 128335654.0652456,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 126450350.5556809,
+          "model_raw_density_mean_lower": 88.1394714153512,
+          "model_raw_density_mean_upper": 90.80746952125678,
+          "anchor_normalized_index_range_low": 90.065391609433,
+          "anchor_normalized_index_range_high": 92.79168767591653
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 112271346.09634596,
+          "model_raw_source_density_sum_upper": 115645987.02509019,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 113958666.56071807,
+          "model_raw_density_mean_lower": 79.44072060887498,
+          "model_raw_density_mean_upper": 81.82854186956948,
+          "anchor_normalized_index_range_low": 81.17656591854397,
+          "anchor_normalized_index_range_high": 83.61656304451179
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 94108281.53393301,
+          "model_raw_source_density_sum_upper": 96903375.43371622,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 95505828.48382461,
+          "model_raw_density_mean_lower": 66.5889379637699,
+          "model_raw_density_mean_upper": 68.56668456865785,
+          "anchor_normalized_index_range_low": 68.04396121575355,
+          "anchor_normalized_index_range_high": 70.06492321624084
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2004,
+      "only_registered_event_clear_anchor_cells": 1413831,
+      "eligible_area_ha": 88364.4375,
+      "recorded_cut_cells_excluded": 11193,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138336815.3698645,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.84536862599879,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 125465749.66440694,
+          "model_raw_source_density_sum_upper": 129006890.98710804,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 127236320.32575749,
+          "model_raw_density_mean_lower": 88.74168812567198,
+          "model_raw_density_mean_upper": 91.24633070508996,
+          "anchor_normalized_index_range_low": 90.69584935069902,
+          "anchor_normalized_index_range_high": 93.25564611429613
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 113869235.18398918,
+          "model_raw_source_density_sum_upper": 117060560.32276279,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 115464897.75337598,
+          "model_raw_density_mean_lower": 80.53949530317922,
+          "model_raw_density_mean_upper": 82.79671355541277,
+          "anchor_normalized_index_range_low": 82.3130378414036,
+          "anchor_normalized_index_range_high": 84.61996180104595
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 96577225.07131106,
+          "model_raw_source_density_sum_upper": 99251797.47193693,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 97914511.271624,
+          "model_raw_density_mean_lower": 68.30888916094715,
+          "model_raw_density_mean_upper": 70.20060917601674,
+          "anchor_normalized_index_range_low": 69.81310420736314,
+          "anchor_normalized_index_range_high": 71.74648137343061
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2005,
+      "only_registered_event_clear_anchor_cells": 1414136,
+      "eligible_area_ha": 88383.5,
+      "recorded_cut_cells_excluded": 10888,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138350909.80895096,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.83423221596152,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 126356882.46479715,
+          "model_raw_source_density_sum_upper": 129665135.021581,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 128011008.74318907,
+          "model_raw_density_mean_lower": 89.35270897904951,
+          "model_raw_density_mean_upper": 91.69212510082552,
+          "anchor_normalized_index_range_low": 91.3307202961539,
+          "anchor_normalized_index_range_high": 93.72192434486759
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 115475168.45939752,
+          "model_raw_source_density_sum_upper": 118477356.87611462,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 116976262.66775608,
+          "model_raw_density_mean_lower": 81.65775318597187,
+          "model_raw_density_mean_upper": 83.78073740864713,
+          "anchor_normalized_index_range_low": 83.46542037118326,
+          "anchor_normalized_index_range_high": 85.63540134265848
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 99098328.52251364,
+          "model_raw_source_density_sum_upper": 101644195.569716,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 100371262.04611483,
+          "model_raw_density_mean_lower": 70.07694346407534,
+          "model_raw_density_mean_upper": 71.87724205431161,
+          "anchor_normalized_index_range_low": 71.62824491675458,
+          "anchor_normalized_index_range_high": 73.46839692639296
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2006,
+      "only_registered_event_clear_anchor_cells": 1414884,
+      "eligible_area_ha": 88430.25,
+      "recorded_cut_cells_excluded": 10140,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138393682.2318431,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.81274099632417,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 127280718.45449965,
+          "model_raw_source_density_sum_upper": 130353748.27020146,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 128817233.36235055,
+          "model_raw_density_mean_lower": 89.95841245960774,
+          "model_raw_density_mean_upper": 92.13034303179728,
+          "anchor_normalized_index_range_low": 91.97003533822696,
+          "anchor_normalized_index_range_high": 94.1905339665919
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 117128020.80295494,
+          "model_raw_source_density_sum_upper": 119936153.03466779,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 118532086.91881137,
+          "model_raw_density_mean_lower": 82.78277286544687,
+          "model_raw_density_mean_upper": 84.76748131625476,
+          "anchor_normalized_index_range_low": 84.63393625637981,
+          "anchor_normalized_index_range_high": 86.6630261587704
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 101706318.76545651,
+          "model_raw_source_density_sum_upper": 104115834.65793684,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 102911076.71169668,
+          "model_raw_density_mean_lower": 71.8831499723345,
+          "model_raw_density_mean_upper": 73.58612766695845,
+          "anchor_normalized_index_range_low": 73.49057928459021,
+          "anchor_normalized_index_range_high": 75.23163845262637
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2007,
+      "only_registered_event_clear_anchor_cells": 1415480,
+      "eligible_area_ha": 88467.5,
+      "recorded_cut_cells_excluded": 9544,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138433073.1918733,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.79938479658725,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 128208164.95869999,
+          "model_raw_source_density_sum_upper": 131042805.0799174,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 129625485.01930869,
+          "model_raw_density_mean_lower": 90.57575165929578,
+          "model_raw_density_mean_upper": 92.57835156972716,
+          "anchor_normalized_index_range_low": 92.61382558559454,
+          "anchor_normalized_index_range_high": 94.66148663642485
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 118801617.94787908,
+          "model_raw_source_density_sum_upper": 121409933.9178549,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 120105775.93286699,
+          "model_raw_density_mean_lower": 83.93026955370551,
+          "model_raw_density_mean_upper": 85.77297730653552,
+          "anchor_normalized_index_range_low": 85.81881136396912,
+          "anchor_normalized_index_range_high": 87.70298247267564
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 104380384.36283283,
+          "model_raw_source_density_sum_upper": 106644960.38151146,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 105512672.37217215,
+          "model_raw_density_mean_lower": 73.74204111879563,
+          "model_raw_density_mean_upper": 75.34190548895884,
+          "anchor_normalized_index_range_low": 75.40133434598955,
+          "anchor_normalized_index_range_high": 77.03719777548942
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2008,
+      "only_registered_event_clear_anchor_cells": 1415935,
+      "eligible_area_ha": 88495.9375,
+      "recorded_cut_cells_excluded": 9089,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138462099.68242544,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.78845757921475,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 129132692.83454777,
+          "model_raw_source_density_sum_upper": 131725633.39732938,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 130429163.11593857,
+          "model_raw_density_mean_lower": 91.19959096607384,
+          "model_raw_density_mean_upper": 93.03084774183093,
+          "anchor_normalized_index_range_low": 93.2621223646937,
+          "anchor_normalized_index_range_high": 95.13479406960697
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 120490099.53097032,
+          "model_raw_source_density_sum_upper": 122892615.70796558,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 121691357.61946794,
+          "model_raw_density_mean_lower": 85.09578443288027,
+          "model_raw_density_mean_upper": 86.79255453673056,
+          "anchor_normalized_index_range_low": 87.0202747230647,
+          "anchor_normalized_index_range_high": 88.75541826234776
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 107116729.76284756,
+          "model_raw_source_density_sum_upper": 109227337.29428008,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 108172033.52856383,
+          "model_raw_density_mean_lower": 75.65088069921822,
+          "model_raw_density_mean_upper": 77.14149116610585,
+          "anchor_normalized_index_range_low": 77.36176903898529,
+          "anchor_normalized_index_range_high": 78.88609052210117
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2009,
+      "only_registered_event_clear_anchor_cells": 1416561,
+      "eligible_area_ha": 88535.0625,
+      "recorded_cut_cells_excluded": 8463,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138495562.20949548,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.76886573151137,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 130068048.00237261,
+          "model_raw_source_density_sum_upper": 132416255.24306569,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 131242151.62271914,
+          "model_raw_density_mean_lower": 91.8195884274469,
+          "model_raw_density_mean_upper": 93.4772701232532,
+          "anchor_normalized_index_range_low": 93.91495722124657,
+          "anchor_normalized_index_range_high": 95.61046803995501
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 122206487.77595134,
+          "model_raw_source_density_sum_upper": 124397383.29999368,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 123301935.53797251,
+          "model_raw_density_mean_lower": 86.26983785093006,
+          "model_raw_density_mean_upper": 87.81646769888037,
+          "anchor_normalized_index_range_low": 88.23855856918762,
+          "anchor_normalized_index_range_high": 89.82048328149592
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 109928325.0068637,
+          "model_raw_source_density_sum_upper": 111875824.20344375,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 110902074.60515372,
+          "model_raw_density_mean_lower": 77.6022529258279,
+          "model_raw_density_mean_upper": 78.97706078555301,
+          "anchor_normalized_index_range_low": 79.3731750339989,
+          "anchor_normalized_index_range_high": 80.7793566946316
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2010,
+      "only_registered_event_clear_anchor_cells": 1416633,
+      "eligible_area_ha": 88539.5625,
+      "recorded_cut_cells_excluded": 8391,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138497540.76949984,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.76529331838228,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 130980395.50931735,
+          "model_raw_source_density_sum_upper": 133080237.688314,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 132030316.59881568,
+          "model_raw_density_mean_lower": 92.45894703096522,
+          "model_raw_density_mean_upper": 93.94122379495184,
+          "anchor_normalized_index_range_low": 94.57236192179528,
+          "anchor_normalized_index_range_high": 96.08852038015476
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 123919148.8995825,
+          "model_raw_source_density_sum_upper": 125891950.37757742,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 124905549.63857996,
+          "model_raw_density_mean_lower": 87.4744192035499,
+          "model_raw_density_mean_upper": 88.86701804742472,
+          "anchor_normalized_index_range_low": 89.47389838915622,
+          "anchor_normalized_index_range_high": 90.89832908087388
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 112788072.73453085,
+          "model_raw_source_density_sum_upper": 114562480.61080278,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 113675276.67266682,
+          "model_raw_density_mean_lower": 79.61700224019266,
+          "model_raw_density_mean_upper": 80.86955521352586,
+          "anchor_normalized_index_range_low": 81.43687758488288,
+          "anchor_normalized_index_range_high": 82.71806125530276
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2011,
+      "only_registered_event_clear_anchor_cells": 1416742,
+      "eligible_area_ha": 88546.375,
+      "recorded_cut_cells_excluded": 8282,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138501097.48950917,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.76028203406771,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 131900645.49772115,
+          "model_raw_source_density_sum_upper": 133749073.56438474,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 132824859.53105295,
+          "model_raw_density_mean_lower": 93.10138719521349,
+          "model_raw_density_mean_upper": 94.40609056863194,
+          "anchor_normalized_index_range_low": 95.23436845524783,
+          "anchor_normalized_index_range_high": 96.56896298205552
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 125657243.87292847,
+          "model_raw_source_density_sum_upper": 127405925.57715563,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 126531584.72504205,
+          "model_raw_density_mean_lower": 88.69451450788391,
+          "model_raw_density_mean_upper": 89.92881242820191,
+          "anchor_normalized_index_range_low": 90.72653296660442,
+          "anchor_normalized_index_range_high": 91.98910902984437
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 115723534.41587341,
+          "model_raw_source_density_sum_upper": 117314992.80449411,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 116519263.61018376,
+          "model_raw_density_mean_lower": 81.6828571580947,
+          "model_raw_density_mean_upper": 82.806179815728,
+          "anchor_normalized_index_range_low": 83.55423640208984,
+          "anchor_normalized_index_range_high": 84.70329472543003
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2012,
+      "only_registered_event_clear_anchor_cells": 1416751,
+      "eligible_area_ha": 88546.9375,
+      "recorded_cut_cells_excluded": 8273,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138501683.16950375,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.7600744022794,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 132824511.68922973,
+          "model_raw_source_density_sum_upper": 134418387.3452293,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 133621449.51722951,
+          "model_raw_density_mean_lower": 93.75289778459992,
+          "model_raw_density_mean_upper": 94.87791951107096,
+          "anchor_normalized_index_range_low": 95.90100903443457,
+          "anchor_normalized_index_range_high": 97.05180779696579
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 127416984.09344299,
+          "model_raw_source_density_sum_upper": 128935341.91103199,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 128176163.0022375,
+          "model_raw_density_mean_lower": 89.9360466965917,
+          "model_raw_density_mean_upper": 91.00776488672462,
+          "anchor_normalized_index_range_low": 91.9967044281369,
+          "anchor_normalized_index_range_high": 93.0929783382025
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 118732848.39450498,
+          "model_raw_source_density_sum_upper": 120131060.62821998,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 119431954.51136248,
+          "model_raw_density_mean_lower": 83.80643344843588,
+          "model_raw_density_mean_upper": 84.7933480394367,
+          "anchor_normalized_index_range_low": 85.72664654854418,
+          "anchor_normalized_index_range_high": 86.73617379884035
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2013,
+      "only_registered_event_clear_anchor_cells": 1416755,
+      "eligible_area_ha": 88547.1875,
+      "recorded_cut_cells_excluded": 8269,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138501829.88950688,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.75990195164786,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 133754424.9619595,
+          "model_raw_source_density_sum_upper": 135090622.38834298,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 134422523.67515123,
+          "model_raw_density_mean_lower": 94.4090015295231,
+          "model_raw_density_mean_upper": 95.35214090533859,
+          "anchor_normalized_index_range_low": 96.57231609767558,
+          "anchor_normalized_index_range_high": 97.53706683595063
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 129200958.73800473,
+          "model_raw_source_density_sum_upper": 130482704.23901734,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 129841831.48851103,
+          "model_raw_density_mean_lower": 91.19499048036162,
+          "model_raw_density_mean_upper": 92.09969559946309,
+          "anchor_normalized_index_range_low": 93.28465829013079,
+          "anchor_normalized_index_range_high": 94.21009407826092
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 121820031.50113222,
+          "model_raw_source_density_sum_upper": 123014336.39683779,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 122417183.94898501,
+          "model_raw_density_mean_lower": 85.98524903821213,
+          "model_raw_density_mean_upper": 86.8282352254538,
+          "anchor_normalized_index_range_low": 87.95553935880633,
+          "anchor_normalized_index_range_high": 88.81784197001252
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2014,
+      "only_registered_event_clear_anchor_cells": 1416831,
+      "eligible_area_ha": 88551.9375,
+      "recorded_cut_cells_excluded": 8193,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138504798.00949627,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.7567529292458,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 134693592.38358706,
+          "model_raw_source_density_sum_upper": 135768984.99254838,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 135231288.68806773,
+          "model_raw_density_mean_lower": 95.06680216877459,
+          "model_raw_density_mean_upper": 95.82581478845987,
+          "anchor_normalized_index_range_low": 97.24832231035931,
+          "anchor_normalized_index_range_high": 98.02475217013036
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 131012579.72413482,
+          "model_raw_source_density_sum_upper": 132051326.51374355,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 131531953.11893919,
+          "model_raw_density_mean_lower": 92.46874166653244,
+          "model_raw_density_mean_upper": 93.20188964932554,
+          "anchor_normalized_index_range_low": 94.59064350619265,
+          "anchor_normalized_index_range_high": 95.34061520720007
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 124990030.8223817,
+          "model_raw_source_density_sum_upper": 125969379.95976645,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 125479705.39107408,
+          "model_raw_density_mean_lower": 88.21802376033676,
+          "model_raw_density_mean_upper": 88.90924885167422,
+          "anchor_normalized_index_range_low": 90.24238338213529,
+          "anchor_normalized_index_range_high": 90.9494701772928
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2015,
+      "only_registered_event_clear_anchor_cells": 1416836,
+      "eligible_area_ha": 88552.25,
+      "recorded_cut_cells_excluded": 8188,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138505042.7694946,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.75658069776219,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 135636687.22143912,
+          "model_raw_source_density_sum_upper": 136448071.04251978,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 136042379.13197947,
+          "model_raw_density_mean_lower": 95.73210111928206,
+          "model_raw_density_mean_upper": 96.30477418876976,
+          "anchor_normalized_index_range_low": 97.9290605665318,
+          "anchor_normalized_index_range_high": 98.514875930981
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 132846990.60161097,
+          "model_raw_source_density_sum_upper": 133636178.5878649,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 133241584.59473795,
+          "model_raw_density_mean_lower": 93.76313885418706,
+          "model_raw_density_mean_upper": 94.3201461480827,
+          "anchor_normalized_index_range_low": 95.91491251527934,
+          "anchor_normalized_index_range_high": 96.48470258968648
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 128239998.24382836,
+          "model_raw_source_density_sum_upper": 128992873.02931267,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 128616435.63657051,
+          "model_raw_density_mean_lower": 90.5115329112391,
+          "model_raw_density_mean_upper": 91.04291042104568,
+          "anchor_normalized_index_range_low": 92.58868535007082,
+          "anchor_normalized_index_range_high": 93.13225746154785
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2016,
+      "only_registered_event_clear_anchor_cells": 1416897,
+      "eligible_area_ha": 88556.0625,
+      "recorded_cut_cells_excluded": 8127,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138508247.88950497,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.75463416854222,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 136589304.7471128,
+          "model_raw_source_density_sum_upper": 137133484.70533404,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 136861394.7262234,
+          "model_raw_density_mean_lower": 96.40030626581382,
+          "model_raw_density_mean_upper": 96.78437085076335,
+          "anchor_normalized_index_range_low": 98.61456399049752,
+          "anchor_normalized_index_range_high": 99.0074503106359
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 134709965.69672024,
+          "model_raw_source_density_sum_upper": 135242942.29083505,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 134976453.99377763,
+          "model_raw_density_mean_lower": 95.07392964818207,
+          "model_raw_density_mean_upper": 95.45008726169584,
+          "anchor_normalized_index_range_low": 97.25772129049325,
+          "anchor_normalized_index_range_high": 97.6425190207627
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 131577282.93368992,
+          "model_raw_source_density_sum_upper": 132091758.62265107,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 131834520.7781705,
+          "model_raw_density_mean_lower": 92.8629836422054,
+          "model_raw_density_mean_upper": 93.22608391622755,
+          "anchor_normalized_index_range_low": 94.99599116917265,
+          "anchor_normalized_index_range_high": 95.367431640625
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2017,
+      "only_registered_event_clear_anchor_cells": 1417955,
+      "eligible_area_ha": 88622.1875,
+      "recorded_cut_cells_excluded": 7069,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138583626.08950388,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.7348548363692,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 137620284.1007983,
+          "model_raw_source_density_sum_upper": 137894155.3129392,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 137757219.70686877,
+          "model_raw_density_mean_lower": 97.05546657037657,
+          "model_raw_density_mean_upper": 97.2486117774818,
+          "anchor_normalized_index_range_low": 99.30486593843099,
+          "anchor_normalized_index_range_high": 99.50248756218906
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 136670242.69181842,
+          "model_raw_source_density_sum_upper": 136940341.98567578,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 136805292.33874708,
+          "model_raw_density_mean_lower": 96.38545841851005,
+          "model_raw_density_mean_upper": 96.57594351419881,
+          "anchor_normalized_index_range_low": 98.61932938856015,
+          "anchor_normalized_index_range_high": 98.81422924901186
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 135071760.32115388,
+          "model_raw_source_density_sum_upper": 135335572.35303113,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 135203666.33709252,
+          "model_raw_density_mean_lower": 95.25814311536958,
+          "model_raw_density_mean_upper": 95.44419417614179,
+          "anchor_normalized_index_range_low": 97.46588693957113,
+          "anchor_normalized_index_range_high": 97.65624999999999
+        }
+      }
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2018,
+      "only_registered_event_clear_anchor_cells": 1425024,
+      "eligible_area_ha": 89064.0,
+      "recorded_cut_cells_excluded": 0,
+      "undated_harvest_polygon_cells_excluded": 34,
+      "source_anchor_raw_density_sum_on_this_exact_target_cohort": 138693961.24950558,
+      "source_anchor_raw_density_mean_on_this_exact_target_cohort": 97.3274564144222,
+      "same_pixels_only_within_this_anchor_and_target": true,
+      "scenarios": {
+        "low": {
+          "relative_net_growth_assumption_per_year_low": 0.005,
+          "relative_net_growth_assumption_per_year_high": 0.007,
+          "model_raw_source_density_sum_lower": 138693961.24950558,
+          "model_raw_source_density_sum_upper": 138693961.24950558,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 138693961.24950558,
+          "model_raw_density_mean_lower": 97.3274564144222,
+          "model_raw_density_mean_upper": 97.3274564144222,
+          "anchor_normalized_index_range_low": 100.0,
+          "anchor_normalized_index_range_high": 100.0
+        },
+        "central": {
+          "relative_net_growth_assumption_per_year_low": 0.012,
+          "relative_net_growth_assumption_per_year_high": 0.014,
+          "model_raw_source_density_sum_lower": 138693961.24950558,
+          "model_raw_source_density_sum_upper": 138693961.24950558,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 138693961.24950558,
+          "model_raw_density_mean_lower": 97.3274564144222,
+          "model_raw_density_mean_upper": 97.3274564144222,
+          "anchor_normalized_index_range_low": 100.0,
+          "anchor_normalized_index_range_high": 100.0
+        },
+        "high": {
+          "relative_net_growth_assumption_per_year_low": 0.024,
+          "relative_net_growth_assumption_per_year_high": 0.026,
+          "model_raw_source_density_sum_lower": 138693961.24950558,
+          "model_raw_source_density_sum_upper": 138693961.24950558,
+          "model_raw_source_density_sum_midpoint_not_species_weighted": 138693961.24950558,
+          "model_raw_density_mean_lower": 97.3274564144222,
+          "model_raw_density_mean_upper": 97.3274564144222,
+          "anchor_normalized_index_range_low": 100.0,
+          "anchor_normalized_index_range_high": 100.0
+        }
+      }
+    }
+  ],
+  "decision": "First whole-city annual numerical *sensitivity* for 2003-2018 is now available; do not call historical trend or compare anchor levels until historical growth function validated and product component units harmonized. Next: cellwise temporal structure/site-index estimation and spatial held-out validation."
+}
