@@ -1,0 +1,47 @@
+name: Verify backward anchored biomass lines 291
+on:
+  pull_request:
+    paths:
+      - "docs/biomass-model-decision.html"
+      - "docs/biomass-anchor-decision-290.js"
+      - ".github/workflows/verify-backward-anchor-lines-291.yml"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify script parses
+        run: node --check docs/biomass-anchor-decision-290.js
+      - name: Validate source-based backward anchor periods, values and UI
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          x=json.loads(Path('docs/data/biomass_full_forest_locked_anchor_backcast_275.json').read_text())
+          html=Path('docs/biomass-model-decision.html').read_text()
+          js=Path('docs/biomass-anchor-decision-290.js').read_text()
+          assert x['locked_2003_2018_no_registered_harvest_cells']==1286044
+          assert x['2015_and_2018_biomass_product_components_harmonized'] is False
+          for anchor in (2015,2018):
+            years=sorted(row['year'] for row in x['annual'] if row['anchor']==anchor)
+            assert years==list(range(2003,anchor+1)),(anchor,years)
+            row=next(row for row in x['annual'] if row['anchor']==anchor and row['year']==anchor)
+            assert math.isclose(row['scenarios']['central']['lower_index_anchor100'],100)
+            assert row['locked_cells']==1286044
+          for token in ('newAnchorScaleSelect','newAnchorBackcastSummary','newAnchorScenarios'):
+            assert 'id="'+token+'"' in html
+          assert 'year>anchor)return null' in js
+          assert "100*mean/anchorMean" in js
+          assert "year===anchor?7" in js
+          assert "2000–2002 är inte verifierade" in html
+          assert "inte uppmätt tillväxt" in html
+          print('PASS_ANCHOR_BACKCAST_START_2015_2018_END_2003_291')
+          print('PASS_NO_UNSUPPORTED_BIOMASS_YEAR2000_291')
+          PY
