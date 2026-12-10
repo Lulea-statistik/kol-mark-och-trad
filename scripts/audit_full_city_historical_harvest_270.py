@@ -96,7 +96,10 @@ def main():
             eb=np.floor(east/20000).astype(int);nb=np.floor(north/20000).astype(int)
             bits=target.read(1,window=window)[rr,cc]
             undated=target.read(2,window=window)[rr,cc]
-            if np.any((bits&~HISTORY_MASK)!=0):raise ValueError("Unexpected post2018 harvest bits")
+            # Shift unsigned year bits instead of masking with Python ~65535,
+            # which is negative and raises OverflowError on NumPy uint32.
+            if np.any((bits >> np.uint32(16)) != 0):
+                raise ValueError("Unexpected post2018 harvest bits")
             valid={}
             for year,vrt in sources.items():
                 v=np.ma.asarray(vrt.read(1,window=window,masked=True),dtype="float64").filled(np.nan)[rr,cc]
@@ -177,6 +180,11 @@ def test():
     assert cut18.tolist()==[True,True,False,False]
     _,cut_at_anchor,_=classify(valid,bits,undated,2018,2018)
     assert not cut_at_anchor.any()
+    # Regression: 16 year flags are legal, bit 16 and above are forbidden.
+    proper=np.array([0,(1<<16)-1,1<<15],dtype=np.uint32)
+    assert not np.any((proper>>np.uint32(16))!=0)
+    illegal=np.array([1<<16,(1<<16)|1],dtype=np.uint32)
+    assert np.all((illegal>>np.uint32(16))!=0)
     print("PASS_SYNTHETIC_270_ANNUAL_HARVEST_DATE_BITS")
 
 if __name__=="__main__":
