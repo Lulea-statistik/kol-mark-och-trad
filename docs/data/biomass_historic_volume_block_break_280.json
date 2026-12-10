@@ -1,0 +1,325 @@
+{
+  "status": "REAL_LOCKED_2000_2005_2010_VOLUME_PRODUCT_TEMPORAL_BLOCK_DIAGNOSTIC_280_NOT_GROWTH",
+  "source": "docs/data/biomass_full_forest_locked_historical_volume_279.json",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_source_crs": "EPSG:3021",
+  "original_source_m": 25,
+  "source_full_raster_reprojection_already_verified_in_279": true,
+  "same_three_epoch_forest_cells": 1161208,
+  "same_three_epoch_area_ha": 72575.5,
+  "original_product_sum_by_year": {
+    "2000": 131584701.43664372,
+    "2005": 129532267.06640705,
+    "2010": 165500995.54234037
+  },
+  "relative_raw_product_change_2000_2005": -0.015597819106842659,
+  "relative_raw_product_change_2005_2010": 0.2776816100770729,
+  "relative_raw_product_change_2000_2010": 0.2577525634469513,
+  "annualized_raw_product_ratio_2000_2005": -0.0031392113424825174,
+  "annualized_raw_product_ratio_2005_2010": 0.05023026350622817,
+  "annualized_ratios_are_not_measured_tree_growth": true,
+  "geographical_block_count": 17,
+  "min_reliable_block_cells": 1000,
+  "reliable_geographical_blocks": 14,
+  "reliable_blocks_with_positive_2005_2010_source_product_change": 14,
+  "reliable_blocks_with_larger_second_period_product_change": 13,
+  "positive_later_period_share_of_reliable_blocks": 1.0,
+  "accelerating_later_period_share_of_reliable_blocks": 0.9285714285714286,
+  "large_block_only_common_cells": 1161031,
+  "large_block_only_relative_change_2000_2005": -0.015643982324532346,
+  "large_block_only_relative_change_2005_2010": 0.2777054119685347,
+  "leave_largest_geographical_block_out": {
+    "excluded_block": {
+      "east_block": 41,
+      "north_block": 366,
+      "cells": 200503
+    },
+    "remaining_common_cells": 960705,
+    "change_2000_2005": 0.019472543018291155,
+    "change_2005_2010": 0.2323086907265115
+  },
+  "blocks": [
+    {
+      "east_block": 39,
+      "north_block": 364,
+      "same_three_year_cells": 40836,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 4044251.7756201923,
+        "2005": 4686246.879996464,
+        "2010": 5470869.737092972
+      },
+      "source_relative_change_2000_2005": 0.15874261544406942,
+      "source_relative_change_2005_2010": 0.16743096921455836,
+      "source_relative_change_2000_2010": 0.35275201461808225,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 39,
+      "north_block": 365,
+      "same_three_year_cells": 74,
+      "meets_1000_cell_diagnostic_threshold": false,
+      "raw_product_sum_by_year": {
+        "2000": 7661.745491027832,
+        "2005": 9055.360050201416,
+        "2010": 9696.369205474854
+      },
+      "source_relative_change_2000_2005": 0.18189256753641247,
+      "source_relative_change_2005_2010": 0.07078781536236978,
+      "source_relative_change_2000_2010": 0.26555616038533736,
+      "second_period_product_change_exceeds_first": false,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 40,
+      "north_block": 363,
+      "same_three_year_cells": 25614,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 2973665.0888096094,
+        "2005": 3125058.8253837824,
+        "2010": 3695587.703600526
+      },
+      "source_relative_change_2000_2005": 0.05091149542828233,
+      "source_relative_change_2005_2010": 0.18256580438823522,
+      "source_relative_change_2000_2010": 0.24277199793198978,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 40,
+      "north_block": 364,
+      "same_three_year_cells": 199195,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 21835599.474639863,
+        "2005": 22926954.93485719,
+        "2010": 28058884.715093464
+      },
+      "source_relative_change_2000_2005": 0.04998055865078688,
+      "source_relative_change_2005_2010": 0.22383826351199843,
+      "source_relative_change_2000_2010": 0.28500638362053676,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 40,
+      "north_block": 365,
+      "same_three_year_cells": 69429,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 8226607.2032189965,
+        "2005": 7973634.514256649,
+        "2010": 10579059.30207786
+      },
+      "source_relative_change_2000_2005": -0.030750549128365057,
+      "source_relative_change_2005_2010": 0.3267549801991525,
+      "source_relative_change_2000_2010": 0.28595653599923554,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 40,
+      "north_block": 366,
+      "same_three_year_cells": 46527,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 5185674.3617569655,
+        "2005": 4527056.221116252,
+        "2010": 6222763.141166925
+      },
+      "source_relative_change_2000_2005": -0.12700723082379706,
+      "source_relative_change_2005_2010": 0.37457165036765483,
+      "source_relative_change_2000_2010": 0.19999111148556237,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 40,
+      "north_block": 367,
+      "same_three_year_cells": 13691,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 1292154.1017001271,
+        "2005": 1159802.2241413645,
+        "2010": 1425317.9842031002
+      },
+      "source_relative_change_2000_2005": -0.10242731682283346,
+      "source_relative_change_2005_2010": 0.22893192868146528,
+      "source_relative_change_2000_2010": 0.10305572866871304,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 41,
+      "north_block": 363,
+      "same_three_year_cells": 37396,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 4155294.3914248943,
+        "2005": 4366743.036506914,
+        "2010": 5751634.712988615
+      },
+      "source_relative_change_2000_2005": 0.05088656185669471,
+      "source_relative_change_2005_2010": 0.3171452189661055,
+      "source_relative_change_2000_2010": 0.3841702106252738,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 41,
+      "north_block": 364,
+      "same_three_year_cells": 150294,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 20334116.18779312,
+        "2005": 21160237.273649693,
+        "2010": 24468483.65268947
+      },
+      "source_relative_change_2000_2005": 0.04062734166693249,
+      "source_relative_change_2005_2010": 0.15634259371748427,
+      "source_relative_change_2000_2010": 0.20332171935647114,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 41,
+      "north_block": 365,
+      "same_three_year_cells": 187183,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 22165007.349604726,
+        "2005": 21680701.565201804,
+        "2010": 27991416.284562647
+      },
+      "source_relative_change_2000_2005": -0.02185001686505461,
+      "source_relative_change_2005_2010": 0.29107520807766374,
+      "source_relative_change_2000_2010": 0.26286519300711286,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 41,
+      "north_block": 366,
+      "same_three_year_cells": 200503,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 20829934.972292423,
+        "2005": 16620823.647597892,
+        "2010": 26359242.534867063
+      },
+      "source_relative_change_2000_2005": -0.20207030556232697,
+      "source_relative_change_2005_2010": 0.5859167447863876,
+      "source_relative_change_2000_2010": 0.2654500635709913,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 41,
+      "north_block": 367,
+      "same_three_year_cells": 80739,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 7154076.956761867,
+        "2005": 6789248.458261792,
+        "2010": 8982450.445944965
+      },
+      "source_relative_change_2000_2005": -0.05099588677967015,
+      "source_relative_change_2005_2010": 0.32304046628523087,
+      "source_relative_change_2000_2010": 0.25557084446162714,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 42,
+      "north_block": 363,
+      "same_three_year_cells": 12,
+      "meets_1000_cell_diagnostic_threshold": false,
+      "raw_product_sum_by_year": {
+        "2000": 1284.915288925171,
+        "2005": 921.0321865081787,
+        "2010": 1791.7580032348633
+      },
+      "source_relative_change_2000_2005": -0.2831961807547482,
+      "source_relative_change_2005_2010": 0.9453804432479,
+      "source_relative_change_2000_2010": 0.3944561316051156,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 42,
+      "north_block": 364,
+      "same_three_year_cells": 50640,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 6687375.7396867275,
+        "2005": 7074202.862855911,
+        "2010": 8424248.847142935
+      },
+      "source_relative_change_2000_2005": 0.05784438294285299,
+      "source_relative_change_2005_2010": 0.19084072233433225,
+      "source_relative_change_2000_2010": 0.25972416910098306,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 42,
+      "north_block": 365,
+      "same_three_year_cells": 21103,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 2649973.2986598015,
+        "2005": 3045465.6487149,
+        "2010": 3303039.3959798813
+      },
+      "source_relative_change_2000_2005": 0.1492439000253758,
+      "source_relative_change_2005_2010": 0.08457614597415342,
+      "source_relative_change_2000_2010": 0.24644251987382737,
+      "second_period_product_change_exceeds_first": false,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 42,
+      "north_block": 366,
+      "same_three_year_cells": 37881,
+      "meets_1000_cell_diagnostic_threshold": true,
+      "raw_product_sum_by_year": {
+        "2000": 4035861.7946898937,
+        "2005": 4375144.221526146,
+        "2010": 4744316.419063091
+      },
+      "source_relative_change_2000_2005": 0.08406690915002502,
+      "source_relative_change_2005_2010": 0.08437943501852607,
+      "source_relative_change_2000_2010": 0.17553986246638398,
+      "second_period_product_change_exceeds_first": true,
+      "second_period_source_product_increase": true
+    },
+    {
+      "east_block": 43,
+      "north_block": 364,
+      "same_three_year_cells": 91,
+      "meets_1000_cell_diagnostic_threshold": false,
+      "raw_product_sum_by_year": {
+        "2000": 6162.079204559326,
+        "2005": 10970.360103607178,
+        "2010": 12192.53865814209
+      },
+      "source_relative_change_2000_2005": 0.780301703277394,
+      "source_relative_change_2005_2010": 0.11140733239313128,
+      "source_relative_change_2000_2010": 0.9786403668944765,
+      "second_period_product_change_exceeds_first": false,
+      "second_period_source_product_increase": true
+    }
+  ],
+  "source_vintage_and_algorithm_comparability_verified": false,
+  "unrecorded_2000_2002_harvests_ruled_out": false,
+  "2018_NMD_mask_is_verified_2000_forest": false,
+  "true_net_tree_growth_or_felled_biomass_observed": false,
+  "biomass_2000_calculated": false,
+  "independent_field_validation_completed": false,
+  "2025_data_used": false,
+  "physical_v2_approved": false,
+  "decision": "This is a cross-vintage historical volume-product discontinuity diagnostic. Assess model generations and independent historical inventory evidence before interpreting source ratios as net stand growth or deriving biomass 2000."
+}

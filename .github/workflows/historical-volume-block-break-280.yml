@@ -1,0 +1,61 @@
+name: Historical source volume cross-vintage block diagnostic 280
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_volume_block_break_280.py"
+      - ".github/workflows/historical-volume-block-break-280.yml"
+      - "docs/rekonstruktion-historisk-volym-metodbrott-280.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compute actual matched historical volume-product block differences
+        run: |
+          python -m py_compile scripts/audit_historical_volume_block_break_280.py
+          python scripts/audit_historical_volume_block_break_280.py \
+            --source279 docs/data/biomass_full_forest_locked_historical_volume_279.json \
+            --output /tmp/biomass_historic_volume_block_break_280.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/biomass_historic_volume_block_break_280.json',encoding='utf-8'))
+          assert x['status']=='REAL_LOCKED_2000_2005_2010_VOLUME_PRODUCT_TEMPORAL_BLOCK_DIAGNOSTIC_280_NOT_GROWTH'
+          assert x['analysis_crs']=='EPSG:3006' and x['original_source_crs']=='EPSG:3021'
+          assert x['source_full_raster_reprojection_already_verified_in_279']
+          assert x['same_three_epoch_forest_cells']==1161208
+          assert x['geographical_block_count']==17
+          assert x['reliable_geographical_blocks']>=10
+          assert x['relative_raw_product_change_2000_2005']<0
+          assert x['relative_raw_product_change_2005_2010']>.25
+          assert sum(b['same_three_year_cells'] for b in x['blocks'])==1161208
+          assert x['source_vintage_and_algorithm_comparability_verified'] is False
+          assert x['true_net_tree_growth_or_felled_biomass_observed'] is False
+          assert x['biomass_2000_calculated'] is False
+          assert x['physical_v2_approved'] is False and not x['2025_data_used']
+          print('PASS_REAL_HISTORIC_VOLUME_PRODUCT_BREAK_280')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-historic-volume-spatial-block-break-280
+          path: /tmp/biomass_historic_volume_block_break_280.json
+      - name: Publish auditable real historical volume diagnostic to pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/biomass_historic_volume_block_break_280.json docs/data/biomass_historic_volume_block_break_280.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_historic_volume_block_break_280.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real 2000 2005 2010 volume block discontinuity 280 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
