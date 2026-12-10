@@ -1,0 +1,124 @@
+name: Full-city locked 2003-2018 forest 2015 2018 anchor sensitivity 275
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_locked_full_forest_backcast_275.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/full-city-locked-backcast-275.yml"
+      - "docs/rekonstruktion-fast-skogsgrid-biomassa-275.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_locked_full_forest_backcast_275.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/full-city-locked-backcast-275.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Audit locked entire 2003-2018 same-cell biomass source anchors and sensitivity
+        run: |
+          python -m py_compile scripts/audit_locked_full_forest_backcast_275.py
+          PYTHONPATH=scripts python scripts/audit_locked_full_forest_backcast_275.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --prior270 docs/data/biomass_full_forest_historical_harvest_270.json \
+            --assumptions235 docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json \
+            --workdir /tmp/historical-locked-275 \
+            --output /tmp/historical_locked_275.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/historical_locked_275.json',encoding='utf-8'))
+          assert x['status']=='REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH'
+          assert x['analysis_crs']=='EPSG:3006' and x['cell_size_m']==25
+          assert x['strict_NMD2018_forest_cells']==1425058
+          assert 0<x['locked_2003_2018_no_registered_harvest_cells']<=1294522
+          assert len(x['annual'])==29
+          assert x['cohort_is_fixed_across_all_target_years']
+          assert x['2025_data_used'] is False
+          assert x['historical_year2000_numeric_result'] is None
+          assert x['2015_and_2018_biomass_product_components_harmonized'] is False
+          assert x['physical_historical_biomass_tonnes_calibrated'] is False
+          assert x['physical_v2_approved'] is False
+          assert sum(b['cells'] for b in x['geographic_20km_blocks'])==x['locked_2003_2018_no_registered_harvest_cells']
+          assert math.isclose(x['locked_2018_model_product_raw_sum']-x['locked_2015_model_product_raw_sum'],
+               x['same_cells_2018_minus_2015_raw_product_sum_not_growth'],abs_tol=.001)
+          for anchor in (2015,2018):
+            rows=[r for r in x['annual'] if r['anchor']==anchor]
+            assert len(rows)==anchor-2003+1
+            assert len({r['locked_cells'] for r in rows})==1
+            assert all(r['same_source_anchor_sum_all_years']==rows[0]['same_source_anchor_sum_all_years'] for r in rows)
+            assert all(math.isclose(z['lower_index_anchor100'],100,abs_tol=1e-8) and
+                math.isclose(z['upper_index_anchor100'],100,abs_tol=1e-8) for z in rows[-1]['scenarios'].values())
+          print('PASS_REAL_FULL_CITY_LOCKED_SAME_CELL_275',x['locked_2003_2018_no_registered_harvest_cells'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-full-forest-locked-anchor-backcast-275
+          path: /tmp/historical_locked_275.json
+      - name: Publish real full-city same-cell historical backcast 275
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/historical_locked_275.json docs/data/biomass_full_forest_locked_anchor_backcast_275.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_full_forest_locked_anchor_backcast_275.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real fixed-cohort dual-anchor sensitivity 275 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
