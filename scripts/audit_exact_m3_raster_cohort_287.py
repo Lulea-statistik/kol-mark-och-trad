@@ -82,7 +82,7 @@ def main():
             if not strict.any():continue
             bits=target.read(1,window=window)
             undated=target.read(2,window=window)
-            if np.any((bits[strict]>>np.uint32(16))!=0:
+            if np.any((bits[strict] >> np.uint32(16)) != 0):
                 raise ValueError("Unexpected event bits outside 2003-2018")
             def arr(name):
                 return np.ma.asarray(layers[name].read(1,window=window,masked=True),dtype="float64").filled(np.nan)
