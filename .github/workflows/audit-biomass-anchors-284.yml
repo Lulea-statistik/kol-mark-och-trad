@@ -1,0 +1,29 @@
+name: Audit 2015 SGD2 biomass anchors and historical volume controls 284
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_anchors_volume_controls_284.py"
+      - ".github/workflows/audit-biomass-anchors-284.yml"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+      - "docs/data/biomass_full_forest_structure_block_validation_277.json"
+      - "docs/data/biomass_full_forest_locked_historical_volume_279.json"
+      - "docs/data/biomass_historic_volume_block_break_280.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate anchored scenario scope using actual published results
+        run: |
+          python -m py_compile scripts/audit_biomass_anchors_volume_controls_284.py
+          python scripts/audit_biomass_anchors_volume_controls_284.py --output /tmp/biomass_anchor_decision_284.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual-biomass-anchor-and-historical-volume-decision-284
+          path: /tmp/biomass_anchor_decision_284.json
