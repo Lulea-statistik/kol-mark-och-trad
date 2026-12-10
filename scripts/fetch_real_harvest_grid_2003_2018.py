@@ -6,7 +6,7 @@ Create an exactly 25m EPSG:3006 Lulea-aligned reference grid locally.
 No source polygon is committed or exposed on the public website.
 """
 from __future__ import annotations
-import argparse,datetime as dt,json,math
+import argparse,datetime as dt,json,math,time,urllib.parse,urllib.request,urllib.error,http.client
 from pathlib import Path
 import numpy as np
 import fiona,rasterio
@@ -14,7 +14,48 @@ from rasterio.transform import from_origin
 from shapely.geometry import shape
 from shapely.ops import transform as geom_transform
 from pyproj import Transformer
-from biomass_harvest_overlay import BASE,FIELDS,request
+from biomass_harvest_overlay import BASE,FIELDS
+
+def source_request(params,timeout=65):
+    """Retry identical official REST query with GET fallback, fail closed.
+
+    Never replace empty or incomplete responses with old data. POST and GET
+    address the same MapServer layer and pass the same filter parameters.
+    """
+    payload=urllib.parse.urlencode(params).encode("utf-8")
+    headers={"User-Agent":"Lulea-statistik-historical-harvest-audit/1.0",
+             "Accept":"application/json"}
+    last=None
+    for attempt in range(8):
+        method="POST" if attempt%2==0 else "GET"
+        try:
+            if method=="POST":
+                req=urllib.request.Request(BASE,data=payload,headers=headers)
+            else:
+                req=urllib.request.Request(BASE+"?"+payload.decode("ascii"),headers=headers)
+            with urllib.request.urlopen(req,timeout=timeout) as response:
+                reply=json.load(response)
+            if not isinstance(reply,dict):
+                raise ValueError("Non-object REST response from harvest source")
+            if "error" in reply:
+                error=reply["error"]
+                # Authorization/request errors cannot be solved by retry.
+                code=error.get("code") if isinstance(error,dict) else None
+                if code in (400,401,403,404):
+                    raise ValueError("Nonretryable Skogsstyrelsen REST error: "+str(error)[:350])
+                raise RuntimeError("Source REST error: "+str(error)[:350])
+            return reply
+        except ValueError as ex:
+            if str(ex).startswith("Nonretryable"):
+                raise
+            last=ex
+        except (OSError,RuntimeError,TimeoutError,http.client.HTTPException) as ex:
+            last=ex
+        if attempt<7:
+            delay=min(8*(attempt+1),45)
+            print(f"HARVEST_SERVICE_RETRY {attempt+1}/8 method={method} delay={delay}s error={str(last)[:180]}",flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Harvest source unavailable after 8 POST/GET retries against same official REST endpoint: {last}")
 
 def date_iso(v):
     if v is None or v=="":return ""
@@ -51,7 +92,7 @@ def run(a):
            dst.write(np.ones((int(win.height),int(win.width)),dtype="uint8"),1,window=win)
     env=json.dumps({"xmin":xmin,"ymin":ymin,"xmax":xmax,"ymax":ymax,
         "spatialReference":{"wkid":3006}})
-    response=request({"where":"1=1","geometry":env,"geometryType":"esriGeometryEnvelope",
+    response=source_request({"where":"1=1","geometry":env,"geometryType":"esriGeometryEnvelope",
        "inSR":"3006","spatialRel":"esriSpatialRelIntersects",
        "returnIdsOnly":"true","f":"json"})
     ids=response.get("objectIds")
@@ -70,7 +111,7 @@ def run(a):
           crs="EPSG:3006",schema=schema) as dest:
       for start in range(0,len(ids),150):
         group=ids[start:start+150]
-        resp=request({"objectIds":",".join(map(str,group)),"outFields":FIELDS,
+        resp=source_request({"objectIds":",".join(map(str,group)),"outFields":FIELDS,
           "returnGeometry":"true","outSR":"4326","f":"geoJSON"},timeout=65)
         features=resp.get("features")
         if not isinstance(features,list) or len(features)!=len(group):
