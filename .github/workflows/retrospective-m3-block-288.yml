@@ -1,0 +1,107 @@
+name: Retrospective exact-cell M1 M2 M3 spatial block comparison 288
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_retrospective_m3_block_288.py"
+      - ".github/workflows/retrospective-m3-block-288.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Load verified native source clips from GitHub Releases (fall back to SLU on cache miss)
+        run: |
+          bash scripts/load_structure_release_282.sh /tmp/original_structure_276
+      - name: Download and verify official original SLU 2010 forest age archive
+        run: |
+          mkdir -p /tmp/age2010-287
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/age2010-287 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010-287 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Join real historical age and official SIS on identical locked cells
+        run: |
+          python -m py_compile scripts/audit_retrospective_m3_block_288.py
+          PYTHONPATH=scripts python scripts/audit_retrospective_m3_block_288.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --age2010 /tmp/age2010-287/lulea_forest_age_2010_source_crs_clip.tif \
+            --workdir /tmp/m3-288 \
+            --output /tmp/m3_retrospective_block_288.json
+          python - <<'PY'
+          import json
+          x=json.load(open('/tmp/m3_retrospective_block_288.json'))
+          assert x['same_cell_counts']['locked']==1286044
+          assert x['full_raster_grid_reprojection']
+          assert x['biomass_anchors']==[2015,2018]
+          assert x['age2010_is_date_aligned_to_2015_or_SGD2'] is False
+          assert len(x['retrospective_cross_sectional_M1_M2_M3'])==2
+          for anchor in x['retrospective_cross_sectional_M1_M2_M3']:
+            assert anchor['same_rows']>500000
+            assert set(anchor['models'])=={'M1_height','M2_height_diameter','M3_height_diameter_age2010_SIS'}
+            assert all(m['rmse']>=0 for m in anchor['models'].values())
+          assert not x['physical_growth_fitted']
+          assert x['M3_RMSE_calculated'] is True
+          print('PASS_SAME_CELL_RETROSPECTIVE_MODEL_COMPARISON_288')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m3-retrospective-same-cell-block-comparison-288
+          path: /tmp/m3_retrospective_block_288.json
