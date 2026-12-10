@@ -1,0 +1,72 @@
+name: Full-city numeric historical biomass sensitivity 2015 2018 - 274
+on:
+  pull_request:
+    paths:
+      - "scripts/build_full_city_historical_sensitivity_274.py"
+      - ".github/workflows/full-city-historic-sensitivity-274.yml"
+      - "docs/rekonstruktion-biomassa-kanslighet-2003-2018-274.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_full_city_historical_sensitivity_274.py"
+      - ".github/workflows/full-city-historic-sensitivity-274.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - name: Compute and gate real numerical anchor sensitivity for 2003-2018
+        run: |
+          python -m py_compile scripts/build_full_city_historical_sensitivity_274.py
+          python scripts/build_full_city_historical_sensitivity_274.py \
+            --anchor271 docs/data/biomass_full_forest_numeric_anchor_stock_271.json \
+            --model273 docs/data/biomass_historical_growth_model_decision_273.json \
+            --assumptions235 docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json \
+            --output /tmp/biomass_full_city_historic_sensitivity_274.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/biomass_full_city_historic_sensitivity_274.json',encoding='utf-8'))
+          assert x['status']=='REAL_FULL_CITY_2015_2018_SOURCE_ANCHORED_NUMERIC_SENSITIVITY_274_NOT_CALIBRATED_GROWTH'
+          assert x['analysis_crs']=='EPSG:3006' and x['cell_size_m']==25
+          assert x['full_strict_NMD2018_forest_cells']==1425058
+          assert len(x['annual'])==29
+          assert not x['source_units_physically_verified_tonTS_ha']
+          assert not x['independent_field_plot_validation_done']
+          assert not x['2025_data_used'] and not x['physical_v2_approved']
+          assert x['results_for_years_2000_2002'] is None
+          for anchor,n in ((2015,1294522),(2018,1413272)):
+            row=next(z for z in x['annual'] if z['anchor']==anchor and z['target_year']==2003)
+            assert row['only_registered_event_clear_anchor_cells']==n
+            assert row['source_anchor_raw_density_sum_on_this_exact_target_cohort']>0
+            for key,scenario in row['scenarios'].items():
+              lo=scenario['model_raw_source_density_sum_lower']
+              hi=scenario['model_raw_source_density_sum_upper']
+              assert 0<lo<=hi<=row['source_anchor_raw_density_sum_on_this_exact_target_cohort']
+            anchor_row=next(z for z in x['annual'] if z['anchor']==anchor and z['target_year']==anchor)
+            for s in anchor_row['scenarios'].values():
+              assert math.isclose(s['anchor_normalized_index_range_low'],100,abs_tol=1e-8)
+              assert math.isclose(s['anchor_normalized_index_range_high'],100,abs_tol=1e-8)
+          print('PASS_REAL_NUMERICAL_FULL_CITY_HISTORICAL_BACKCAST_SENSITIVITY_274')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-full-city-historical-biomass-sensitivity-274
+          path: /tmp/biomass_full_city_historic_sensitivity_274.json
+      - name: Publish real full-city historical source sensitivity in PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/biomass_full_city_historic_sensitivity_274.json docs/data/biomass_full_city_historic_sensitivity_274.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_full_city_historic_sensitivity_274.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish real full-city 2003-2018 biomass sensitivity 274 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
