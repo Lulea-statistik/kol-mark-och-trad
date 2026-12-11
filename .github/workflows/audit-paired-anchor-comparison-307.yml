@@ -1,0 +1,43 @@
+name: Audit exact paired 2015 2018 anchor products versus cross-cohort scenarios 307
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_paired_2015_2018_biomass_anchors_307.py"
+      - ".github/workflows/audit-paired-anchor-comparison-307.yml"
+      - "docs/biomassa-lasta-2015-2018-jamforelser-307.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify genuine 2015/2018 identical-cell source-product differences and scenario contrast
+        run: |
+          python -m py_compile scripts/audit_paired_2015_2018_biomass_anchors_307.py
+          PYTHONPATH=scripts python scripts/audit_paired_2015_2018_biomass_anchors_307.py --output /tmp/paired_source_2015_2018_307.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/paired_source_2015_2018_307.json"))
+          assert x["common_locked_population_cells"]==1286044
+          assert x["common_locked_population_area_ha"]==80377.75
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert .07<x["same_locked_cohort_relative_original_product_difference"]<.11
+          assert .10<x["different_cohort_2015_target_scenario_relative_difference"]<.14
+          assert sum(z["paired_cells"] for z in x["block_results"])==1286044
+          assert all(z["difference_is_biological_growth"] is False for z in x["block_results"])
+          assert x["these_two_differences_decomposed_as_exact_population_effect"] is False
+          assert x["source_product_components_physically_harmonized"] is False
+          assert x["same_grid_comparison_is_true_biomass_growth"] is False
+          assert x["causal_growth_calibration_approved"] is False
+          assert x["physical_V4_approved"] is False
+          print("PASS_REAL_PAIRED_2015_2018_ANCHOR_COHORT_VS_SCENARIO_NOT_GROWTH_307")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-same-cell-anchor-vs-cross-cohort-scenarios-307
+          path: /tmp/paired_source_2015_2018_307.json
