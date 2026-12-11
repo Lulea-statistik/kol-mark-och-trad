@@ -1,0 +1,41 @@
+name: Audit official SIS H100 meaning and county product identity gate 303
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_official_sis_documentation_303.py"
+      - ".github/workflows/audit-official-sis-docs-303.yml"
+      - "docs/standortsindex-sis-produkt-303.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-audited SIS definition, keep county-version gate
+        run: |
+          python -m py_compile scripts/audit_official_sis_documentation_303.py
+          python scripts/audit_official_sis_documentation_303.py --output /tmp/sis_h100_documentation_303.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/sis_h100_documentation_303.json'))
+          doc=r['source_document']
+          d=r['new_decision']
+          assert doc['document_date']=='2026-10-02'
+          assert doc['native_raster_epsg']==3006 and doc['native_raster_cell_m']==10
+          assert doc['H100_unit']=='metre' and doc['missing_estimates_value']==-1
+          assert d['documentary_definition_H100_m_verified']
+          assert d['SIS_site_characteristic_supports_historical_stratification_in_principle']
+          assert not r['existing_official_county_source_qa']['archive_tiff_byte_identity_to_documented_release_verified']
+          assert not d['separate_spruce_V4_parameter_approved']
+          assert not d['historical_biomass_growth_estimated']
+          print('PASS_303_SIS_H100_METRES_NOT_HISTORICALLY_VERIFIED_PIXELS')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-sis-H100-definition-and-lineage-gate-303
+          path: /tmp/sis_h100_documentation_303.json
