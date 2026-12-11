@@ -30,7 +30,7 @@ YEAR_ZERO=2003
 YEARS=tuple(range(YEAR_ZERO,2019))
 ANCHORS=(2015,2018)
 HISTORY_MASK=(1<<16)-1
-HEIGHT_CANDIDATE_BANDS=((float("-inf"),0,"zero_or_negative"),(0,3,"positive_below3_raw"),(3,30,"3_to_below30_raw"),(30,100,"30_to_below100_raw"),(100,150,"100_to_below150_raw"),(150,200,"150_to_below200_raw"),(200,float("inf"),"200plus_raw"))
+HEIGHT_CANDIDATE_BANDS=((0,1e-12,"zero_raw"),(1e-12,3,"positive_below3_raw"),(3,30,"3_to_below30_raw"),(30,100,"30_to_below100_raw"),(100,150,"100_to_below150_raw"),(150,200,"150_to_below200_raw"),(200,float("inf"),"200plus_raw"))
 
 def classify(valid,cutbits,undated,target,anchor):
     if target>anchor:raise ValueError("Target cannot be after anchor")
