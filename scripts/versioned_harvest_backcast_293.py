@@ -37,7 +37,7 @@ def compute():
     require(all(x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25 for x in (hist,stock,events)),"Working grid mismatch")
     require(stock["full_strict_NMD2018_forest_cells"]==1425058,"Changed NMD forest population")
     require(not hist["source_biomass_product_2015_2018_components_harmonized"],"Products unexpectedly harmonized")
-    require(not stock["no_felled_mass_from_harvest_polygons"] and not events["no_felled_mass_from_harvest_polygons"] is False,
+    require(stock["no_felled_mass_from_harvest_polygons"] is True and events["no_felled_mass_from_harvest_polygons"] is True,
             "Harvest mass must remain unobserved")
     require(events["2000_2002_harvest_history_unknown"] and stock["2000_2002_harvest_history_unknown"],
             "Historical harvest availability changed")
