@@ -1,0 +1,44 @@
+name: Audit exact 2015 and SGD2 biomass component evidence 308
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_components_2015_sgd2_308.py"
+      - ".github/workflows/audit-biomass-components-308.yml"
+      - "docs/biomassa-komponenter-2015-sgd2-308.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate producer-documentation evidence and real locked same-cell product difference
+        run: |
+          python -m py_compile scripts/audit_biomass_components_2015_sgd2_308.py
+          PYTHONPATH=scripts python scripts/audit_biomass_components_2015_sgd2_308.py --output /tmp/biomass_components_308.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/biomass_components_308.json"))
+          assert x["status"]=="SOURCE_EVIDENCE_2015_SGD2_COMPONENTS_UNKNOWN_AND_PRODUCT_DELTA_NOT_GROWTH_308"
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["identical_locked_2015_2018_model_cells"]==1286044
+          assert .07<x["same_cells_source_difference_fraction_not_growth"]<.11
+          assert x["shared_unit_tTS_per_ha_source_documented"]
+          assert x["stumps_roots_excluded_in_both_source_descriptions"]
+          assert x["same_foliage_inclusion_verified"] is False
+          assert x["same_height_threshold_mask_implementation_verified"] is False
+          assert x["same_exact_pixel_observation_date_verified"] is False
+          assert x["SLU_2018_species_proportions_are_SGD2_BIO"] is False
+          assert x["fitted_numeric_component_bias_correction"] is None
+          assert x["V4_authorized"] is False
+          assert len(x["known_producer_questions"])==5
+          print("PASS_NO_FABRICATED_COMPONENT_CORRECTION_OR_PHYSICAL_GROWTH_308")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-biomass-component-definition-and-evidence-gates-308
+          path: /tmp/biomass_components_308.json
