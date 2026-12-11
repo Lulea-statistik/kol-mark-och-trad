@@ -1,0 +1,53 @@
+name: Audit SLU NFI historical GPS method and calibration sample independence 316
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_location_method_independence_316.py"
+      - ".github/workflows/audit-nfi-location-independence-316.yml"
+      - "docs/nfi-position-och-oberoende-316.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pypdf
+      - name: Fetch genuine PR315 publisher audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/audit315
+          gh run download 48801987308 --name nfi-workbook-source-crs-date-window-identity-audit-315 --dir /tmp/audit315
+          test -s /tmp/audit315/nfi_crs_dates_315.json
+      - name: Verify primary producer GPS source and independence caveats
+        run: |
+          python -m py_compile scripts/audit_nfi_location_method_independence_316.py
+          python scripts/audit_nfi_location_method_independence_316.py --prior315 /tmp/audit315/nfi_crs_dates_315.json --output /tmp/nfi_location_independence_316.json
+          python - <<'PY'
+          import json
+          x=json.load(open("/tmp/nfi_location_independence_316.json"))
+          assert x["source_document_pdf_verified_live"]
+          assert x["workbook_coordinate_field_crs"]=="EPSG:3006"
+          assert x["producer_historical_navigation_through_year"]==2023
+          assert x["producer_new_navigation_from_year"]==2024
+          assert x["producer_claimed_new_navigation_accuracy_cm"]==[2,5]
+          assert x["historical_plot_coordinate_metre_accuracy_stated"] is None
+          assert x["post2024_rtkgps_accuracy_transferred_to_published_pre2024_coordinates"] is False
+          assert x["independent_of_SLU2015_kNN_training_verified"] is False
+          assert x["independent_of_SGD2_training_verified"] is False
+          assert x["plot_pixel_raster_join_performed"] is False
+          assert x["physical_historical_growth_V4_authorized"] is False
+          assert x["privacy_no_plot_positions_or_identifiers_exported"] is True
+          print("PASS_PRIMARY_SLU_REFERENCE_METHOD_WITH_NO_FALSE_PRE2024_RTK_PRECISION_316")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfi-position-accuracy-training-independence-source-gate-316
+          path: /tmp/nfi_location_independence_316.json
