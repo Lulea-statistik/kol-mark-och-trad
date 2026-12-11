@@ -7,11 +7,11 @@
 <nav class="site-nav" aria-label="Sidnavigation"><a href="index.html">Karta</a><a href="biomass-trend.html">Trend biomassa</a><a href="skog-rekonstruktion.html">Rekonstruktion</a><a href="biomass-model-decision.html" aria-current="page">Modellstyrning</a></nav>
 <main>
 <section id="harvest-versioned-293">
-<h2>Versionerad avverkningsmodell – V0, V1 och V2 (#293)</h2>
+<h2>Versionerad avverkningsmodell – V0–V3 (#293–#294)</h2>
 <p><strong>Målet är total historisk biomassa inklusive verkliga avverkningar.</strong>
 V0 visar den gamla beräkningsbara delpopulationen, V1 lägger till en <em>antagen</em>
 biomassa för de faktiskt registrerade avverkningscellerna med ett kommunmedel,
-och V2 prövar ett 20 km-blockspecifikt medel för dessa celler.
+och V2 prövar ett 20 km-blockspecifikt medel för dessa celler. V3 prövar antagen ålder 65, 80 eller 100 år vid faktiskt registrerat avverkningsår, med en illustrativ linjär biomassa–ålder-relation.
 Alla modeller använder samma avverkningsår, verkliga Avvdatum-händelser
 och samma årsvisa giltiga källpopulation. Inga avverkade celler likställs
 automatiskt med noll biomassa.</p>
@@ -19,6 +19,8 @@ automatiskt med noll biomassa.</p>
 <select id="harvest293Anchor"><option value="2015">SLU2015</option><option value="2018" selected>SGD2 (2018)</option></select>
 <label for="harvest293Scenario">Antagen tillväxt</label>
 <select id="harvest293Scenario"><option value="low">Låg</option><option value="central" selected>Central</option><option value="high">Hög</option></select>
+<label for="harvest294Age">V3 – antagen ålder vid föryngringsavverkning</label>
+<select id="harvest294Age"><option value="65">65 år</option><option value="80" selected>80 år (centralt antagande)</option><option value="100">100 år</option></select>
 <div style="height:380px;max-width:1100px"><canvas id="harvest293Chart" role="img" aria-label="Tre versioner av bakåträkning 2003 till respektive ankare: utan avverkade celler, med kommunbaserat avverkningsantagande och med blockbaserat avverkningsantagande"></canvas></div>
 <p><strong>Tolkning:</strong> V1 och V2 är <em>uttryckliga känslighetshypoteser</em> som tillför ett
 före-avverkningsvärde baserat på andra, ej senare avverkade skogsceller. De är <strong>inte
@@ -32,13 +34,13 @@ förfiningen som <em>numeriskt liten</em> när ändringen är mindre än
 <strong>2 % av scenariosumman</strong> och samtidigt mindre än
 <strong>5 % av det antagna avverkningsbidraget</strong>.
 Detta är inte en testad skillnad i prognosfel eller bevis för korrekt biomassa.
-V3 (historisk ålder/trädslag/volym och återväxt) ska prövas först när tidsrelevant
+Den nu tillagda V3-känsligheten är <strong>inte en fältvaliderad ålders- eller tillväxtmodell</strong>. En framtida empirisk modell med historisk ålder/trädslag/volym och återväxt ska prövas först när tidsrelevant
 data och oberoende före-avverkningsreferenser finns.</p>
 <table><caption>Avverkningsmodeller – valda historiska år (miljoner ton TS i antagandescenarier)</caption>
-<thead><tr><th>År</th><th>Avverkad senare, ha</th><th>V0</th><th>V1</th><th>V2</th><th>V2–V1, hela scenariot</th><th>V2–V1, avverkningsdelen</th></tr></thead>
+<thead><tr><th>År</th><th>Avverkad senare, ha</th><th>V0</th><th>V1</th><th>V2</th><th>V3, valt åldersantagande</th><th>V2–V1, hela scenariot</th><th>V2–V1, avverkningsdelen</th></tr></thead>
 <tbody id="harvest293Table"></tbody></table>
 <p id="harvest293Status" role="status">Läser verifierade avverknings- och biomassakällor …</p>
-<p><strong>Stoppgrind:</strong> ingen av de tre versionerna är en
+<p><strong>Åldersantagande:</strong> Enligt SLU innehåller Skogskarta 2015 inget separat åldersraster. Åldrar finns i de historiska produkterna för 2000, 2005 och 2010. Ålder efter en avverkning beskriver inte det avverkade beståndet. Åldersvalen 65/80/100 år är därför känslighetsantaganden, inte observerade medelåldrar. En minsta laglig slutavverkningsålder på 80 år för viss ståndortsindexklass betyder inte att slutavverkning i Luleå generellt sker vid 80 år. V3:s linjära ålder–biomassa-relation är inte empiriskt kalibrerad.</p><p><strong>Stoppgrind:</strong> ingen av versionerna är en
 fältvaliderad biologisk tillväxt- eller avverkningsmodell.
 Inget värde får benämnas observerad avverkad biomassa eller
 verklig kommuntotal förrän separat validering och källharmonisering är genomförda.</p>
