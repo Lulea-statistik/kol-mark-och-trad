@@ -1,0 +1,69 @@
+name: Versioned registered-harvest model V0 V1 V2 and marginal stop 293
+# This focused audit does not require the independent GSHHG coastline download.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/versioned_harvest_backcast_293.py"
+      - "docs/biomass-harvest-versions-293.js"
+      - "docs/biomass-model-decision.html"
+      - ".github/workflows/versioned-harvest-backcast-293.yml"
+      - "docs/data/biomass_full_city_historic_sensitivity_274.json"
+      - "docs/data/biomass_full_forest_numeric_anchor_stock_271.json"
+      - "docs/data/biomass_full_forest_historical_harvest_270.json"
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax
+        run: |
+          python -m py_compile scripts/versioned_harvest_backcast_293.py
+          node --check docs/biomass-harvest-versions-293.js
+      - name: Build true registered-event-based V0 V1 V2 numeric comparison
+        run: |
+          python scripts/versioned_harvest_backcast_293.py --output /tmp/harvest_versioned_comparison_293.json
+      - name: Verify identical source cohort, marginal accounting and cautions
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          o=json.loads(Path('/tmp/harvest_versioned_comparison_293.json').read_text())
+          html=Path('docs/biomass-model-decision.html').read_text()
+          js=Path('docs/biomass-harvest-versions-293.js').read_text()
+          assert o['status']=='VERSIONED_HARVEST_SENSITIVITY_V0_V1_V2_293_NOT_VALIDATED_TOTAL_BIOMASS'
+          assert o['biomass_source_anchors']==[2015,2018]
+          assert len(o['rows'])==29
+          assert o['strict_nmd2018_forest_cells']==1425058
+          assert o['analysis_crs']=='EPSG:3006' and o['cell_size_m']==25
+          assert not o['actual_preharvest_biomass_observed']
+          assert not o['valid_full_municipality_historical_stock']
+          assert all(r['later_registered_harvest_cells_for_target']==0 for r in o['rows'] if r['target_year']==r['anchor'])
+          for r in o['rows']:
+            assert r['source_valid_cells_at_anchor'] >= r['event_clear_cells_for_target']+r['later_registered_harvest_cells_for_target']
+            for name in ('low','central','high'):
+              v=r['scenarios'][name]
+              assert v['V1_city_mean_preharvest_proxy_tTS_assumed']>=v['V0_no_later_harvest_cells_only_tTS_assumed']
+              assert v['V2_20km_mean_preharvest_proxy_tTS_assumed']>=v['V0_no_later_harvest_cells_only_tTS_assumed']
+              assert math.isfinite(v['V2_vs_V1_relative_total_revision'])
+          for n in ('harvest293Chart','harvest293Anchor','harvest293Scenario','harvest293Table'):
+            assert 'id="'+n+'"' in html
+          assert 'biomass-harvest-versions-293.js' in html
+          assert 'verifierade historiska kommuntotaler' in html
+          assert 'oaccept' not in js
+          print('PASS_IDENTICAL_REGISTERED_CUT_COHORTS_293')
+          print('PASS_VERSIONED_HARVEST_MARGINAL_SCREENS_293')
+          print('PASS_NO_PHYSICAL_HISTORIC_STOCK_CLAIM_293')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harvest-V0-V1-V2-numerical-comparison-293
+          path: /tmp/harvest_versioned_comparison_293.json

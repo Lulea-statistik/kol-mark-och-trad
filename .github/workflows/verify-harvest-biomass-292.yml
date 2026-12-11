@@ -1,0 +1,71 @@
+name: Verify harvest-aware biomass stock displays 292
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "docs/biomass-harvest-aware-292.js"
+      - "docs/biomass-model-decision.html"
+      - ".github/workflows/verify-harvest-biomass-292.yml"
+      - "docs/data/biomass_full_city_historic_sensitivity_274.json"
+      - "docs/data/biomass_full_forest_numeric_anchor_stock_271.json"
+      - "docs/data/biomass_full_forest_historical_harvest_270.json"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JavaScript syntax and source pairing
+        run: |
+          node --check docs/biomass-harvest-aware-292.js
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          path=lambda s:json.loads(Path('docs/data/'+s).read_text(encoding='utf-8'))
+          a=path('biomass_full_city_historic_sensitivity_274.json')
+          b=path('biomass_full_forest_numeric_anchor_stock_271.json')
+          c=path('biomass_full_forest_historical_harvest_270.json')
+          assert {z['analysis_crs'] for z in [a,b,c]}=={'EPSG:3006'}
+          assert {z['cell_size_m'] for z in [a,b,c]}=={25}
+          assert b['full_strict_NMD2018_forest_cells']==1425058
+          assert a['source_biomass_product_2015_2018_components_harmonized'] is False
+          assert b['no_felled_mass_from_harvest_polygons'] is True
+          assert c['no_felled_mass_from_harvest_polygons'] is True
+          bb={(r['anchor'],r['target_year']):r for r in b['annual']}
+          cc={(r['anchor'],r['target_year']):r for r in c['annual']}
+          assert len(a['annual'])==len(bb)==len(cc)==29
+          for h in a['annual']:
+            k=h['anchor'],h['target_year'];r=bb[k];ev=cc[k]
+            assert r['anchor_valid']==r['no_registered_intervening_cut']+r['registered_cut_between']+r['undated_unknown']
+            assert r['registered_cut_between']==ev['registered_cut_between']==h['recorded_cut_cells_excluded']
+            assert r['no_registered_intervening_cut']==h['only_registered_event_clear_anchor_cells']
+            assert r['undated_unknown']==h['undated_harvest_polygon_cells_excluded']
+            for scen in ('low','central','high'):
+              v=h['scenarios'][scen]
+              assert math.isfinite(v['model_raw_source_density_sum_lower'])
+              assert math.isfinite(v['model_raw_source_density_sum_upper'])
+          for anchor,expected in [(2015,1298054),(2018,1425058)]:
+            p=bb[anchor,anchor]
+            assert p['anchor_valid']==expected
+            s=sum(p[k] for k in ('raw_anchor_density_sum_no_registered_intervening_cut',
+                 'raw_anchor_density_sum_registered_cut_between',
+                 'raw_anchor_density_sum_undated_unknown'))
+            assert s>0
+            print('ANCHOR_SOURCE_PRODUCT_STOCK_292',anchor,'valid_cells',expected,'conditional_tonTS',s*.0625)
+          html=Path('docs/biomass-model-decision.html').read_text(encoding='utf-8')
+          js=Path('docs/biomass-harvest-aware-292.js').read_text(encoding='utf-8')
+          for item in ('harvest292Stock','harvest292Cut','harvest292Rows','harvest292Scenario'):
+            assert 'id="'+item+'"' in html
+          assert 'biomass-harvest-aware-292.js' in html
+          assert 'inte totala biomassamängder' in html
+          assert 'preharvest-biomassa' in html
+          assert 'registered_cut_between' in js
+          assert 'r.anchor_valid' in js
+          assert '/1e6' in js
+          print('PASS_HARVEST_AWARE_2015_2018_SOURCE_TOTALS_292')
+          print('PASS_NO_INVENTED_HISTORICAL_HARVESTED_BIOMASS_292')
+          PY
