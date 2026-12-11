@@ -6,6 +6,42 @@
 <header><h1>Biomassamodeller – styrning och modellval</h1><p>Luleå kommun · 2015, SGD2 och SGD3 · kontrollerad modelljämförelse, inte verifierad fysisk tillväxt</p></header>
 <nav class="site-nav" aria-label="Sidnavigation"><a href="index.html">Karta</a><a href="biomass-trend.html">Trend biomassa</a><a href="skog-rekonstruktion.html">Rekonstruktion</a><a href="biomass-model-decision.html" aria-current="page">Modellstyrning</a></nav>
 <main>
+<section id="total-biomass-harvest-292">
+<h2>Total biomassa och avverkningar – vad kan beräknas?</h2>
+<p><strong>Viktig rättelse:</strong> föregående historiska kurvor omfattar bara skogsceller <em>utan registrerade avverkningar</em>.
+De beskriver därmed <strong>inte Luleås totala historiska biomassa</strong>.
+Här redovisas istället hela källproduktens biomassa vid ankaråret, den beräkningsbara
+historiska delpopulationen och den skogsareal vars tidigare biomassa ännu är osäker på grund av verkliga registrerade avverkningar.</p>
+<p><strong>Heltäckning:</strong> källraster SLU2015 innehåller giltiga värden på 1 298 054 av 1 425 058 skogsceller enligt NMD2018;
+SGD2 har värden på 1 425 058 av dessa. Därför är inte ens de båda ankarens areatäckning identisk.
+Rastret gäller en skogsreferens, inte samtliga historiska skogsceller i kommunen.</p>
+<label for="harvest292Scenario">Antagen tillväxt för ej avverkade bestånd</label>
+<select id="harvest292Scenario"><option value="low">Låg</option><option value="central" selected>Central</option><option value="high">Hög</option></select>
+<h3>Biomassamängd – källa vid ankaret och historisk beräkningsbar del</h3>
+<p>Rastrens modellerade täthet (ton TS/ha enligt produktbeskrivningarna) har multiplicerats med cellarean
+0,0625 ha för att kunna visa <strong>summerad mängd</strong>. Y-axeln visar miljoner ton TS, inte ton TS/ha.
+<em>Detta är preliminära källproduktberäkningar</em>: skillnader i komponenter, källversion och tidsanknytning är inte
+fullt harmoniserade. De historiska linjerna är <strong>inte totala biomassamängder</strong> utan endast den
+del som får beräknas utan att hitta på beståndens biomassa före avverkning.</p>
+<div style="height:380px;max-width:1100px"><canvas id="harvest292Stock" role="img" aria-label="Summerad källbiomassa vid ankare 2015 och 2018 med scenarioberäknad biomassa för ej senare avverkade skogsceller 2003 till 2018"></canvas></div>
+<h3>Registrerade avverkningar som måste hanteras</h3>
+<p>Kurvorna nedan visar <strong>kumulativ areal med registrerad avverkning efter respektive målår fram till ankaret</strong>,
+inte en årsvis avverkningsserie. Dessa celler saknar ännu en verifierad skattning av
+<strong>biomassa före avverkning och eventuell återväxt</strong>. En avverkad cell behöver inte ha noll biomassa vid målåret.
+Uppgifterna kommer från verkliga Avvdatum-raster 2003–2018, inte från antagna procentsatser.</p>
+<div style="height:290px;max-width:1100px"><canvas id="harvest292Cut" role="img" aria-label="Areal skogsceller med registrerad avverkning efter respektive målår fram till biomassankare"></canvas></div>
+<table><caption>Summerad källbiomassa och avverkningspåverkan – utvalda år</caption>
+<thead><tr><th>Ankare</th><th>Målår</th><th>Scenarioberäknad del, ton TS*</th><th>Avverkad senare, hektar</th><th>Beräkningsbar del, hektar</th><th>Hel källprodukt vid ankaråret, ton TS*</th></tr></thead>
+<tbody id="harvest292Rows"></tbody></table>
+<p id="harvest292Status" role="status">Läser kontrollerade källdata …</p>
+<p><strong>*Villkorad mängd:</strong> omräkningen använder dokumenterad enhet ton TS/ha och 25-meterscellens area;
+detta innebär inte att enhets- och komponentjämförbarhet mellan produkterna är färdigvaliderad.
+Vi kan ännu <strong>inte redovisa en försvarbar total historisk biomassaserie med avverkningar inkluderade</strong>.
+För det krävs källstyrd beräkning av preharvest-biomassa på de verkligt avverkade cellerna,
+återväxt och en kontroll av historiskt marktäcke. Saknade celler sätts aldrig till noll eller
+till dagens biomassa. År 2000 saknar verifierad avverkningshistorik 2000–2002.</p>
+</section>
+
 <section id="model-290-dual-anchor">
 <h2>Aktuellt modellval – SLU2015 och SGD2 (#285–#289)</h2>
 <p><strong>Valt för fortsatt källproduktanalys:</strong> SLU2015: M1 (höjd). SGD2: M2 (höjd + diameter).
@@ -61,4 +97,4 @@ Ingen fysisk historisk biomassaserie eller omräkning till ton C är därmed god
 <section><h2>Viktig metodgräns</h2><p><strong>M3 använder modellerade åldrar från 2025</strong> och är därför en retrospektiv diagnostik med framtidsinformation från perspektivet 2018. Den får inte väljas som en verklig prognosmodell 2018→2025. Även M2:s SIS-metadata och källprodukternas jämförbarhet behöver kontrolleras för en fysisk rekonstruktion.</p>
 <p>De publicerade biomassakällorna är <strong>inte</strong> tre harmoniserade oberoende fältmätningar. Källdifferenser mellan modellgenerationerna är inte samma sak som nettotillväxt. Minskad prediktions-RMSE betyder bara bättre återskapande av modellerad SGD3-biomassa på de testade geografiska blocken.</p>
 <p>Metodik och fastställda stoppregler: <a href="rekonstruktion-modellstyrning-248.md">#248 – metodbeskrivning</a>. Historisk separat <a href="biomass-trend.html#backcast-model-version-history">v1-versionshistorik</a>.</p></section>
-</main><script src="biomass-model-decision.js"></script><script src="biomass-anchor-decision-290.js"></script></body></html>
+</main><script src="biomass-model-decision.js"></script><script src="biomass-anchor-decision-290.js"></script><script src="biomass-harvest-aware-292.js"></script></body></html>
