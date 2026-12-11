@@ -1,0 +1,54 @@
+name: Verify published historical same-cell age and volume 298
+on:
+  pull_request:
+    paths:
+      - "docs/biomass-same-cell-age-volume-298.js"
+      - "docs/biomass-model-decision.html"
+      - "docs/data/biomass_same_cell_age_volume_297_focus_298.json"
+      - ".github/workflows/verify-same-cell-age-volume-298.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate source-based same-cell numbers and JavaScript syntax
+        run: |
+          node --check docs/biomass-same-cell-age-volume-298.js
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          x=json.loads(Path('docs/data/biomass_same_cell_age_volume_297_focus_298.json').read_text())
+          html=Path('docs/biomass-model-decision.html').read_text()
+          js=Path('docs/biomass-same-cell-age-volume-298.js').read_text()
+          assert x['source_run_id']==48754589042
+          assert x['source_pr']==297
+          assert x['same_cell_triple_age_and_volume']==7428
+          assert x['recorded_cut_cells']==8187
+          assert x['analysis_crs']=='EPSG:3006'
+          assert x['source_age_volume_crs']=='EPSG:3021'
+          assert x['source_raster_reprojection']
+          assert [r['year'] for r in x['values']]==[2000,2005,2010]
+          expected=[
+              (87.5223478729133,158.9565724065757),
+              (72.06717824448035,155.27605471701858),
+              (84.99367259019925,190.83093205997875)
+          ]
+          for row,(age,volume) in zip(x['values'],expected):
+              assert math.isclose(row['mean_age'],age,rel_tol=0,abs_tol=1e-10)
+              assert math.isclose(row['mean_volume_source_units'],volume,rel_tol=0,abs_tol=1e-10)
+          assert math.isclose(x['age_2005_2010_mae_departure_from_five_years'],21.168008446614756,rel_tol=0,abs_tol=1e-10)
+          assert math.isclose(x['volume_2005_2010_source_ratio'],1.2299388396669044,rel_tol=0,abs_tol=1e-10)
+          assert x['physical_biomass_growth_estimated'] is False
+          for i in ('qa298AgeChart','qa298VolumeChart','qa298Summary','qa298Status'):
+              assert 'id="'+i+'"' in html
+          assert 'biomass-same-cell-age-volume-298.js' in html
+          assert 'data/biomass_same_cell_age_volume_297_focus_298.json' in js
+          assert 'inte använder produktskillnader som biologisk tillväxttakt' in html
+          print('PASS_298_REAL_RUN297_SAME_CELL_VALUES_AND_NO_GROWTH_CLAIM')
+          PY
