@@ -1,0 +1,45 @@
+name: Summarize actual matched year by block species ages 302
+on:
+  pull_request:
+    paths:
+      - "scripts/summarize_paired_species_age_302.py"
+      - ".github/workflows/summarize-matched-species-age-302.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch verified exact real-raster spatial artifact from PR301
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source301
+          gh run download 48762709362 --name registered-felling-age-species-spatial-and-SIS-gate-301 --dir /tmp/source301
+          test -s /tmp/source301/felling_age_301.json
+      - name: Calculate within-paired-stratum pine-spruce age differences
+        run: |
+          python -m py_compile scripts/summarize_paired_species_age_302.py
+          python scripts/summarize_paired_species_age_302.py --source /tmp/source301/felling_age_301.json --output /tmp/paired_species_age_302.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/paired_species_age_302.json'))
+          assert x['source_run_id']==48762709362
+          assert x['matched_independent_block_year_strata_count']==3
+          assert x['spruce_cells_in_comparable_strata']==246
+          assert x['spruce_cells_in_all_2015_2025_age_valid_cuts']==529
+          assert math.isfinite(x['minimum_species_cell_count_weighted_mean_difference_years'])
+          assert x['site_index_adjusted'] is False
+          assert x['species_specific_felling_age_parameter_approved'] is False
+          print('PASS_MATCHED_301_DIFF_NO_UNJUSTIFIED_V4_302')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-matched-year-block-pine-spruce-age-difference-302
+          path: /tmp/paired_species_age_302.json
