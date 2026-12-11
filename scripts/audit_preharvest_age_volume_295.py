@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """#295: Date-valid historic age and wood-volume on actual registered-cut cells.
 
-For each cut cell, choose most recent SLU 2000/2005/2010 AGE product strictly
+For each post-2003 cut cell, choose most recent SLU 2000/2005/2010 AGE product strictly
 BEFORE first recorded harvest year. Volume is read from the SAME product year.
 The products are model estimates, not ground-truth, and their ages should not
 be mistaken for contemporary 2015 ages. Original grids EPSG3021/25m are
@@ -112,9 +112,10 @@ def main():
             bits=target.read(1,window=window)
             undated=target.read(2,window=window)!=0
             if np.any((bits[strict]>>np.uint32(16))!=0):raise ValueError("Harvest bitmask out of permitted years")
-            # FIRST registered cut is the earliest set bit, not last / end-of-year.
+            # First registered cut AFTER 2003, matching exactly PR270's end-of-2003 target.
+            # Earlier 2003 events are not falsely counted as later cuts.
             first=np.full(bits.shape,9999,dtype="int16")
-            for year in range(CUT_YEAR_ZERO,2019):
+            for year in range(CUT_YEAR_ZERO+1,2019):
                 first=np.where(((bits>>np.uint32(year-CUT_YEAR_ZERO))&1!=0)&(first==9999),year,first)
             agevals={};volvals={}
             for yr,(age,vol) in historic.items():
