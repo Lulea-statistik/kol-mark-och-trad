@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_SAME_CELL_297_FOCUS_2016_2018_DISPLAY_298_NOT_BIOLOGICAL_GROWTH",
+  "source_run_id": 48754589042,
+  "source_pr": 297,
+  "analysis_crs": "EPSG:3006",
+  "source_age_volume_crs": "EPSG:3021",
+  "source_raster_reprojection": true,
+  "cohort": "Strict NMD2018 forest, SGD2 valid; recorded Avvdatum 2016–2018; age and TOTALVOL all six historic products available BEFORE cut",
+  "recorded_cut_cells": 8187,
+  "same_cell_triple_age_and_volume": 7428,
+  "completeness_fraction": 0.907292048369366,
+  "values": [
+    {
+      "year": 2000,
+      "mean_age": 87.5223478729133,
+      "mean_volume_source_units": 158.9565724065757
+    },
+    {
+      "year": 2005,
+      "mean_age": 72.06717824448035,
+      "mean_volume_source_units": 155.27605471701858
+    },
+    {
+      "year": 2010,
+      "mean_age": 84.99367259019925,
+      "mean_volume_source_units": 190.83093205997875
+    }
+  ],
+  "age_2005_2010_mae_departure_from_five_years": 21.168008446614756,
+  "volume_2005_2010_source_ratio": 1.2299388396669044,
+  "source_product_not_field_measurement": true,
+  "volume_unit_physically_harmonized_verified": false,
+  "physical_biomass_growth_estimated": false,
+  "age2010_usable_as_observed_growth": false,
+  "decision": "PAUSE_V4_PENDING_HISTORIC_PRODUCT_METHOD_VALIDATION_AND_INDEPENDENT_REFERENCE"
+}
