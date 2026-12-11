@@ -1,0 +1,50 @@
+name: Check actual preharvest age source and cut-period robustness 296
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_harvest_age_source_robustness_296.py"
+      - ".github/workflows/audit-harvest-age-source-296.yml"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch independently executed and successful real raster audit 295
+        run: |
+          mkdir -p /tmp/preharvest-report295
+          gh run download 48751367146 --repo "$GH_REPO" --name real-date-valid-preharvest-age-and-volume-295 --dir /tmp/preharvest-report295
+          test -s /tmp/preharvest-report295/preharvest_age_volume_295.json
+      - name: Audit cut-period and age source-year robustness
+        run: |
+          python -m py_compile scripts/audit_harvest_age_source_robustness_296.py
+          python scripts/audit_harvest_age_source_robustness_296.py --source /tmp/preharvest-report295/preharvest_age_volume_295.json --output /tmp/harvest_age_robustness_296.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/harvest_age_robustness_296.json'))
+          assert x['status']=='REAL_PR295_HARVEST_AGE_SOURCE_YEAR_AND_CUT_PERIOD_SENSITIVITY_296_NOT_FIELD_VALIDATION'
+          assert x['summary']['2015']['all_registered_cut_cells']==3498
+          assert x['summary']['2018']['all_registered_cut_cells']==11752
+          assert x['summary']['2015']['all_age_volume_paired']==3407
+          assert x['summary']['2018']['all_age_volume_paired']==11040
+          assert all(not x['summary'][k]['age_prior_80_is_empirically_validated'] for k in ('2015','2018'))
+          assert x['harvest_cut_subsets_across_anchors_not_independent']
+          for y in ('2015','2018'):
+            for r in x['summary'][y]['by_cut_period'].values():
+              assert r['age_volume_paired']<=r['pre_event_age_valid']<=r['registered_cut_cells']
+              assert sum(r['source_year_count'].values())==r['pre_event_age_valid']
+          print('PASS_ACTUAL_HISTORICAL_AGE_COHORT_STRATA_296')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preharvest-age-source-period-robustness-296
+          path: /tmp/harvest_age_robustness_296.json
