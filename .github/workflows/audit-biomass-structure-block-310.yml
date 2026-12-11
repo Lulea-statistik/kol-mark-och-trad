@@ -1,0 +1,52 @@
+name: Audit relative and absolute biomass product differences by geographic 20km blocks 310
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_structure_block_robustness_310.py"
+      - ".github/workflows/audit-biomass-structure-block-310.yml"
+      - "docs/biomassa-struktur-blockrobusthet-310.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch genuine PR309 full raster-driven analysis artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source309
+          gh run download 48788459403 --name real-locked-forest-paired-biomass-structure-strata-309 --dir /tmp/source309
+          test -s /tmp/source309/biomass_structure_strata_309.json
+      - name: Validate block robustness from actual paired biomass and structure
+        run: |
+          python -m py_compile scripts/audit_biomass_structure_block_robustness_310.py
+          python scripts/audit_biomass_structure_block_robustness_310.py --source /tmp/source309/biomass_structure_strata_309.json --output /tmp/biomass_structure_robustness_310.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/biomass_structure_robustness_310.json"))
+          assert x["source_run_id"]==48788459403
+          assert x["locked_same_cell_cohort"]==1286044
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["same_biomass_cell_pairs_in_every_structure_stratum"]
+          assert len(x["geographic_matched_block_contrasts"])==4
+          assert len(x["band_summary"])==18
+          assert x["source_products_harmonized_physically"] is False
+          assert x["physical_historical_biomass_model_v4_authorized"] is False
+          for c in x["geographic_matched_block_contrasts"]:
+            assert len(c["within_block_pairs"])==c["independent_geographic_20km_blocks_with_both_at_least_1000"]
+            assert c["inferred_causal_effect_of_structure"] is False
+          assert x["structure_coverage"]["2015:height"]["valid_cells"]==1284885
+          assert x["structure_coverage"]["2018:height"]["valid_cells"]==1285784
+          print("PASS_REAL_309_STRUCTURE_BLOCK_ROBUSTNESS_NO_GROWTH_310")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-paired-biomass-structure-block-robustness-310
+          path: /tmp/biomass_structure_robustness_310.json
