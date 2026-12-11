@@ -35,17 +35,29 @@ Promise.all([
       throw Error('Oförenlig cellpopulation: '+key);
  }
  // Since source units are not mutually harmonized, each panel refers to its own model product.
- const main=new Chart(plot,{type:'line',data:{labels:years,datasets:[]},
-   options:{responsive:true,maintainAspectRatio:false,spanGaps:false,
-    interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},
-    tooltip:{callbacks:{label:c=>c.dataset.label+': '+nf(c.parsed.y,3)+' miljoner ton TS (villkorad källdefinition)'}}},
-    scales:{x:{title:{display:true,text:'År'}},
-            y:{beginAtZero:false,title:{display:true,text:'Miljoner ton TS, preliminär omräkning från källraster'}}}}}});
- const cuts=new Chart(cutPlot,{type:'line',data:{labels:years,datasets:[]},
-   options:{responsive:true,maintainAspectRatio:false,spanGaps:false,
-    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+nf(c.parsed.y,1)+' ha'}}},
-    scales:{x:{title:{display:true,text:'Målår'}},
-            y:{beginAtZero:true,title:{display:true,text:'ha med registrerad senare avverkning'}}}}}});
+ const mainOptions={
+   responsive:true,maintainAspectRatio:false,spanGaps:false,
+   interaction:{mode:'index',intersect:false},
+   plugins:{legend:{position:'bottom'},tooltip:{callbacks:{
+     label:c=>c.dataset.label+': '+nf(c.parsed.y,3)+' miljoner ton TS (villkorad källdefinition)'
+   }}},
+   scales:{
+     x:{title:{display:true,text:'År'}},
+     y:{beginAtZero:false,title:{display:true,text:'Miljoner ton TS, preliminär omräkning från källraster'}}
+   }
+ };
+ const cutOptions={
+   responsive:true,maintainAspectRatio:false,spanGaps:false,
+   plugins:{legend:{position:'bottom'},tooltip:{callbacks:{
+     label:c=>c.dataset.label+': '+nf(c.parsed.y,1)+' ha'
+   }}},
+   scales:{
+     x:{title:{display:true,text:'Målår'}},
+     y:{beginAtZero:true,title:{display:true,text:'ha med registrerad senare avverkning'}}
+   }
+ };
+ const main=new Chart(plot,{type:'line',data:{labels:years,datasets:[]},options:mainOptions});
+ const cuts=new Chart(cutPlot,{type:'line',data:{labels:years,datasets:[]},options:cutOptions});
  function rebuild(){
    const scenario=scen.value;
    main.data.datasets=[];cuts.data.datasets=[];table.replaceChildren();
