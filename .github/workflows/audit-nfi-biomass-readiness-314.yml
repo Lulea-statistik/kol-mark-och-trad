@@ -1,0 +1,46 @@
+name: Audit SLU NFI temporary plot biomass availability near Lulea 314
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_biomass_reference_readiness_314.py"
+      - ".github/workflows/audit-nfi-biomass-readiness-314.yml"
+      - "docs/biomassa-oberoende-nfi-provyteberedskap-314.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl shapely pyproj
+      - name: Audit original SLU NFI workbook without publishing point coordinates
+        run: |
+          python -m py_compile scripts/audit_nfi_biomass_reference_readiness_314.py
+          PYTHONPATH=scripts python scripts/audit_nfi_biomass_reference_readiness_314.py --output /tmp/nfi_biomass_reference_314.json
+          python - <<'PY'
+          import json
+          x=json.load(open("/tmp/nfi_biomass_reference_314.json"))
+          assert x["status"]=="REAL_SLU_TEMPORARY_NFI_LULEA_BIOMASS_CANDIDATE_COVERAGE_314_NOT_INDEPENDENT_VALIDATION"
+          assert x["boundary_input_crs"]=="EPSG:4326"
+          assert x["boundary_full_geometry_reprojected_to"]=="EPSG:3006"
+          assert x["NFI_plot_coordinates_assumed_crs"]=="EPSG:3006"
+          assert x["NFI_plot_coordinates_crs_confirmed_for_exact_workbook"] is False
+          assert x["field_marklund_target_verified_independent_from_map_training"] is False
+          assert x["field_measured_tree_biomass_observed_directly"] is False
+          assert x["sampling_design_valid_for_Lulea_municipal_total"] is False
+          assert x["exact_point_to_biomass_raster_spatial_join_performed"] is False
+          assert x["no_coordinates_ids_or_individual_plot_rows_exported"] is True
+          assert x["V4_authorized"] is False
+          assert len(x["windows"])==2 and len(x["annual"])==19
+          assert [z["nominal_map_year"] for z in x["windows"]]==[2015,2018]
+          print("PASS_NFI_FIELD_BIOMASS_SOURCE_WINDOW_COVERAGE_AND_INDEPENDENCE_GATES_314")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-biomass-candidate-Lulea-2015-2018-314
+          path: /tmp/nfi_biomass_reference_314.json
