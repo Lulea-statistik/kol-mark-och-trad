@@ -63,6 +63,8 @@ def main():
             if not boundary.covers(Point(east,north)):continue
             stats["inside_working_area_provisional"]+=1
             yearly[(year,"plot_count")]+=1
+            for anchor,years in WINDOWS.items():
+                if year in years:by_window[(anchor,"plot_count")]+=1
             try:
                 stem=float(val("DwStem"));branch=float(val("DwBranch"))
             except (TypeError,ValueError):
@@ -79,7 +81,6 @@ def main():
                 yearly[(year,"positive_marklund")]+=1
             for anchor,years in WINDOWS.items():
                 if year not in years:continue
-                by_window[(anchor,"plot_count")]+=1
                 by_window[(anchor,"valid_marklund")]+=1
                 if eligible:by_window[(anchor,"positive_marklund")]+=1
         assert stats["valid_national_coordinates_and_year"]>40000
