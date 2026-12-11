@@ -38,7 +38,7 @@ Promise.all([
  const main=new Chart(plot,{type:'line',data:{labels:years,datasets:[]},
    options:{responsive:true,maintainAspectRatio:false,spanGaps:false,
     interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},
-    tooltip:{callbacks:{label:c=>c.dataset.label+': '+nf(c.parsed.y,0)+' ton TS (villkorad källdefinition)'}}},
+    tooltip:{callbacks:{label:c=>c.dataset.label+': '+nf(c.parsed.y,3)+' miljoner ton TS (villkorad källdefinition)'}}},
     scales:{x:{title:{display:true,text:'År'}},
             y:{beginAtZero:false,title:{display:true,text:'Miljoner ton TS, preliminär omräkning från källraster'}}}}}});
  const cuts=new Chart(cutPlot,{type:'line',data:{labels:years,datasets:[]},
