@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/audit_felling_age_294.py"
+      - "docs/biomass-harvest-versions-293.js"
+      - "docs/biomass-model-decision.html"
       - "scripts/versioned_harvest_backcast_293.py"
       - ".github/workflows/audit-harvest-age-294.yml"
       - "docs/data/biomass_full_forest_historic_age_272.json"
@@ -19,9 +21,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Verify executable source and dated-harvest age sensitivity
         run: |
           python -m py_compile scripts/versioned_harvest_backcast_293.py scripts/audit_felling_age_294.py
+          node --check docs/biomass-harvest-versions-293.js
           PYTHONPATH=scripts python scripts/audit_felling_age_294.py --output /tmp/harvest_age_294.json
           python - <<'PY'
           import json,math
@@ -38,6 +44,11 @@ jobs:
             assert all(int(y)>r['target_year'] and int(y)<=r['anchor'] for y in r['event_cells_by_harvest_year'])
             for v in r['scenarios'].values():
               assert v['V3_felling_age_sensitivity']['65']['overall_scenario_tTS']<=v['V3_felling_age_sensitivity']['80']['overall_scenario_tTS']<=v['V3_felling_age_sensitivity']['100']['overall_scenario_tTS']+1e-8
+          html=open('docs/biomass-model-decision.html',encoding='utf-8').read()
+          js=open('docs/biomass-harvest-versions-293.js',encoding='utf-8').read()
+          assert 'id="harvest294Age"' in html and 'V3, valt åldersantagande' in html
+          assert 'const assumedAge=Number(ageSelect.value)' in js
+          assert 'actual' not in x['status'].lower()
           print('PASS_294_SOURCE_YEARS_NESTED_EVENTS_AND_PRIOR_ORDER')
           PY
       - uses: actions/upload-artifact@v4
