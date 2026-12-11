@@ -223,14 +223,14 @@ def main():
         pine=members.get("pine_dominant",Counter())
         spruce=members.get("spruce_dominant",Counter())
         pn=int(pine["cells"]);sn=int(spruce["cells"])
-        valid=pn>=30 and sn>=30
+        enough=pn>=30 and sn>=30
         paired.append({
           "cut_year":year,"east_block":bx,"north_block":by,
           "pine_cells":pn,"spruce_cells":sn,
           "pine_mean_projected_age":pine["sum_age"]/pn if pn else None,
           "spruce_mean_projected_age":spruce["sum_age"]/sn if sn else None,
-          "spruce_minus_pine_age_years":spruce["sum_age"]/sn-pine["sum_age"]/pn if valid else None,
-          "minimum_30_cells_per_species_satisfied":valid})
+          "spruce_minus_pine_age_years":spruce["sum_age"]/sn-pine["sum_age"]/pn if enough else None,
+          "minimum_30_cells_per_species_satisfied":enough})
     block_matched=[r for r in paired if r["minimum_30_cells_per_species_satisfied"]]
     # The existing SIS source crosswalk documented in #200 does not establish
     # observation year or physical units. Never treat a raw model code as a
