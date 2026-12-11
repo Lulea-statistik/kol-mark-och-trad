@@ -1,0 +1,122 @@
+name: Audit first registered 2015-2025 felling age from original 2010 raster 299
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_felling_age_2015_2025_299.py"
+      - ".github/workflows/audit-felling-age-2015-2025-299.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Retrieve verified original 2010 AGE source
+        run: |
+          mkdir -p /tmp/age2010-299
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt' --dir /tmp/age2010-299
+          ( cd /tmp/age2010-299 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing )
+      - name: Retrieve original 2010 wood-volume control
+        run: |
+          mkdir -p /tmp/volume299
+          gh release download total-wood-volume-lulea-2000-2010-v1 --dir /tmp/volume299 --pattern 'lulea_total_volume_2010_*'
+          test -s /tmp/volume299/lulea_total_volume_2010_source_crs_clip.tif
+
+      - name: Rasterize actual registered post2018 Avvdatum on same target grid
+        run: |
+          python scripts/build_post2018_harvest_timeline_239.py \
+            --harvest /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_2019_2025_299.tif \
+            --report /tmp/harvest_post2018_299.json
+          python - <<'PY'
+          import json
+          s=json.load(open('/tmp/harvest_post2018_299.json'))
+          assert s['analysis_crs']=='EPSG:3006'
+          assert s['registered_any_2019_2025_raster_cells']>0
+          assert s['post2018_coverage_complete_and_current'] is False
+          print('PASS_REAL_2019_2025_EVENT_REGISTRY_299')
+          PY
+      - name: Compute provisional age-weighted felling age for all registered 2015-2025 cells
+        run: |
+          python -m py_compile scripts/audit_felling_age_2015_2025_299.py
+          PYTHONPATH=scripts python scripts/audit_felling_age_2015_2025_299.py \
+            --historical-timeline /tmp/harvest_timeline_private.tif \
+            --post-timeline /tmp/harvest_2019_2025_299.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --age2010 /tmp/age2010-299/lulea_forest_age_2010_source_crs_clip.tif \
+            --volume2010 /tmp/volume299/lulea_total_volume_2010_source_crs_clip.tif \
+            --workdir /tmp/felling-age-299 \
+            --output /tmp/felling_age_299.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/felling_age_299.json'))
+          assert x['status']=='REGISTERED_CUT_2015_2025_2010_AGE_SOURCE_PRE_EVENT_PROJECTION_299_NOT_FIELD_MEAN'
+          assert x['strict_nmd2018_forest_cells']==1425058
+          assert x['years_included']==[2015,2025]
+          assert x['analysis_crs']=='EPSG:3006' and x['age_native_crs']=='EPSG:3021'
+          assert x['full_original_age_raster_reprojected_to_analysis_grid']
+          assert x['intervening_known_2010_2014_cuts_excluded']
+          assert x['original_age_product_is_model_not_field_measured']
+          assert not x['2026_harvest_records_verified_complete']
+          v=x['overall']
+          assert v['usable_pre_event_age_cells']>0
+          assert v['registered_event_cells_on_strict_NMD2018']>=v['usable_pre_event_age_cells']
+          assert 10<v['mean_projected_age_at_first_registered_cut_years']<200
+          assert sum(z['valid_pre_event_2010_age'] for z in x['by_harvest_year'].values())==v['usable_pre_event_age_cells']
+          print('PASS_VERIFIED_HISTORICAL_AGE_2015_2025_REGISTERED_CUTS_299',v)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registered-felling-age-2015-2025-model-estimate-299
+          path: /tmp/felling_age_299.json
