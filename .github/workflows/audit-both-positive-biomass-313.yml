@@ -1,0 +1,49 @@
+name: Audit biomass difference on both-positive original SLU2015 and SGD2 cells 313
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_both_positive_biomass_313.py"
+      - ".github/workflows/audit-both-positive-biomass-313.yml"
+      - "docs/biomassa-bada-positiva-kallprodukter-313.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch genuine PR312 biomass source-product decomposition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source312
+          gh run download 48793504540 --name real-locked-biomass-zero-mismatch-312 --dir /tmp/source312
+          test -s /tmp/source312/biomass_zero_mismatch_312.json
+      - name: Validate source-product delta on both-positive pixels
+        run: |
+          python -m py_compile scripts/audit_both_positive_biomass_313.py
+          python scripts/audit_both_positive_biomass_313.py --source /tmp/source312/biomass_zero_mismatch_312.json --output /tmp/biomass_both_positive_313.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/biomass_both_positive_313.json"))
+          assert x["source_workflow_run"]==48793504540
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["locked_parent_cells"]==1286044
+          assert x["both_positive_cells"]==1284667
+          assert math.isclose(x["fraction_of_overall_model_difference_from_both_positive"],.994652676422486,abs_tol=1e-8)
+          assert x["number_large_20km_blocks"]>=10
+          assert sum(z["all_locked_cells"] for z in x["20km_blocks"])==1286044
+          assert x["source_models_harmonized_or_field_validated"] is False
+          assert x["biological_growth_2015_2018_identified"] is False
+          assert x["new_V4_authorized"] is False
+          print("PASS_REAL_BOTH_POSITIVE_BIOMASS_PRODUCT_DELTA_NOT_GROWTH_313")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-both-positive-biomass-product-difference-313
+          path: /tmp/biomass_both_positive_313.json
