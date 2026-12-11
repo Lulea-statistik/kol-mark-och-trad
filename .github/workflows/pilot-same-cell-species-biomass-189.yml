@@ -62,7 +62,6 @@ on:
       - "scripts/audit_age2000_2005_2010_consistency_256.py"
       - "scripts/audit_age2005_midpoint_257.py"
       - "docs/rekonstruktion-modellstyrning-248.md"
-      - "docs/biomass-model-decision.html"
       - "docs/biomass-model-decision.js"
       - "docs/rekonstruktion-sgd3-avverkningsfri-struktur-247.md"
       - "scripts/analyze_real_harvest_vs_sgd3_scan_dates_246.py"
