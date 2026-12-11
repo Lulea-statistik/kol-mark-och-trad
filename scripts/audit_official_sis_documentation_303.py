@@ -16,7 +16,7 @@ assert previous["source_years_or_physical_SI_units_validated"] is False
 for species,filename in (("pine","sks_SISTall25.zip"),("spruce","sks_SISGran25.zip")):
     source=previous["sources"][species]
     assert source["official_county_header_verified"] is True
-    assert source["official_county_archive_path_separate_from_unverified_direct_sgd2_path"]
+    assert previous["official_county_archive_path_separate_from_unverified_direct_sgd2_path"]
     assert source["official_county_archive"]==filename
     assert source["official_county_source_epsg"]==3006
     assert source["official_county_pixel_size"]==[10.,10.]
