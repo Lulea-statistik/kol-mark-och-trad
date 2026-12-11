@@ -20,15 +20,17 @@ Resultaten mäter hur väl modellerna återskapar <em>respektive biomassakartas 
 <table><caption>Sammanfattning av vald intern produktmodell</caption><thead><tr><th>Produktankare</th><th>M1 RMSE</th><th>M2 RMSE</th><th>M3 RMSE</th><th>Beslut</th></tr></thead>
 <tbody><tr><td>SLU2015</td><td>16,372</td><td>16,389</td><td>16,097</td><td>M1, begränsad marginalnytta av M3</td></tr>
 <tr><td>SGD2</td><td>23,015</td><td>6,954</td><td>6,844</td><td>M2, begränsad marginalnytta av M3</td></tr></tbody></table>
-<h3>Historiska antagandescenarier från biomassankarna</h3>
-<p>Detta är en <strong>känslighetsillustration av antagna tillväxttal</strong> från #275,
-inte en beräknad eller verifierad historisk biomassaserie. De två källprodukternas biomassakomponenter
-och exakta observationstider är inte harmoniserade, så nivåskillnader mellan linjerna är <strong>inte uppmätt tillväxt</strong>.
-Råproduktvärden per cell visas enbart på den låsta populationen 1 286 044 skogsceller (80 377,75 ha).
-Inga data för 2000 eller 2005 används som biomassankare.</p>
+<h3>Bakåträknade scenarier från biomassankarna till 2003</h3>
+<p><strong>Två tydliga utgångspunkter:</strong> SLU2015 går bakåt från 2015 till 2003 och SGD2 går bakåt från sitt nominella produktår 2018 till 2003. Varje kurva slutar vid sitt eget ankare; ingen linje förlängs förbi ankaråret. I förvalt läge är varje ankare index 100, så kurvorna visar den <em>antagna relativa bakåtförändringen</em>, inte nivåskillnader mellan biomassaprodukterna.</p>
+<p>Detta är en <strong>känslighetsillustration av antagna tillväxttal</strong> från #275, <strong>inte uppmätt tillväxt</strong> eller en verifierad historisk biomassaserie.
+De två källprodukternas biomassa, skanningsdatum och exakta komponenter är inte harmoniserade. Råvärden visar produkternas separata modellvärden per cell på 1 286 044 låsta skogsceller (80 377,75 ha).</p>
+<p><strong>Varför inte 2000?</strong> Avverkningsunderlaget som styr den låsta populationen börjar 2003. Avverkningar 2000–2002 är inte verifierade, och NMD2018-märkt skog är inte belagd som skog även 2000. År 2000 kan därför inte ges en jämförbar bakåträknad biomassakurva från dessa underlag. Virkesvolymen 2000 och 2005 är endast separat kontroll.</p>
 <label for="newAnchorScenarioSelect">Antagen tillväxtnivå</label>
 <select id="newAnchorScenarioSelect"><option value="low">Låg</option><option value="central" selected>Central</option><option value="high">Hög</option></select>
-<div style="height:370px;max-width:1000px"><canvas id="newAnchorScenarios" role="img" aria-label="Historiska antagandescenarier per separat biomassankare 2015 och SGD2 med åren 2003 till 2018"></canvas></div>
+<label for="newAnchorScaleSelect">Diagrammets y-axel</label>
+<select id="newAnchorScaleSelect"><option value="index" selected>Index (respektive ankare = 100)</option><option value="raw">Råproduktvärde per cell (ej harmoniserat)</option></select>
+<div style="height:370px;max-width:1000px"><canvas id="newAnchorScenarios" role="img" aria-label="Två bakåträknade linjer med index 100 vid ankare 2015 respektive 2018 och scenariokurvor till 2003"></canvas></div>
+<p id="newAnchorBackcastSummary" aria-live="polite">Scenariots värden för 2003 laddas …</p>
 <p id="newAnchorStatus" role="status">Läser granskade data …</p>
 <p><strong>Källgrind (#289):</strong> ton TS/ha och delar av ovanmarksdefinitionen är dokumenterade,
 men barr/löv, metodlikvärdighet och biomassapixelns observationstid är inte fullt verifierade.
