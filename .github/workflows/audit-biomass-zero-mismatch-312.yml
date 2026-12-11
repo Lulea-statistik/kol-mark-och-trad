@@ -1,0 +1,115 @@
+name: Quantify original 2015 SGD2 biomass zero mismatch contribution 312
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_zero_mismatch_312.py"
+      - "scripts/fetch_locked_forest_structure_276.py"
+      - "scripts/load_structure_release_282.sh"
+      - "scripts/verify_structure_release_282.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/audit-biomass-zero-mismatch-312.yml"
+      - "docs/rekonstruktion-hojd-diameter-fast-skogsgrid-276.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_biomass_zero_mismatch_312.py"
+      - "scripts/fetch_real_harvest_grid_2003_2018.py"
+      - ".github/workflows/audit-biomass-zero-mismatch-312.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Load verified native source clips from GitHub Releases (fall back to SLU on cache miss)
+        run: |
+          bash scripts/load_structure_release_282.sh /tmp/original_structure_276
+      - name: Quantify exact source biomass zero mismatch and same-pair total difference
+        run: |
+          python -m py_compile scripts/audit_biomass_zero_mismatch_312.py
+          PYTHONPATH=scripts python scripts/audit_biomass_zero_mismatch_312.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --prior275 docs/data/biomass_full_forest_locked_anchor_backcast_275.json \
+            --workdir /tmp/historical-structure-312 \
+            --output /tmp/biomass_zero_mismatch_312.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/biomass_zero_mismatch_312.json',encoding='utf-8'))
+          assert x["status"]=="REAL_2015_SGD2_PAIRED_BIOMASS_ZERO_MISMATCH_CONTRIBUTION_312_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["locked_2003_2018_same_cell_cohort"]==1286044
+          assert x["strict_NMD2018_forest_cells"]==1425058
+          assert x["whole_source_rasters_warped_to_actual_grid"]
+          assert x["biomass_zero_states_mutually_exclusive_and_exhaustive"]
+          assert x["original_biomass_2015_sum_close_to_275"]
+          assert x["original_biomass_2018_sum_close_to_275"]
+          assert len(x["zero_categories"])==4
+          assert sum(z["cells"] for z in x["zero_categories"])==1286044
+          assert math.isclose(sum(z["delta_product_tTS"] for z in x["zero_categories"]),x["total_delta_model_product_tTS"],abs_tol=.01)
+          assert x["product_zero_is_field_observed_no_trees"] is False
+          assert x["zero_difference_caused_by_exact_3m_height_rule_verified"] is False
+          assert x["change_to_V2_or_V3_approved"] is False
+          print("PASS_REAL_SAME_PAIR_BIOMASS_ZERO_MISMATCH_DECOMPOSITION_312")
+          print('PASS_REAL_2015_SGD2_ZERO_CONTRIBUTION_312')
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-locked-biomass-zero-mismatch-312
+          path: /tmp/biomass_zero_mismatch_312.json
