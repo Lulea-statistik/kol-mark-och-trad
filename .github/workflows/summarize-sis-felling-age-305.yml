@@ -1,0 +1,52 @@
+name: Verify SIS-conditioned felling-age interpretation from real run 304
+on:
+  pull_request:
+    paths:
+      - "scripts/summarize_sis_felling_age_305.py"
+      - ".github/workflows/summarize-sis-felling-age-305.yml"
+      - "docs/sis-avverkningar-tolkning-305.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch genuine SIS raster interpretation artifact from merged 304
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/sis304
+          gh run download 48776574911 --name registered-age-original-SIS-pine-spruce-same-cells-304 --dir /tmp/sis304
+          test -s /tmp/sis304/felling_sis_304.json
+      - name: Verify SIS missingness and do not overstate significance
+        run: |
+          python -m py_compile scripts/summarize_sis_felling_age_305.py
+          python scripts/summarize_sis_felling_age_305.py --source /tmp/sis304/felling_sis_304.json --output /tmp/sis_felling_age_305.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/sis_felling_age_305.json"))
+          assert x["source_workflow_run"]==48776574911
+          assert x["matched_age_valid_299_cells"]==98398
+          assert x["matched_comparisons"]==3 and x["unique_cut_year_block_locations"]==1
+          assert x["all_matched_cut_years"]==[2019]
+          assert x["SIS_conditioned_species_age_differences_stable_across_classes"] is False
+          assert x["SIS_archived_raster_version_proven_identical_to_document"] is False
+          assert x["approve_gran_specific_age_parameter"] is False
+          assert x["approve_biomass_model_V4"] is False
+          c=x["coverage_by_2010_species_group_and_SIS_map"]["spruce_dominant"]["spruce"]
+          assert c["total_age_valid_cells"]==529
+          assert c["SIS_H100_valid_cells"]==297
+          assert c["SIS_missing_or_outside_H100_cells"]==232
+          assert set(x["gran_minus_tall_difference_signs"])=={1,-1}
+          print("PASS_REAL_SIS_304_COHORT_COVERAGE_DIFFERENCE_AND_MODEL_STOP_305")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-sis-felling-age-decision-305
+          path: /tmp/sis_felling_age_305.json
