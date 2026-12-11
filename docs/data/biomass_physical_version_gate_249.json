@@ -123,7 +123,7 @@
         "2003": null,
         "2015": null,
         "2018": null,
-        "2025": 98.3131958155437
+        "2025": 98.31319581554307
       },
       "source_anchor_values_by_year": {
         "2015": 90.27594036328505,
@@ -134,8 +134,8 @@
       "comparable_to_M1_M2_M3_2025_mass": true,
       "modelled_future_age_used": false,
       "physical_2003_2018_trajectory_exists": false,
-      "rmse_SGD3_held_out": 22.914151141467457,
-      "mae_SGD3_held_out": 15.102454203065124,
+      "rmse_SGD3_held_out": 22.914151141467908,
+      "mae_SGD3_held_out": 15.102454203065761,
       "notes": "2015 and 2018 values are common source anchors, NOT candidate's own modeled reconstruction of those years"
     },
     {
@@ -150,7 +150,7 @@
         "2003": null,
         "2015": null,
         "2018": null,
-        "2025": 98.13562466949483
+        "2025": 98.13562466949413
       },
       "source_anchor_values_by_year": {
         "2015": 90.27594036328505,
@@ -161,18 +161,18 @@
       "comparable_to_M1_M2_M3_2025_mass": true,
       "modelled_future_age_used": true,
       "physical_2003_2018_trajectory_exists": false,
-      "rmse_SGD3_held_out": 22.758731904808897,
-      "mae_SGD3_held_out": 14.981334401704876,
+      "rmse_SGD3_held_out": 22.758731904809295,
+      "mae_SGD3_held_out": 14.9813344017055,
       "notes": "2015 and 2018 values are common source anchors, NOT candidate's own modeled reconstruction of those years"
     }
   ],
   "model_governance": {
     "original_248_automatic_diagnostic_recommendation": "M1_M2_50_50_ensemble",
-    "M2_RMSE_improvement_vs_M1": 0.02077302293797079,
-    "M3_RMSE_improvement_vs_M2": 0.006782674850097298,
+    "M2_RMSE_improvement_vs_M1": 0.02077302293795151,
+    "M3_RMSE_improvement_vs_M2": 0.00678267485009949,
     "M2_block_wins_vs_M1": 5,
     "M2_passes_predetermined_5pct_and_4of6_gate": false,
-    "ensemble_RMSE_improvement_vs_M1": 0.02536585364492886,
+    "ensemble_RMSE_improvement_vs_M1": 0.025365853644920968,
     "ensemble_requires_both_individual_models_eligible_for_formal_adoption": true,
     "ensemble_admissible_under_consistent_nesting": false,
     "formal_reference_choice_under_consistent_rules": "M1",
