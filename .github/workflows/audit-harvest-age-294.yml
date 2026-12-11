@@ -1,0 +1,46 @@
+name: Audit dated harvest felling-age prior V3 294
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_felling_age_294.py"
+      - "scripts/versioned_harvest_backcast_293.py"
+      - ".github/workflows/audit-harvest-age-294.yml"
+      - "docs/data/biomass_full_forest_historic_age_272.json"
+      - "docs/data/biomass_full_city_historic_sensitivity_274.json"
+      - "docs/data/biomass_full_forest_numeric_anchor_stock_271.json"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify executable source and dated-harvest age sensitivity
+        run: |
+          python -m py_compile scripts/versioned_harvest_backcast_293.py scripts/audit_felling_age_294.py
+          PYTHONPATH=scripts python scripts/audit_felling_age_294.py --output /tmp/harvest_age_294.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/harvest_age_294.json'))
+          assert x['status']=='DATED_FELLING_AGE_65_80_100_V3_SENSITIVITY_294_NOT_FIELD_VALIDATED'
+          assert len(x['rows'])==29
+          assert x['age_prior_years']==[65,80,100]
+          assert x['biomass_source_anchors']==[2015,2018]
+          assert x['year_of_harvest_derived_from_actual_Avvdatum_timeline']
+          assert not x['age_at_harvest_is_observed'] and not x['age_2015_from_SLU_forest_map_available']
+          assert not x['full_municipal_biomass_2003_2018_verified']
+          for r in x['rows']:
+            assert sum(r['event_cells_by_harvest_year'].values())==r['later_cut_cells']
+            assert all(int(y)>r['target_year'] and int(y)<=r['anchor'] for y in r['event_cells_by_harvest_year'])
+            for v in r['scenarios'].values():
+              assert v['V3_felling_age_sensitivity']['65']['overall_scenario_tTS']<=v['V3_felling_age_sensitivity']['80']['overall_scenario_tTS']<=v['V3_felling_age_sensitivity']['100']['overall_scenario_tTS']+1e-8
+          print('PASS_294_SOURCE_YEARS_NESTED_EVENTS_AND_PRIOR_ORDER')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harvest-dated-65-80-100-year-age-sensitivity-294
+          path: /tmp/harvest_age_294.json
