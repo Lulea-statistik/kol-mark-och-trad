@@ -1,0 +1,136 @@
+name: Real same-cell preharvest AGE and TOTALVOL 2000-2005-2010 297
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_paired_preharvest_age_volume_297.py"
+      - ".github/workflows/audit-paired-preharvest-297.yml"
+permissions:
+  contents: read
+jobs:
+  source-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Fetch official native SLU age 2000 2005 2010 with archived SHA256 checks
+        run: |
+          mkdir -p /tmp/age2010-272 /tmp/age2000-2005-272
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt' \
+            --dir /tmp/age2010-272
+          ( cd /tmp/age2010-272 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing )
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" \
+            --pattern 'lulea_forest_age_*_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_*_SHA256SUMS.txt' \
+            --dir /tmp/age2000-2005-272
+          ( cd /tmp/age2000-2005-272 && \
+            sha256sum --check lulea_forest_age_2000_SHA256SUMS.txt --ignore-missing && \
+            sha256sum --check lulea_forest_age_2005_SHA256SUMS.txt --ignore-missing )
+
+      - name: Retrieve archived historical wood volume and verify source files
+        run: |
+          mkdir -p /tmp/volume295
+          gh release download total-wood-volume-lulea-2000-2010-v1 --dir /tmp/volume295 --pattern 'lulea_total_volume_*'
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'scripts')
+          from analyze_historic_volume import validate_archive
+          q=validate_archive(Path('/tmp/volume295'),Path('docs/data/lulea_boundary.geojson'))
+          assert set(q)=={'2000','2005','2010'}
+          print('PASS_HISTORIC_VOLUME_SOURCES_295')
+          PY
+
+      - name: Audit true same-cell 2000 2005 2010 age and wood volume prior to harvest
+        run: |
+          python -m py_compile scripts/audit_paired_preharvest_age_volume_297.py
+          PYTHONPATH=scripts python scripts/audit_paired_preharvest_age_volume_297.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --age2000 /tmp/age2000-2005-272/lulea_forest_age_2000_source_crs_clip.tif \
+            --age2005 /tmp/age2000-2005-272/lulea_forest_age_2005_source_crs_clip.tif \
+            --age2010 /tmp/age2010-272/lulea_forest_age_2010_source_crs_clip.tif \
+            --volume2000 /tmp/volume295/lulea_total_volume_2000_source_crs_clip.tif \
+            --volume2005 /tmp/volume295/lulea_total_volume_2005_source_crs_clip.tif \
+            --volume2010 /tmp/volume295/lulea_total_volume_2010_source_crs_clip.tif \
+            --prior270 docs/data/biomass_full_forest_historical_harvest_270.json \
+            --workdir /tmp/paired-preharvest-297 \
+            --output /tmp/paired_preharvest_297.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open('/tmp/paired_preharvest_297.json'))
+          assert x['status']=='DATE_SAFE_SAME_CELL_AGE_VOLUME_2000_2005_2010_REAL_CUT_COHORT_297_NOT_GROWTH'
+          assert x['strict_NMD2018_forest_cells']==1425058
+          assert x['recorded_cut_cells_by_anchor']=={'2015':3498,'2018':11752}
+          assert x['full_source_raster_grids_warped_to_analysis_crs']
+          assert x['analysis_crs']=='EPSG:3006'
+          assert not x['observed_biological_growth_estimated']
+          focus=x['focus_2016_2018']
+          assert focus['registered_cut_cells']>0
+          assert focus['same_cell_triple_age_and_volume']>0
+          assert 0<focus['fraction_complete']<=1
+          r=next(r for r in x['group_results'] if r['anchor']==2018 and r['cut_period']=='2016_2018')
+          assert r['triple_complete_before_cut']==focus['same_cell_triple_age_and_volume']
+          for pair in ('2000_2005','2005_2010','2000_2010'):
+            assert r['pair_'+pair+'_cells']>=r['triple_complete_before_cut']
+          for r in x['group_results']:
+            for early,later in ((2000,2005),(2005,2010),(2000,2010)):
+              if r['cut_period']=='2004_2009' and later==2010:
+                assert r[f'pair_{early}_{later}_cells']==0
+          print('PASS_DATE_SAFE_SAME_CELL_AGE_VOLUME_297')
+          print('REAL_FOCUS_2016_2018_297',json.dumps(focus))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-same-cell-preharvest-age-volume-297
+          path: /tmp/paired_preharvest_297.json
