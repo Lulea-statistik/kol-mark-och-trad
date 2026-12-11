@@ -1,0 +1,46 @@
+name: Audit historical 2003-2018 biomass model assumption priority 306
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_biomass_uncertainty_budget_306.py"
+      - ".github/workflows/audit-historical-uncertainty-306.yml"
+      - "docs/historisk-biomassa-osakerhetsprioritering-306.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calculate actual historic source-anchored scenario differences
+        run: |
+          python -m py_compile scripts/audit_historical_biomass_uncertainty_budget_306.py
+          PYTHONPATH=scripts python scripts/audit_historical_biomass_uncertainty_budget_306.py --output /tmp/historical_biomass_uncertainty_306.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/historical_biomass_uncertainty_306.json"))
+          assert x["status"]=="SOURCE_DERIVED_HISTORIC_2003_2018_ASSUMPTION_PRIORITY_306_NOT_ACCURACY"
+          assert len(x["annual"])==29
+          assert x["strict_nmd2018_forest_cells"]==1425058
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["source_product_2015_2018_harmonized"] is False
+          assert x["cross_anchor_year_comparisons_are_same_pixels"] is False
+          assert x["scenarios_are_statistical_confidence_intervals"] is False
+          assert x["physical_v4_approved"] is False
+          assert len(x["overlapping_year_anchor_contrast"])==13
+          assert "2015:2003" in x["focus"] and "2018:2003" in x["focus"]
+          assert "2018:2018" in x["focus"]
+          for y in ("2015","2018"):
+            z=x["by_anchor"][y]
+            assert z["target_year_count"]== (13 if y=="2015" else 16)
+            assert all(math.isfinite(z[k]) and z[k]>=0 for k in ("largest_preharvest_proxy_share_of_V2","largest_growth_scenario_corridor_V3_80","largest_age_sensitivity_V3_65_to_100","largest_geographic_proxy_change_V1_to_V2"))
+          print("PASS_HISTORICAL_MODEL_ASSUMPTION_BUDGET_NOT_PHYSICAL_VALIDATION_306")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-biomass-assumption-priority-2003-2018-306
+          path: /tmp/historical_biomass_uncertainty_306.json
