@@ -6,6 +6,30 @@
 <header><h1>Biomassamodeller – styrning och modellval</h1><p>Luleå kommun · 2015, SGD2 och SGD3 · kontrollerad modelljämförelse, inte verifierad fysisk tillväxt</p></header>
 <nav class="site-nav" aria-label="Sidnavigation"><a href="index.html">Karta</a><a href="biomass-trend.html">Trend biomassa</a><a href="skog-rekonstruktion.html">Rekonstruktion</a><a href="biomass-model-decision.html" aria-current="page">Modellstyrning</a></nav>
 <main>
+<section id="same-cell-historic-age-volume-298">
+<h2>Historiska ålders- och volymprodukter på exakt samma skogsceller (#297–#298)</h2>
+<p>Av 8 187 registrerat avverkade skogsceller 2016–2018 finns <strong>7 428 celler</strong> med giltig
+ålder <strong>och</strong> virkesvolym i samtliga tre historiska produkter 2000, 2005 och 2010.
+Både ålder och volym visas för <strong>exakt samma cellpopulation</strong>. Avverkningsdatum ligger efter
+samtliga tre källår, enligt Skogsstyrelsens <code>Avvdatum</code>.</p>
+<h3>Ålder – medelvärde på identiska celler</h3>
+<div style="height:320px;max-width:980px"><canvas id="qa298AgeChart" role="img"
+aria-label="Modellerad medelålder för 7428 identiska skogsceller, 2000 2005 och 2010"></canvas></div>
+<h3>Virkesvolym – samma celler, tre källprodukter</h3>
+<p>Y-axeln visar virkesvolymkällans modellerade värden, <strong>inte ton biomassa</strong>.
+Mellanårsprodukternas fysiska och metodmässiga jämförbarhet är inte fullständigt verifierad.</p>
+<div style="height:320px;max-width:980px"><canvas id="qa298VolumeChart" role="img"
+aria-label="Medelvärde av modellerad virkesvolym 2000 2005 och 2010 på samma 7428 skogsceller"></canvas></div>
+<p id="qa298Summary"></p>
+<p id="qa298Status" role="status">Läser verifierade samma-cells-resultat från #297 …</p>
+<p><strong>Stoppregel för V4:</strong> serien gäller modellprodukter, inte uppmätt förändring
+av beståndens ålder eller virkesförråd. Stora avvikelser mellan produkternas åldrar,
+möjliga oregistrerade ingrepp 2000–2002 och förändrad produktmetodik innebär att
+vi <strong>inte använder produktskillnader som biologisk tillväxttakt</strong>.
+Behåll V2 som geografisk referens och V3 (65/80/100 år) som känslighetsmodell
+tills en oberoende referens och metodjämförbarhet kan styrkas.</p>
+</section>
+
 <section id="harvest-versioned-293">
 <h2>Versionerad avverkningsmodell – V0–V3 (#293–#294)</h2>
 <p><strong>Målet är total historisk biomassa inklusive verkliga avverkningar.</strong>
@@ -137,4 +161,4 @@ Ingen fysisk historisk biomassaserie eller omräkning till ton C är därmed god
 <section><h2>Viktig metodgräns</h2><p><strong>M3 använder modellerade åldrar från 2025</strong> och är därför en retrospektiv diagnostik med framtidsinformation från perspektivet 2018. Den får inte väljas som en verklig prognosmodell 2018→2025. Även M2:s SIS-metadata och källprodukternas jämförbarhet behöver kontrolleras för en fysisk rekonstruktion.</p>
 <p>De publicerade biomassakällorna är <strong>inte</strong> tre harmoniserade oberoende fältmätningar. Källdifferenser mellan modellgenerationerna är inte samma sak som nettotillväxt. Minskad prediktions-RMSE betyder bara bättre återskapande av modellerad SGD3-biomassa på de testade geografiska blocken.</p>
 <p>Metodik och fastställda stoppregler: <a href="rekonstruktion-modellstyrning-248.md">#248 – metodbeskrivning</a>. Historisk separat <a href="biomass-trend.html#backcast-model-version-history">v1-versionshistorik</a>.</p></section>
-</main><script src="biomass-model-decision.js"></script><script src="biomass-anchor-decision-290.js"></script><script src="biomass-harvest-aware-292.js"></script><script src="biomass-harvest-versions-293.js"></script></body></html>
+</main><script src="biomass-same-cell-age-volume-298.js"></script><script src="biomass-model-decision.js"></script><script src="biomass-anchor-decision-290.js"></script><script src="biomass-harvest-aware-292.js"></script><script src="biomass-harvest-versions-293.js"></script></body></html>
