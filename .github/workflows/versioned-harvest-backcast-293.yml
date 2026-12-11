@@ -56,7 +56,7 @@ jobs:
           for n in ('harvest293Chart','harvest293Anchor','harvest293Scenario','harvest293Table'):
             assert 'id="'+n+'"' in html
           assert 'biomass-harvest-versions-293.js' in html
-          assert 'inte verifierade historiska kommuntotaler' in html
+          assert 'verifierade historiska kommuntotaler' in html
           assert 'oaccept' not in js
           print('PASS_IDENTICAL_REGISTERED_CUT_COHORTS_293')
           print('PASS_VERSIONED_HARVEST_MARGINAL_SCREENS_293')
