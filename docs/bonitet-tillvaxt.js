@@ -177,6 +177,32 @@
       ' gemensamma skogsceller. Aktuell färgskala: ' + mode.name + '.';
   }
 
+  function showSourceCohortSummary(d) {
+    const parent = document.getElementById('growthDerivedStats');
+    if (!parent) return;
+    parent.replaceChildren();
+    for (const [kind,label] of [['pine','Tall-SIS'],['spruce','Gran-SIS']]) {
+      const o = d.overview_each_SIS_map_separately[kind];
+      if (!o || o.locked_cells !== 1286044 ||
+          o.actual_Lulea_mean_bonitet !== false ||
+          o.exact_national_regional_population_match !== false)
+        throw Error('Bonitetens metodgrind saknas i den verifierade källfilen');
+      const card = document.createElement('div');
+      card.className = 'source-stat';
+      const metric = document.createElement('strong');
+      metric.textContent = format2(o.conditional_site_bonitet_min_m3sk_ha_year) +
+        '–' + format2(o.conditional_site_bonitet_max_m3sk_ha_year);
+      const heading = document.createElement('span');
+      heading.textContent = label + ': villkorad tabellbonitet (m³sk/ha och år)';
+      const note = document.createElement('small');
+      note.textContent = 'Endast ' + integer(o.H100_table_eligible_cells) +
+        ' celler (' + format1(o.H100_table_coverage_percent) +
+        ' %) inom tabellintervallet. Inte observerad beståndstillväxt.';
+      card.append(metric, heading, note);
+      parent.appendChild(card);
+    }
+  }
+
   function validate(d) {
     if (!d || d.status !== expectedStatus || d.analysis_native_grid_crs !== 'EPSG:3006' ||
         d.analysis_native_cell_m !== 25 || d.map_vector_crs !== 'EPSG:4326' ||
@@ -241,6 +267,7 @@
     })
     .then(data => {
       validate(data);
+      showSourceCohortSummary(data);
       contents = data;
       show();
     })
