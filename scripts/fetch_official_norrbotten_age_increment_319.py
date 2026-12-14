@@ -10,7 +10,7 @@ import argparse,datetime,json,math,re,time,unicodedata,urllib.request,urllib.err
 from collections import defaultdict
 from pathlib import Path
 
-PX="https://skogsstatistik.slu.se/api/v1/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px"
+PX="https://skogsstatistik.slu.se/api/v1/sv/OffStat/ProduktivSkogsmark/Tillvaxt/PS_Tillvaxt_alder_tab.px"
 PAGE="https://skogsstatistik.slu.se/pxweb/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px/"
 AGE_STARTS=(0,21,41,61,81,101,121)
 REGIONS=("norrbotten","vasterbotten","n_norrland")
