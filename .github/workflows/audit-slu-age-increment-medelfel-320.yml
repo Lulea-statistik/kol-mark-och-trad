@@ -25,6 +25,29 @@ jobs:
           mkdir -p /tmp/source319
           gh run download 49266205906 --name real-SLU-Norrbotten-age-increment-PxWeb-319 --dir /tmp/source319
           test -s /tmp/source319/norrbotten_age_increment_319.json
+      - name: Diagnose official medelfel catalogue path and source table
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,time,json
+          root="https://skogsstatistik.slu.se/api/v1/sv"
+          urls=[
+            "/OffStat_medelfel",
+            "/OffStat_medelfel/ProduktivSkogsmark",
+            "/OffStat_medelfel/ProduktivSkogsmark/Tillvaxt",
+            "/OffStat_medelfel/ProduktivSkogsmark/Tillvaxt/PS_Tillvaxt_alder_tabmf.px",
+            "/OffStat_medelfel/OffStat_medelfel__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tabmf.px",
+          ]
+          for path in urls:
+            try:
+              with urllib.request.urlopen(urllib.request.Request(root+path,headers={"User-Agent":"Mozilla/5.0"}),timeout=30) as resp:
+                body=resp.read(1200).decode("utf-8","replace")
+                print("PR320_API_PROBE",resp.status,path,repr(body[:600]),flush=True)
+            except urllib.error.HTTPError as e:
+              print("PR320_API_PROBE",e.code,path,repr(e.read(1200).decode("utf-8","replace")),flush=True)
+            except Exception as e:
+              print("PR320_API_PROBE",type(e).__name__,path,str(e)[:200],flush=True)
+            time.sleep(0.7)
+          PY
       - name: Query actual SLU age-class relative medelfel and verify exact mean-year-county-age matching
         run: |
           python -m py_compile scripts/audit_slu_norrbotten_age_increment_rse_320.py
