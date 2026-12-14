@@ -1,0 +1,116 @@
+{
+  "status": "OFFICIAL_PRODUCT_UNIT_AND_HEUREKA_G_DGV_FEASIBILITY_325_NOT_PHYSICAL_GROWTH",
+  "verified_original_run_324": 49290651920,
+  "analysis_crs": "EPSG:3006",
+  "analysis_cell_m": 25,
+  "locked_forest_cells": 1286044,
+  "locked_area_ha": 80377.75,
+  "source_count_20km_blocks": 17,
+  "numeric_G_original_same_cell_counts": {
+    "locked": 1286044,
+    "age2010": 1144460,
+    "sis_both": 1060581,
+    "2015_m3": 934876,
+    "2018_m3": 935200,
+    "both_anchors_m3": 934876,
+    "G_valid": 1259873,
+    "G_positive": 1259534,
+    "G_zero": 339,
+    "G_negative": 0,
+    "G_missing": 26171,
+    "G_positive_2015_m3": 934864,
+    "G_positive_2018_m3": 935188,
+    "G_positive_both_anchors_m3": 934864
+  },
+  "G_valid_coverage_percent": 97.96499964231396,
+  "G_positive_coverage_percent": 97.93863973549894,
+  "G_positive_with_both_anchor_source_masks_upper_bound_cells": 934864,
+  "official_G_original_source": {
+    "official_atom_feed": "https://geodpags.skogsstyrelsen.se/geodataport/feeds/SGDGrundyta_omdrev2.xml",
+    "official_archive_name": "sks_Grundyta_omdrev2_25.zip",
+    "resolved_source_url": "https://geodpags.skogsstyrelsen.se/geodataport/data/sks_Grundyta_omdrev2_25.zip",
+    "original_tif_member": "sksGrundyta25.tif",
+    "original_crs": "EPSG:3006",
+    "original_pixel_m": [
+      10.0,
+      10.0
+    ],
+    "original_nodata": -1.0,
+    "original_dtype": "int16",
+    "original_scale": 1.0,
+    "original_offset": 0.0,
+    "original_band_unit_tag": null,
+    "resampling": "average_to_25m_EPSG3006_full_target_grid",
+    "original_product_unit_m2ha_independently_certified": false,
+    "original_product_version_pinned_to_source_bytes": false,
+    "local_pixel_scan_year_certified": false
+  },
+  "official_product_unit_evidence": {
+    "source": "https://www.skogsstyrelsen.se/globalassets/sjalvservice/karttjanster/skogliga-grunddata/raster-skogliga-grunddata---produktbeskrivning.pdf",
+    "published_date": "2025-12-09",
+    "documented_variable": "Grundyta",
+    "documented_unit": "m2/ha",
+    "documented_G_is_modelled_10m_not_field_measurement": true,
+    "official_technical_source": "https://skogsstyrelsen.se/globalassets/sjalvservice/karttjanster/geodatatjanster/teknisk-beskrivning/skogliga-grunddata---teknisk-beskrivning.pdf",
+    "technical_date": "2026-05-07",
+    "image_service_band3_unit": "m2/ha",
+    "image_service_band8": "UnixDay, since 1970-01-01",
+    "official_product_definition_m2ha": true,
+    "original_downloaded_zip_unit_tag_available": false,
+    "original_downloaded_zip_scale_offset": [
+      1.0,
+      0.0
+    ],
+    "same_pixel_zip_vs_image_service_numeric_equivalence_verified": false,
+    "original_zip_bytes_proven_identical_to_current_image_service": false,
+    "physical_units_of_original_zip_independently_certified": false
+  },
+  "official_omdrev2_scan_metadata_prior_separate_grid": {
+    "source": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogligaGrunddataMetadata/MapServer/0/query",
+    "date_precision": "source 2.5km index polygon, NOT SGD2 band8 pixel or SLU product photo date",
+    "dated_tiles": 614,
+    "distinct_scan_dates": 13,
+    "scan_years_tile_count": {
+      "2018": 614
+    },
+    "scan_date_min": "2018-07-12",
+    "scan_date_max": "2018-09-01",
+    "scan_year_valid_25m_cells_on_working_boundary": 5391169,
+    "working_boundary_25m_cells": 7926380,
+    "same_1286044_locked_pixel_scan_date_intersection_measured": false,
+    "not_a_proxy_for_complete_locked_cohort": true
+  },
+  "heureka_register_actual_requirement": {
+    "source": "https://www.heurekaslu.se/wiki/StandRegisterFileSpecification",
+    "requirement_for_established_stand_height_m_at_least": 7,
+    "at_least_two_of": [
+      "DGV",
+      "DG",
+      "N",
+      "G"
+    ],
+    "G_plus_DGV_is_structurally_permitted_without_direct_N": true,
+    "stem_number_N_is_individually_mandatory": false,
+    "DGV_equals_quadratic_DG": false,
+    "stem_count_from_G_and_DGV_as_if_DG_prohibited": true,
+    "stand_register_rows_are_not_same_as_25m_forest_grid_cells": true,
+    "source_G_and_DGV_simultaneous_acquisition_year_verified": false,
+    "height_7m_filter_exact_same_cells_verified": false,
+    "full_Heureka_import_eligibility_count": null,
+    "growth_model_verified": false,
+    "still_needed": [
+      "Reliable dated mean stand age, not backdated modelled AGE2010",
+      "Actual SIS-indicating tree species, not guessed from 2010 dominance",
+      "Basal-area proportions of pine/spruce/other species at source date",
+      "Site moisture, vegetation and terrain for sensitive growth functions",
+      "Silvicultural treatment history or explicit scenarios",
+      "Independent measurements for validation and biomass component comparability"
+    ]
+  },
+  "no_N_inferred": true,
+  "no_annual_growth_inferred": true,
+  "no_tTS_per_m3sk_conversion": true,
+  "no_V4_authorized": true,
+  "V2_V3_changed": false,
+  "next_decision": "Join actual official 2018 scan-date vector to exact locked 25m grid; verify ZIP versus current ImageServer G on matched native pixels or obtain written scale/provenance confirmation; test H>=7m and actual stand-register species/site/year before any Heureka simulation."
+}
