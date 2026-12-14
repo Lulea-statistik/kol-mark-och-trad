@@ -1,0 +1,65 @@
+name: Audit northern Norrland observed age-dependent volume increment against locked biomass source 318
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_norrland_age_increment_reference_318.py"
+      - ".github/workflows/audit-norrland-age-increment-318.yml"
+      - "docs/aldersberoende-tillvaxt-extern-rimlighetskontroll-318.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch genuine PR317 full-raster-drive source and SIS-age-strata result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source317
+          gh run download 49233725641 --name real-locked-biomass-sis-h100-bonitet-317 --dir /tmp/source317
+          test -s /tmp/source317/bonitet_reference_317.json
+      - name: Verify published northern Norrland age increment profile and actual matched model population
+        run: |
+          python -m py_compile scripts/audit_norrland_age_increment_reference_318.py
+          python scripts/audit_norrland_age_increment_reference_318.py \
+            --source317 /tmp/source317/bonitet_reference_317.json \
+            --output /tmp/age_increment_reference_318.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/age_increment_reference_318.json",encoding="utf-8"))
+          assert x["status"]=="REAL_PR317_LOCKED_COHORT_2010_AGE_VS_N_NORRLAND_2014_2022_VOLUME_INCREMENT_REFERENCE_318_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["same_locked_2015_SGD2_biomass_cells"]==1286044
+          assert x["same_cells_both_SIS_map_strata_without_doubling"]
+          assert x["source_north_norrland_all_age_mean_m3sk_ha_year"]==3.2
+          assert x["nominal_2016_age_projection_offset_years"]==6
+          expected=[.7,4.2,4.2,4.,3.6,3.4,2.7]
+          observed=[r["mean_annual_volume_increment_m3sk_ha"] for r in x["source_north_norrland_age_increment_classes"]]
+          assert observed==expected
+          for kind in ("pine","spruce"):
+              c=x["overall_by_SIS_map"][kind]
+              assert c["cells"]==1286044
+              assert c["cells_with_usable_source_age_model"]>500000
+              assert math.isclose(c["model_product_delta_mean_tTS_ha_not_growth"],8.032408955363694,abs_tol=.001)
+              assert sum(r["cells"] for r in x["by_SIS_H100_source_age_species_20km_block"] if r["SIS_map"]==kind)==1286044
+              assert sum(r["cells"] for r in x["by_2010_modeled_age_class_and_SIS_source"] if r["SIS_map"]==kind)==1286044
+          assert x["overall_by_SIS_map"]["pine"]["cells_with_usable_source_age_model"]==x["overall_by_SIS_map"]["spruce"]["cells_with_usable_source_age_model"]
+          assert x["counterfactual_tTS_per_m3sk_if_entire_product_delta_is_exact_3yr_biological_gross_growth"]["is_calibrated_dry_mass_conversion"] is False
+          assert x["regional_volume_growth_in_m3sk_is_measured_biomass_change_in_tTS"] is False
+          assert x["producer_observation_time_match_proven"] is False
+          assert x["outcome_is_2003_to_2018_physical_backcast"] is False
+          assert x["new_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          print("PASS_REAL_EXTERNAL_NORRLAND_AGE_PROFILE_318_NO_PHYSICAL_GROWTH_CALIBRATION")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-norrland-age-structural-increment-source-reference-318
+          path: /tmp/age_increment_reference_318.json
