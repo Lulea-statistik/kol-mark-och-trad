@@ -190,6 +190,12 @@ def main():
     expected={v[k]["code"] for k in ("year","county","protected","age")}
     if not expected.issubset(column_names):
         raise ValueError(f"Response is missing expected dimensions: {expected-set(column_names)}")
+    # Classic PxWeb JSON places the MEASURE as an extra 'columns' record
+    # (e.g. code '0'). Its code does not appear in row 'key', only in values.
+    # The four requested categorical variables alone index the response rows.
+    dim_columns=[name for name in column_names if name in expected]
+    if len(dim_columns)!=len(expected):
+        raise ValueError("Nonunique requested categorical dimensions in official API")
     labels={
        "year":{code:yr for yr,code in yearcodes.items()},
        "county":{c:key for key,c in counties.items()},
@@ -201,9 +207,9 @@ def main():
     records=[]
     for z in data:
         keys=z.get("key");values=z.get("values")
-        if not isinstance(keys,list) or len(keys)!=len(column_names) or not isinstance(values,list) or len(values)!=1:
+        if not isinstance(keys,list) or len(keys)!=len(dim_columns) or not isinstance(values,list) or len(values)!=1:
             raise ValueError("Unexpected PxWeb row dimensionality")
-        row=dict(zip(column_names,keys))
+        row=dict(zip(dim_columns,keys))
         try:
             year=labels["year"][row[v["year"]["code"]]]
             geo=labels["county"][row[v["county"]["code"]]]
