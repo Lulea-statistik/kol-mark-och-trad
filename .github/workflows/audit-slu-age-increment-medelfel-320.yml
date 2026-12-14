@@ -25,34 +25,52 @@ jobs:
           mkdir -p /tmp/source319
           gh run download 49266205906 --name real-SLU-Norrbotten-age-increment-PxWeb-319 --dir /tmp/source319
           test -s /tmp/source319/norrbotten_age_increment_319.json
-      - name: Inspect official medelfel variable page for supported export mechanism
+      - name: Inspect official PxWeb form selections and attempt a single published medelfel result
         run: |
+          python -m pip -q install requests beautifulsoup4
           python - <<'PY'
-          import urllib.request,html.parser,re
+          import requests,re
+          from bs4 import BeautifulSoup
           url="https://skogsstatistik.slu.se/pxweb/sv/OffStat_medelfel/OffStat_medelfel__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tabmf.px"
-          with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=30) as resp:
-            body=resp.read(200000).decode("utf-8","replace")
-            print("PR320_UI_SOURCE",resp.status,resp.url,"BYTES",len(body),flush=True)
-          class Fields(html.parser.HTMLParser):
-            def handle_starttag(self,tag,attrs):
-              z=dict(attrs)
-              if tag in ("form","select","input","button"):
-                name=z.get("name","")
-                if tag=="input" and z.get("type","") not in ("hidden","submit"):
-                  return
-                if len(str(z))>400:str_value=str(z)[:400]
-                else:str_value=str(z)
-                print("PR320_UI_CONTROL",tag,str_value,flush=True)
-              if tag=="script" and z.get("src"):
-                src=z["src"]
-                if "pxweb" in src.lower() or "variables" in src.lower():
-                  print("PR320_UI_SCRIPT",src[:150],flush=True)
-          Fields().feed(body)
-          for token in ("TableResult","ShowTable","PxWeb","api/v1","VariableSelect","TableView","TableViewLayout","ajax","TableViewController"):
-            matches=list(re.finditer(re.escape(token),body,re.I))
-            if matches:
-              hit=matches[-1]
-              print("PR320_UI_NEAR",token,repr(body[max(0,hit.start()-130):hit.start()+180]),flush=True)
+          s=requests.Session()
+          r=s.get(url,timeout=40,headers={"User-Agent":"Mozilla/5.0"})
+          print("PR320_FORM_GET",r.status_code,len(r.content),r.url,flush=True)
+          r.raise_for_status()
+          soup=BeautifulSoup(r.text,"html.parser")
+          selects=soup.select("select[multiple]")
+          for sel in selects:
+            choices=[(x.get("value"),x.get_text(" ",strip=True)) for x in sel.select("option")]
+            print("PR320_FORM_SELECT",sel.get("name"),"CHOICES",len(choices),"FIRST",choices[:5],"LAST",choices[-3:],flush=True)
+          fields=[]
+          for x in soup.select("input[type=hidden][name]"):
+            fields.append((x.get("name"),x.get("value") or ""))
+          def find_choices(sel,words,how_many=1):
+            values=[(o.get("value"),o.get_text(" ",strip=True)) for o in sel.select("option")]
+            eligible=[(val,label) for val,label in values if any(word in label.casefold() for word in words)]
+            if not eligible:raise ValueError("No matching official choice "+str(words))
+            print("PR320_FORM_SELECTED",eligible[:how_many],flush=True)
+            return [x[0] for x in eligible[:how_many]]
+          for i,sel in enumerate(selects):
+            name=sel["name"]
+            if i==0:chosen=[sel.select("option")[0].get("value")]
+            elif i==1:chosen=find_choices(sel,["2020"])
+            elif i==2:chosen=find_choices(sel,["norrbottens"])
+            elif i==3:chosen=find_choices(sel,["exkl","utan","utanför"])
+            elif i==4:chosen=find_choices(sel,["alla"])
+            else:raise ValueError("Unexpected count of official variable selectors")
+            for val in chosen:fields.append((name,val))
+          submit=soup.find("input",{"id":re.compile("ButtonViewTable$")})
+          assert submit is not None, "Submit button missing"
+          fields.append((submit["name"],submit.get("value","Fortsätt")))
+          response=s.post(url,data=fields,timeout=50,headers={"User-Agent":"Mozilla/5.0","Referer":url})
+          page=BeautifulSoup(response.text,"html.parser")
+          print("PR320_FORM_POST",response.status_code,len(response.content),response.url,"TITLE",page.title.get_text(" ",strip=True)[:160] if page.title else "none",flush=True)
+          for word in ("medelfel","resultat","felaktig","ogiltig","Visa tabell","Tabellinnehåll","Relativt","Norrbottens"):
+            print("PR320_FORM_TERM",word,response.text.casefold().count(word.casefold()),flush=True)
+          text=page.get_text(" ",strip=True)
+          print("PR320_FORM_TEXT_SNIPPET",repr(text[:950]),flush=True)
+          for tag in page.select("table")[:3]:
+            print("PR320_RESULT_TABLE",tag.get("id"),tag.get("class"),repr(tag.get_text(" ",strip=True)[:700]),flush=True)
           PY
       - name: Query actual SLU age-class relative medelfel and verify exact mean-year-county-age matching
         run: |
