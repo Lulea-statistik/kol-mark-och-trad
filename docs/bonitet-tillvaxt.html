@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonitet och tillväxt – källkontroll för Luleå</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+#growthMap{height:clamp(420px,68vh,720px);width:100%;border:1px solid #c8d2ca;border-radius:8px;z-index:0}
+.source-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.source-stat{border:1px solid #dce5dc;border-radius:8px;padding:12px 14px;background:#f8faf8}
+.source-stat strong{font-size:1.55rem;display:block;font-variant-numeric:tabular-nums}
+.source-stat span{display:block;color:#546a5b}
+.source-stat small{color:#53675c}
+#growthLegend{display:flex;flex-wrap:wrap;gap:6px 13px;margin:10px 0}
+#growthLegend span{font-size:.84rem;white-space:nowrap;display:inline-flex;gap:5px;align-items:center}
+#growthLegend i{display:inline-block;width:16px;height:12px;border:1px solid #80978b}
+#growthStatus{padding:9px 0;font-weight:600;min-height:44px}
+#growthStatus.warning{color:#a63e23}
+#growthMap .leaflet-popup-content{line-height:1.6}
+#growthMap .leaflet-popup-content strong{font-variant-numeric:tabular-nums}
+.smalltext{font-size:.87rem;color:#59685d}
+.controls label{font-weight:600}
+.controls select{min-width:250px;max-width:min(100%,650px)}
+.site-nav{flex-wrap:wrap}
+table{min-width:760px}
+</style>
+</head>
+<body>
+<header><h1>Bonitet och tillväxt – geografisk källkontroll</h1>
+<p>Luleå kommun · verifierade SIS-aggregat, 20 km-block och externa skogliga referenser</p></header>
+<nav class="site-nav" aria-label="Sidnavigation">
+<a href="index.html">Karta</a><a href="biomass-trend.html">Trend biomassa</a>
+<a href="skog-rekonstruktion.html">Rekonstruktion 2003–2018</a>
+<a href="bonitet-tillvaxt.html" aria-current="page">Bonitet och tillväxt</a>
+<a href="modelled-biomass-2000.html">Biomassa 2000–2018 (modell)</a>
+<a href="statistics.html">Diagram och tabeller</a>
+</nav>
+<main>
+<section>
+<h2>Vad mäter vi – och vad mäter vi inte?</h2>
+<p><strong>Bonitet</strong> beskriver möjlig genomsnittlig virkesproduktion under en omloppstid vid givna ståndortsförhållanden. <strong>Avsatt volymtillväxt</strong> från SLU:s Riksskogstaxering är en skattning av tillväxt i m³sk/ha och år; den är inte den årliga ökningen av levande trädbiomassa i ton TS/ha. Kartans SIS-värden kommer från modellskattade raster för tall och gran, inte från observationer av tillväxten i varje 25-meterscell.</p>
+<p>Skogskunskaps <a href="https://www.skogskunskap.se/aga-skog/fakta-om-skogen/fakta-om-skogen/hur-snabbt-vaxer-skogen/">bonitetskarta för Sverige</a> illustrerar den regionala gradienten (ungefär 3 m³sk/ha och år i norra Norrland). Vår karta nedan är en <strong>egen analys av verkliga GIS-aggregat för Luleå</strong>, inte en kopia av den nationella bilden.</p>
+<div id="growthStats" class="source-stats" aria-label="Verifierade externa referenser">
+<div class="source-stat"><strong>3,2</strong><span>Bonitet, norra Norrland</span><small>m³sk/ha och år · Skogsdata 2025 · utanför formellt skydd · inventering 2020–2024</small></div>
+<div class="source-stat"><strong>3,0</strong><span>Avsatt volymtillväxt, Norrbotten</span><small>m³sk/ha och år · tillväxtåren 2016–2024 · urvalsskattning</small></div>
+<div class="source-stat"><strong>3,5</strong><span>Avsatt volymtillväxt, norra Norrland</span><small>m³sk/ha och år · tillväxtåren 2016–2024 · urvalsskattning</small></div>
+</div>
+<p class="hint">Referenserna har <strong>olika geografier, populationer och tidsstöd</strong> och får inte jämföras som likvärdiga direkta observationer på Luleås skogsceller. Länet Norrbotten ingår i norra Norrland, så separata medelfel ger inte ett korrekt signifikanstest mellan värdena.</p>
+</section>
+<section>
+<h2>Bonitet och biomassa på samma skogsceller – geografiska 20 km-block</h2>
+<p>Analysen använder den tidigare låsta populationen med <strong>1 286 044 skogsceller</strong> i 25 m-upplösning (EPSG:3006). Varje block visar bara celler med giltiga ursprungliga biomassaprodukter och utan registrerad avverkning 2003–2018. <strong>Blockrutornas yta är inte liktydig med skogsarealen</strong>: de sträcker sig över vatten och mark utanför kommunens arbetsgräns. Klicka på ett block för population, SIS-täckning och medelvärden.</p>
+<div class="controls">
+<label for="growthLayer">Kartmått</label>
+<select id="growthLayer">
+<option value="pine_low">Tall-SIS: bonitet, villkorad lägsta nivå (m³sk/ha/år)</option>
+<option value="pine_high">Tall-SIS: bonitet, villkorad högsta nivå (m³sk/ha/år)</option>
+<option value="spruce_low">Gran-SIS: bonitet, villkorad lägsta nivå (m³sk/ha/år)</option>
+<option value="spruce_high">Gran-SIS: bonitet, villkorad högsta nivå (m³sk/ha/år)</option>
+<option value="pine_coverage">Tall-SIS: tabelltäckning (% av låsta skogsceller)</option>
+<option value="spruce_coverage">Gran-SIS: tabelltäckning (% av låsta skogsceller)</option>
+<option value="model_delta">SGD2 minus SLU2015 biomassa (ton TS/ha – INTE tillväxt)</option>
+</select>
+<button id="growthReset" type="button">Visa hela Luleå</button>
+</div>
+<div id="growthStatus" role="status">Laddar den verifierade blockkartan och kommunens arbetsgräns…</div>
+<div id="growthMap" role="region" aria-label="Interaktiv karta med verifierad bonitet och biomassaproduktskillnad i Luleås 20 km-block"></div>
+<div id="growthLegend" aria-label="Kartans färgskala"></div>
+<p class="smalltext">Källrastren för SIS är 10 m i EPSG:3006 och biomassa 10/12,5 m. Alla rasterdata harmoniserades till 25 m i EPSG:3006 i PR #317 före GIS-sammanläggningen. Denna karta visar aggregerade block som vektorgeometrier omprojicerade till EPSG:4326 och visas i Leaflets EPSG:3857. Ingen rasterreprojicering sker genom att bara flytta en rektangels hörn. Kommungränsen är uttryckligen en <strong>arbetsgeometri</strong>, inte en officiellt verifierad juridisk avgränsning.</p>
+<p class="smalltext">Bonitetsintervallet baseras på publicerade tall-/grantabeller och på de SIS-celler där värdena ligger inom tabellernas tillåtna H100-intervall. <strong>Cirka 18 % saknar sådan koppling.</strong> Inom de täckta cellerna skiljer vi inte säkert på ståndortsvisande trädslag, markvegetation och höjdläge; intervallet är därför villkorat och inte ett statistiskt konfidensintervall eller kommunal medelbonitet.</p>
+</section>
+<section>
+<h2>Sammanställning per geografiskt block</h2>
+<p id="growthTableStatus">Inga verifierade blockresultat laddade.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>20 km-block</th><th>Låsta skogsceller</th><th>Hektar i låst kohort</th><th>SIS-täckning</th><th>Villkorad bonitet, m³sk/ha/år</th><th>Produktskillnad, ton TS/ha (inte tillväxt)</th></tr></thead>
+<tbody id="growthRows"></tbody>
+</table></div>
+<p class="hint">Tabellens tall- och gran-SIS är två alternativa beskrivningar av <strong>exakt samma celler</strong>. De får aldrig summeras. Små kantblock med färre än 1 000 skogsceller är särskilt känsliga för sammansättning och urval.</p>
+</section>
+<section>
+<h2>Källor, metod och fortsatt användning</h2>
+<p><a href="https://www.skogskunskap.se/aga-skog/fakta-om-skogen/fakta-om-skogen/hur-snabbt-vaxer-skogen/">Skogskunskap: Hur snabbt växer skogen?</a> ·
+<a href="https://www.skogskunskap.se/rakna-med-verktyg/mata-skogen/bonitet/om-bonitet---skogshogskolans-system/">Skogskunskap: Tabeller för tall och gran</a> ·
+<a href="https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/skogsdata/skogsdata_2025_web.pdf#page=113">SLU: Skogsdata 2025, tabell 3.11b (bonitet)</a> ·
+<a href="https://skogsstatistik.slu.se/pxweb/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px/">SLU: Officiell åldersvis tillväxt</a> ·
+<a href="https://pub.epsilon.slu.se/36526/1/fridman-j-et-al-20250314.pdf#page=83">SLU: Skogstillståndets utveckling, tabell 10</a>.</p>
+<p>Underliggande originalanalys: <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/pull/317">PR #317</a> (verklig SIS-rasteranalys) och <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/pull/320">PR #320</a> (relativa medelfel för SLU:s tillväxt). Karta och tabell bygger på en verifierad, reproducerbar dataexport från <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/actions/workflows/publish-sis-bonitet-growth-map-321.yml">GitHub Actions #321</a> och på <a href="data/bonitet_growth_reference_321.json">aggregerad källfil</a>.</p>
+<p><strong>Modellbeslut:</strong> Referensmodell V2 och känslighet V3 är oförändrade. Kartan ger ingen uppmätt årstillväxt, nettolagerförändring, ton TS/m³sk-faktor eller ny V4. För ett ålders-/H100-baserat årsscenario behövs fortfarande dokumenterade artspecifika tillväxtfunktioner, observationstider och en försvarbar komponentbaserad biomassaallometri.</p>
+</section>
+</main>
+<footer>Källbaserad geodatakontroll för Luleå · inga direkta slutsatser om nettokolbindning</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="bonitet-tillvaxt.js"></script>
+</body></html>
