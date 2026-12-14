@@ -1,0 +1,120 @@
+name: Audit and publish verified Skogskunskap bonitet reference and Lulea SIS 20km map 321
+on:
+  pull_request:
+    paths:
+      - "scripts/build_verified_bonitet_growth_block_map_321.py"
+      - ".github/workflows/publish-sis-bonitet-growth-map-321.yml"
+      - "docs/bonitet-tillvaxt.html"
+      - "docs/bonitet-tillvaxt.js"
+      - "docs/index.html"
+      - "docs/bonitet-tillvaxt-kallor-321.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_verified_bonitet_growth_block_map_321.py"
+      - ".github/workflows/publish-sis-bonitet-growth-map-321.yml"
+      - "docs/bonitet-tillvaxt.html"
+      - "docs/bonitet-tillvaxt.js"
+      - "docs/index.html"
+      - "docs/bonitet-tillvaxt-kallor-321.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyproj
+      - name: Fetch genuine original GIS-based SIS-2025/2010-biomass source from PR317
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source317
+          gh run download 49233725641 --repo "${{ github.repository }}" --name real-locked-biomass-sis-h100-bonitet-317 --dir /tmp/source317
+          test -s /tmp/source317/bonitet_reference_317.json
+      - name: Fetch actual official county age-volume growth and RSE source from PR320
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source320
+          gh run download 49269527779 --repo "${{ github.repository }}" --name real-SLU-Norrbotten-age-increment-relative-SE-320 --dir /tmp/source320
+          test -s /tmp/source320/norrbotten_age_increment_rse_320.json
+      - name: Build original-data block polygons by full vector EPSG3006-to-EPSG4326 transform
+        run: |
+          python -m py_compile scripts/build_verified_bonitet_growth_block_map_321.py
+          python scripts/build_verified_bonitet_growth_block_map_321.py \
+            --source317 /tmp/source317/bonitet_reference_317.json \
+            --source320 /tmp/source320/norrbotten_age_increment_rse_320.json \
+            --output docs/data/bonitet_growth_reference_321.json
+      - name: Verify native source mass closure, GIS coordinate system, and physical growth limits
+        run: |
+          python - <<'PY'
+          import json,math
+          x=json.load(open("docs/data/bonitet_growth_reference_321.json",encoding="utf-8"))
+          assert x["status"]=="VERIFIED_20KM_BLOCK_SIS_BONITET_REFERENCE_AND_NORRBOTTEN_GROWTH_321_NOT_PHYSICAL_GROWTH"
+          assert x["analysis_native_grid_crs"]=="EPSG:3006" and x["analysis_native_cell_m"]==25
+          assert x["map_vector_crs"]=="EPSG:4326" and x["leaflet_display_crs"]=="EPSG:3857"
+          assert x["original_locked_forest_cells"]==1286044
+          assert math.isclose(x["original_locked_forest_area_ha"],80377.75,abs_tol=1e-8)
+          assert x["number_source_20km_blocks"]>=12
+          assert x["pr317_fully_reprojected_all_original_raster_grids_before_cell_join"] is True
+          assert x["SIS_maps_are_two_descriptions_of_same_1286044_cells_not_distinct_forests"] is True
+          assert x["site_indicating_species_cannot_be_chosen_by_dominant_modelled_species"] is True
+          assert x["no_volume_to_dry_biomass_conversion"] is True
+          assert x["new_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          for kind,expect in (("pine",1059037),("spruce",1059974)):
+            q=x["overview_each_SIS_map_separately"][kind]
+            assert q["locked_cells"]==1286044
+            assert q["H100_table_eligible_cells"]==expect
+            assert math.isclose(q["original_product_delta_tTS_ha_NOT_GROWTH"],8.032408955363666,abs_tol=.001)
+            assert q["conditional_site_bonitet_min_m3sk_ha_year"]<=q["conditional_site_bonitet_max_m3sk_ha_year"]
+          fs=x["geojson_blocks"]["features"]
+          assert len(fs)==x["number_source_20km_blocks"]
+          assert sum(f["properties"]["locked_forest_cells"] for f in fs)==1286044
+          for f in fs:
+            assert f["geometry"]["type"]=="Polygon"
+            xy=f["geometry"]["coordinates"][0]
+            assert len(xy)==33 and xy[0]==xy[-1]
+            assert all(18<lon<28 and 63<lat<69 for lon,lat in xy)
+            n=f["properties"]["locked_forest_cells"]
+            assert n>0 and f["properties"]["source_crs"]=="EPSG:3006"
+            for kind in ("pine","spruce"):
+              q=f["properties"][kind]
+              assert q["locked_cells"]==n
+              assert 0<=q["H100_table_eligible_cells"]<=q["H100_valid_cells"]<=n
+          growth=x["official_growth_reference"]
+          assert growth["nominal_average_growth_year"]==2020
+          assert growth["growth_years"]==[2016,2024]
+          assert growth["county_region_samples_independent"] is False
+          assert growth["norrbotten"]["mean_increment_m3sk_ha_year"]==3
+          assert growth["norrbotten"]["relative_standard_error_percent"]==1.2
+          assert growth["n_norrland"]["mean_increment_m3sk_ha_year"]==3.5
+          assert growth["n_norrland"]["relative_standard_error_percent"]==.9
+          assert x["external_bonitet_and_comparison_references"]["SLU_Skogsdata_2025"]["n_norrland_outside_formal_protection_m3sk_ha_year"]==3.2
+          print("PASS_VERIFIED_20KM_BONITET_MAP_SLU_COUNTY_GROWTH_SOURCE_CLOSURE_321")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-bonitet-growth-map-321
+          path: docs/data/bonitet_growth_reference_321.json
+      - name: Publish small verified source map data to docs after merge into main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/bonitet_growth_reference_321.json
+          if git diff --cached --quiet; then
+            echo "Verified source map data unchanged"
+          else
+            git commit -m "Publish actual PR317 SIS H100 and PR320 county growth 20km map 321 [skip ci]"
+            git push
+          fi
