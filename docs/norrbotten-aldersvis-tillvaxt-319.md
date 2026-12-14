@@ -10,7 +10,7 @@ PR #318 använde verklig PR #317-analys av **1 286 044 identiska 25 m-skogscelle
 
 - [SLU: Tabell 3.31c – åldersuppdelad årlig avsatt volymtillväxt](https://skogsstatistik.slu.se/pxweb/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px/).
 - [SLU: Officiell statistiks senaste tabeller](https://www.slu.se/skogsstatistik).
-- Direkt maskinläsbart API, klassiska PxWeb-endpointen: `https://skogsstatistik.slu.se/api/v1/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px`.
+- Direkt maskinläsbart API, klassiska PxWeb-endpointen: `https://skogsstatistik.slu.se/api/v1/sv/OffStat/ProduktivSkogsmark/Tillvaxt/PS_Tillvaxt_alder_tab.px`.
 
 **Datumförtydligande:** I SLU:s tabell betyder till exempel **medelår 2020** ett *nioårsmedelvärde* över **tillväxtåren 2016–2024** (inventeringsåren 2021–2025), inte tillväxten under ett enskilt år 2020. På samma sätt är Norrbottens **2,7 m³sk/ha/år med medelår 2019** från Skogsdata 2025 ett nioårsmedel för **2015–2023**. Tidigare formuleringen **”för tillväxtåret 2019”** är missvisande. Åldersreferensen i #318 från SOU 2025:21, avseende 2014–2022, har ett annat medelår och kan skilja sig från en senare uppdaterad PxWeb-version.
 
