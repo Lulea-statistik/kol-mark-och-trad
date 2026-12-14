@@ -299,7 +299,7 @@ def aggregate(pr317, rse):
               and valid == original["H100_valid_in_0_60_cells"],
               f"Full H100 coverage closure against source PR317 failed for {kind}")
         delta = sum(z["properties"][kind]["original_product_difference_tTS_ha_NOT_GROWTH"] *
-                    z["properties"][kind]["locked_forest_cells"]
+                    z["properties"][kind]["locked_cells"]
                     for z in features) / same_cells
         check(math.isclose(
             delta, pr317["same_cell_raw_product_difference_tTS_ha_not_growth"],
