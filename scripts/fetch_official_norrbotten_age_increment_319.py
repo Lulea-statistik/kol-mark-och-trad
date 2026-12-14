@@ -179,6 +179,14 @@ def main():
     if not isinstance(data,list) or not isinstance(columns,list) or not data:
         raise ValueError("SLU PxWeb response is not classic JSON with rows/columns")
     column_names=[x.get("code") for x in columns]
+    print("PR319_ACTUAL_API_RESPONSE_DIMENSIONS",json.dumps({
+      "columns":column_names,
+      "number_columns":len(column_names),
+      "number_key_items_in_first_row":len(data[0].get("key",[])),
+      "number_values_in_first_row":len(data[0].get("values",[])),
+      "first_row_keys":data[0].get("key",[]),
+      "first_row_values":data[0].get("values",[])[:4]
+    },ensure_ascii=False),flush=True)
     expected={v[k]["code"] for k in ("year","county","protected","age")}
     if not expected.issubset(column_names):
         raise ValueError(f"Response is missing expected dimensions: {expected-set(column_names)}")
