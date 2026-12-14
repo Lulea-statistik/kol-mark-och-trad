@@ -47,6 +47,22 @@ jobs:
           mkdir -p /tmp/source320
           gh run download 49269527779 --repo "${{ github.repository }}" --name real-SLU-Norrbotten-age-increment-relative-SE-320 --dir /tmp/source320
           test -s /tmp/source320/norrbotten_age_increment_rse_320.json
+      - name: Static quality checks of client map and source descriptions
+        run: |
+          node --check docs/bonitet-tillvaxt.js
+          python - <<'PY'
+          from pathlib import Path
+          html=Path("docs/bonitet-tillvaxt.html").read_text(encoding="utf-8")
+          js=Path("docs/bonitet-tillvaxt.js").read_text(encoding="utf-8")
+          for field in ('id="growthLayer"','id="growthMap"','id="growthRows"','id="growthDerivedStats"'):
+              assert field in html,field
+          for term in ("EPSG:3006","EPSG:4326","EPSG:3857","1 286 044"):
+              assert term in html,term
+          assert "original_product_difference_tTS_ha_NOT_GROWTH" in js
+          assert "actual_Lulea_mean_bonitet" in js
+          assert "L.geoJSON" in js
+          print("PASS_JS_SYNTAX_AND_SOURCE_AWARE_MAP_LABELS_321")
+          PY
       - name: Build original-data block polygons by full vector EPSG3006-to-EPSG4326 transform
         run: |
           python -m py_compile scripts/build_verified_bonitet_growth_block_map_321.py
