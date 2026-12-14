@@ -53,10 +53,10 @@ jobs:
           for i,sel in enumerate(selects):
             name=sel["name"]
             if i==0:chosen=[sel.select("option")[0].get("value")]
-            elif i==1:chosen=find_choices(sel,["2020"])
-            elif i==2:chosen=find_choices(sel,["norrbottens"])
-            elif i==3:chosen=find_choices(sel,["exkl","utan","utanför"])
-            elif i==4:chosen=find_choices(sel,["alla"])
+            elif i==1:chosen=find_choices(sel,["2018","2020"],how_many=2)
+            elif i==2:chosen=find_choices(sel,["norrbottens","västerbottens","n norrland"],how_many=3)
+            elif i==3:chosen=find_choices(sel,["exkl","inkl"],how_many=2)
+            elif i==4:chosen=[opt.get("value") for opt in sel.select("option")]
             else:raise ValueError("Unexpected count of official variable selectors")
             for val in chosen:fields.append((name,val))
           submit=soup.find("input",{"id":re.compile("ButtonViewTable$")})
@@ -91,6 +91,9 @@ jobs:
           export=response.url+"?downloadfile=FileTypeCsvWithHeadingAndTabulator"
           download=s.get(export,timeout=50,headers={"User-Agent":"Mozilla/5.0","Referer":response.url})
           print("PR320_OFFICIAL_EXPORT",download.status_code,download.url,download.headers.get("Content-Type"),len(download.content),repr(download.content[:1500]),flush=True)
+          import csv,io
+          parsed=list(csv.reader(io.StringIO(download.content.decode("cp1252")),delimiter="\\t"))
+          print("PR320_OFFICIAL_EXPORT_PARSED",len(parsed),"HEADER",repr(parsed[:3]),"SAMPLE",repr(parsed[3:6]),flush=True)
           for term in ("Norrbottens län","Relativt medelfel","tableViewLayout2","csv","download","DataTable","GetTableData","LoadTable"):
             pos=response.text.casefold().find(term.casefold())
             if pos>=0:
