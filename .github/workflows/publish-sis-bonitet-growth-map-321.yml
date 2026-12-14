@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "scripts/build_verified_bonitet_growth_block_map_321.py"
+      - "scripts/publish_verified_bonitet_map_322.sh"
+      - "scripts/test_publish_verified_bonitet_map_322.sh"
       - ".github/workflows/publish-sis-bonitet-growth-map-321.yml"
       - "docs/bonitet-tillvaxt.html"
       - "docs/bonitet-tillvaxt.js"
@@ -12,6 +14,8 @@ on:
     branches: [main]
     paths:
       - "scripts/build_verified_bonitet_growth_block_map_321.py"
+      - "scripts/publish_verified_bonitet_map_322.sh"
+      - "scripts/test_publish_verified_bonitet_map_322.sh"
       - ".github/workflows/publish-sis-bonitet-growth-map-321.yml"
       - "docs/bonitet-tillvaxt.html"
       - "docs/bonitet-tillvaxt.js"
@@ -21,6 +25,9 @@ on:
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: publish-verified-bonitet-map-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -47,6 +54,10 @@ jobs:
           mkdir -p /tmp/source320
           gh run download 49269527779 --repo "${{ github.repository }}" --name real-SLU-Norrbotten-age-increment-relative-SE-320 --dir /tmp/source320
           test -s /tmp/source320/norrbotten_age_increment_rse_320.json
+      - name: Test concurrent-update-safe publishing in a disposable local Git repository
+        run: |
+          bash -n scripts/publish_verified_bonitet_map_322.sh
+          bash scripts/test_publish_verified_bonitet_map_322.sh
       - name: Static quality checks of client map and source descriptions
         run: |
           node --check docs/bonitet-tillvaxt.js
@@ -122,15 +133,6 @@ jobs:
         with:
           name: verified-bonitet-growth-map-321
           path: docs/data/bonitet_growth_reference_321.json
-      - name: Publish small verified source map data to docs after merge into main
+      - name: Publish verified small GIS source JSON robustly against concurrent pushes
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/bonitet_growth_reference_321.json
-          if git diff --cached --quiet; then
-            echo "Verified source map data unchanged"
-          else
-            git commit -m "Publish actual PR317 SIS H100 and PR320 county growth 20km map 321 [skip ci]"
-            git push
-          fi
+        run: bash scripts/publish_verified_bonitet_map_322.sh
