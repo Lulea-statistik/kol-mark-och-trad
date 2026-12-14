@@ -1,5 +1,8 @@
 # PR #324 – Grundyta från Skogsstyrelsens omdrev 2 på exakt 1 286 044 låsta skogsceller
 
+> **Verifierat utfall och metodrättelse från PR #325 (2026-12-14):** Efter merge godkändes [Actions #49290651920](https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/49290651920): **1 259 873** G-giltiga celler, **1 259 534** G-positiva och **934 864** verkliga G-positiva celler med båda strukturankarnas M3-masker, från exakt 1 286 044 låsta skogsceller. Heureka-beståndsregister för etablerade bestånd kan använda två av DGV/DG/N/G; alltså kan **G + DGV** räcka för strukturkombinationen utan observerat N, men inte för att bevisa fysisk tillväxt. Kontroll av HGV ≥7 m, verkligt samtidig observationstid och fullständig källskala återstår. Se [PR #325](heureka-g-datum-och-register-325.md).
+
+
 ## Syfte och beslutsläge
 
 PR #319 och PR #323 är mergade. Den låsta skogspopulationen i PR #275/#287 omfattar **1 286 044 celler**, **80 377,75 hektar**, på **EPSG:3006/25 m**. PR #323 visade att verklig sammask mellan modellerad ålder 2010, båda SIS, höjd och diameter finns på 934 876 celler (2015-struktur) respektive 935 200 celler (SGD2-struktur), men inte att den officiella **grundytan G** är tillgänglig på exakt denna population.
