@@ -1,0 +1,99 @@
+name: Audit real locked forest Heureka stand growth input availability 323
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_heureka_growth_input_readiness_323.py"
+      - ".github/workflows/audit-heureka-growth-input-readiness-323.yml"
+      - "docs/heureka-tillvaxt-indata-323.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch genuine PR287 exact GIS-cell AGE SIS HGV DGV original artifact
+        run: |
+          mkdir -p /tmp/source287
+          gh run download 48571956717 --repo "$GH_REPO" \
+            --name m3-exact-same-cell-source-intersection-287 --dir /tmp/source287
+          test -s /tmp/source287/m3_exact_source_overlap_287.json
+      - name: Fetch genuine PR317 full GIS-based H100 age species source artifact
+        run: |
+          mkdir -p /tmp/source317
+          gh run download 49233725641 --repo "$GH_REPO" \
+            --name real-locked-biomass-sis-h100-bonitet-317 --dir /tmp/source317
+          test -s /tmp/source317/bonitet_reference_317.json
+      - name: Verify published map source on main is available with locked 20km blocks
+        run: |
+          test -s docs/data/bonitet_growth_reference_321.json
+          python - <<'PY'
+          import json
+          p="docs/data/bonitet_growth_reference_321.json"
+          x=json.load(open(p,encoding="utf-8"))
+          assert x["status"]=="VERIFIED_20KM_BLOCK_SIS_BONITET_REFERENCE_AND_NORRBOTTEN_GROWTH_321_NOT_PHYSICAL_GROWTH"
+          assert x["number_source_20km_blocks"]==17
+          assert x["original_locked_forest_cells"]==1286044
+          print("PASS_PUBLISHED_FULL_SOURCE_GIS_MAP_AVAILABLE_323")
+          PY
+      - name: Validate scientific distinction between basal area weighted Dgv and quadratic mean Dq
+        run: |
+          python scripts/test_dgv_vs_dq_stem_count_204.py --out /tmp/Dgv_not_Dq_323.json
+          python - <<'PY'
+          import json
+          x=json.load(open("/tmp/Dgv_not_Dq_323.json",encoding="utf-8"))
+          assert x["direct_stem_count_from_basal_and_DGV_permitted"] is False
+          assert x["synthetic_examples_not_lulea_measurements"]
+          print("PASS_CANNOT_DERIVE_HEUREKA_STEM_NUMBER_FROM_DGV_323")
+          PY
+      - name: Calculate exact locked cohort's original growth-source readiness and geographically held-out coverage
+        run: |
+          python -m py_compile scripts/audit_heureka_growth_input_readiness_323.py
+          python scripts/audit_heureka_growth_input_readiness_323.py \
+            --source287 /tmp/source287/m3_exact_source_overlap_287.json \
+            --source317 /tmp/source317/bonitet_reference_317.json \
+            --source321 docs/data/bonitet_growth_reference_321.json \
+            --output /tmp/heureka_growth_input_readiness_323.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/heureka_growth_input_readiness_323.json",encoding="utf-8"))
+          assert x["status"]=="REAL_LOCKED_SLU287_SLU317_HEUREKA_GROWTH_INPUT_COVERAGE_323_NOT_PHYSICAL_GROWTH"
+          assert x["original_locked_forest_cells"]==1286044
+          assert x["original_locked_forest_area_ha"]==80377.75
+          assert x["analysis_native_crs"]=="EPSG:3006" and x["analysis_cell_m"]==25
+          assert x["original_AGE2010_native_crs"]=="EPSG:3021"
+          assert x["original_AGE2010_reprojected_as_whole_grid_to_EPSG3006"]
+          assert x["all_source_rasters_reprojected_to_actual_analysis_grid_not_just_bounds"]
+          assert x["only_actually_matched_source_masks_reported_as_joint_counts"]
+          assert len(x["overlap_by_actual_original_20km_blocks"])==17
+          assert sum(b["locked_cells"] for b in x["overlap_by_actual_original_20km_blocks"])==1286044
+          assert sum(b["source2015_age_both_SIS_HGV_DGV_joint_cells"] for b in x["overlap_by_actual_original_20km_blocks"])==934876
+          assert sum(b["SGD2_age_both_SIS_HGV_DGV_joint_cells"] for b in x["overlap_by_actual_original_20km_blocks"])==935200
+          assert sum(z["cells"] for z in x["source2010_modelled_age_distribution_on_locked_cells"])==1286044
+          assert sum(z["cells"] for z in x["source2010_modelled_species_distribution_on_locked_cells"])==1286044
+          assert x["joint_2015_and_SGD2_M3_eligibility_intersection_observed"] is False
+          assert x["joint_both_anchors_eligibility_count_mathematical_lower_upper_bounds_only"]==[584032,934876]
+          assert x["source_variable_operational_readiness"]["basal_area_G_m2_ha"]["exact_locked_positive_cells"] is None
+          assert x["source_variable_operational_readiness"]["stem_number_N_per_ha"]["exact_locked_positive_cells"] is None
+          assert x["source_variable_operational_readiness"]["stem_number_N_per_ha"]["stem_count_from_Dgv_and_G_permitted"] is False
+          assert x["source_variable_operational_readiness"]["thinning_history"]["same_cell_thinning_history_observed"] is False
+          assert x["minimal_stand_register_input_join_is_complete"] is False
+          assert x["stand_or_tree_growth_model_input_complete"] is False
+          assert x["independent_field_validation"] is False
+          assert x["new_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          print("PASS_REAL_LOCKED_2015_SGD2_HEUREKA_INPUT_GATES_NO_V4_323")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-locked-heureka-stand-growth-input-readiness-323
+          path: /tmp/heureka_growth_input_readiness_323.json
