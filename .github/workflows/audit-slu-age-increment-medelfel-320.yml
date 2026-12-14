@@ -1,0 +1,68 @@
+name: Audit SLU county age-volume growth relative standard errors against PR319 320
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_slu_norrbotten_age_increment_rse_320.py"
+      - ".github/workflows/audit-slu-age-increment-medelfel-320.yml"
+      - "docs/norrbotten-aldersvis-tillvaxt-osakerhet-320.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch genuine PR319 official age increment PxWeb source values
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source319
+          gh run download 49266205906 --name real-SLU-Norrbotten-age-increment-PxWeb-319 --dir /tmp/source319
+          test -s /tmp/source319/norrbotten_age_increment_319.json
+      - name: Query actual SLU age-class relative medelfel and verify exact mean-year-county-age matching
+        run: |
+          python -m py_compile scripts/audit_slu_norrbotten_age_increment_rse_320.py
+          python scripts/audit_slu_norrbotten_age_increment_rse_320.py \
+            --prior319 /tmp/source319/norrbotten_age_increment_319.json \
+            --output /tmp/norrbotten_age_increment_rse_320.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/norrbotten_age_increment_rse_320.json",encoding="utf-8"))
+          assert x["status"]=="VERIFIED_LIVE_SLU_PXWEB_AGE_INCREMENT_RELATIVE_STANDARD_ERRORS_MATCHED_TO_PR319_320_NOT_SIGNIFICANCE_TEST"
+          assert x["original_locked_biomass_grid_cells"]==1286044
+          assert x["original_locked_analysis_crs"]=="EPSG:3006"
+          assert x["source_relative_standard_error"]["relative_error_unit"]=="percent_of_estimate"
+          assert x["source_relative_standard_error"]["official_table_is_relative_se_not_absolute_m3sk"]
+          assert x["source_relative_standard_error"]["publication_periods_are_overlapping_nine_year_means"]
+          assert x["same_source_key_2018_2019_2020_verified"]=={"2018":True,"2019":True,"2020":True}
+          assert x["quality_counts"]["mean_values_total"]==864
+          assert x["quality_counts"]["paired_mean_and_rse_count"]>=100
+          assert x["quality_counts"]["pairs_latest_year_norrbotten_excl"]>=6
+          assert x["quality_counts"]["pairs_latest_year_n_norrland_excl"]>=6
+          assert x["difference_of_county_vs_northern_region_is_correlated_nested_samples"]
+          assert x["independent_sample_difference_test_appropriate"] is False
+          assert x["formal_significance_or_difference_CI_calculated"] is False
+          assert x["unavailable_SLU_values_never_replaced_or_imputed"]
+          assert x["volume_increment_m3sk_converted_to_tTS"] is False
+          assert x["physical_historical_growth_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          for row in x["matching_mean_and_rse_by_same_year_county_protection_age"]:
+            if row["data_status"]=="paired":
+              mean=row["mean_volume_increment_m3sk_ha_year"]
+              rse=row["published_relative_standard_error_percent"]
+              assert rse>=0
+              assert math.isclose(row["approximate_absolute_standard_error_m3sk_ha_year"],mean*rse/100,abs_tol=1e-10)
+            else:
+              assert row["approximate_absolute_standard_error_m3sk_ha_year"] is None
+          print("PASS_REAL_SLU_RELATIVE_MEDelfel_MATCHED_COUNTY_AGE_320")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-SLU-Norrbotten-age-increment-relative-SE-320
+          path: /tmp/norrbotten_age_increment_rse_320.json
