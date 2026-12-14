@@ -1,5 +1,8 @@
 # #323 – Vilka indata har Luleå för Heureka-liknande ålders-/SIS-baserad skogstillväxt?
 
+> **Metodrättelse från PR #325 (2026-12-14):** Heureka kräver enligt den officiella [beståndsregisterspecifikationen](https://www.heurekaslu.se/wiki/StandRegisterFileSpecification) för etablerade bestånd (medelhöjd minst 7 m) **minst två av DGV, DG, N och G**. Direkt mätt stamantal N är alltså **inte individuellt obligatoriskt** om G och DGV finns. DGV är fortfarande inte DG/Dq och får inte användas för att räkna fram påhittat stamantal. PR #324 visade verklig G-täckning, men full importbarhet och fysisk tillväxt är inte verifierade. Se [PR #325](heureka-g-datum-och-register-325.md).
+
+
 ## Bakgrund och avgränsning
 
 PR #322 är **mergad**, och körning **49276643332** har lyckats publicera den tidigare saknade bonitets-/SIS-kartfilen. `docs/data/bonitet_growth_reference_321.json` finns i `main`, med **17 verkliga 20km-block och 1 286 044 låsta skogsceller**. Källraster har bearbetats på den verifierade EPSG:3006-griden med 25m-celler, innan 20km-blockens vektorgeometrier har omprojicerats till EPSG:4326 för Leaflet/EPSG:3857.
