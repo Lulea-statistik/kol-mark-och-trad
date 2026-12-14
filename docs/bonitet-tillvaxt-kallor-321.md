@@ -12,6 +12,23 @@ Vi har dessutom verifierat följande mer precisa externa källor:
 - **SLU arbetsrapport 558 (Fridman & Nilsson 2025), tabell 10, s.80:** För **nor­ra Norrland, alla ägare** redovisas för medelår **2018** en avsatt volymtillväxt på **3,2 m³sk/ha och år** och en bonitet på **3,2**, samt **101 %** för relationen tillväxt/bonitet. Relationen bygger på ej avrundade underlagsvärden och är **inte** ett tillväxttal för specifika celler i Luleå. Rapportens områdes-/tidsavgränsning skiljer sig från Skogsdata 2025. [Originalrapport](https://pub.epsilon.slu.se/36526/1/fridman-j-et-al-20250314.pdf#page=83).
 - **SLU officiell åldersvis tillväxt (PR #319) och relativt medelfel (PR #320):** **Norrbottens län**, produktiv skogsmark utanför formellt skydd, medelår 2020 = tillväxtåren **2016–2024**: **3,0 m³sk/ha och år med relativt medelfel 1,2 %**. För **nor­ra Norrland** under motsvarande förutsättningar: **3,5 m³sk/ha och år med relativt medelfel 0,9 %**. Detta är skattningar av avsatt *volymtillväxt*, inte bonitet och inte ton TS/ha/år. Antalet matchade värden i #320:s godkända GitHub Actions **49269527779** var **864/864**.
 
+## Verifierat geografiskt resultat från PR #321
+
+**GitHub Actions #49271328159: godkänd full GIS- och referenskontroll.** Båda original-SIS-kartorna och 2015/SGD2-biomassaprodukterna har slutits på **17 verkliga 20km-geografiska block**, varav **2 har färre än 1 000 skogsceller** i den låsta populationen.
+
+| Källa / kontroll | Tall-SIS | Gran-SIS |
+|---|---:|---:|
+| Samma låsta skogsceller | 1 286 044 | 1 286 044 |
+| SIS-H100 giltiga celler | 1 060 581 | 1 061 039 |
+| Celler inom publicerad bonitetstabell | 1 059 037 | 1 059 974 |
+| Tabelltäckning | 82,35 % | 82,42 % |
+| Villkorad min–max bonitet, medel över tabelltäckta celler | **3,506–4,074** | **3,362–3,675** |
+| Skillnad i icke-harmoniserade biomassaprodukter på alla låsta celler | +8,032 ton TS/ha | +8,032 ton TS/ha |
+
+Bonitetsenhet m³sk/ha och år; biomassaskillnadens enhet ton TS/ha och **inte uppmätt tillväxt**. Täckningsprocenten är uttryckligen beräknad med hela den låsta skogspopulationen i nämnaren. I bonitetsmedel ingår **endast** celler inom bonitetstabellens giltiga H100-intervall. Dessa resultat beskriver ett **villkorat, artspecifikt tabellintervall på skogsceller med SIS-täckning**, **inte** ett tillförlitligt kommunalt medel för bonitet. Orsaker till att siffrorna inte kan likställas med Skogsdata 2025:s 3,2 i norra Norrland är olika geografiskt urval, exklusion av registrerade avverkningar, modellsamband, förlorad SIS-täckning, eventuellt val av fel ståndortsvisande art samt okända skillnader i produktperiod och definition.
+
+**Viktigt:** Både tall- och gran-SIS beräknades för **samma** 1 286 044 celler, inte för varsin delmängd som kan adderas. Skillnaden i modellerad biomassa återfås inom vardera och stämmer med PR #317:s totalt +8,0324 ton TS/ha. Därmed har kartan inte tappat skogsceller eller dubbelt räknat biomassan.
+
 ## PR321 – vad ska nu publiceras?
 
 Vi skapar en **interaktiv karta med de geografiska 20 km-block som beräknats från faktiska ursprungliga GIS-data i PR #317**. Den finns som `docs/bonitet-tillvaxt.html` och nås från webbplatsens kartnavigation.
