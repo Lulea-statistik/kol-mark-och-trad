@@ -11,9 +11,9 @@ Vi går vidare från PR #307–313:s verifierade modellproduktskillnad (SLU Skog
 |---|---|---|---|
 | Tall- och gran-SIS | Skogsstyrelsen/SLU:s Norrbotten-ZIP (`sks_SISTall25.zip`, `sks_SISGran25.zip`) | Källproduktens råvärde; officiell 2026-10-02 SIS-dokumentation anger H100 i meter | Fältobserverad tillväxt varje år, verifierat historiskt 2003-SIS eller bevisad samma produktversion som 2026 PDF |
 | Skogshögskolans bonitetstabeller | Skogskunskap, baserat på Skogsstyrelsens handledning (Hägglund/Lundmark) | **Potentiell medelvirkesproduktion under omloppstiden** i m³sk/ha/år efter H100, plats och vegetation | Inte realiserad volymtillväxt i ett visst bestånd ett visst år; inte nettoförändring i ton TS |
-| Riksskogstaxeringen, Skogsdata 2025, tema s.18/Figur 5B | SLU | **Norrbottens län 2,7 m³sk/ha/år för tillväxtåret 2019**, ett regionalt referensvärde | Inte automatiskt medelvärdet 2015–2023; inte Luleå-siffra; inte ton TS/ha/år |
+| Riksskogstaxeringen, Skogsdata 2025, tema s.18/Figur 5B | SLU | **Norrbottens län 2,7 m³sk/ha/år, medelår 2019 (tillväxtåren 2015–2023)**, ett regionalt referensvärde | Inte ett enskilt års tillväxt, inte Luleå-siffra, inte ton TS/ha/år |
 
-**Viktig rättelse:** Den tidigare formuleringen att 2,7 skulle vara ett medel för 2015–2023 stöds inte av den aktuella källan. SLU:s text säger explicit **tillväxtåret 2019**.
+**Källrättelse i PR #319:** SLU:s tabell 3.31a anger uttryckligen tillväxtåren **2015–2023 (medelår 2019)**. Siffran 2,7 är ett genomsnitt av nio tillväxtår med 2019 som medelår, inte resultatet för enbart 2019. Den tidigare motsatta tolkningen var felaktig. Kontrollera alltid `År (Medelvärde)` och aktuellt rullande tillväxtfönster vid jämförelser.
 
 Källor:
 - [Skogsstyrelsen/SLU: Skogliga grunddata – Ståndortsindex SIS, 2026-10-02](https://www.skogsstyrelsen.se/globalassets/sjalvservice/karttjanster/geodatatjanster/produktbeskrivningar/raster-skogligagrunddata-standortsindexsis---produktbeskrivning.pdf), s.3,5–7.
