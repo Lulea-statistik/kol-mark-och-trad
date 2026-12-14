@@ -1,0 +1,205 @@
+name: Join real omdrev2 scan metadata and 7m HGV on exact locked forest G cells 326
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_locked_scan_height_326.py"
+      - "scripts/publish_locked_scan_height_326.sh"
+      - "docs/heureka-skanningsdatum-hojd-326.md"
+      - ".github/workflows/audit-locked-scan-height-326.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_locked_scan_height_326.py"
+      - "scripts/publish_locked_scan_height_326.sh"
+      - "docs/heureka-skanningsdatum-hojd-326.md"
+      - ".github/workflows/audit-locked-scan-height-326.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: real-locked-scan-height-326-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original-source GIS dependencies
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Syntax, source-mask logic and safe archive tests
+        run: |
+          python -m py_compile scripts/audit_locked_scan_height_326.py
+          bash -n scripts/publish_locked_scan_height_326.sh
+          PYTHONPATH=scripts python - <<'PY'
+          import numpy as np
+          from audit_locked_scan_height_326 import source_masks
+          a=np.array([True,True,True,True,False])
+          g=np.array([15.,0.,12.,np.nan,20.])
+          age=np.array([True,True,True,True,True])
+          sis=np.array([True,True,True,True,True])
+          m15=np.array([True,True,True,True,True])
+          m18=np.array([True,True,True,False,True])
+          h15=np.array([80.,80.,65.,100.,90.])
+          h18=np.array([90.,75.,90.,80.,100.])
+          scans=np.array([17725,17726,0,0,17725],dtype="int32")
+          r=source_masks(a,g,age,sis,m15,m18,h15,h18,scans)
+          assert r["locked"].sum()==4
+          assert r["scan_index_date"].sum()==2
+          assert r["G_positive"].sum()==2
+          assert r["G_positive_both_anchors_m3"].sum()==2
+          assert r["G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"].sum()==1
+          assert r["G_positive_both_anchors_m3_both_heights_ge7m_scan_index_date"].sum()==1
+          assert r["G_positive_without_scan_index_date"].sum()==1
+          assert r["height2015_ge7m_conditional"].sum()==3
+          assert r["heightSGD2_ge7m_conditional"].sum()==4
+          print("PASS_SYNTHETIC_ONLY_MASK_LOGIC_SOURCE_GIS_STILL_REQUIRED_326")
+          PY
+      - name: Retrieve genuine SLU 2015 and SGD2 biomass clips from versioned releases
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster --output /tmp/biomass_source_validation_326.json
+      - name: Download original Naturvardsverket NMD2018 native 10m source raster
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile("/tmp/nmd/nmd2018_bd.zip") as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              assert len(members)==1
+              with z.open(members[0]) as src, open("/tmp/nmd/nmd2018_bd_source.tif","wb") as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open("/tmp/nmd/nmd2018_bd_source.tif") as src:
+              assert matches_expected_crs(src.crs,3006) and src.res==(10.,10.) and src.count==1
+          print("PASS_ORIGINAL_NMD2018_NATIVE_10M_326")
+          PY
+      - name: Regenerate exact original 25m EPSG3006 dated harvest timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_326.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_326.json
+      - name: Rebuild real official SKS Omdrev2 2.5km scanning polygons and dated 25m grid
+        run: |
+          PYTHONPATH=scripts python scripts/build_real_sgd2_scan_date_coverage.py \
+            --boundary docs/data/lulea_boundary.geojson \
+            --raster /tmp/sgd2_omdrev2_25m_scan_index_private_326.tif \
+            --report /tmp/sgd2_omdrev2_original_index_326.json
+      - name: Load verified, archived original 2015 and SGD2 heights and diameters
+        run: bash scripts/load_structure_release_282.sh /tmp/original_structure_276
+      - name: Retrieve official original 2010 modelled age, native EPSG3021
+        run: |
+          mkdir -p /tmp/age2010-326
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --dir /tmp/age2010-326 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010-326 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Obtain exact original real 2010 age and two SIS same-cell reference from PR287
+        run: |
+          mkdir -p /tmp/source287
+          gh run download 48571956717 --repo "$GH_REPO" \
+            --name m3-exact-same-cell-source-intersection-287 --dir /tmp/source287
+          test -s /tmp/source287/m3_exact_source_overlap_287.json
+          test -s docs/data/basal_locked_full_source_324.json
+          test -s docs/data/heureka_g_unit_scan_readiness_325.json
+          test -s docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json
+      - name: Rebuild original locked cohort and overlay actual SKS scan dates, G, 2015 and SGD2 HGV>=70dm
+        run: |
+          PYTHONPATH=scripts python scripts/audit_locked_scan_height_326.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --age2010 /tmp/age2010-326/lulea_forest_age_2010_source_crs_clip.tif \
+            --scan-raster /tmp/sgd2_omdrev2_25m_scan_index_private_326.tif \
+            --scan-report /tmp/sgd2_omdrev2_original_index_326.json \
+            --scan-prior docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json \
+            --source287 /tmp/source287/m3_exact_source_overlap_287.json \
+            --source324 docs/data/basal_locked_full_source_324.json \
+            --source325 docs/data/heureka_g_unit_scan_readiness_325.json \
+            --workdir /tmp/heureka-326 \
+            --output /tmp/heureka_locked_scan_height_326.json
+      - name: Fail closed unless all original 17 blocks and true 25m scan dates close
+        run: |
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/heureka_locked_scan_height_326.json",encoding="utf-8"))
+          c=x["same_cell_counts"]
+          assert x["status"]=="REAL_20KM_LOCKED_G_SCANINDEX_HGV7M_SAME_CELL_OVERLAP_326_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["locked_forest_cells"]==1286044
+          assert math.isclose(x["locked_area_ha"],80377.75,abs_tol=1e-10)
+          assert x["scan_index_same_exact_raster_transform_and_shape_as_locked_grid"] is True
+          assert x["full_native_raster_reprojection_before_same_cell_join"] is True
+          assert x["original_2010_age_crs"]=="EPSG:3021"
+          assert c["locked"]==1286044 and c["age2010"]==1144460
+          assert c["sis_both"]==1060581 and c["2015_m3"]==934876
+          assert c["2018_m3"]==935200 and c["both_anchors_m3"]==934876
+          assert c["G_valid"]==1259873 and c["G_positive"]==1259534
+          assert c["G_zero"]==339 and c["G_negative"]==0
+          assert c["G_positive_both_anchors_m3"]==934864
+          assert c["scan_index_date"]+c["scan_index_undated"]==c["locked"]
+          assert 0<c["scan_index_date"]<=c["locked"]
+          assert c["G_positive_scan_index_date"]+c["G_positive_without_scan_index_date"]==c["G_positive"]
+          assert 0<c["G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"]<=c["G_positive_both_anchors_m3"]
+          assert 0<c["heightSGD2_ge7m_conditional"]<=c["locked"]
+          assert x["HGV_threshold_raw"]==70 and x["HGV_threshold_interpreted_m"]==7
+          assert x["raw_height_threshold_is_a_conditional_unit_interpretation"] is True
+          assert x["scan_metadata_vector_not_G_raster_band8"] is True
+          assert x["dated_G_model_pixel_proven_same_original_scan_tile_identity"] is False
+          assert x["G_raw_zip_physical_scale_independently_certified"] is False
+          assert x["G_and_DGV_source_date_alignment_individually_proven"] is False
+          assert x["full_Heureka_register_importability_claimed"] is False
+          assert x["measured_forest_increment_or_biomass_growth_calculated"] is False
+          assert x["physical_growth_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          b=x["20km_blocks"]
+          assert len(b)==17
+          assert sum(z["locked"] for z in b)==1286044
+          assert sum(z["scan_index_date"] for z in b)==c["scan_index_date"]
+          assert sum(z["G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"] for z in b)==c["G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"]
+          d=x["dates"]
+          assert 1<=len(d)<=13 and all(z["date"].startswith("2018-") for z in d)
+          assert sum(z["locked"] for z in d)==c["scan_index_date"]
+          assert sum(z["G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"] for z in d)==c["G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"]
+          print("PASS_REAL_LOCKED_SKOG_SCAN_TIME_HGV7_G_AND_M3_326_NO_V4")
+          PY
+      - name: Publish only small aggregate real-source data as Actions artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-locked-scan-index-7m-height-326
+          path: /tmp/heureka_locked_scan_height_326.json
+          retention-days: 30
+      - name: After main merge archive real verified 326 JSON with concurrent push retry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_locked_scan_height_326.json docs/data/heureka_locked_scan_height_326.json
+          bash scripts/publish_locked_scan_height_326.sh
