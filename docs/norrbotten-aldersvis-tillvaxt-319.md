@@ -14,6 +14,29 @@ PR #318 använde verklig PR #317-analys av **1 286 044 identiska 25 m-skogscelle
 
 **Datumförtydligande:** I SLU:s tabell betyder till exempel **medelår 2020** ett *nioårsmedelvärde* över **tillväxtåren 2016–2024** (inventeringsåren 2021–2025), inte tillväxten under ett enskilt år 2020. På samma sätt är Norrbottens **2,7 m³sk/ha/år med medelår 2019** från Skogsdata 2025 ett nioårsmedel för **2015–2023**. Tidigare formuleringen **”för tillväxtåret 2019”** är missvisande. Åldersreferensen i #318 från SOU 2025:21, avseende 2014–2022, har ett annat medelår och kan skilja sig från en senare uppdaterad PxWeb-version.
 
+## Verifierade originalvärden från GitHub Actions #49266008665
+
+GitHub Actions-hämtning av **officiell tabell 3.31c** från SLU:s verkliga PxWeb-API har godkänts. API:t gav **864 kombinationer av år, län/landsdel, skyddsstatus och åldersklass** från medelåren 2003–2020. Värden som saknas eller är undertryckta ligger kvar som `null`, inte 0. Sista faktiskt publicerade medelåret är **2020** (tillväxtåren **2016–2024**).
+
+**Genomsnittlig avsatt volymtillväxt, produktiv skogsmark exklusive formellt skyddad skog, m³sk/ha och år:**
+
+| Åldersklass | Norrbotten medelår 2018 (2014–2022) | Norrbotten medelår 2020 (2016–2024) | Norra Norrland medelår 2020 (2016–2024) |
+|---|---:|---:|---:|
+| 0–20 år | 0,6 | 0,7 | 0,8 |
+| 21–40 år | 3,6 | 3,9 | 4,6 |
+| 41–60 år | 3,6 | 4,0 | 4,8 |
+| 61–80 år | 3,4 | 3,5 | 4,1 |
+| 81–100 år | 2,9 | 3,1 | 3,6 |
+| 101–120 år | 3,0 | 3,3 | 3,7 |
+| 121+ år | 2,5 | 2,6 | 2,9 |
+| **Samtliga åldrar** | **2,8** | **3,0** | **3,5** |
+
+Det visar att **länets åldersuppdelade volymtillväxt är lägre än den större regionens referens i samtliga åldersklasser för det senaste medelåret**. Därför är det bättre att använda Norrbottens observerade åldersreferens när det går än ett odifferentierat genomsnitt för hela norra Norrland.
+
+Värdena ger däremot **inte** ett åldersspecifikt facit för Luleå, och skillnader mellan närliggande nioårsmedelvärden är inte självständiga årsförändringar. Tabellen omfattar avsatt *volymtillväxt*, inklusive tillväxt av avverkade träd, och kan inte användas som årlig nettobio­massaförändring eller omräknas till ton TS utan en separat, verifierad allometrisk modell. Formellt skydd ändrar jämförelsepopulationen, varför resultaten i tabellen uttryckligen avser **exklusive** formellt skydd.
+
+Nästa kontroll bör hämta SLU:s **medelfel per län och åldersklass** ur `OffStat_medelfel`, så att små länsskillnader inte övertolkas som statistiskt säkerställda.
+
 ## Ny verklig analys med officiella värden
 
 `scripts/fetch_official_norrbotten_age_increment_319.py`:
