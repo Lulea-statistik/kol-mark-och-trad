@@ -1,0 +1,149 @@
+name: Audit real omdrev2 G on exactly locked forest source cells 324
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_locked_basal_omdrev2_324.py"
+      - ".github/workflows/audit-locked-basal-omdrev2-324.yml"
+      - "docs/heureka-grundyta-full-kohort-324.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original raster QA dependencies
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Unit test exact masks without manufacturing forest data
+        run: |
+          python -m py_compile scripts/audit_locked_basal_omdrev2_324.py
+          PYTHONPATH=scripts python - <<'PY'
+          import numpy as np
+          from audit_locked_basal_omdrev2_324 import joined_masks
+          a=np.array([True,True,True,True,False])
+          g=np.array([2.,0.,-1.,np.nan,30.])
+          m15=np.array([True,True,False,True,True])
+          m18=np.array([True,False,True,True,True])
+          o=joined_masks(a,g,m15,m18)
+          assert o["G_valid"].tolist()==[True,True,True,False,False]
+          assert o["G_zero"].tolist()==[False,True,False,False,False]
+          assert o["G_negative"].tolist()==[False,False,True,False,False]
+          assert o["G_positive_both_anchors_m3"].tolist()==[True,False,False,False,False]
+          print("PASS_SYNTHETIC_MASK_LOGIC_ONLY_324")
+          PY
+      - name: Verify the original SLU 2015 and SGD2 biomass source clips
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster --output /tmp/biomass_source_validation_324.json
+      - name: Retrieve genuine official NMD2018 native 10m forest raster
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile("/tmp/nmd/nmd2018_bd.zip") as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              assert len(members)==1
+              with z.open(members[0]) as src, open("/tmp/nmd/nmd2018_bd_source.tif","wb") as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open("/tmp/nmd/nmd2018_bd_source.tif") as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("PASS_NATIVE_NMD2018_EPSG3006_324")
+          PY
+      - name: Rebuild real dated 2003-2018 harvest timeline on native 25m EPSG3006
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_324.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_324.json
+      - name: Load cached, original, verified structural raster clips
+        run: bash scripts/load_structure_release_282.sh /tmp/original_structure_276
+      - name: Load and hash-verify original native SLU modelled age 2010
+        run: |
+          mkdir -p /tmp/age2010-324
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/age2010-324 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010-324 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Retrieve original PR287 true same-cell population evidence
+        run: |
+          mkdir -p /tmp/source287
+          gh run download 48571956717 --repo "$GH_REPO" \
+            --name m3-exact-same-cell-source-intersection-287 --dir /tmp/source287
+          test -s /tmp/source287/m3_exact_source_overlap_287.json
+          test -s docs/data/bonitet_growth_reference_321.json
+      - name: Analyze official omdrev2 basal area on exact PR287 1,286,044 cell forest population
+        run: |
+          PYTHONPATH=scripts python scripts/audit_locked_basal_omdrev2_324.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --age2010 /tmp/age2010-324/lulea_forest_age_2010_source_crs_clip.tif \
+            --source287 /tmp/source287/m3_exact_source_overlap_287.json \
+            --source321 docs/data/bonitet_growth_reference_321.json \
+            --workdir /tmp/basal-locked-324 \
+            --output /tmp/basal_locked_full_source_324.json
+      - name: Verify real G population, identical original 17 blocks and physical-growth stop rules
+        run: |
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/basal_locked_full_source_324.json",encoding="utf-8"))
+          c=x["exact_same_cell_counts"]
+          assert x["status"]=="REAL_FULL_LOCKED_BASAL_OMDREV2_SOURCE_OVERLAP_324_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["analysis_cell_m"]==25
+          assert x["locked_forest_cells"]==1286044
+          assert math.isclose(x["locked_area_ha"],80377.75,abs_tol=1e-8)
+          assert x["full_raster_grid_reprojection_done_before_cell_join"] is True
+          assert x["2010_age_native_crs"]=="EPSG:3021"
+          assert len(x["geographic_20km_blocks"])==17
+          assert c["locked"]==1286044
+          assert c["age2010"]==1144460
+          assert c["sis_both"]==1060581
+          assert c["2015_m3"]==934876
+          assert c["2018_m3"]==935200
+          assert c["G_valid"]==c["G_zero"]+c["G_negative"]+c["G_positive"]
+          assert c["G_missing"]+c["G_valid"]==c["locked"]
+          assert 0<c["G_positive"]<=c["G_valid"]
+          assert 0<=c["G_positive_both_anchors_m3"]<=c["both_anchors_m3"]
+          assert all(sum(b[k] for b in x["geographic_20km_blocks"])==c[k]
+                     for k in ("locked","G_positive","G_valid","2015_m3","2018_m3","both_anchors_m3"))
+          assert x["true_both_anchor_m3_intersection_observed"] is True
+          assert x["G_units_and_scale_fully_certified_as_m2_per_ha"] is False
+          assert x["G_observation_date_known_per_pixel"] is False
+          assert x["Dgv_as_Dq_or_stem_count_N_inferred"] is False
+          assert x["Heureka_stand_or_tree_growth_model_calibrated"] is False
+          assert x["physical_biomass_growth_model_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          print("PASS_TRUE_FULL_LOCKED_BASAL_G_COHORT_324_NO_V4")
+          PY
+      - name: Upload small aggregate numeric audit only, no raw GIS or private clips
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-locked-omdrev2-basal-stand-input-324
+          path: /tmp/basal_locked_full_source_324.json
+          retention-days: 30
