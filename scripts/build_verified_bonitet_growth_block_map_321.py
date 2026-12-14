@@ -182,7 +182,7 @@ def aggregate(pr317, rse):
     check(isinstance(source_rows, list) and len(source_rows) > 100,
           "Real source block strata absent")
 
-    totals = defaultdict(lambda: defaultdict(float))
+    totals = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
     def add(kind, east, north, row):
         t = totals[(east, north)][kind]
         n = int(row["cells"])
