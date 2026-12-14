@@ -16,7 +16,7 @@ Godkänd källkörning **GitHub Actions #49266205906** med en JSON-artifact `rea
 - Medelfelssidan anger att medelfelen är skattade under antagande om **OSU (obundet slumpmässigt urval)**. Därmed är detta urvalsosäkerhet enligt SLU:s metod, inte validering av Luleås modellraster.
 - **Norrbotten exklusive formellt skydd 2020**, ett nioårsmedelvärde av tillväxtåren **2016–2024**:
 
-| Åldersklass | Uppmätt medeltillväxt, m³sk/ha/år | Relativt medelfel, % | Ungefärlig marginal ±1,96×SE, m³sk/ha/år |
+| Åldersklass | Skattad medeltillväxt, m³sk/ha/år | Relativt medelfel, % | Ungefärlig marginal ±1,96×SE, m³sk/ha/år |
 |---|---:|---:|---:|
 | 0–20 | 0,7 | 2,9 | ±0,04 |
 | 21–40 | 3,9 | 2,3 | ±0,18 |
