@@ -1,0 +1,93 @@
+name: Audit documented G units scan metadata and actual Heureka register requirements 325
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_heureka_g_unit_date_readiness_325.py"
+      - "scripts/publish_heureka_g_source_325.sh"
+      - "docs/heureka-g-datum-och-register-325.md"
+      - ".github/workflows/audit-heureka-basal-unit-date-325.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_heureka_g_unit_date_readiness_325.py"
+      - "scripts/publish_heureka_g_source_325.sh"
+      - "docs/heureka-g-datum-och-register-325.md"
+      - ".github/workflows/audit-heureka-basal-unit-date-325.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-verified-G-325-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch original successful real omdrev2 G locked raster audit PR324
+        run: |
+          mkdir -p /tmp/source324
+          gh run download 49290651920 --repo "$GH_REPO" \
+            --name real-locked-omdrev2-basal-stand-input-324 --dir /tmp/source324
+          test -s /tmp/source324/basal_locked_full_source_324.json
+          test -s docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json
+      - name: Verify source and Heureka register logic without estimating biological growth
+        run: |
+          python -m py_compile scripts/audit_heureka_g_unit_date_readiness_325.py
+          bash -n scripts/publish_heureka_g_source_325.sh
+          python scripts/audit_heureka_g_unit_date_readiness_325.py \
+            --source324 /tmp/source324/basal_locked_full_source_324.json \
+            --scan-index docs/data/sgd2_omdrev2_skanningsdatum_2018_qa.json \
+            --output /tmp/heureka_g_unit_scan_readiness_325.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/heureka_g_unit_scan_readiness_325.json",encoding="utf-8"))
+          assert x["status"]=="OFFICIAL_PRODUCT_UNIT_AND_HEUREKA_G_DGV_FEASIBILITY_325_NOT_PHYSICAL_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["analysis_cell_m"]==25
+          assert x["locked_forest_cells"]==1286044
+          assert x["source_count_20km_blocks"]==17
+          c=x["numeric_G_original_same_cell_counts"]
+          assert c["G_valid"]==1259873 and c["G_positive"]==1259534
+          assert c["G_positive_both_anchors_m3"]==934864
+          assert c["G_missing"]==26171 and c["G_zero"]==339
+          assert x["G_positive_with_both_anchor_source_masks_upper_bound_cells"]==934864
+          assert math.isclose(x["G_valid_coverage_percent"],97.9649996423,abs_tol=1e-6)
+          u=x["official_product_unit_evidence"]
+          assert u["official_product_definition_m2ha"] is True
+          assert u["original_downloaded_zip_unit_tag_available"] is False
+          assert u["physical_units_of_original_zip_independently_certified"] is False
+          assert u["same_pixel_zip_vs_image_service_numeric_equivalence_verified"] is False
+          t=x["official_omdrev2_scan_metadata_prior_separate_grid"]
+          assert t["dated_tiles"]==614 and t["scan_years_tile_count"]=={"2018":614}
+          assert t["same_1286044_locked_pixel_scan_date_intersection_measured"] is False
+          h=x["heureka_register_actual_requirement"]
+          assert h["G_plus_DGV_is_structurally_permitted_without_direct_N"] is True
+          assert h["stem_number_N_is_individually_mandatory"] is False
+          assert h["full_Heureka_import_eligibility_count"] is None
+          assert h["growth_model_verified"] is False
+          assert x["no_N_inferred"] and x["no_annual_growth_inferred"] and x["no_V4_authorized"]
+          assert x["V2_V3_changed"] is False
+          print("PASS_REAL_PR324_G_SKS_DOCUMENTED_SOURCE_AND_HEUREKA_REGISTER_325")
+          PY
+      - name: Upload small, actual verified sources and decision ledger
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-real-G-324-and-heureka-source-decision-325
+          path: |
+            /tmp/source324/basal_locked_full_source_324.json
+            /tmp/heureka_g_unit_scan_readiness_325.json
+      - name: After main merge archive real small JSON evidence using latest-main safe retry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/source324/basal_locked_full_source_324.json docs/data/basal_locked_full_source_324.json
+          cp /tmp/heureka_g_unit_scan_readiness_325.json docs/data/heureka_g_unit_scan_readiness_325.json
+          bash scripts/publish_heureka_g_source_325.sh
