@@ -1,0 +1,3140 @@
+{
+  "status": "VERIFIED_20KM_BLOCK_SIS_BONITET_REFERENCE_AND_NORRBOTTEN_GROWTH_321_NOT_PHYSICAL_GROWTH",
+  "original_source_pr317_run": 49233725641,
+  "original_source_pr320_run": 49269527779,
+  "analysis_native_grid_crs": "EPSG:3006",
+  "analysis_native_cell_m": 25,
+  "map_vector_crs": "EPSG:4326",
+  "leaflet_display_crs": "EPSG:3857",
+  "original_locked_forest_cells": 1286044,
+  "original_locked_forest_area_ha": 80377.75,
+  "number_source_20km_blocks": 17,
+  "number_blocks_with_under1000_locked_cells": 2,
+  "SIS_maps_are_two_descriptions_of_same_1286044_cells_not_distinct_forests": true,
+  "pr317_fully_reprojected_all_original_raster_grids_before_cell_join": true,
+  "grid_20km_squares_are_not_forest_cover_or_exact_municipal_outline": true,
+  "municipality_boundary_is_separate_EPSG4326_working_geometry": true,
+  "site_indicating_species_cannot_be_chosen_by_dominant_modelled_species": true,
+  "all_reference_values_in_m3sk_per_ha_year_not_tTS": true,
+  "original_source_biomass_tTS_deltas_are_not_empirical_growth": true,
+  "no_local_2003_2018_growth_rate_inferred": true,
+  "original_SIS_county_zip_product_version_matches_2026_documentation_proven": false,
+  "source_species_specific_bonitet_function_is_conditional_not_actual": true,
+  "bonitet_lookup_only_on_H100_supported_range_no_extrapolation": true,
+  "caution_regional_means_different_populations_and_periods": true,
+  "no_volume_to_dry_biomass_conversion": true,
+  "new_V4_authorized": false,
+  "V2_V3_changed": false,
+  "overview_each_SIS_map_separately": {
+    "pine": {
+      "locked_cells": 1286044,
+      "H100_valid_cells": 1060581,
+      "H100_table_eligible_cells": 1059037,
+      "H100_table_coverage_percent": 82.34842664792184,
+      "conditional_site_bonitet_min_m3sk_ha_year": 3.5055069841752378,
+      "conditional_site_bonitet_max_m3sk_ha_year": 4.073882121210118,
+      "actual_Lulea_mean_bonitet": false,
+      "exact_national_regional_population_match": false,
+      "original_product_delta_tTS_ha_NOT_GROWTH": 8.032408955363666
+    },
+    "spruce": {
+      "locked_cells": 1286044,
+      "H100_valid_cells": 1061039,
+      "H100_table_eligible_cells": 1059974,
+      "H100_table_coverage_percent": 82.42128574138988,
+      "conditional_site_bonitet_min_m3sk_ha_year": 3.3623571427223276,
+      "conditional_site_bonitet_max_m3sk_ha_year": 3.6751350976533192,
+      "actual_Lulea_mean_bonitet": false,
+      "exact_national_regional_population_match": false,
+      "original_product_delta_tTS_ha_NOT_GROWTH": 8.032408955363666
+    }
+  },
+  "official_growth_reference": {
+    "source": "SLU PxWeb 3.31c and separately published relative medelfel",
+    "source_table_url": "https://skogsstatistik.slu.se/pxweb/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px/",
+    "source_RSE_table_url": "https://skogsstatistik.slu.se/pxweb/sv/OffStat_medelfel/OffStat_medelfel__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tabmf.px",
+    "nominal_average_growth_year": 2020,
+    "growth_years": [
+      2016,
+      2024
+    ],
+    "population": "productive forest land outside formally protected areas",
+    "norrbotten": {
+      "mean_increment_m3sk_ha_year": 3.0,
+      "relative_standard_error_percent": 1.2
+    },
+    "n_norrland": {
+      "mean_increment_m3sk_ha_year": 3.5,
+      "relative_standard_error_percent": 0.9
+    },
+    "county_region_samples_independent": false,
+    "measured_local_Lulea_growth": false,
+    "annual_one_year_measurement": false
+  },
+  "external_bonitet_and_comparison_references": {
+    "Skogskunskap": {
+      "title": "Hur snabbt växer skogen?",
+      "url": "https://www.skogskunskap.se/aga-skog/fakta-om-skogen/fakta-om-skogen/hur-snabbt-vaxer-skogen/",
+      "last_corrected": "2026-06-02",
+      "northern_norrland_approx_mean_bonitet_m3sk_ha_year": 3.0,
+      "type": "regional visual illustration, not 10m/25m raster"
+    },
+    "SLU_Skogsdata_2025": {
+      "title": "Skogsdata 2025, tabell 3.11b, medelbonitet 2020-2024",
+      "url": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/skogsdata/skogsdata_2025_web.pdf#page=113",
+      "forest_land": "productive forest land",
+      "n_norrland_outside_formal_protection_m3sk_ha_year": 3.2,
+      "n_norrland_inside_formal_protection_m3sk_ha_year": 2.4,
+      "n_norrland_all_m3sk_ha_year": 3.1,
+      "inventory_years": [
+        2020,
+        2024
+      ],
+      "type": "Riksskogstaxeringen design-based regional mean bonitet"
+    },
+    "SLU_report_558_2025": {
+      "title": "Fridman och Nilsson 2025, Skogstillstandets utveckling sedan 1993, tabell 10, s.80",
+      "url": "https://pub.epsilon.slu.se/36526/1/fridman-j-et-al-20250314.pdf#page=83",
+      "region": "Norra Norrland",
+      "growth_reference_year": 2018,
+      "northern_norrland_all_owners_bonitet_m3sk_ha_year": 3.2,
+      "northern_norrland_all_owners_volume_growth_m3sk_ha_year": 3.2,
+      "published_growth_divided_by_bonitet_percent": 101,
+      "type": "regional volume increment / site productivity, not tree dry-mass change",
+      "same_population_as_Lulea_NMD_mask": false
+    }
+  },
+  "geojson_blocks": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "E39_N364",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.0632518,
+                65.5208065
+              ],
+              [
+                21.1170141,
+                65.5186407
+              ],
+              [
+                21.1707666,
+                65.5164559
+              ],
+              [
+                21.224509,
+                65.5142522
+              ],
+              [
+                21.2782414,
+                65.5120294
+              ],
+              [
+                21.3319637,
+                65.5097876
+              ],
+              [
+                21.3856758,
+                65.5075268
+              ],
+              [
+                21.4393775,
+                65.5052471
+              ],
+              [
+                21.4930689,
+                65.5029484
+              ],
+              [
+                21.4986343,
+                65.5252348
+              ],
+              [
+                21.5042102,
+                65.5475209
+              ],
+              [
+                21.5097966,
+                65.5698067
+              ],
+              [
+                21.5153936,
+                65.5920922
+              ],
+              [
+                21.5210012,
+                65.6143773
+              ],
+              [
+                21.5266194,
+                65.6366622
+              ],
+              [
+                21.5322482,
+                65.6589467
+              ],
+              [
+                21.5378877,
+                65.6812309
+              ],
+              [
+                21.4838321,
+                65.6835486
+              ],
+              [
+                21.4297658,
+                65.6858472
+              ],
+              [
+                21.3756891,
+                65.6881266
+              ],
+              [
+                21.3216019,
+                65.690387
+              ],
+              [
+                21.2675043,
+                65.6926282
+              ],
+              [
+                21.2133965,
+                65.6948502
+              ],
+              [
+                21.1592784,
+                65.6970531
+              ],
+              [
+                21.1051503,
+                65.6992368
+              ],
+              [
+                21.0998782,
+                65.676934
+              ],
+              [
+                21.0946161,
+                65.6546309
+              ],
+              [
+                21.089364,
+                65.6323276
+              ],
+              [
+                21.0841218,
+                65.6100239
+              ],
+              [
+                21.0788895,
+                65.58772
+              ],
+              [
+                21.0736671,
+                65.5654158
+              ],
+              [
+                21.0684546,
+                65.5431113
+              ],
+              [
+                21.0632518,
+                65.5208065
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E39_N364",
+          "east_20km_index": 39,
+          "north_20km_index": 364,
+          "locked_forest_cells": 43258,
+          "locked_forest_area_ha": 2703.625,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 43258,
+            "H100_valid_cells": 43152,
+            "H100_table_eligible_cells": 43088,
+            "H100_table_coverage_percent": 99.60700910814185,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.588204372447072,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.167017499071677,
+            "mean_original_SLU2015_biomass_tTS_ha": 90.46720452449537,
+            "mean_original_SGD2_biomass_tTS_ha": 102.54245516036265,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 12.075250635867263,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 43258,
+            "H100_valid_cells": 43179,
+            "H100_table_eligible_cells": 43127,
+            "H100_table_coverage_percent": 99.69716584215637,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.355553365640984,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.6667980615391453,
+            "mean_original_SLU2015_biomass_tTS_ha": 90.46720452449539,
+            "mean_original_SGD2_biomass_tTS_ha": 102.54245516036265,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 12.075250635867263,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E39_N365",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.1051503,
+                65.6992368
+              ],
+              [
+                21.1592784,
+                65.6970531
+              ],
+              [
+                21.2133965,
+                65.6948502
+              ],
+              [
+                21.2675043,
+                65.6926282
+              ],
+              [
+                21.3216019,
+                65.690387
+              ],
+              [
+                21.3756891,
+                65.6881266
+              ],
+              [
+                21.4297658,
+                65.6858472
+              ],
+              [
+                21.4838321,
+                65.6835486
+              ],
+              [
+                21.5378877,
+                65.6812309
+              ],
+              [
+                21.5435379,
+                65.7035148
+              ],
+              [
+                21.5491988,
+                65.7257983
+              ],
+              [
+                21.5548704,
+                65.7480816
+              ],
+              [
+                21.5605529,
+                65.7703645
+              ],
+              [
+                21.5662462,
+                65.7926471
+              ],
+              [
+                21.5719503,
+                65.8149294
+              ],
+              [
+                21.5776653,
+                65.8372114
+              ],
+              [
+                21.5833912,
+                65.859493
+              ],
+              [
+                21.5289658,
+                65.86183
+              ],
+              [
+                21.4745297,
+                65.8641477
+              ],
+              [
+                21.4200828,
+                65.8664462
+              ],
+              [
+                21.3656252,
+                65.8687253
+              ],
+              [
+                21.311157,
+                65.8709852
+              ],
+              [
+                21.2566783,
+                65.8732257
+              ],
+              [
+                21.2021892,
+                65.8754469
+              ],
+              [
+                21.1476898,
+                65.8776488
+              ],
+              [
+                21.1423369,
+                65.8553483
+              ],
+              [
+                21.1369941,
+                65.8330475
+              ],
+              [
+                21.1316615,
+                65.8107465
+              ],
+              [
+                21.1263391,
+                65.7884451
+              ],
+              [
+                21.1210268,
+                65.7661435
+              ],
+              [
+                21.1157246,
+                65.7438415
+              ],
+              [
+                21.1104324,
+                65.7215393
+              ],
+              [
+                21.1051503,
+                65.6992368
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E39_N365",
+          "east_20km_index": 39,
+          "north_20km_index": 365,
+          "locked_forest_cells": 78,
+          "locked_forest_area_ha": 4.875,
+          "edge_block_fewer_than_1000_forest_cells": true,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 78,
+            "H100_valid_cells": 78,
+            "H100_table_eligible_cells": 78,
+            "H100_table_coverage_percent": 100.0,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4499999999999997,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.009615384615385,
+            "mean_original_SLU2015_biomass_tTS_ha": 80.46794871794872,
+            "mean_original_SGD2_biomass_tTS_ha": 94.06042773907001,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 13.592479021121294,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 78,
+            "H100_valid_cells": 78,
+            "H100_table_eligible_cells": 78,
+            "H100_table_coverage_percent": 100.0,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.277564102564102,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.5730769230769224,
+            "mean_original_SLU2015_biomass_tTS_ha": 80.46794871794872,
+            "mean_original_SGD2_biomass_tTS_ha": 94.06042773907001,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 13.592479021121294,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E40_N363",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.44892,
+                65.324646
+              ],
+              [
+                21.5022422,
+                65.3223472
+              ],
+              [
+                21.5555541,
+                65.3200297
+              ],
+              [
+                21.6088555,
+                65.3176933
+              ],
+              [
+                21.6621465,
+                65.3153382
+              ],
+              [
+                21.7154269,
+                65.3129643
+              ],
+              [
+                21.7686967,
+                65.3105716
+              ],
+              [
+                21.8219557,
+                65.3081601
+              ],
+              [
+                21.8752039,
+                65.3057299
+              ],
+              [
+                21.881042,
+                65.3279994
+              ],
+              [
+                21.886891,
+                65.3502687
+              ],
+              [
+                21.892751,
+                65.3725375
+              ],
+              [
+                21.8986219,
+                65.3948061
+              ],
+              [
+                21.9045039,
+                65.4170743
+              ],
+              [
+                21.9103968,
+                65.4393421
+              ],
+              [
+                21.9163009,
+                65.4616096
+              ],
+              [
+                21.9222161,
+                65.4838768
+              ],
+              [
+                21.8686107,
+                65.486327
+              ],
+              [
+                21.8149944,
+                65.4887583
+              ],
+              [
+                21.7613671,
+                65.4911706
+              ],
+              [
+                21.7077289,
+                65.4935641
+              ],
+              [
+                21.6540799,
+                65.4959386
+              ],
+              [
+                21.6004201,
+                65.4982941
+              ],
+              [
+                21.5467498,
+                65.5006308
+              ],
+              [
+                21.4930689,
+                65.5029484
+              ],
+              [
+                21.4875139,
+                65.4806617
+              ],
+              [
+                21.4819694,
+                65.4583747
+              ],
+              [
+                21.4764353,
+                65.4360873
+              ],
+              [
+                21.4709116,
+                65.4137997
+              ],
+              [
+                21.4653983,
+                65.3915117
+              ],
+              [
+                21.4598952,
+                65.3692234
+              ],
+              [
+                21.4544025,
+                65.3469349
+              ],
+              [
+                21.44892,
+                65.324646
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E40_N363",
+          "east_20km_index": 40,
+          "north_20km_index": 363,
+          "locked_forest_cells": 26852,
+          "locked_forest_area_ha": 1678.25,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 26852,
+            "H100_valid_cells": 23041,
+            "H100_table_eligible_cells": 23031,
+            "H100_table_coverage_percent": 85.77014747504842,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4924883852199224,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.058382180539277,
+            "mean_original_SLU2015_biomass_tTS_ha": 89.61527074347589,
+            "mean_original_SGD2_biomass_tTS_ha": 94.03444234896537,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 4.4191716054894785,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 26852,
+            "H100_valid_cells": 23041,
+            "H100_table_eligible_cells": 23036,
+            "H100_table_coverage_percent": 85.78876806196931,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4723541413440344,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.8072343288765436,
+            "mean_original_SLU2015_biomass_tTS_ha": 89.61527074347589,
+            "mean_original_SGD2_biomass_tTS_ha": 94.03444234896537,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 4.4191716054894785,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E40_N364",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.4930689,
+                65.5029484
+              ],
+              [
+                21.5467498,
+                65.5006308
+              ],
+              [
+                21.6004201,
+                65.4982941
+              ],
+              [
+                21.6540799,
+                65.4959386
+              ],
+              [
+                21.7077289,
+                65.4935641
+              ],
+              [
+                21.7613671,
+                65.4911706
+              ],
+              [
+                21.8149944,
+                65.4887583
+              ],
+              [
+                21.8686107,
+                65.486327
+              ],
+              [
+                21.9222161,
+                65.4838768
+              ],
+              [
+                21.9281423,
+                65.5061436
+              ],
+              [
+                21.9340798,
+                65.5284101
+              ],
+              [
+                21.9400284,
+                65.5506762
+              ],
+              [
+                21.9459883,
+                65.572942
+              ],
+              [
+                21.9519594,
+                65.5952074
+              ],
+              [
+                21.9579417,
+                65.6174725
+              ],
+              [
+                21.9639354,
+                65.6397373
+              ],
+              [
+                21.9699405,
+                65.6620016
+              ],
+              [
+                21.9159728,
+                65.6644721
+              ],
+              [
+                21.8619938,
+                65.6669234
+              ],
+              [
+                21.8080037,
+                65.6693557
+              ],
+              [
+                21.7540024,
+                65.671769
+              ],
+              [
+                21.69999,
+                65.6741631
+              ],
+              [
+                21.6459668,
+                65.6765381
+              ],
+              [
+                21.5919326,
+                65.6788941
+              ],
+              [
+                21.5378877,
+                65.6812309
+              ],
+              [
+                21.5322482,
+                65.6589467
+              ],
+              [
+                21.5266194,
+                65.6366622
+              ],
+              [
+                21.5210012,
+                65.6143773
+              ],
+              [
+                21.5153936,
+                65.5920922
+              ],
+              [
+                21.5097966,
+                65.5698067
+              ],
+              [
+                21.5042102,
+                65.5475209
+              ],
+              [
+                21.4986343,
+                65.5252348
+              ],
+              [
+                21.4930689,
+                65.5029484
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E40_N364",
+          "east_20km_index": 40,
+          "north_20km_index": 364,
+          "locked_forest_cells": 217773,
+          "locked_forest_area_ha": 13610.8125,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 217773,
+            "H100_valid_cells": 200808,
+            "H100_table_eligible_cells": 200341,
+            "H100_table_coverage_percent": 91.9953345915242,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.5391722113795843,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.1109196320273975,
+            "mean_original_SLU2015_biomass_tTS_ha": 94.40973360624908,
+            "mean_original_SGD2_biomass_tTS_ha": 102.62897062481812,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.219237018569064,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 217773,
+            "H100_valid_cells": 200967,
+            "H100_table_eligible_cells": 200616,
+            "H100_table_coverage_percent": 92.12161287211913,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.418510487697824,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.7425870817880513,
+            "mean_original_SLU2015_biomass_tTS_ha": 94.40973360624905,
+            "mean_original_SGD2_biomass_tTS_ha": 102.62897062481812,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.219237018569064,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E40_N365",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.5378877,
+                65.6812309
+              ],
+              [
+                21.5919326,
+                65.6788941
+              ],
+              [
+                21.6459668,
+                65.6765381
+              ],
+              [
+                21.69999,
+                65.6741631
+              ],
+              [
+                21.7540024,
+                65.671769
+              ],
+              [
+                21.8080037,
+                65.6693557
+              ],
+              [
+                21.8619938,
+                65.6669234
+              ],
+              [
+                21.9159728,
+                65.6644721
+              ],
+              [
+                21.9699405,
+                65.6620016
+              ],
+              [
+                21.9759569,
+                65.6842657
+              ],
+              [
+                21.9819847,
+                65.7065294
+              ],
+              [
+                21.9880239,
+                65.7287927
+              ],
+              [
+                21.9940746,
+                65.7510557
+              ],
+              [
+                22.0001368,
+                65.7733183
+              ],
+              [
+                22.0062106,
+                65.7955805
+              ],
+              [
+                22.0122958,
+                65.8178425
+              ],
+              [
+                22.0183927,
+                65.840104
+              ],
+              [
+                21.9640573,
+                65.842595
+              ],
+              [
+                21.9097104,
+                65.8450667
+              ],
+              [
+                21.855352,
+                65.8475192
+              ],
+              [
+                21.8009822,
+                65.8499525
+              ],
+              [
+                21.7466011,
+                65.8523665
+              ],
+              [
+                21.6922089,
+                65.8547613
+              ],
+              [
+                21.6378055,
+                65.8571368
+              ],
+              [
+                21.5833912,
+                65.859493
+              ],
+              [
+                21.5776653,
+                65.8372114
+              ],
+              [
+                21.5719503,
+                65.8149294
+              ],
+              [
+                21.5662462,
+                65.7926471
+              ],
+              [
+                21.5605529,
+                65.7703645
+              ],
+              [
+                21.5548704,
+                65.7480816
+              ],
+              [
+                21.5491988,
+                65.7257983
+              ],
+              [
+                21.5435379,
+                65.7035148
+              ],
+              [
+                21.5378877,
+                65.6812309
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E40_N365",
+          "east_20km_index": 40,
+          "north_20km_index": 365,
+          "locked_forest_cells": 77980,
+          "locked_forest_area_ha": 4873.75,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 77980,
+            "H100_valid_cells": 77720,
+            "H100_table_eligible_cells": 77543,
+            "H100_table_coverage_percent": 99.4395998974096,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.577014043820833,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.153185974233654,
+            "mean_original_SLU2015_biomass_tTS_ha": 99.65501731215599,
+            "mean_original_SGD2_biomass_tTS_ha": 107.21656802017074,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.561550708014752,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 77980,
+            "H100_valid_cells": 77758,
+            "H100_table_eligible_cells": 77657,
+            "H100_table_coverage_percent": 99.58579122852014,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4151776401354685,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.7386842139150067,
+            "mean_original_SLU2015_biomass_tTS_ha": 99.65501731215599,
+            "mean_original_SGD2_biomass_tTS_ha": 107.21656802017074,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.561550708014752,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E40_N366",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.5833912,
+                65.859493
+              ],
+              [
+                21.6378055,
+                65.8571368
+              ],
+              [
+                21.6922089,
+                65.8547613
+              ],
+              [
+                21.7466011,
+                65.8523665
+              ],
+              [
+                21.8009822,
+                65.8499525
+              ],
+              [
+                21.855352,
+                65.8475192
+              ],
+              [
+                21.9097104,
+                65.8450667
+              ],
+              [
+                21.9640573,
+                65.842595
+              ],
+              [
+                22.0183927,
+                65.840104
+              ],
+              [
+                22.0245012,
+                65.8623652
+              ],
+              [
+                22.0306214,
+                65.884626
+              ],
+              [
+                22.0367532,
+                65.9068865
+              ],
+              [
+                22.0428968,
+                65.9291466
+              ],
+              [
+                22.0490521,
+                65.9514064
+              ],
+              [
+                22.0552192,
+                65.9736658
+              ],
+              [
+                22.0613982,
+                65.9959248
+              ],
+              [
+                22.0675889,
+                66.0181835
+              ],
+              [
+                22.0128803,
+                66.0206953
+              ],
+              [
+                21.9581598,
+                66.0231876
+              ],
+              [
+                21.9034277,
+                66.0256606
+              ],
+              [
+                21.8486839,
+                66.0281142
+              ],
+              [
+                21.7939286,
+                66.0305484
+              ],
+              [
+                21.7391619,
+                66.0329632
+              ],
+              [
+                21.6843838,
+                66.0353586
+              ],
+              [
+                21.6295944,
+                66.0377346
+              ],
+              [
+                21.6237802,
+                66.0154555
+              ],
+              [
+                21.6179772,
+                65.9931761
+              ],
+              [
+                21.6121852,
+                65.9708964
+              ],
+              [
+                21.6064044,
+                65.9486164
+              ],
+              [
+                21.6006345,
+                65.9263361
+              ],
+              [
+                21.5948758,
+                65.9040554
+              ],
+              [
+                21.589128,
+                65.8817744
+              ],
+              [
+                21.5833912,
+                65.859493
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E40_N366",
+          "east_20km_index": 40,
+          "north_20km_index": 366,
+          "locked_forest_cells": 50503,
+          "locked_forest_area_ha": 3156.4375,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 50503,
+            "H100_valid_cells": 50356,
+            "H100_table_eligible_cells": 50297,
+            "H100_table_coverage_percent": 99.59210343939964,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.5383044714396488,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.112658806688274,
+            "mean_original_SLU2015_biomass_tTS_ha": 100.75416146955689,
+            "mean_original_SGD2_biomass_tTS_ha": 108.1890878299155,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.434926360358589,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 50503,
+            "H100_valid_cells": 50387,
+            "H100_table_eligible_cells": 50338,
+            "H100_table_coverage_percent": 99.67328673544147,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.275897929993197,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.5710973816997047,
+            "mean_original_SLU2015_biomass_tTS_ha": 100.75416146955689,
+            "mean_original_SGD2_biomass_tTS_ha": 108.1890878299155,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.434926360358589,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E40_N367",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.6295944,
+                66.0377346
+              ],
+              [
+                21.6843838,
+                66.0353586
+              ],
+              [
+                21.7391619,
+                66.0329632
+              ],
+              [
+                21.7939286,
+                66.0305484
+              ],
+              [
+                21.8486839,
+                66.0281142
+              ],
+              [
+                21.9034277,
+                66.0256606
+              ],
+              [
+                21.9581598,
+                66.0231876
+              ],
+              [
+                22.0128803,
+                66.0206953
+              ],
+              [
+                22.0675889,
+                66.0181835
+              ],
+              [
+                22.0737916,
+                66.0404418
+              ],
+              [
+                22.0800061,
+                66.0626998
+              ],
+              [
+                22.0862327,
+                66.0849574
+              ],
+              [
+                22.0924712,
+                66.1072146
+              ],
+              [
+                22.0987217,
+                66.1294714
+              ],
+              [
+                22.1049842,
+                66.1517279
+              ],
+              [
+                22.1112589,
+                66.173984
+              ],
+              [
+                22.1175456,
+                66.1962398
+              ],
+              [
+                22.0624581,
+                66.1987726
+              ],
+              [
+                22.0073586,
+                66.2012859
+              ],
+              [
+                21.9522471,
+                66.2037797
+              ],
+              [
+                21.8971237,
+                66.2062539
+              ],
+              [
+                21.8419885,
+                66.2087086
+              ],
+              [
+                21.7868416,
+                66.2111436
+              ],
+              [
+                21.7316832,
+                66.2135592
+              ],
+              [
+                21.6765132,
+                66.2159551
+              ],
+              [
+                21.6706086,
+                66.1936787
+              ],
+              [
+                21.6647155,
+                66.171402
+              ],
+              [
+                21.6588338,
+                66.1491249
+              ],
+              [
+                21.6529634,
+                66.1268475
+              ],
+              [
+                21.6471043,
+                66.1045697
+              ],
+              [
+                21.6412564,
+                66.0822917
+              ],
+              [
+                21.6354198,
+                66.0600133
+              ],
+              [
+                21.6295944,
+                66.0377346
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E40_N367",
+          "east_20km_index": 40,
+          "north_20km_index": 367,
+          "locked_forest_cells": 15868,
+          "locked_forest_area_ha": 991.75,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 15868,
+            "H100_valid_cells": 15819,
+            "H100_table_eligible_cells": 15785,
+            "H100_table_coverage_percent": 99.4769347113688,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4413493823249968,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.002695597085837,
+            "mean_original_SLU2015_biomass_tTS_ha": 93.67242773684569,
+            "mean_original_SGD2_biomass_tTS_ha": 101.09301403076967,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.420586293923971,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 15868,
+            "H100_valid_cells": 15829,
+            "H100_table_eligible_cells": 15810,
+            "H100_table_coverage_percent": 99.63448449710108,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.242789373814068,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.531435800126507,
+            "mean_original_SLU2015_biomass_tTS_ha": 93.67242773684569,
+            "mean_original_SGD2_biomass_tTS_ha": 101.09301403076967,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.420586293923971,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E41_N363",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.8752039,
+                65.3057299
+              ],
+              [
+                21.9284412,
+                65.3032809
+              ],
+              [
+                21.9816676,
+                65.3008132
+              ],
+              [
+                22.0348829,
+                65.2983267
+              ],
+              [
+                22.088087,
+                65.2958215
+              ],
+              [
+                22.14128,
+                65.2932976
+              ],
+              [
+                22.1944617,
+                65.2907549
+              ],
+              [
+                22.2476319,
+                65.2881936
+              ],
+              [
+                22.3007908,
+                65.2856135
+              ],
+              [
+                22.3069826,
+                65.3078625
+              ],
+              [
+                22.313186,
+                65.3301112
+              ],
+              [
+                22.319401,
+                65.3523595
+              ],
+              [
+                22.3256277,
+                65.3746074
+              ],
+              [
+                22.331866,
+                65.3968549
+              ],
+              [
+                22.3381159,
+                65.4191021
+              ],
+              [
+                22.3443776,
+                65.4413489
+              ],
+              [
+                22.3506511,
+                65.4635953
+              ],
+              [
+                22.2971371,
+                65.4661965
+              ],
+              [
+                22.2436114,
+                65.4687789
+              ],
+              [
+                22.1900741,
+                65.4713424
+              ],
+              [
+                22.1365252,
+                65.4738871
+              ],
+              [
+                22.0829649,
+                65.4764128
+              ],
+              [
+                22.0293932,
+                65.4789197
+              ],
+              [
+                21.9758102,
+                65.4814077
+              ],
+              [
+                21.9222161,
+                65.4838768
+              ],
+              [
+                21.9163009,
+                65.4616096
+              ],
+              [
+                21.9103968,
+                65.4393421
+              ],
+              [
+                21.9045039,
+                65.4170743
+              ],
+              [
+                21.8986219,
+                65.3948061
+              ],
+              [
+                21.892751,
+                65.3725375
+              ],
+              [
+                21.886891,
+                65.3502687
+              ],
+              [
+                21.881042,
+                65.3279994
+              ],
+              [
+                21.8752039,
+                65.3057299
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E41_N363",
+          "east_20km_index": 41,
+          "north_20km_index": 363,
+          "locked_forest_cells": 41028,
+          "locked_forest_area_ha": 2564.25,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 41028,
+            "H100_valid_cells": 28200,
+            "H100_table_eligible_cells": 28185,
+            "H100_table_coverage_percent": 68.69698742322316,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 2.8557849920170244,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.340682987404628,
+            "mean_original_SLU2015_biomass_tTS_ha": 81.09399272038775,
+            "mean_original_SGD2_biomass_tTS_ha": 85.46922306416589,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 4.375230343778147,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 41028,
+            "H100_valid_cells": 28202,
+            "H100_table_eligible_cells": 28190,
+            "H100_table_coverage_percent": 68.7091742224822,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.226511174175244,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.51207520397304,
+            "mean_original_SLU2015_biomass_tTS_ha": 81.09399272038775,
+            "mean_original_SGD2_biomass_tTS_ha": 85.46922306416589,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 4.375230343778147,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E41_N364",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.9222161,
+                65.4838768
+              ],
+              [
+                21.9758102,
+                65.4814077
+              ],
+              [
+                22.0293932,
+                65.4789197
+              ],
+              [
+                22.0829649,
+                65.4764128
+              ],
+              [
+                22.1365252,
+                65.4738871
+              ],
+              [
+                22.1900741,
+                65.4713424
+              ],
+              [
+                22.2436114,
+                65.4687789
+              ],
+              [
+                22.2971371,
+                65.4661965
+              ],
+              [
+                22.3506511,
+                65.4635953
+              ],
+              [
+                22.3569363,
+                65.4858413
+              ],
+              [
+                22.3632333,
+                65.5080869
+              ],
+              [
+                22.3695422,
+                65.5303322
+              ],
+              [
+                22.375863,
+                65.5525771
+              ],
+              [
+                22.3821957,
+                65.5748216
+              ],
+              [
+                22.3885403,
+                65.5970657
+              ],
+              [
+                22.3948969,
+                65.6193094
+              ],
+              [
+                22.4012655,
+                65.6415527
+              ],
+              [
+                22.3473911,
+                65.6441754
+              ],
+              [
+                22.2935048,
+                65.6467791
+              ],
+              [
+                22.2396066,
+                65.6493638
+              ],
+              [
+                22.1856966,
+                65.6519294
+              ],
+              [
+                22.1317749,
+                65.654476
+              ],
+              [
+                22.0778416,
+                65.6570036
+              ],
+              [
+                22.0238968,
+                65.6595122
+              ],
+              [
+                21.9699405,
+                65.6620016
+              ],
+              [
+                21.9639354,
+                65.6397373
+              ],
+              [
+                21.9579417,
+                65.6174725
+              ],
+              [
+                21.9519594,
+                65.5952074
+              ],
+              [
+                21.9459883,
+                65.572942
+              ],
+              [
+                21.9400284,
+                65.5506762
+              ],
+              [
+                21.9340798,
+                65.5284101
+              ],
+              [
+                21.9281423,
+                65.5061436
+              ],
+              [
+                21.9222161,
+                65.4838768
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E41_N364",
+          "east_20km_index": 41,
+          "north_20km_index": 364,
+          "locked_forest_cells": 165115,
+          "locked_forest_area_ha": 10319.6875,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 165115,
+            "H100_valid_cells": 118493,
+            "H100_table_eligible_cells": 118356,
+            "H100_table_coverage_percent": 71.68094964115919,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.5715375646355056,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.146415475345564,
+            "mean_original_SLU2015_biomass_tTS_ha": 99.82494927777685,
+            "mean_original_SGD2_biomass_tTS_ha": 107.60479084072293,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.77984156294608,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 165115,
+            "H100_valid_cells": 118549,
+            "H100_table_eligible_cells": 118418,
+            "H100_table_coverage_percent": 71.71849922781092,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4759897144015266,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.8122346264926104,
+            "mean_original_SLU2015_biomass_tTS_ha": 99.82494927777685,
+            "mean_original_SGD2_biomass_tTS_ha": 107.60479084072293,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 7.779841562946078,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E41_N365",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                21.9699405,
+                65.6620016
+              ],
+              [
+                22.0238968,
+                65.6595122
+              ],
+              [
+                22.0778416,
+                65.6570036
+              ],
+              [
+                22.1317749,
+                65.654476
+              ],
+              [
+                22.1856966,
+                65.6519294
+              ],
+              [
+                22.2396066,
+                65.6493638
+              ],
+              [
+                22.2935048,
+                65.6467791
+              ],
+              [
+                22.3473911,
+                65.6441754
+              ],
+              [
+                22.4012655,
+                65.6415527
+              ],
+              [
+                22.4076461,
+                65.6637957
+              ],
+              [
+                22.4140388,
+                65.6860382
+              ],
+              [
+                22.4204436,
+                65.7082804
+              ],
+              [
+                22.4268606,
+                65.7305222
+              ],
+              [
+                22.4332897,
+                65.7527636
+              ],
+              [
+                22.439731,
+                65.7750046
+              ],
+              [
+                22.4461846,
+                65.7972452
+              ],
+              [
+                22.4526504,
+                65.8194854
+              ],
+              [
+                22.3984104,
+                65.8221299
+              ],
+              [
+                22.3441581,
+                65.8247551
+              ],
+              [
+                22.2898938,
+                65.8273612
+              ],
+              [
+                22.2356173,
+                65.8299482
+              ],
+              [
+                22.1813289,
+                65.8325159
+              ],
+              [
+                22.1270286,
+                65.8350645
+              ],
+              [
+                22.0727165,
+                65.8375938
+              ],
+              [
+                22.0183927,
+                65.840104
+              ],
+              [
+                22.0122958,
+                65.8178425
+              ],
+              [
+                22.0062106,
+                65.7955805
+              ],
+              [
+                22.0001368,
+                65.7733183
+              ],
+              [
+                21.9940746,
+                65.7510557
+              ],
+              [
+                21.9880239,
+                65.7287927
+              ],
+              [
+                21.9819847,
+                65.7065294
+              ],
+              [
+                21.9759569,
+                65.6842657
+              ],
+              [
+                21.9699405,
+                65.6620016
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E41_N365",
+          "east_20km_index": 41,
+          "north_20km_index": 365,
+          "locked_forest_cells": 206132,
+          "locked_forest_area_ha": 12883.25,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 206132,
+            "H100_valid_cells": 196907,
+            "H100_table_eligible_cells": 196605,
+            "H100_table_coverage_percent": 95.3782042574661,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.5895969075048866,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.168650339513232,
+            "mean_original_SLU2015_biomass_tTS_ha": 94.216483046438,
+            "mean_original_SGD2_biomass_tTS_ha": 102.69662263505558,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.480139588617591,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 206132,
+            "H100_valid_cells": 196974,
+            "H100_table_eligible_cells": 196790,
+            "H100_table_coverage_percent": 95.46795257407875,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.439505056151175,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.7676645154733217,
+            "mean_original_SLU2015_biomass_tTS_ha": 94.21648304643799,
+            "mean_original_SGD2_biomass_tTS_ha": 102.69662263505558,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.480139588617588,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E41_N366",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.0183927,
+                65.840104
+              ],
+              [
+                22.0727165,
+                65.8375938
+              ],
+              [
+                22.1270286,
+                65.8350645
+              ],
+              [
+                22.1813289,
+                65.8325159
+              ],
+              [
+                22.2356173,
+                65.8299482
+              ],
+              [
+                22.2898938,
+                65.8273612
+              ],
+              [
+                22.3441581,
+                65.8247551
+              ],
+              [
+                22.3984104,
+                65.8221299
+              ],
+              [
+                22.4526504,
+                65.8194854
+              ],
+              [
+                22.4591286,
+                65.8417253
+              ],
+              [
+                22.4656191,
+                65.8639647
+              ],
+              [
+                22.4721219,
+                65.8862037
+              ],
+              [
+                22.4786372,
+                65.9084423
+              ],
+              [
+                22.4851649,
+                65.9306806
+              ],
+              [
+                22.4917051,
+                65.9529184
+              ],
+              [
+                22.4982578,
+                65.9751559
+              ],
+              [
+                22.504823,
+                65.9973929
+              ],
+              [
+                22.4502119,
+                66.0000594
+              ],
+              [
+                22.3955882,
+                66.0027066
+              ],
+              [
+                22.3409522,
+                66.0053344
+              ],
+              [
+                22.2863038,
+                66.0079429
+              ],
+              [
+                22.2316432,
+                66.0105321
+              ],
+              [
+                22.1769705,
+                66.0131019
+              ],
+              [
+                22.1222857,
+                66.0156524
+              ],
+              [
+                22.0675889,
+                66.0181835
+              ],
+              [
+                22.0613982,
+                65.9959248
+              ],
+              [
+                22.0552192,
+                65.9736658
+              ],
+              [
+                22.0490521,
+                65.9514064
+              ],
+              [
+                22.0428968,
+                65.9291466
+              ],
+              [
+                22.0367532,
+                65.9068865
+              ],
+              [
+                22.0306214,
+                65.884626
+              ],
+              [
+                22.0245012,
+                65.8623652
+              ],
+              [
+                22.0183927,
+                65.840104
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E41_N366",
+          "east_20km_index": 41,
+          "north_20km_index": 366,
+          "locked_forest_cells": 221020,
+          "locked_forest_area_ha": 13813.75,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 221020,
+            "H100_valid_cells": 192188,
+            "H100_table_eligible_cells": 191990,
+            "H100_table_coverage_percent": 86.86544204144421,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.498880150007809,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 4.067193343403304,
+            "mean_original_SLU2015_biomass_tTS_ha": 89.2882959310271,
+            "mean_original_SGD2_biomass_tTS_ha": 97.6001942781736,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.311898347146514,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 221020,
+            "H100_valid_cells": 192232,
+            "H100_table_eligible_cells": 192120,
+            "H100_table_coverage_percent": 86.92426024794136,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.3176912866957258,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.6212900791171796,
+            "mean_original_SLU2015_biomass_tTS_ha": 89.2882959310271,
+            "mean_original_SGD2_biomass_tTS_ha": 97.6001942781736,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.311898347146515,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E41_N367",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.0675889,
+                66.0181835
+              ],
+              [
+                22.1222857,
+                66.0156524
+              ],
+              [
+                22.1769705,
+                66.0131019
+              ],
+              [
+                22.2316432,
+                66.0105321
+              ],
+              [
+                22.2863038,
+                66.0079429
+              ],
+              [
+                22.3409522,
+                66.0053344
+              ],
+              [
+                22.3955882,
+                66.0027066
+              ],
+              [
+                22.4502119,
+                66.0000594
+              ],
+              [
+                22.504823,
+                65.9973929
+              ],
+              [
+                22.5114008,
+                66.0196296
+              ],
+              [
+                22.5179913,
+                66.0418658
+              ],
+              [
+                22.5245943,
+                66.0641016
+              ],
+              [
+                22.5312101,
+                66.0863371
+              ],
+              [
+                22.5378386,
+                66.1085721
+              ],
+              [
+                22.5444798,
+                66.1308067
+              ],
+              [
+                22.5511338,
+                66.153041
+              ],
+              [
+                22.5578006,
+                66.1752748
+              ],
+              [
+                22.5028128,
+                66.1779636
+              ],
+              [
+                22.4478123,
+                66.180633
+              ],
+              [
+                22.392799,
+                66.1832828
+              ],
+              [
+                22.3377732,
+                66.1859132
+              ],
+              [
+                22.2827348,
+                66.1885241
+              ],
+              [
+                22.227684,
+                66.1911155
+              ],
+              [
+                22.1726209,
+                66.1936874
+              ],
+              [
+                22.1175456,
+                66.1962398
+              ],
+              [
+                22.1112589,
+                66.173984
+              ],
+              [
+                22.1049842,
+                66.1517279
+              ],
+              [
+                22.0987217,
+                66.1294714
+              ],
+              [
+                22.0924712,
+                66.1072146
+              ],
+              [
+                22.0862327,
+                66.0849574
+              ],
+              [
+                22.0800061,
+                66.0626998
+              ],
+              [
+                22.0737916,
+                66.0404418
+              ],
+              [
+                22.0675889,
+                66.0181835
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E41_N367",
+          "east_20km_index": 41,
+          "north_20km_index": 367,
+          "locked_forest_cells": 89197,
+          "locked_forest_area_ha": 5574.8125,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 89197,
+            "H100_valid_cells": 89017,
+            "H100_table_eligible_cells": 88952,
+            "H100_table_coverage_percent": 99.72532708499165,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.3382577120244457,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.8890935560751863,
+            "mean_original_SLU2015_biomass_tTS_ha": 76.96299950311557,
+            "mean_original_SGD2_biomass_tTS_ha": 82.01554311943885,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 5.052543616323279,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 89197,
+            "H100_valid_cells": 89038,
+            "H100_table_eligible_cells": 88998,
+            "H100_table_coverage_percent": 99.77689832617689,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.0861738466032747,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.343425694959464,
+            "mean_original_SLU2015_biomass_tTS_ha": 76.96299950311557,
+            "mean_original_SGD2_biomass_tTS_ha": 82.01554311943885,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 5.052543616323279,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E42_N363",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.3007908,
+                65.2856135
+              ],
+              [
+                22.3539381,
+                65.2830147
+              ],
+              [
+                22.4070738,
+                65.2803973
+              ],
+              [
+                22.4601978,
+                65.2777611
+              ],
+              [
+                22.51331,
+                65.2751063
+              ],
+              [
+                22.5664104,
+                65.2724329
+              ],
+              [
+                22.6194989,
+                65.2697407
+              ],
+              [
+                22.6725753,
+                65.2670299
+              ],
+              [
+                22.7256397,
+                65.2643005
+              ],
+              [
+                22.7321833,
+                65.2865278
+              ],
+              [
+                22.7387391,
+                65.3087548
+              ],
+              [
+                22.7453072,
+                65.3309813
+              ],
+              [
+                22.7518875,
+                65.3532074
+              ],
+              [
+                22.7584801,
+                65.3754331
+              ],
+              [
+                22.765085,
+                65.3976583
+              ],
+              [
+                22.7717023,
+                65.4198832
+              ],
+              [
+                22.778332,
+                65.4421076
+              ],
+              [
+                22.7249146,
+                65.4448594
+              ],
+              [
+                22.6714848,
+                65.4475924
+              ],
+              [
+                22.6180427,
+                65.4503066
+              ],
+              [
+                22.5645884,
+                65.453002
+              ],
+              [
+                22.511122,
+                65.4556785
+              ],
+              [
+                22.4576436,
+                65.4583363
+              ],
+              [
+                22.4041533,
+                65.4609752
+              ],
+              [
+                22.3506511,
+                65.4635953
+              ],
+              [
+                22.3443776,
+                65.4413489
+              ],
+              [
+                22.3381159,
+                65.4191021
+              ],
+              [
+                22.331866,
+                65.3968549
+              ],
+              [
+                22.3256277,
+                65.3746074
+              ],
+              [
+                22.319401,
+                65.3523595
+              ],
+              [
+                22.313186,
+                65.3301112
+              ],
+              [
+                22.3069826,
+                65.3078625
+              ],
+              [
+                22.3007908,
+                65.2856135
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E42_N363",
+          "east_20km_index": 42,
+          "north_20km_index": 363,
+          "locked_forest_cells": 10367,
+          "locked_forest_area_ha": 647.9375,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 10367,
+            "H100_valid_cells": 0,
+            "H100_table_eligible_cells": 0,
+            "H100_table_coverage_percent": 0.0,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": null,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": null,
+            "mean_original_SLU2015_biomass_tTS_ha": 84.3004485386322,
+            "mean_original_SGD2_biomass_tTS_ha": 90.57080737013038,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 6.270358831498183,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 10367,
+            "H100_valid_cells": 0,
+            "H100_table_eligible_cells": 0,
+            "H100_table_coverage_percent": 0.0,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": null,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": null,
+            "mean_original_SLU2015_biomass_tTS_ha": 84.3004485386322,
+            "mean_original_SGD2_biomass_tTS_ha": 90.57080737013038,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 6.270358831498183,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E42_N364",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.3506511,
+                65.4635953
+              ],
+              [
+                22.4041533,
+                65.4609752
+              ],
+              [
+                22.4576436,
+                65.4583363
+              ],
+              [
+                22.511122,
+                65.4556785
+              ],
+              [
+                22.5645884,
+                65.453002
+              ],
+              [
+                22.6180427,
+                65.4503066
+              ],
+              [
+                22.6714848,
+                65.4475924
+              ],
+              [
+                22.7249146,
+                65.4448594
+              ],
+              [
+                22.778332,
+                65.4421076
+              ],
+              [
+                22.7849742,
+                65.4643316
+              ],
+              [
+                22.7916288,
+                65.4865552
+              ],
+              [
+                22.7982959,
+                65.5087784
+              ],
+              [
+                22.8049755,
+                65.5310012
+              ],
+              [
+                22.8116677,
+                65.5532235
+              ],
+              [
+                22.8183724,
+                65.5754455
+              ],
+              [
+                22.8250899,
+                65.5976669
+              ],
+              [
+                22.8318199,
+                65.619888
+              ],
+              [
+                22.7780442,
+                65.6226625
+              ],
+              [
+                22.7242559,
+                65.625418
+              ],
+              [
+                22.670455,
+                65.6281545
+              ],
+              [
+                22.6166417,
+                65.6308721
+              ],
+              [
+                22.562816,
+                65.6335707
+              ],
+              [
+                22.508978,
+                65.6362504
+              ],
+              [
+                22.4551278,
+                65.6389111
+              ],
+              [
+                22.4012655,
+                65.6415527
+              ],
+              [
+                22.3948969,
+                65.6193094
+              ],
+              [
+                22.3885403,
+                65.5970657
+              ],
+              [
+                22.3821957,
+                65.5748216
+              ],
+              [
+                22.375863,
+                65.5525771
+              ],
+              [
+                22.3695422,
+                65.5303322
+              ],
+              [
+                22.3632333,
+                65.5080869
+              ],
+              [
+                22.3569363,
+                65.4858413
+              ],
+              [
+                22.3506511,
+                65.4635953
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E42_N364",
+          "east_20km_index": 42,
+          "north_20km_index": 364,
+          "locked_forest_cells": 55803,
+          "locked_forest_area_ha": 3487.6875,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 55803,
+            "H100_valid_cells": 2370,
+            "H100_table_eligible_cells": 2368,
+            "H100_table_coverage_percent": 4.243499453434403,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 2.5210937500000004,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 2.9462204391891857,
+            "mean_original_SLU2015_biomass_tTS_ha": 88.02513305736255,
+            "mean_original_SGD2_biomass_tTS_ha": 99.04361126734476,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 11.018478209982199,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 55803,
+            "H100_valid_cells": 2370,
+            "H100_table_eligible_cells": 2369,
+            "H100_table_coverage_percent": 4.245291471784671,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.007555930772468,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.249113550021096,
+            "mean_original_SLU2015_biomass_tTS_ha": 88.02513305736255,
+            "mean_original_SGD2_biomass_tTS_ha": 99.04361126734476,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 11.018478209982199,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E42_N365",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.4012655,
+                65.6415527
+              ],
+              [
+                22.4551278,
+                65.6389111
+              ],
+              [
+                22.508978,
+                65.6362504
+              ],
+              [
+                22.562816,
+                65.6335707
+              ],
+              [
+                22.6166417,
+                65.6308721
+              ],
+              [
+                22.670455,
+                65.6281545
+              ],
+              [
+                22.7242559,
+                65.625418
+              ],
+              [
+                22.7780442,
+                65.6226625
+              ],
+              [
+                22.8318199,
+                65.619888
+              ],
+              [
+                22.8385627,
+                65.6421087
+              ],
+              [
+                22.8453182,
+                65.6643289
+              ],
+              [
+                22.8520865,
+                65.6865487
+              ],
+              [
+                22.8588676,
+                65.7087681
+              ],
+              [
+                22.8656615,
+                65.730987
+              ],
+              [
+                22.8724683,
+                65.7532055
+              ],
+              [
+                22.879288,
+                65.7754236
+              ],
+              [
+                22.8861207,
+                65.7976412
+              ],
+              [
+                22.8319814,
+                65.8004387
+              ],
+              [
+                22.7778293,
+                65.803217
+              ],
+              [
+                22.7236644,
+                65.8059762
+              ],
+              [
+                22.6694867,
+                65.8087163
+              ],
+              [
+                22.6152964,
+                65.8114373
+              ],
+              [
+                22.5610935,
+                65.8141391
+              ],
+              [
+                22.5068782,
+                65.8168218
+              ],
+              [
+                22.4526504,
+                65.8194854
+              ],
+              [
+                22.4461846,
+                65.7972452
+              ],
+              [
+                22.439731,
+                65.7750046
+              ],
+              [
+                22.4332897,
+                65.7527636
+              ],
+              [
+                22.4268606,
+                65.7305222
+              ],
+              [
+                22.4204436,
+                65.7082804
+              ],
+              [
+                22.4140388,
+                65.6860382
+              ],
+              [
+                22.4076461,
+                65.6637957
+              ],
+              [
+                22.4012655,
+                65.6415527
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E42_N365",
+          "east_20km_index": 42,
+          "north_20km_index": 365,
+          "locked_forest_cells": 24483,
+          "locked_forest_area_ha": 1530.1875,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 24483,
+            "H100_valid_cells": 2044,
+            "H100_table_eligible_cells": 2044,
+            "H100_table_coverage_percent": 8.348650083731568,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 2.598507827788649,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.0308219178082165,
+            "mean_original_SLU2015_biomass_tTS_ha": 88.73525847877632,
+            "mean_original_SGD2_biomass_tTS_ha": 99.82959704399498,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 11.094338565218658,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 24483,
+            "H100_valid_cells": 2044,
+            "H100_table_eligible_cells": 2044,
+            "H100_table_coverage_percent": 8.348650083731568,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 2.9892123287671204,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.2270547945205452,
+            "mean_original_SLU2015_biomass_tTS_ha": 88.73525847877632,
+            "mean_original_SGD2_biomass_tTS_ha": 99.82959704399498,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 11.094338565218658,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E42_N366",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.4526504,
+                65.8194854
+              ],
+              [
+                22.5068782,
+                65.8168218
+              ],
+              [
+                22.5610935,
+                65.8141391
+              ],
+              [
+                22.6152964,
+                65.8114373
+              ],
+              [
+                22.6694867,
+                65.8087163
+              ],
+              [
+                22.7236644,
+                65.8059762
+              ],
+              [
+                22.7778293,
+                65.803217
+              ],
+              [
+                22.8319814,
+                65.8004387
+              ],
+              [
+                22.8861207,
+                65.7976412
+              ],
+              [
+                22.8929663,
+                65.8198585
+              ],
+              [
+                22.8998249,
+                65.8420752
+              ],
+              [
+                22.9066966,
+                65.8642916
+              ],
+              [
+                22.9135814,
+                65.8865075
+              ],
+              [
+                22.9204793,
+                65.908723
+              ],
+              [
+                22.9273904,
+                65.930938
+              ],
+              [
+                22.9343146,
+                65.9531526
+              ],
+              [
+                22.9412521,
+                65.9753668
+              ],
+              [
+                22.886744,
+                65.9781875
+              ],
+              [
+                22.8322227,
+                65.9809889
+              ],
+              [
+                22.7776884,
+                65.9837711
+              ],
+              [
+                22.723141,
+                65.986534
+              ],
+              [
+                22.6685806,
+                65.9892777
+              ],
+              [
+                22.6140075,
+                65.9920021
+              ],
+              [
+                22.5594216,
+                65.9947071
+              ],
+              [
+                22.504823,
+                65.9973929
+              ],
+              [
+                22.4982578,
+                65.9751559
+              ],
+              [
+                22.4917051,
+                65.9529184
+              ],
+              [
+                22.4851649,
+                65.9306806
+              ],
+              [
+                22.4786372,
+                65.9084423
+              ],
+              [
+                22.4721219,
+                65.8862037
+              ],
+              [
+                22.4656191,
+                65.8639647
+              ],
+              [
+                22.4591286,
+                65.8417253
+              ],
+              [
+                22.4526504,
+                65.8194854
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E42_N366",
+          "east_20km_index": 42,
+          "north_20km_index": 366,
+          "locked_forest_cells": 40483,
+          "locked_forest_area_ha": 2530.1875,
+          "edge_block_fewer_than_1000_forest_cells": false,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 40483,
+            "H100_valid_cells": 20388,
+            "H100_table_eligible_cells": 20374,
+            "H100_table_coverage_percent": 50.32729787812168,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.4129306959850814,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.972040345538431,
+            "mean_original_SLU2015_biomass_tTS_ha": 83.14760105047444,
+            "mean_original_SGD2_biomass_tTS_ha": 92.1198240658766,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.972223015402157,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 40483,
+            "H100_valid_cells": 20391,
+            "H100_table_eligible_cells": 20383,
+            "H100_table_coverage_percent": 50.3495294321073,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": 3.2935338272089996,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": 3.592245989304807,
+            "mean_original_SLU2015_biomass_tTS_ha": 83.14760105047445,
+            "mean_original_SGD2_biomass_tTS_ha": 92.1198240658766,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 8.972223015402157,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "E43_N364",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.778332,
+                65.4421076
+              ],
+              [
+                22.8317371,
+                65.439337
+              ],
+              [
+                22.8851296,
+                65.4365477
+              ],
+              [
+                22.9385095,
+                65.4337396
+              ],
+              [
+                22.9918768,
+                65.4309127
+              ],
+              [
+                23.0452313,
+                65.4280671
+              ],
+              [
+                23.098573,
+                65.4252027
+              ],
+              [
+                23.1519018,
+                65.4223196
+              ],
+              [
+                23.2052176,
+                65.4194178
+              ],
+              [
+                23.2122145,
+                65.4416186
+              ],
+              [
+                23.2192245,
+                65.463819
+              ],
+              [
+                23.2262476,
+                65.4860189
+              ],
+              [
+                23.2332839,
+                65.5082184
+              ],
+              [
+                23.2403335,
+                65.5304174
+              ],
+              [
+                23.2473962,
+                65.5526159
+              ],
+              [
+                23.2544723,
+                65.574814
+              ],
+              [
+                23.2615616,
+                65.5970116
+              ],
+              [
+                23.2078898,
+                65.5999373
+              ],
+              [
+                23.1542047,
+                65.6028441
+              ],
+              [
+                23.1005064,
+                65.605732
+              ],
+              [
+                23.046795,
+                65.608601
+              ],
+              [
+                22.9930706,
+                65.6114511
+              ],
+              [
+                22.9393332,
+                65.6142823
+              ],
+              [
+                22.885583,
+                65.6170946
+              ],
+              [
+                22.8318199,
+                65.619888
+              ],
+              [
+                22.8250899,
+                65.5976669
+              ],
+              [
+                22.8183724,
+                65.5754455
+              ],
+              [
+                22.8116677,
+                65.5532235
+              ],
+              [
+                22.8049755,
+                65.5310012
+              ],
+              [
+                22.7982959,
+                65.5087784
+              ],
+              [
+                22.7916288,
+                65.4865552
+              ],
+              [
+                22.7849742,
+                65.4643316
+              ],
+              [
+                22.778332,
+                65.4421076
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "E43_N364",
+          "east_20km_index": 43,
+          "north_20km_index": 364,
+          "locked_forest_cells": 104,
+          "locked_forest_area_ha": 6.5,
+          "edge_block_fewer_than_1000_forest_cells": true,
+          "source_crs": "EPSG:3006",
+          "source_block_size_m": 20000,
+          "not_clipped_to_forest_or_municipality": true,
+          "pine": {
+            "locked_cells": 104,
+            "H100_valid_cells": 0,
+            "H100_table_eligible_cells": 0,
+            "H100_table_coverage_percent": 0.0,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": null,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": null,
+            "mean_original_SLU2015_biomass_tTS_ha": 62.04567307692308,
+            "mean_original_SGD2_biomass_tTS_ha": 67.40615404569186,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 5.36048096876878,
+            "is_observed_actual_biological_growth": false
+          },
+          "spruce": {
+            "locked_cells": 104,
+            "H100_valid_cells": 0,
+            "H100_table_eligible_cells": 0,
+            "H100_table_coverage_percent": 0.0,
+            "conditional_modelled_SIS_min_bonitet_m3sk_ha_year": null,
+            "conditional_modelled_SIS_max_bonitet_m3sk_ha_year": null,
+            "mean_original_SLU2015_biomass_tTS_ha": 62.04567307692308,
+            "mean_original_SGD2_biomass_tTS_ha": 67.40615404569186,
+            "original_product_difference_tTS_ha_NOT_GROWTH": 5.36048096876878,
+            "is_observed_actual_biological_growth": false
+          }
+        }
+      }
+    ]
+  },
+  "data_generated_utc": "2026-12-14T11:33:19.105365+00:00",
+  "decision": "Regional map illustrates orders of magnitude, not local raster. For actual Lulea spatial analysis use separate verified 20km blocks of SIS-modelled conditional rotation yield, with coverage of only ~82% on the locked biomass cell cohort. County volume growth and its sampling RSE are not dry-mass change. No V4."
+}
