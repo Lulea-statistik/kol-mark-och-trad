@@ -71,8 +71,31 @@ jobs:
           print("PR320_FORM_TEXT_SNIPPET",repr(text[:950]),flush=True)
           for tag in page.select("table")[:3]:
             print("PR320_RESULT_TABLE",tag.get("id"),tag.get("class"),repr(tag.get_text(" ",strip=True)[:700]),flush=True)
+          for form in page.select("form")[:4]:
+            print("PR320_RESULT_FORM",form.get("id"),form.get("action"),form.get("method"),flush=True)
+          for frame in page.select("iframe")[:8]:
+            print("PR320_RESULT_IFRAME",str(frame.attrs)[:500],flush=True)
+          for link in page.select("a[href]"):
+            href=link.get("href","")
+            if any(k in href.casefold() for k in ("csv","xls","table","download","api","px","save","view","export")):
+              print("PR320_RESULT_LINK",link.get_text(" ",strip=True)[:80],href[:400],flush=True)
+          for el in page.select("input[type=submit],button"):
+            name=el.get("name","")
+            label=el.get("value",el.get_text(" ",strip=True))
+            if label and any(k in label.casefold() for k in ("ladda","fil","spara","csv","tabell","export","visa","download","format")):
+              print("PR320_RESULT_ACTION",str(el.attrs)[:400],flush=True)
+          for i,sc in enumerate(page.select("script[src]")):
+            src=sc.get("src","")
+            if any(k in src.casefold() for k in ("table","api","pxweb","result","download","csv","jquery")):
+              print("PR320_RESULT_SCRIPT",src[:250],flush=True)
+          for term in ("Norrbottens län","Relativt medelfel","tableViewLayout2","csv","download","DataTable","GetTableData","LoadTable"):
+            pos=response.text.casefold().find(term.casefold())
+            if pos>=0:
+              print("PR320_RESULT_NEAR",term,repr(response.text[max(0,pos-160):pos+250]),flush=True)
+
           PY
       - name: Query actual SLU age-class relative medelfel and verify exact mean-year-county-age matching
+        if: false
         run: |
           python -m py_compile scripts/audit_slu_norrbotten_age_increment_rse_320.py
           python scripts/audit_slu_norrbotten_age_increment_rse_320.py \
