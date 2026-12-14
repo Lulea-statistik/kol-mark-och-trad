@@ -221,7 +221,7 @@ def aggregate(pr317, rse):
         add(kind, east, north, item)
 
     # Real block IDs arise from PR317's raster grid, not a bounding box guess.
-    blocks = sorted({key for key, _ in totals})
+    blocks = sorted(totals)
     check(12 <= len(blocks) <= 35, f"Unexpected 20km geographical block count {len(blocks)}")
     for e, n in blocks:
         check(set(totals[(e, n)]) == set(KINDS),
