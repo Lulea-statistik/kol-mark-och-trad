@@ -1,0 +1,138 @@
+name: Audit SIS H100 and published bonitet against full locked 2015 SGD2 biomass cohort 317
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit_locked_biomass_sis_bonitet_317.py"
+      - "docs/bonitet-tillvaxt-rimlighet-317.md"
+      - "scripts/fetch_original_species_2010_300.py"
+      - ".github/workflows/audit-locked-biomass-sis-bonitet-317.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify bonitet table anchor points with no out-of-range extrapolation
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import numpy as np
+          from audit_locked_biomass_sis_bonitet_317 import potential_bonitet
+          for kind,expected in (("pine",(3.7,4.3)),("spruce",(3.8,4.2))):
+              lower,upper=potential_bonitet(kind,np.array([20.,5.,45.]))
+              assert abs(lower[0]-expected[0])<1e-10
+              assert abs(upper[0]-expected[1])<1e-10
+              assert np.isnan(lower[1]) and np.isnan(upper[2])
+          print("PASS_SOURCE_TABULATED_H100_20_AND_NO_EXTRAPOLATION_317")
+          PY
+      - name: Verify genuine SLU source raster clips for 2015 and 2018
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_189.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Obtain dated official harvest polygons and full 25m EPSG3006 timeline
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_189.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_189.json
+      - name: Retrieve verified original 2010 AGE source
+        run: |
+          mkdir -p /tmp/age2010-299
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt' --dir /tmp/age2010-299
+          ( cd /tmp/age2010-299 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing )
+      - name: Retrieve original 2010 wood-volume control
+        run: |
+          mkdir -p /tmp/volume299
+          gh release download total-wood-volume-lulea-2000-2010-v1 --dir /tmp/volume299 --pattern 'lulea_total_volume_2010_*'
+          test -s /tmp/volume299/lulea_total_volume_2010_source_crs_clip.tif
+
+      - name: Fetch genuine SLU 2010 PINEVOL and SPRUCEVOL source clips
+        run: |
+          PYTHONPATH=scripts python scripts/fetch_original_species_2010_300.py
+      - name: Combine actual original 2015 SGD2 biomass and two SIS H100 maps on exact locked 25m cells
+        run: |
+          python -m py_compile scripts/audit_locked_biomass_sis_bonitet_317.py
+          PYTHONPATH=scripts python scripts/audit_locked_biomass_sis_bonitet_317.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --age2010 /tmp/age2010-299/lulea_forest_age_2010_source_crs_clip.tif \
+            --volume2010 /tmp/volume299/lulea_total_volume_2010_source_crs_clip.tif \
+            --pine2010 /tmp/species2010-300/pine_2010_source_crs_clip.tif \
+            --spruce2010 /tmp/species2010-300/spruce_2010_source_crs_clip.tif \
+            --prior275 docs/data/biomass_full_forest_locked_anchor_backcast_275.json \
+            --workdir /tmp/bonitet-317 \
+            --output /tmp/bonitet_reference_317.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/bonitet_reference_317.json",encoding="utf-8"))
+          assert x["status"]=="REAL_LOCKED_2015_SGD2_SIS_H100_AGE2010_SPECIES2010_BONITET_REFERENCE_317_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["analysis_pixel_m"]==25
+          assert x["locked_paired_cells"]==1286044 and x["strict_nmd2018_forest_cells"]==1425058
+          assert math.isclose(x["same_cell_raw_product_difference_tTS_ha_not_growth"],8.032408955363666,rel_tol=1e-5)
+          assert x["regional_comparison"]["actual_growth_reference_year"]==2019
+          assert x["regional_comparison"]["average_volume_growth_m3sk_per_ha_year"]==2.7
+          assert x["regional_comparison"]["same_physical_unit_as_biomass"] is False
+          assert x["site_production_benchmark"]["does_not_turn_volume_into_biomass"] is True
+          assert x["site_production_benchmark"]["out_of_table_range_not_extrapolated"] is True
+          assert x["site_production_benchmark"]["site_indicating_species_known_from_dominant_species"] is False
+          assert x["source_2010_species_and_age_are_modeled_not_field_truth"]
+          assert x["all_source_rasters_fully_resampled_or_reprojected_to_actual_grid_before_join"]
+          assert len(x["by_H100_site_index_bands"])==12
+          for kind in ("pine","spruce"):
+              c=x["H100_map_coverage_summary"][kind]
+              assert c["locked_cells"]==1286044
+              assert 0<c["H100_valid_in_0_60_cells"]<=1286044
+              assert 0<c["within_published_bonitet_table_range_cells"]<=c["H100_valid_in_0_60_cells"]
+              assert sum(z["locked_paired_cells"] for z in x["by_H100_site_index_bands"] if z["SIS_map"]==kind)==1286044
+              assert sum(z["cells"] for z in x["by_H100_2010_age_species_geographic_20km_block"] if z["SIS_map"]==kind)==1286044
+          assert x["physical_tTS_per_m3sk_conversion_used"] is None
+          assert x["source_product_biomass_components_harmonized"] is False
+          assert x["numeric_growth_model_or_V4_created"] is False
+          print("PASS_REAL_LOCKED_2015_SGD2_BOTH_SIS_AGE_SPECIES_BONITET_NO_GROWTH_317")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-locked-biomass-sis-h100-bonitet-317
+          path: /tmp/bonitet_reference_317.json
