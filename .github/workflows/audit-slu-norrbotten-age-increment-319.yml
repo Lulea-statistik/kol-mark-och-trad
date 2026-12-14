@@ -1,0 +1,64 @@
+name: Audit official SLU PxWeb Norrbotten county age-specific mean annual volume increment 319
+on:
+  pull_request:
+    paths:
+      - "scripts/fetch_official_norrbotten_age_increment_319.py"
+      - ".github/workflows/audit-slu-norrbotten-age-increment-319.yml"
+      - "docs/norrbotten-aldersvis-tillvaxt-319.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch verified original PR318 age-profile biomass product results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/source318
+          gh run download 49238383040 --name real-norrland-age-structural-increment-source-reference-318 --dir /tmp/source318
+          test -s /tmp/source318/age_increment_reference_318.json
+      - name: Query actual SLU PxWeb latest table 3.31c, compare county with northern Norrland and real PR318 cohorts
+        run: |
+          python -m py_compile scripts/fetch_official_norrbotten_age_increment_319.py
+          python scripts/fetch_official_norrbotten_age_increment_319.py --prior318 /tmp/source318/age_increment_reference_318.json --output /tmp/norrbotten_age_increment_319.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/norrbotten_age_increment_319.json",encoding="utf-8"))
+          assert x["status"]=="VERIFIED_LIVE_SLU_PXWEB_NORRBOTTEN_COUNTY_AGE_VOLUME_INCREMENT_VS_PR318_BIOMASS_319_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["analysis_population_source_PR318"]==1286044
+          assert x["source"]["is_official_statistics_from_SLU"] is True
+          assert x["source"]["unit"]=="m3sk/ha/year"
+          assert x["source"]["years_are_centres_of_9yr_growth_periods"]
+          assert x["source"]["last_published_metadata_year"]>=2020
+          assert set(x["source"]["county_value_codes"])=={"norrbotten","vasterbotten","n_norrland"}
+          assert set(x["source"]["protection_value_codes"])=={"excl","incl"}
+          assert len(x["source"]["age_value_codes"])==8
+          assert len(x["all_age_specific_pxweb_values"])>=500
+          assert x["missing_and_suppressed_source_values_not_filled"] is True
+          assert x["source_increment_is_gross_tree_wood_volume_m3sk"] is True
+          assert x["biomass_source_delta_is_not_field_observed_growth"] is True
+          assert x["Norrbotten_local_to_Lulea_transfer_verified"] is False
+          assert x["volume_to_tTS_conversion_applied"] is False
+          assert x["any_annual_realized_Lulea_growth_calibrated"] is False
+          assert x["physical_historical_growth_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          assert any(r["average_growth_year"]==2018 and r["geography"]=="norrbotten" for r in x["all_age_specific_pxweb_values"])
+          for r in x["selected_profiles"]:
+            assert len(r["age_values_m3sk_ha_year"])==8
+            assert r["growth_year_start"]==r["average_growth_year"]-4
+            assert r["growth_year_end"]==r["average_growth_year"]+4
+          print("PASS_REAL_LIVE_SLU_COUNTY_AGE_GROWTH_WITH_SOURCE_YEAR_AND_MISSING_VALUE_GATES_319")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-SLU-Norrbotten-age-increment-PxWeb-319
+          path: /tmp/norrbotten_age_increment_319.json
