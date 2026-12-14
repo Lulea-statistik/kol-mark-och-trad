@@ -46,6 +46,24 @@ Ursprungliga rasterkörningar:
 
 Inte heller är skärningen mellan de två **olika** ankarnas `M3`-urval beräknad av enbart tabellsummorna. Dess möjliga storlek kan endast begränsas av de matematiska gränserna **584 032–934 876 celler** tills samma gemensamma booleska mask analyseras i originalgriden. PR #323 anger uttryckligen detta som ett **intervall för oobserverad urvalsöverlapp**, inte som uppmätta celler.
 
+### Verifierat numeriskt utfall och modellklasser från PR #323
+
+**GitHub Actions #49277543804: godkänd.** PR #323 har läst de faktiskt publicerade originalartefakterna från #287/#317 samt den på `main` installerade kartfilen #321. Det finns **17 identiska 20km-block** i alla tre källorna; både total population och respektive ankars verkliga ålder/SIS/HGV/DGV-intersektion stänger numeriskt.
+
+**Modellerad åldersklass 2010 på de låsta cellerna:**
+
+| Modellerad klass 2010 | Antal celler | Andel |
+|---|---:|---:|
+| Okänd/ogiltig | 141 584 | 11,01 % |
+| 0–39 år | 149 426 | 11,62 % |
+| 40–79 år | 500 473 | 38,92 % |
+| 80–119 år | 456 233 | 35,48 % |
+| 120+ år | 38 328 | 2,98 % |
+
+**Modellerat dominerande trädslag enligt den försiktiga 2010-proxyn:** Tall **349 908 (27,21 %)**; gran **21 001 (1,63 %)**; övrig/otydlig dominans **829 955 (64,54 %)**; ej klassificerbar **85 180 (6,62 %)**. Detta är **inte en fältbaserad skattning av hur stor andel skogen som faktiskt är tall-, gran- eller blandskog**. Regeln klassar bara tall eller gran som dominant om deras modellerade virkesvolym når minst 60 % av modellerad totalvolym, och gruppen *övrig/otydlig* omfattar även bestånd där inget av dessa trädslag når tröskeln. Proxyn beskriver 2010 års modell och är inte automatiskt relevant för 2015 eller SGD2.
+
+Endast **matematiska mängdgränser** kan anges för hur många celler som skulle ingå samtidigt i båda ankarnas *olika* exakta ålder/SIS/HGV/DGV-masker: **584 032–934 876 celler**. Värdet inom intervallet **är inte mätt** i denna analys och får inte behandlas som faktiskt gemensamt modellurval.
+
 ### Källor och variabler som **inte** är tillräckligt verifierade
 
 | Nödvändig eller relevant funktionell indata | Status |
