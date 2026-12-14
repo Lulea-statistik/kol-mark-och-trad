@@ -8,6 +8,29 @@ PR #319 har hämtat **864 verkliga PxWeb-värden** från SLU:s officiella tabell
 
 Godkänd källkörning **GitHub Actions #49266205906** med en JSON-artifact `real-SLU-Norrbotten-age-increment-PxWeb-319`, sparad för kontroll i denna PR.
 
+## Verifierade resultat från GitHub Actions #49269264002
+
+**Status: PASS.** Den officiella ASP.NET-resultattabellen från SLU:s separat publicerade medelfelstabell har lästs genom webbplatsens egen **servergenererade, tabbavgränsade CSV-export**, eftersom `OffStat_medelfel` inte är tillgänglig i den publika v1-API-katalogen. Resultaten har kopplats till PR #319:s verifierade medelvärden med identiska år, län/region, skyddsstatus och åldersklass.
+
+- **864 av 864** originalmedelvärden har ett numeriskt matchande relativt medelfel. Inga bortfall eller imputeringar i detta källuttag.
+- Medelfelssidan anger att medelfelen är skattade under antagande om **OSU (obundet slumpmässigt urval)**. Därmed är detta urvalsosäkerhet enligt SLU:s metod, inte validering av Luleås modellraster.
+- **Norrbotten exklusive formellt skydd 2020**, ett nioårsmedelvärde av tillväxtåren **2016–2024**:
+
+| Åldersklass | Uppmätt medeltillväxt, m³sk/ha/år | Relativt medelfel, % | Ungefärlig marginal ±1,96×SE, m³sk/ha/år |
+|---|---:|---:|---:|
+| 0–20 | 0,7 | 2,9 | ±0,04 |
+| 21–40 | 3,9 | 2,3 | ±0,18 |
+| 41–60 | 4,0 | 1,5 | ±0,12 |
+| 61–80 | 3,5 | 1,7 | ±0,12 |
+| 81–100 | 3,1 | 2,4 | ±0,15 |
+| 101–120 | 3,3 | 2,8 | ±0,18 |
+| 121+ | 2,6 | 2,0 | ±0,10 |
+| **Samtliga** | **3,0** | **1,2** | **±0,07** |
+
+För **Norra Norrland exkl. formellt skydd 2020** anges **3,5 m³sk/ha/år** och **relativt medelfel 0,9 %** för alla åldrar, motsvarande ett uppskattat *marginalt* intervall på cirka **3,44–3,56 m³sk/ha/år** (normalapproximation). Norrbottens motsvarande ungefärliga marginalintervall är **2,93–3,07 m³sk/ha/år**.
+
+**Viktig begränsning:** Dessa är endast **enskilda skattningars ungefärliga marginalintervall**, inte officiellt publicerade konfidensintervall och inte ett test av skillnaden mellan Norrbotten och den större regionen. Norra Norrland omfattar Norrbotten; samvariationen mellan de två skattningarna krävs för en korrekt prövning av skillnaden. Den officiella relativa osäkerheten är liten men säger inte hur exakt en länsbaserad tillväxtmodell skulle träffa **Luleås skogsbestånd** eller hur tillväxt omvandlas från m³sk till ton TS.
+
 ## Ny primärkälla – faktisk osäkerhet för samma tabell
 
 SLU publicerar en **separat tabell för medelfel** till 3.31c: `PS_Tillvaxt_alder_tabmf.px` i katalogen `OffStat_medelfel`, **inte** ett eget osäkerhetsmått beräknat från Luleås rasterceller.
