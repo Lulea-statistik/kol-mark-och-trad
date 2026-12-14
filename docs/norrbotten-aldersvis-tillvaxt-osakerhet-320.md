@@ -14,7 +14,7 @@ SLU publicerar en **separat tabell för medelfel** till 3.31c: `PS_Tillvaxt_alde
 
 - [SLU: Officiell statistik – medelfel, tabell 3.31c](https://skogsstatistik.slu.se/pxweb/sv/OffStat_medelfel/OffStat_medelfel__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tabmf.px/).
 - [SLU: Ursprunglig medeltillväxt, tabell 3.31c](https://skogsstatistik.slu.se/pxweb/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px/).
-- Officiellt API för medelfel: `https://skogsstatistik.slu.se/api/v1/sv/OffStat_medelfel/ProduktivSkogsmark/Tillvaxt/PS_Tillvaxt_alder_tabmf.px`.
+- **Teknisk källgräns:** SLU:s publika PxWeb v1-API listar endast databasen `OffStat` och avvisar `OffStat_medelfel` med HTTP 400. Medelfelen finns däremot på **samma officiella webbplats och kan exporteras via dess egen ASP.NET-formulärfunktion** som tabbavgränsad CSV. PR #320 använder GET av variabelsidan, POST av valda originalvariabelvärden och GET av SLU:s servergenererade CSV-export i en och samma session.
 
 Den separata medelfelstabellen anger **relativt medelfel i procent (%)** för *medeltillväxt per ha*. Det är **inte** ett medelfel i m³sk/ha och år innan det multiplicerats med den matchande punktskattningen.
 
@@ -23,8 +23,8 @@ Den separata medelfelstabellen anger **relativt medelfel i procent (%)** för *m
 `scripts/audit_slu_norrbotten_age_increment_rse_320.py`:
 
 1. Läser **den faktiskt godkända PR #319-artefakten** (inte ett avskrivet eller syntetiskt exemplar).
-2. Hämtar **live officiell tabellmetadata** för medelfel, upptäcker koder för `År (Medelvärde)`, `Län`, `Åldersklass`, `Tabellinnehåll` och eventuellt `Formellt skyddade områden` och kräver en explicit `Relativt medelfel ... (%)`-serie för **medeltillväxt per hektar**.
-3. Hämtar alla tillgängliga **gemensamma medelår** från källan och exakt Norrbotten, Västerbotten och norra Norrland, för de skyddsgrupper som finns direkt i medelfelstabellen. Frånvaro av skyddsvariabel godtas **bara** om tabellens titel uttryckligen anger *utanför formellt skydd*; annars stoppas kopplingen.
+2. Läser **originalwebbformulärets faktiska alternativ och kodvärden** för `År (Medelvärde)`, `Län`, `Åldersklass`, `Tabellinnehåll` och `Formellt skyddade områden`. Kräver uttryckligen `Relativt medelfel för medeltillväxt per ha (%)` och postar endast motsvarande kodade val till SLU:s egna formulär.
+3. Exporterar samtliga **18 gemensamma medelår 2003–2020**, exakt Norrbotten, Västerbotten och norra Norrland, båda skyddsgrupperna och alla åtta åldersklasser. Den officiella exporten innehåller totalt **864 dataceller**, som kodar relativa medelfel. Om SLU ändrar indelning, kolumnrubriker eller värdekodning stoppas analysen. Samma koder för län ska även finnas i #319:s källmetadata.
 4. Ansluter enbart på **identiskt medelår, län/region, skydd och åldersklass** till PR #319:s originalmedel. Saknade eller sekretessundertryckta `..`-värden förblir `null`. Ingen medelfelskopia eller regional ersättning skapas.
 5. Härleder, för **varje faktiskt matchat medel och relativt medelfel**, `SE ≈ medel × relativt medelfel / 100` i m³sk/ha/år. Som en frivillig *beskrivande marginal* beräknas `medel ± 1,96 × SE`, tydligt märkt **normalapproximation** till den redan avrundade punktskattningen och **inte** ett av SLU publicerat konfidensintervall eller ett formellt test.
 6. Redovisar aggregerat antal lyckade kopplingar och bortfall samt aktuella resultat för **2018, 2019 och 2020**, utan att presentera statistiska hypotesprövningar som saknar nödvändig kovariansinformation. Kontrollera samtidigt den tidigare ursprungspopulationen **1 286 044 skogsceller EPSG:3006/25m** men koppla aldrig länets urvalsmedelfel till rastercellernas felstruktur.
