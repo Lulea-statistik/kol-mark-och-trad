@@ -38,7 +38,7 @@
         0.4990037114953735,
         0.8995758291001762
       ],
-      "spearman_midrank_r": 0.5492559021756416
+      "spearman_midrank_r": 0.5492559021756428
     },
     "strata_25m": {
       "spruce_share_2015": [
@@ -64,7 +64,7 @@
             0.2565122205688679,
             0.7065353105170438
           ],
-          "spearman_midrank_r": 0.626689690673115
+          "spearman_midrank_r": 0.6266896906731149
         },
         {
           "interval_lower": 0.2,
@@ -88,7 +88,7 @@
             0.5219055193527973,
             0.879235295123745
           ],
-          "spearman_midrank_r": 0.5199506930647512
+          "spearman_midrank_r": 0.5199506930647514
         },
         {
           "interval_lower": 0.4,
@@ -112,7 +112,7 @@
             0.6667008739972976,
             0.9312090581011511
           ],
-          "spearman_midrank_r": 0.42688176814206674
+          "spearman_midrank_r": 0.4268817681420667
         },
         {
           "interval_lower": 0.6,
@@ -136,7 +136,7 @@
             0.7504489712145312,
             0.9700429301999418
           ],
-          "spearman_midrank_r": 0.506693110347531
+          "spearman_midrank_r": 0.5066931103475307
         },
         {
           "interval_lower": 0.8,
@@ -160,7 +160,7 @@
             0.7693185899738314,
             0.9835095010860828
           ],
-          "spearman_midrank_r": 0.4959153997120295
+          "spearman_midrank_r": 0.49591539971202947
         }
       ],
       "volume_2015_source_raw": [
@@ -186,7 +186,7 @@
             0.03681991550789334,
             0.06769630731865839
           ],
-          "spearman_midrank_r": 0.17419994141317763
+          "spearman_midrank_r": 0.17419994141317766
         },
         {
           "interval_lower": 50.0,
@@ -234,7 +234,7 @@
             0.567054919869328,
             0.7324430875536627
           ],
-          "spearman_midrank_r": 0.056902854669327575
+          "spearman_midrank_r": 0.05690285466932754
         },
         {
           "interval_lower": 200.0,
@@ -258,7 +258,7 @@
             0.8653086356406178,
             0.9453922725640105
           ],
-          "spearman_midrank_r": -0.20216568498269313
+          "spearman_midrank_r": -0.20216568498269316
         },
         {
           "interval_lower": 300.0,
@@ -353,7 +353,7 @@
             0.7519883010929242,
             0.9727581370687738
           ],
-          "spearman_midrank_r": -0.2676384222566126
+          "spearman_midrank_r": -0.2676384222566127
         },
         {
           "group": "registered_both_2011_2015_and_2016_2018",
@@ -383,7 +383,7 @@
           0.690829869841107,
           0.9800998854054424
         ],
-        "spearman_midrank_r": 0.5988464977940673
+        "spearman_midrank_r": 0.5988464977940675
       },
       "2": {
         "block_identifier_published": false,
@@ -406,7 +406,7 @@
           0.569017565464279,
           0.9179793729796295
         ],
-        "spearman_midrank_r": 0.4432004610455471
+        "spearman_midrank_r": 0.4432004610455472
       },
       "3": {
         "block_identifier_published": false,
@@ -429,7 +429,7 @@
           0.46883284587887186,
           0.9024406930405185
         ],
-        "spearman_midrank_r": 0.46976830728237634
+        "spearman_midrank_r": 0.4697683072823766
       },
       "4": {
         "block_identifier_published": false,
@@ -498,7 +498,7 @@
           0.46447141122342517,
           0.8770631296286794
         ],
-        "spearman_midrank_r": 0.5172247088727896
+        "spearman_midrank_r": 0.5172247088727897
       },
       "7": {
         "block_identifier_published": false,
@@ -544,7 +544,7 @@
           0.5134691364359382,
           0.8497614038688491
         ],
-        "spearman_midrank_r": 0.3699075342102994
+        "spearman_midrank_r": 0.3699075342102996
       }
     },
     "complete_50m_four_cell_patches": 20932,
@@ -569,7 +569,7 @@
         0.5002627681429459,
         0.900004777602599
       ],
-      "spearman_midrank_r": 0.537031534471801
+      "spearman_midrank_r": 0.5370315344718005
     },
     "true_kNN_generation_bias_isolated": false,
     "registered_harvest_absence_means_no_harvest": false,
