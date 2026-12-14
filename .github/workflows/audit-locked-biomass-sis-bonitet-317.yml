@@ -25,6 +25,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Verify bonitet table anchor points with no out-of-range extrapolation
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import numpy as np
+          from audit_locked_biomass_sis_bonitet_317 import potential_bonitet
+          for kind,expected in (("pine",(3.7,4.3)),("spruce",(3.8,4.2))):
+              lower,upper=potential_bonitet(kind,np.array([20.,5.,45.]))
+              assert abs(lower[0]-expected[0])<1e-10
+              assert abs(upper[0]-expected[1])<1e-10
+              assert np.isnan(lower[1]) and np.isnan(upper[2])
+          print("PASS_SOURCE_TABULATED_H100_20_AND_NO_EXTRAPOLATION_317")
+          PY
       - name: Verify genuine SLU source raster clips for 2015 and 2018
         run: |
           mkdir -p /tmp/model-raster
