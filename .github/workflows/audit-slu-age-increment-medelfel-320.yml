@@ -88,6 +88,9 @@ jobs:
             src=sc.get("src","")
             if any(k in src.casefold() for k in ("table","api","pxweb","result","download","csv","jquery")):
               print("PR320_RESULT_SCRIPT",src[:250],flush=True)
+          export=response.url+"?downloadfile=FileTypeCsvWithHeadingAndTabulator"
+          download=s.get(export,timeout=50,headers={"User-Agent":"Mozilla/5.0","Referer":response.url})
+          print("PR320_OFFICIAL_EXPORT",download.status_code,download.url,download.headers.get("Content-Type"),len(download.content),repr(download.content[:1500]),flush=True)
           for term in ("Norrbottens län","Relativt medelfel","tableViewLayout2","csv","download","DataTable","GetTableData","LoadTable"):
             pos=response.text.casefold().find(term.casefold())
             if pos>=0:
