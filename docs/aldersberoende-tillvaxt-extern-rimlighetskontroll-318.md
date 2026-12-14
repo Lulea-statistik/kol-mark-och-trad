@@ -6,6 +6,27 @@ Mergad PR #317 har godkänd numerisk körning #49233725641 och en faktisk pixelb
 
 Tall-SIS H100 15–19 har **481 184 celler** och **+6,931 ton TS/ha**, H100 20–24 **570 332 celler** och **+8,712 ton TS/ha**. Högre klasser visar andra tecken men har betydligt färre celler och kan inte användas som bevis för fysisk ståndortstillväxt. 2010-modellernas ålder och trädslag är inte fältobserverade.
 
+## Verifierat numeriskt utfall från PR #318 (GitHub Actions #49238254907)
+
+Den faktiska JSON-artefakten från **#317** har avlästs och analyserats i godkänd Actions-körning **49238254907**. Allt avser **exakt den låsta 1 286 044-cellspopulationen i EPSG:3006/25m**; de två SIS-kartorna får **inte** summeras till dubbelt antal celler.
+
+| Modellerad ålder i ursprungsraster 2010 | Låsta celler | SGD2 minus SLU2015, ton TS/ha |
+|---|---:|---:|
+| 0–39 år | 149 426 | +12,073 |
+| 40–79 år | 500 473 | +9,429 |
+| 80–119 år | 456 233 | +5,453 |
+| 120+ år | 38 328 | +0,621 |
+| Okänd eller ogiltig modellålder | 141 584 | +9,150 |
+| **Samtliga** | **1 286 044** | **+8,032** |
+
+**1 144 460 celler (89,0 %)** har användbar ålder i 2010 års modellprodukt. **141 584 (11,0 %)** har inte det. Resultaten är identiska för tall-/gran-SIS när de summeras per modellålder eftersom det är samma biomassaceller.
+
+För de celler där modellålder finns ger den externregionala åldersprofilens möjliga överlapp efter **provisorisk +6-års åldersförskjutning till 2016** en **referensvariation 2,832–3,911 m³sk/ha/år**. Den parvisa biomassaproduktskillnaden på **samma ålderskända celler** är **+7,894 ton TS/ha**, inte uppmätt tillväxt. Dessa olika enheter får inte subtraheras eller likställas.
+
+**Tolkningskontroll:** Skillnaden mellan 2015-/SGD2-produkterna avtar starkt mot högre modellerad ålder. Regional faktisk volymtillväxt har en annorlunda åldersprofil; detta är en motivering för att granska produkternas modellering och observationstid, **inte** bevis för någon viss orsak. I 0–39-årsgruppen ingår flera officiella 20-årsklasser, varför ett enda regionalt ålderstillväxttal vore ogrundat.
+
+Den numeriskt beräknade hypotetiska kvoten under antagandet att **hela produktskillnaden exakt skulle representera tre års biologisk bruttotillväxt** blir cirka **0,673–0,929 ton TS/m³sk**. Den är **endast ett antagandebaserat stresstest**, **inte** en uppmätt, kalibrerad eller godkänd omräkningsfaktor och får inte användas som modellparameter.
+
 ## Ny oberoende referens: åldersberoende avsatt volymtillväxt
 
 I **SOU 2025:21**, avsnitt 8.1.1, **tabell 8.1**, sid 189, återges SLU Skogsdata 2024 tabell 3.31c. Detta är en faktisk regional, **åldersuppdelad genomsnittlig avsatt volymtillväxt 2014–2022** för produktiv skogsmark utanför formellt skyddade områden och med tillväxt för avverkade träd inkluderad.
