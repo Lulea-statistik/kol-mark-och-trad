@@ -25,34 +25,6 @@ jobs:
           mkdir -p /tmp/source318
           gh run download 49238383040 --name real-norrland-age-structural-increment-source-reference-318 --dir /tmp/source318
           test -s /tmp/source318/age_increment_reference_318.json
-      - name: Diagnose official PxWeb API catalogue path if table metadata is unavailable
-        run: |
-          python - <<'PY'
-          import urllib.request,urllib.error
-          root="https://skogsstatistik.slu.se"
-          routes=[
-           "/api/v1/sv",
-           "/api/v1/sv/OffStat",
-           "/api/v1/en/OffStat",
-           "/api/v1/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt",
-           "/api/v1/sv/OffStat/ProduktivSkogsmark",
-           "/api/v1/sv/OffStat/ProduktivSkogsmark/Tillvaxt",
-           "/api/v1/sv/OffStat/ProduktivSkogsmark/Tillvaxt/PS_Tillvaxt_alder_tab.px",
-           "/api/v1/sv/OffStat/ProduktivSkogsmark/Tillvaxt/PS_Tillvaxt_alder_tab",
-           "/api/v1/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px",
-           "/api/v1/en/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px",
-           "/api/v1/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab",
-           "/pxweb/api/v1/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px"]
-          for route in routes:
-            try:
-              with urllib.request.urlopen(urllib.request.Request(root+route,headers={"User-Agent":"Mozilla/5.0"}),timeout=15) as r:
-                body=r.read(800).decode("utf-8","replace")
-                print("PR319_API_PROBE",r.status,route,repr(body[:200]))
-            except urllib.error.HTTPError as e:
-              print("PR319_API_PROBE",e.code,route,repr(e.read(500).decode("utf-8","replace")[:200]))
-            except Exception as e:
-              print("PR319_API_PROBE",type(e).__name__,route,str(e)[:160])
-          PY
       - name: Query actual SLU PxWeb latest table 3.31c, compare county with northern Norrland and real PR318 cohorts
         run: |
           python -m py_compile scripts/fetch_official_norrbotten_age_increment_319.py
