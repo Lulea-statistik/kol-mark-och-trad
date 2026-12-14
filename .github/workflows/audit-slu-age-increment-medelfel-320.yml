@@ -25,84 +25,9 @@ jobs:
           mkdir -p /tmp/source319
           gh run download 49266205906 --name real-SLU-Norrbotten-age-increment-PxWeb-319 --dir /tmp/source319
           test -s /tmp/source319/norrbotten_age_increment_319.json
-      - name: Inspect official PxWeb form selections and attempt a single published medelfel result
+      - name: Query actual SLU age-class relative medelfel and verify exact mean-year-county-age matching
         run: |
           python -m pip -q install requests beautifulsoup4
-          python - <<'PY'
-          import requests,re
-          from bs4 import BeautifulSoup
-          url="https://skogsstatistik.slu.se/pxweb/sv/OffStat_medelfel/OffStat_medelfel__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tabmf.px"
-          s=requests.Session()
-          r=s.get(url,timeout=40,headers={"User-Agent":"Mozilla/5.0"})
-          print("PR320_FORM_GET",r.status_code,len(r.content),r.url,flush=True)
-          r.raise_for_status()
-          soup=BeautifulSoup(r.text,"html.parser")
-          selects=soup.select("select[multiple]")
-          for sel in selects:
-            choices=[(x.get("value"),x.get_text(" ",strip=True)) for x in sel.select("option")]
-            print("PR320_FORM_SELECT",sel.get("name"),"CHOICES",len(choices),"FIRST",choices[:5],"LAST",choices[-3:],flush=True)
-          fields=[]
-          for x in soup.select("input[type=hidden][name]"):
-            fields.append((x.get("name"),x.get("value") or ""))
-          def find_choices(sel,words,how_many=1):
-            values=[(o.get("value"),o.get_text(" ",strip=True)) for o in sel.select("option")]
-            eligible=[(val,label) for val,label in values if any(word in label.casefold() for word in words)]
-            if not eligible:raise ValueError("No matching official choice "+str(words))
-            print("PR320_FORM_SELECTED",eligible[:how_many],flush=True)
-            return [x[0] for x in eligible[:how_many]]
-          for i,sel in enumerate(selects):
-            name=sel["name"]
-            if i==0:chosen=[sel.select("option")[0].get("value")]
-            elif i==1:chosen=find_choices(sel,["2018","2020"],how_many=2)
-            elif i==2:chosen=find_choices(sel,["norrbottens","västerbottens","n norrland"],how_many=3)
-            elif i==3:chosen=find_choices(sel,["exkl","inkl"],how_many=2)
-            elif i==4:chosen=[opt.get("value") for opt in sel.select("option")]
-            else:raise ValueError("Unexpected count of official variable selectors")
-            for val in chosen:fields.append((name,val))
-          submit=soup.find("input",{"id":re.compile("ButtonViewTable$")})
-          assert submit is not None, "Submit button missing"
-          fields.append((submit["name"],submit.get("value","Fortsätt")))
-          response=s.post(url,data=fields,timeout=50,headers={"User-Agent":"Mozilla/5.0","Referer":url})
-          page=BeautifulSoup(response.text,"html.parser")
-          print("PR320_FORM_POST",response.status_code,len(response.content),response.url,"TITLE",page.title.get_text(" ",strip=True)[:160] if page.title else "none",flush=True)
-          for word in ("medelfel","resultat","felaktig","ogiltig","Visa tabell","Tabellinnehåll","Relativt","Norrbottens"):
-            print("PR320_FORM_TERM",word,response.text.casefold().count(word.casefold()),flush=True)
-          text=page.get_text(" ",strip=True)
-          print("PR320_FORM_TEXT_SNIPPET",repr(text[:950]),flush=True)
-          for tag in page.select("table")[:3]:
-            print("PR320_RESULT_TABLE",tag.get("id"),tag.get("class"),repr(tag.get_text(" ",strip=True)[:700]),flush=True)
-          for form in page.select("form")[:4]:
-            print("PR320_RESULT_FORM",form.get("id"),form.get("action"),form.get("method"),flush=True)
-          for frame in page.select("iframe")[:8]:
-            print("PR320_RESULT_IFRAME",str(frame.attrs)[:500],flush=True)
-          for link in page.select("a[href]"):
-            href=link.get("href","")
-            if any(k in href.casefold() for k in ("csv","xls","table","download","api","px","save","view","export")):
-              print("PR320_RESULT_LINK",link.get_text(" ",strip=True)[:80],href[:400],flush=True)
-          for el in page.select("input[type=submit],button"):
-            name=el.get("name","")
-            label=el.get("value",el.get_text(" ",strip=True))
-            if label and any(k in label.casefold() for k in ("ladda","fil","spara","csv","tabell","export","visa","download","format")):
-              print("PR320_RESULT_ACTION",str(el.attrs)[:400],flush=True)
-          for i,sc in enumerate(page.select("script[src]")):
-            src=sc.get("src","")
-            if any(k in src.casefold() for k in ("table","api","pxweb","result","download","csv","jquery")):
-              print("PR320_RESULT_SCRIPT",src[:250],flush=True)
-          export=response.url+"?downloadfile=FileTypeCsvWithHeadingAndTabulator"
-          download=s.get(export,timeout=50,headers={"User-Agent":"Mozilla/5.0","Referer":response.url})
-          print("PR320_OFFICIAL_EXPORT",download.status_code,download.url,download.headers.get("Content-Type"),len(download.content),repr(download.content[:1500]),flush=True)
-          import csv,io
-          parsed=list(csv.reader(io.StringIO(download.content.decode("cp1252")),delimiter="\\t"))
-          print("PR320_OFFICIAL_EXPORT_PARSED",len(parsed),"HEADER",repr(parsed[:3]),"SAMPLE",repr(parsed[3:6]),flush=True)
-          for term in ("Norrbottens län","Relativt medelfel","tableViewLayout2","csv","download","DataTable","GetTableData","LoadTable"):
-            pos=response.text.casefold().find(term.casefold())
-            if pos>=0:
-              print("PR320_RESULT_NEAR",term,repr(response.text[max(0,pos-160):pos+250]),flush=True)
-
-          PY
-      - name: Query actual SLU age-class relative medelfel and verify exact mean-year-county-age matching
-        if: false
-        run: |
           python -m py_compile scripts/audit_slu_norrbotten_age_increment_rse_320.py
           python scripts/audit_slu_norrbotten_age_increment_rse_320.py \
             --prior319 /tmp/source319/norrbotten_age_increment_319.json \
@@ -110,25 +35,25 @@ jobs:
           python - <<'PY'
           import json,math
           x=json.load(open("/tmp/norrbotten_age_increment_rse_320.json",encoding="utf-8"))
-          assert x["status"]=="VERIFIED_LIVE_SLU_PXWEB_AGE_INCREMENT_RELATIVE_STANDARD_ERRORS_MATCHED_TO_PR319_320_NOT_SIGNIFICANCE_TEST"
+          assert x["status"]=="VERIFIED_OFFICIAL_SLU_PXWEB_WEB_EXPORT_NORRBOTTEN_AGE_RELATIVE_SE_320_NOT_SIGNIFICANCE_TEST"
           assert x["original_locked_biomass_grid_cells"]==1286044
-          assert x["original_locked_analysis_crs"]=="EPSG:3006"
-          assert x["source_relative_standard_error"]["relative_error_unit"]=="percent_of_estimate"
-          assert x["source_relative_standard_error"]["official_table_is_relative_se_not_absolute_m3sk"]
-          assert x["source_relative_standard_error"]["publication_periods_are_overlapping_nine_year_means"]
-          assert x["same_source_key_2018_2019_2020_verified"]=={"2018":True,"2019":True,"2020":True}
-          assert x["quality_counts"]["mean_values_total"]==864
-          assert x["quality_counts"]["paired_mean_and_rse_count"]>=100
-          assert x["quality_counts"]["pairs_latest_year_norrbotten_excl"]>=6
-          assert x["quality_counts"]["pairs_latest_year_n_norrland_excl"]>=6
-          assert x["difference_of_county_vs_northern_region_is_correlated_nested_samples"]
-          assert x["independent_sample_difference_test_appropriate"] is False
-          assert x["formal_significance_or_difference_CI_calculated"] is False
-          assert x["unavailable_SLU_values_never_replaced_or_imputed"]
-          assert x["volume_increment_m3sk_converted_to_tTS"] is False
+          assert x["original_locked_analysis_crs"]=="EPSG:3006" and x["original_locked_analysis_cell_size_m"]==25
+          assert x["source_relative_standard_error"]["source_unit"]=="percent_of_estimate"
+          assert x["relative_medelfel_is_percent_not_absolute_m3sk"]
+          assert x["overlapping_9yr_growth_periods_are_independent"] is False
+          assert {2018,2019,2020}.issubset(x["actual_mean_and_medelfel_source_years"])
+          assert x["quality_counts"]["mean_source_rows"]==864 and x["quality_counts"]["medelfel_source_rows"]==864
+          assert x["quality_counts"]["paired_mean_and_rse"]>=100
+          assert x["quality_counts"]["paired_latest_year_norrbotten_excl"]>=6
+          assert x["quality_counts"]["paired_latest_year_n_norrland_excl"]>=6
+          assert x["county_and_region_estimates_have_nested_sample_overlap"]
+          assert x["county_vs_region_difference_significance_tested"] is False
+          assert x["marginal_normal_interval_is_only_an_approximation"] is True
+          assert x["suppressed_values_preserved_without_imputation"]
+          assert x["volume_m3sk_to_biomass_tTS_conversion_performed"] is False
           assert x["physical_historical_growth_V4_authorized"] is False
           assert x["V2_V3_changed"] is False
-          for row in x["matching_mean_and_rse_by_same_year_county_protection_age"]:
+          for row in x["matching_mean_and_rse_by_exact_year_county_protection_age"]:
             if row["data_status"]=="paired":
               mean=row["mean_volume_increment_m3sk_ha_year"]
               rse=row["published_relative_standard_error_percent"]
