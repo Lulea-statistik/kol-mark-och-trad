@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 from audit_biomass_age_sis_a0_a2_339 import (
-    ANCHORS,MODELS,SCENARIOS,STATUS,AGE_CODES,synthetic_unit_test)
+    ANCHORS,MODELS,SCENARIOS,STATUS,AGE_CODES,AGE_STRATA,synthetic_unit_test)
 
 OFFICIAL_STATUS="PINNED_OFFICIAL_SLU_PXWEB_NORRBOTTEN_AGE_VOLUME_INCREMENT_339_SHAPE_REFERENCE_NOT_BIOMASS"
 OFFICIAL_SOURCE_STATUS="VERIFIED_LIVE_SLU_PXWEB_NORRBOTTEN_COUNTY_AGE_VOLUME_INCREMENT_VS_PR318_BIOMASS_319_NOT_GROWTH"
@@ -72,6 +72,9 @@ def test_actual_result(path):
     assert d["original_biomass_anchors_not_harmonized"] is True
     assert d["source_2010_is_NEVER_used_for_model_fit_or_rate_selection"] is True
     assert len(d["annual"])==29
+    assert d["age_groups_2010_are_remote_sensing_model_proxies_not_field_stand_ages"] is True
+    assert d["age_groups_modelled_source_2010"]==list(AGE_STRATA)
+    assert len(d["annual_by_2010_modelled_age_group"])==29*len(AGE_STRATA)
     assert math.isclose(d["base_assumed_annual_relative_rate_by_scenario"]["central"],
                         .013,abs_tol=1e-12)
     assert d["age_shape_factor_limits"]==[.5,2.]
@@ -86,6 +89,17 @@ def test_actual_result(path):
         baseline=rows[-1]["source_anchor_mass_tTS_from_raw_model_product"]
         assert baseline>0
         for row in rows:
+            group_rows=[x for x in d["annual_by_2010_modelled_age_group"]
+                        if x["anchor"]==anchor and x["year"]==row["year"]]
+            assert len(group_rows)==len(AGE_STRATA)
+            assert {x["model_age2010_group"] for x in group_rows}==set(AGE_STRATA)
+            assert sum(x["same_locked_original_group_cells"] for x in group_rows)==1286044
+            for m in MODELS:
+                for s in SCENARIOS:
+                    full=row["models"][m][s]["scenario_tTS_assumed_source_biomass"]
+                    grouped=sum(x["models"][m][s]["scenario_tTS_assumed_source_biomass"]
+                                for x in group_rows)
+                    assert math.isclose(full,grouped,abs_tol=.2,rel_tol=1e-10)
             assert row["locked_same_source_cells"]==1286044
             assert math.isclose(row["source_anchor_mass_tTS_from_raw_model_product"],
                                 baseline,abs_tol=.001)
