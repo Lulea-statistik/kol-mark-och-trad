@@ -78,8 +78,10 @@ jobs:
               assert len(members)==1
               with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
                   shutil.copyfileobj(src,dst,1024*1024)
+          from fetch_and_compare_biomass_native import matches_expected_crs
           with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
-              assert ds.crs.to_epsg()==3006 and ds.res==(10.,10.) and ds.count==1
+              print("OFFICIAL_NMD_ORIGINAL_HEADER",ds.crs,ds.res,ds.count,ds.nodata)
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
           print("PASS_REAL_OFFICIAL_10M_NMD2018_SOURCE_339")
           PY
       - name: Recover actual Avvdatum official geodata polygons and reproduce original fixed 25m grid
