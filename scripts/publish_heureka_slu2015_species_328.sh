@@ -1,34 +1,42 @@
 #!/usr/bin/env bash
-# Archive only the successfully recomputed numeric aggregate PR328 JSON.
-# Never add remote original forest raster clips or temporary geometries.
+# Safely archive BOTH fully recomputed, original-source aggregate JSON files.
+# Never publish raw GIS or partial output; retry non-fast-forward main races.
 set -euo pipefail
 
-output="docs/data/heureka_slu2015_species_volume_candidates_328.json"
-test -s "$output" || { echo "PR328 real original source aggregate JSON missing" >&2; exit 1; }
-saved="$(mktemp)"
-trap 'rm -f "$saved"' EXIT
-cp "$output" "$saved"
+files=(docs/data/heureka_species_age_candidates_327.json
+       docs/data/heureka_slu2015_species_volume_candidates_328.json)
+for file in "${files[@]}"; do
+  test -s "$file" || { echo "Missing real original-source verified evidence $file" >&2; exit 1; }
+done
+saved="$(mktemp -d)"
+trap 'rm -rf "$saved"' EXIT
+for file in "${files[@]}"; do
+  cp "$file" "$saved/$(basename "$file")"
+done
+
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for attempt in 1 2 3 4 5; do
   git fetch origin main
-  # Only the disposable Action checkout is reset.
+  # Only temporary Actions checkout reset, never local user changes.
   git reset --hard origin/main
   git checkout -B main origin/main
-  mkdir -p "$(dirname "$output")"
-  cp "$saved" "$output"
-  git add "$output"
+  for file in "${files[@]}"; do
+    mkdir -p "$(dirname "$file")"
+    cp "$saved/$(basename "$file")" "$file"
+    git add "$file"
+  done
   if git diff --cached --quiet; then
-    echo "PR328_SOURCE_QA_ALREADY_ARCHIVED"
+    echo "PR327_PR328_REAL_EVIDENCE_ALREADY_ARCHIVED"
     exit 0
   fi
-  git commit -m "Archive real original SLU2015 species volume on locked Heureka cells 328 [skip ci]"
+  git commit -m "Archive repaired actual 2018 cover/2010 age and 2015 volume species results [skip ci]"
   if git push origin HEAD:main; then
-    echo "PR328_REAL_SOURCE_QA_ARCHIVED"
+    echo "PR327_PR328_REAL_EVIDENCE_ARCHIVED"
     exit 0
   fi
-  echo "PR328_MAIN_NONFASTFORWARD_RETRY $attempt" >&2
+  echo "PR327_PR328_MAIN_NONFASTFORWARD_RETRY $attempt" >&2
   sleep "$((2*attempt))"
 done
-echo "ERROR: PR328 source QA not archived after safe retries" >&2
+echo "ERROR: PR327/328 verified small aggregate JSONs could not be archived" >&2
 exit 1
