@@ -1,0 +1,117 @@
+name: Audit NFI independent validation and historical GNSS source gate 334
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_independent_validation_gate_334.py"
+      - "scripts/publish_nfi_independent_validation_gate_334.sh"
+      - "docs/heureka-nfi-oberoende-faltvalidering-334.md"
+      - ".github/workflows/audit-nfi-independent-validation-gate-334.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_nfi_independent_validation_gate_334.py"
+      - "scripts/publish_nfi_independent_validation_gate_334.sh"
+      - "docs/heureka-nfi-oberoende-faltvalidering-334.md"
+      - ".github/workflows/audit-nfi-independent-validation-gate-334.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: real-nfi-independent-validation-334-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax-check exact source decision and safe publisher
+        run: |
+          python -m py_compile scripts/audit_nfi_independent_validation_gate_334.py
+          bash -n scripts/publish_nfi_independent_validation_gate_334.sh
+      - name: Require accepted true SLU NFI 332 and 331 prerequisites; fetch real original 333 result
+        run: |
+          test -s docs/data/heureka_nfi_lulea_age_species_basal_332.json
+          test -s docs/data/heureka_age_species_basal_gate_331.json
+          mkdir -p /tmp/source333
+          if test -s docs/data/heureka_nfi_exact_locked_pixel_overlap_333.json; then
+            cp docs/data/heureka_nfi_exact_locked_pixel_overlap_333.json \
+              /tmp/source333/heureka_nfi_exact_locked_pixel_overlap_333.json
+          else
+            # This exact GitHub Actions run already PASSED the complete
+            # genuine NMD, age, basal, harvested-timeline 25m pixel QA.
+            gh run download 49537275003 --repo "$GH_REPO" \
+              --name real-nfi-nominal-plot-to-locked25m-overlap-333 \
+              --dir /tmp/source333
+          fi
+          test -s /tmp/source333/heureka_nfi_exact_locked_pixel_overlap_333.json
+      - name: Quantify nominal historical sample attrition without claiming independent validation
+        run: |
+          python scripts/audit_nfi_independent_validation_gate_334.py \
+            --source332 docs/data/heureka_nfi_lulea_age_species_basal_332.json \
+            --source333 /tmp/source333/heureka_nfi_exact_locked_pixel_overlap_333.json \
+            --source331 docs/data/heureka_age_species_basal_gate_331.json \
+            --output /tmp/heureka_nfi_independent_validation_gate_334.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/heureka_nfi_independent_validation_gate_334.json",encoding="utf-8"))
+          assert x["status"]=="VERIFIED_NFI_PLOT_SAMPLE_AND_TRAINING_INDEPENDENCE_DECISION_334_NO_CALIBRATION"
+          assert x["source_NFI_241_original_rows"]==241
+          assert x["original_native_NFI_crs"]=="EPSG:3006"
+          assert x["original_target_grid_crs"]=="EPSG:3006"
+          assert x["original_25m_candidate_cells"]==932539
+          assert x["actual_locked_25m_source_cells"]==1286044
+          assert x["actual_NFI_7m_circle_within_single25m_pixel_nominal_all_years"]==42
+          assert x["SLU_forest_map_uses_NFI_field_data_as_model_input"]
+          assert x["this_public_subset_SLU2010_SLU2015_training_overlap_unknown"]
+          assert x["NFI_public_data_not_design_representative_for_Lulea_means"]
+          assert x["historical_2015_2018_Garmin_GPS_theoretical_position_uncertainty_unquantified"]
+          assert x["recent_RTK_accuracy_not_valid_for_pre2024_plots"]
+          assert x["historical_pixel_vs_plot_surface_and_acquisition_date_not_harmonized"]
+          assert x["original_dataset_geocoordinates_plotIDs_not_exported"]
+          assert x["age101_topcoded_not_exact_101yrs"]
+          assert len(x["source_window_attrition_and_nonrepresentativeness"])==2
+          a,b=x["source_window_attrition_and_nonrepresentativeness"]
+          assert (a["map_anchor_year"],b["map_anchor_year"])==(2015,2018)
+          assert a["original_working_area_plot_rows"]==101 and b["original_working_area_plot_rows"]==70
+          assert a["exact_932539_mask_nominal_centers"]==31 and b["exact_932539_mask_nominal_centers"]==18
+          assert a["candidate_centers_with_all_reference_fields"]==29 and b["candidate_centers_with_all_reference_fields"]==15
+          assert a["candidate_centers_with_all_fields_and_age_not_topcoded"]==21
+          assert b["candidate_centers_with_all_fields_and_age_not_topcoded"]==11
+          assert math.isclose(a["non_topcoded_field_age_on_candidate_percent_of_all_NFI"],20.79,abs_tol=0.01)
+          assert math.isclose(b["non_topcoded_field_age_on_candidate_percent_of_all_NFI"],15.71,abs_tol=0.01)
+          assert all(z["strict_full_7m_circle_and_non_topcoded_age_count_publicly_suppressed_below10"]
+                     and z["same_exact_inventory_year_candidate_count_suppressed_below10"]
+                     for z in (a,b))
+          assert len(x["producer_questions"])==5
+          assert all(q["status"]=="NOT_VERIFIED" for q in x["producer_questions"])
+          assert not x["defensible_plot_age_model_error_estimates_computed"]
+          assert not x["defensible_species_specific_G_model_bias_estimates_computed"]
+          assert not x["Heureka_stand_register_importable_records_generated"]
+          assert not x["Heureka_new_physical_biomass_V4_authorized"]
+          assert not x["V2_V3_changed"]
+          print("PASS_REAL_NFI_2015_21_2018_11_PRODUCER_EVIDENCE_STOP_GATE_334_NO_V4")
+          PY
+      - name: Preserve only source-checked small decision JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-historical-independent-validation-gate-334
+          path: /tmp/heureka_nfi_independent_validation_gate_334.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: After main merge archive real audited small decision evidence only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_nfi_independent_validation_gate_334.json \
+            docs/data/heureka_nfi_independent_validation_gate_334.json
+          bash scripts/publish_nfi_independent_validation_gate_334.sh
