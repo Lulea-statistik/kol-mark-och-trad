@@ -1,0 +1,112 @@
+name: Audit real Lulea NFI field stand age and tree-species basal area 332
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_lulea_age_species_basal_332.py"
+      - "scripts/publish_nfi_lulea_age_species_basal_332.sh"
+      - "docs/heureka-nfi-faltalder-tradslagsgrundyta-332.md"
+      - ".github/workflows/audit-nfi-lulea-age-species-basal-332.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_nfi_lulea_age_species_basal_332.py"
+      - "scripts/publish_nfi_lulea_age_species_basal_332.sh"
+      - "docs/heureka-nfi-faltalder-tradslagsgrundyta-332.md"
+      - ".github/workflows/audit-nfi-lulea-age-species-basal-332.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: real-nfi-heu-332-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install XLSX reader and verified geometry/CRS libraries without geopandas
+        run: python -m pip install openpyxl shapely pyproj
+      - name: Verify script and previously documented source schema
+        run: |
+          python -m py_compile scripts/audit_nfi_lulea_age_species_basal_332.py
+          bash -n scripts/publish_nfi_lulea_age_species_basal_332.sh
+          python - <<'PY'
+          import json
+          s=json.load(open("docs/data/biomass_nfi_readme_schema_208.json",encoding="utf-8"))
+          assert s["source_access_verified"] and s["workbook_readme_scanned"]
+          a=s["schema_and_readme"]
+          required={"BaPine","BaContorta","BaSpruce","BaBirch","BaOtherDec",
+                    "StandAge","MeanHeight","Inventory_Date","Easting","Northing",
+                    "PlotArea","SISpecies","SiteIndex","MeanDbhAll"}
+          assert required.issubset(a["data_sheet_column_names"])
+          assert a["columns_in_measurements_sheet"]==47
+          b=json.load(open("docs/data/heureka_age_species_basal_gate_331.json",encoding="utf-8"))
+          assert b["candidate_cells"]==932539 and b["target_crs"]=="EPSG:3006"
+          assert b["species_specific_basal_area_shares_on_candidate_cells_verified"] is False
+          assert b["field_inventory_independence_or_dated_stand_ages_verified"] is False
+          assert b["biomass_V4_authorized"] is False
+          print("PASS_NFI_FIELD_SOURCE_208_AND_331_SCHEMAS_UNCHANGED")
+          PY
+      - name: Read original SLU NFI 2007-2025 temporary plots and audit real field samples
+        run: |
+          python scripts/audit_nfi_lulea_age_species_basal_332.py \
+            --output /tmp/heureka_nfi_lulea_age_species_basal_332.json
+      - name: Require observed field ages and species G in both date windows without exposing plots
+        run: |
+          python - <<'PY'
+          import json
+          p="/tmp/heureka_nfi_lulea_age_species_basal_332.json"
+          x=json.load(open(p,encoding="utf-8"))
+          assert x["status"]=="REAL_SLU_TEMP_NFI_LULEA_AGE_AND_SPECIES_BASAL_OBSERVATION_AVAILABILITY_332_NOT_HEUREKA_GROWTH"
+          assert x["source_readme_claims"]["native_field_coordinate_crs"]=="EPSG:3006"
+          assert x["source_readme_claims"]["source_ReadMe_explicit_Sweref99TM_for_both_coordinates"]
+          assert x["source_readme_claims"]["StandAge_basal_weighted_if_MeanHeight_ge7m"]
+          assert x["source_readme_claims"]["StandAge_value_101_means_over100_not_exact_years"]
+          assert x["source_readme_claims"]["species_basal_field_unit"]=="m2/ha"
+          assert x["working_boundary_source_crs"]=="EPSG:4326"
+          assert x["working_boundary_fully_reprojected_to"]=="EPSG:3006"
+          assert x["valid_national_sweref99_coordinate_year_rows"]>40000
+          assert x["Lulea_working_area_plot_rows_if_at_least10"]>=200
+          assert len(x["inventory_windows"])==2
+          assert [z["nominal_map_year"] for z in x["inventory_windows"]]==[2015,2018]
+          for z in x["inventory_windows"]:
+            assert z["plot_rows_if_at_least10"] is not None
+            assert z["positive_species_basal_area_if_at_least10"] is not None
+            assert z["basal_weighted_age_for_MeanHeight_ge7_if_at_least10"] is not None
+            assert z["field_age_basal_G_and_SIS_same_plot_if_at_least10"] is not None
+            assert z["field_non_topcoded_age_basal_G_SIS_same_plot_if_at_least10"] is not None
+            assert (z["field_non_topcoded_age_basal_G_SIS_same_plot_if_at_least10"]
+                    <=z["field_age_basal_G_and_SIS_same_plot_if_at_least10"]
+                    <=z["plot_rows_if_at_least10"])
+          assert x["source_2007_2025_windows_overlap_in_2016_2017"]
+          assert x["raster_reference_grid_25m_cell_area_m2"]==625
+          assert x["plot_circles_not_identical_to_single_25m_forest_cell"]
+          assert x["source_training_overlap_with_SLU2010_and_SLU2015_models_verified_absent"] is False
+          assert x["source_plot_coordinate_accuracy_for_2015_2018_verified"] is False
+          assert x["exact_932539_Heureka_candidate_overlap_measured"] is False
+          assert x["sample_design_unbiased_for_Lulea_municipal_total"] is False
+          assert x["private_coordinate_and_tract_id_row_data_never_serialized"]
+          assert x["physical_annual_growth_or_biomass_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          print("PASS_REAL_SLUS_NFI_DATABLE_AGE_PLUS_SPECIES_BASAL_AREA_332_NO_V4")
+          PY
+      - name: Save only aggregate privacy-protected study coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-lulea-age-species-G-readiness-332
+          path: /tmp/heureka_nfi_lulea_age_species_basal_332.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: After main merge archive small real observed-source reference
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_nfi_lulea_age_species_basal_332.json \
+             docs/data/heureka_nfi_lulea_age_species_basal_332.json
+          bash scripts/publish_nfi_lulea_age_species_basal_332.sh
