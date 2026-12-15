@@ -12,6 +12,7 @@ on:
       - "docs/data/heureka_nfi_independent_validation_gate_334.json"
       - "docs/index.html"
       - "docs/home-source-robustness.js"
+      - "docs/home.css"
       - "docs/biomassa-kallrobusthet-2010-2015-sgd2-341.md"
       - ".github/workflows/audit-biomass-source-robustness-341.yml"
   workflow_dispatch:
@@ -47,6 +48,22 @@ jobs:
           PYTHONPATH=scripts python scripts/test_biomass_source_robustness_341.py \
             --report /tmp/source-robustness-341/biomass_source_robustness_341.json
           python scripts/test_two_page_home_337.py
+          python - <<'PY'
+          from pathlib import Path
+          html=Path("docs/index.html").read_text(encoding="utf-8")
+          js=Path("docs/home-source-robustness.js").read_text(encoding="utf-8")
+          for elem in ("source-quality","source-quality-heading","source-quality-status",
+                       "source-quality-facts","source-quality-rows",
+                       "source-quality-selection","source-quality-decision"):
+              assert html.count('id="'+elem+'"')==1,elem
+          assert 'src="home-source-robustness.js"' in html
+          assert 'biomass_source_robustness_341.json' in js
+          assert 'model_A0_selected_as_historically_most_accurate' in js
+          assert 'numeric_product_accuracy_weights_empirically_validated' in js
+          assert 'source_2010_is_NEVER_used_for_model_fit_or_rate_selection' in Path(
+              "docs/data/biomass_a0_a2_locked_experiment_339.json").read_text(encoding="utf-8")
+          print("PASS_SOURCE_RELIABILITY_NOT_TRUE_ACCURACY_HOMEPAGE_341")
+          PY
       - name: Archive real published-source evidence without raw private geodata
         uses: actions/upload-artifact@v4
         with:
