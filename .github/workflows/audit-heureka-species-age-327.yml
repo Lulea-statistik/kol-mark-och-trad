@@ -63,6 +63,28 @@ jobs:
           assert out.tolist()==[[0,1,5,6]]
           print("PASS_NMD_NATIVE_BINARY_MAJORITY_UNIT_TEST_NOT_SOURCE_OBSERVATION_327")
           PY
+      - name: Preflight exact PR326 source schema before expensive original GIS downloads
+        run: |
+          mkdir -p /tmp/source326
+          if test -s docs/data/heureka_locked_scan_height_326.json; then
+            cp docs/data/heureka_locked_scan_height_326.json /tmp/source326/heureka_locked_scan_height_326.json
+          else
+            gh run download 49307979898 --repo "$GH_REPO" \
+              --name real-locked-scan-index-7m-height-326 --dir /tmp/source326
+          fi
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from audit_heureka_species_age_candidates_327 import check_original_pr326_counts
+          p=json.load(open("/tmp/source326/heureka_locked_scan_height_326.json",encoding="utf-8"))
+          assert p["status"]=="REAL_20KM_LOCKED_G_SCANINDEX_HGV7M_SAME_CELL_OVERLAP_326_NOT_GROWTH"
+          assert p["analysis_crs"]=="EPSG:3006" and p["cell_size_m"]==25
+          assert p["scan_index_same_exact_raster_transform_and_shape_as_locked_grid"] is True
+          assert p["date_coverage_percent_of_locked"]==100.0
+          assert p["locked_forest_cells"]==1286044
+          assert p["physical_growth_V4_authorized"] is False
+          check_original_pr326_counts(p["same_cell_counts"])
+          print("PASS_REAL_ORIGINAL_PR326_FIELD_SCHEMA_AND_932539_7M_CANDIDATES")
+          PY
       - name: Retrieve genuine original SLU2015 and SGD2 biomass source clips
         run: |
           mkdir -p /tmp/model-raster
@@ -117,18 +139,6 @@ jobs:
           test -s /tmp/volume327/lulea_total_volume_2010_source_crs_clip.tif
       - name: Fetch genuine original SLU2010 pine and spruce wood-volume models
         run: PYTHONPATH=scripts python scripts/fetch_original_species_2010_300.py
-      - name: Verify the full 100 percent original SKS scan-index source result PR326
-        run: |
-          mkdir -p /tmp/source326
-          if test -s docs/data/heureka_locked_scan_height_326.json; then
-            cp docs/data/heureka_locked_scan_height_326.json \
-              /tmp/source326/heureka_locked_scan_height_326.json
-          else
-            # Temporary fallback while the post-merge PR326 publisher is still running.
-            gh run download 49307979898 --repo "$GH_REPO" \
-              --name real-locked-scan-index-7m-height-326 --dir /tmp/source326
-          fi
-          test -s /tmp/source326/heureka_locked_scan_height_326.json
       - name: Cross genuine NMD2018 conifer cover vs original 2010 age and wood-volume species
         run: |
           PYTHONPATH=scripts python scripts/audit_heureka_species_age_candidates_327.py \
