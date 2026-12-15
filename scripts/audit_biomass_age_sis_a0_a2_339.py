@@ -259,6 +259,9 @@ def run(opts):
     # NOT from source2010 comparison target. Nothing fitted to historical maps.
     norm_numer=defaultdict(float)
     norm_denom=defaultdict(float)
+    # Genuine held-out 20km blocks for source-only rate normalization.
+    norm_numer_block=defaultdict(float)
+    norm_denom_block=defaultdict(float)
     audit=Counter()
     anchored_sum=defaultdict(float)
     block_source=defaultdict(lambda:defaultdict(float))
@@ -283,6 +286,9 @@ def run(opts):
                 ag=read_valid(age,w)[rr,cc]
                 vol={y:read_valid(v,w)[rr,cc] for y,v in volumes.items()}
                 bs={2015:b15[rr,cc],2018:b18[rr,cc]}
+                east,north=spatial_block_values(target,w,rr,cc)
+                block_keys,block_i=np.unique(
+                    np.column_stack((east,north)),axis=0,return_inverse=True)
                 for anchor in ANCHORS:
                     base=bs[anchor]
                     v=vol[anchor]
@@ -294,13 +300,22 @@ def run(opts):
                         (np.isfinite(ag)&(ag>0)&(ag<300)).sum())
                     audit[f"volume_valid_{anchor}"]+=int((np.isfinite(v)&(v>0)).sum())
                     for year in range(2003,anchor):
-                        u,ok=stand_shape(ag,v,year+1,profile,0)
+                        # Same 2003-2017 transitions as the second pass.
+                        u,ok=stand_shape(ag,v,year,profile,0)
                         ok &= eligible
                         if np.any(ok):
                             norm_numer[anchor,year]+=float(
                                 np.sum(base[ok]*u[ok],dtype="float64"))
                             norm_denom[anchor,year]+=float(
                                 np.sum(base[ok],dtype="float64"))
+                            for ix,key in enumerate(block_keys):
+                                matched=ok & (block_i==ix)
+                                if not matched.any():continue
+                                code=(anchor,year,int(key[0]),int(key[1]))
+                                norm_numer_block[code]+=float(np.sum(
+                                    base[matched]*u[matched],dtype="float64"))
+                                norm_denom_block[code]+=float(np.sum(
+                                    base[matched],dtype="float64"))
     require(audit["strict"]==1425058 and audit["joint"]==
             prior["joint_valid_biomass_product_cells"]
             and audit["locked"]==required,
@@ -375,8 +390,17 @@ def run(opts):
                         u,ok=stand_shape(ag,av,year,profile,0)
                         ok &= eligibility
                         ratio=np.ones(base.shape,dtype="float64")
-                        norm=norm_numer[anchor,year-1]/norm_denom[anchor,year-1]
-                        ratio[ok]=u[ok]/norm
+                        # Each held-out 20km block gets its annual normalizer
+                        # from OTHER source pixels. 2010 target remains unseen.
+                        normalization=np.ones(base.shape,dtype="float64")
+                        for ix,key in enumerate(keys):
+                            code=(anchor,year-1,int(key[0]),int(key[1]))
+                            top=norm_numer[anchor,year-1]-norm_numer_block[code]
+                            bot=norm_denom[anchor,year-1]-norm_denom_block[code]
+                            require(bot>0 and top>0,
+                                    "Leave-20km-block-out source reference missing")
+                            normalization[inverse==ix]=top/bot
+                        ratio[ok]=u[ok]/normalization[ok]
                         over=ok&((ratio>SHAPE_CAP_HI)|(ratio<SHAPE_CAP_LO))
                         quality[f"{anchor}_year_{year}_uncapped_ratio"]+=int(over.sum())
                         ratio=np.clip(ratio,SHAPE_CAP_LO,SHAPE_CAP_HI)
@@ -510,6 +534,9 @@ def run(opts):
         "age_volume_site_source_validity_counts":dict(sorted(quality.items())),
         "source_2010_is_MODEL_PRODUCT_NOT_FIELD_OR_INDEPENDENT_GROWTH":True,
         "source_2010_is_NEVER_used_for_model_fit_or_rate_selection":True,
+        "each_20km_block_left_out_of_age_shape_source_only_normalization":True,
+        "source_2010_biomass_never_calibrates_any_model_parameter":True,
+        "source_age_and_volume_validity_counts":dict(sorted(audit.items())),
         "2010_model_product_component_identity_with_2015_and_SGD2_verified":False,
         "source_2010_model_vs_model_can_test_true_biomass_accuracy":False,
         "blockwise_diagnostic_2010":summary,
