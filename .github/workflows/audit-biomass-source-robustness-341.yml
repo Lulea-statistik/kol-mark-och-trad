@@ -1,0 +1,72 @@
+name: Source robustness 2010 2015 SGD2 and no automatic A0-A2 model selection 341
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_source_robustness_341.py"
+      - "scripts/test_biomass_source_robustness_341.py"
+      - "docs/data/biomass_a0_a2_locked_experiment_339.json"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+      - "docs/data/biomass2010_missingness_226.json"
+      - "docs/data/biomass_historical_common_pixels_225.json"
+      - "docs/data/biomass_original_sgd2_lineage_231.json"
+      - "docs/data/heureka_nfi_independent_validation_gate_334.json"
+      - "docs/index.html"
+      - "docs/home-source-robustness.js"
+      - "docs/biomassa-kallrobusthet-2010-2015-sgd2-341.md"
+      - ".github/workflows/audit-biomass-source-robustness-341.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile fully source-backed audit and check front-end logic
+        run: |
+          python -m py_compile scripts/audit_biomass_source_robustness_341.py \
+            scripts/test_biomass_source_robustness_341.py
+          node --check docs/home-source-robustness.js
+          node --check docs/home-age-sis.js
+      - name: Build actual-source robustness matrix from independently published original numeric evidence
+        run: |
+          mkdir -p /tmp/source-robustness-341
+          python scripts/audit_biomass_source_robustness_341.py \
+            --root . --output /tmp/source-robustness-341/biomass_source_robustness_341.json
+      - name: Numerically verify product validity and make erroneous physical model rankings impossible
+        run: |
+          PYTHONPATH=scripts python scripts/test_biomass_source_robustness_341.py \
+            --report /tmp/source-robustness-341/biomass_source_robustness_341.json
+          python scripts/test_two_page_home_337.py
+      - name: Archive real published-source evidence without raw private geodata
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-source-specific-2010-2015-SGD2-reliability-not-field-errors-341
+          path: /tmp/source-robustness-341/biomass_source_robustness_341.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Commit only QA-passed original evidence to PR head (never fake source accuracy)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/source-robustness-341/biomass_source_robustness_341.json \
+            docs/data/biomass_source_robustness_341.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_source_robustness_341.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive source-specific 2010 2015 SGD2 robustness evidence not new accuracy or V4 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_SOURCE_ROBUSTNESS_REPORT_NO_PUSH"
+          fi
