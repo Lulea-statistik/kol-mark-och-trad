@@ -1,0 +1,144 @@
+name: Test real original pixel A0 A1 A2 age SIS 20km backcast 339
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_age_sis_a0_a2_339.py"
+      - "scripts/compile_biomass_a0_a2_event_reference_339.py"
+      - "scripts/test_biomass_a0_a2_339.py"
+      - "docs/data/biomass_official_norrbotten_age_increment_339.json"
+      - "docs/biomassa-a0-a2-alder-volym-sis-339.md"
+      - ".github/workflows/test-biomass-a0-a2-age-sis-339.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original CRS, source-raster and geometry dependencies
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Preflight source rules, age classes and site bounds
+        run: |
+          python -m py_compile scripts/audit_biomass_age_sis_a0_a2_339.py \
+            scripts/compile_biomass_a0_a2_event_reference_339.py \
+            scripts/test_biomass_a0_a2_339.py
+          PYTHONPATH=scripts python scripts/test_biomass_a0_a2_339.py --preflight
+      - name: Audit PINNED REAL official SLU PxWeb reference against untouched PR319 GitHub artifact
+        run: |
+          mkdir -p /tmp/ref319
+          gh run download 49266205906 --repo "$GH_REPO" \
+            --name real-SLU-Norrbotten-age-increment-PxWeb-319 --dir /tmp/ref319
+          PYTHONPATH=scripts python scripts/test_biomass_a0_a2_339.py \
+            --source319 /tmp/ref319/norrbotten_age_increment_319.json
+      - name: Download original archived biomass 2010/2015/SGD2 clips and verify exact archived hashes
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 \
+            --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_archive_339.json
+          python - <<'PY'
+          import rasterio
+          from pathlib import Path
+          for year in (2010,2015,2018):
+            f=Path(f"/tmp/model-raster/lulea_biomass_{year}_source_crs_clip.tif")
+            assert f.stat().st_size>10000,f
+            with rasterio.open(f) as ds:
+              assert ds.count==1 and ds.nodata is not None
+          print("PASS_REAL_ORIGINAL_BIOMASS2010_2015_SGD2_ARCHIVE_339")
+          PY
+      - name: Download original SLU2010 age clip with exact published SHA256
+        run: |
+          mkdir -p /tmp/age2010
+          gh release download forest-age-lulea-2010-v1 \
+            --dir /tmp/age2010 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Download original official NMD2018 raster and verify its native EPSG3006/10m
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          import shutil,zipfile,rasterio
+          with zipfile.ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith(('.tif','.tiff'))]
+              assert len(members)==1
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert ds.crs.to_epsg()==3006 and ds.res==(10.,10.) and ds.count==1
+          print("PASS_REAL_OFFICIAL_10M_NMD2018_SOURCE_339")
+          PY
+      - name: Recover actual Avvdatum official geodata polygons and reproduce original fixed 25m grid
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_339.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_raster_339.json
+      - name: Run REAL A0/A1/A2 pixel model with original age, biomass, source-issuer volumes and two official SIS rasters
+        run: |
+          mkdir -p /tmp/biomass-a0-a2-339
+          PYTHONPATH=scripts python scripts/audit_biomass_age_sis_a0_a2_339.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2010 /tmp/model-raster/lulea_biomass_2010_source_crs_clip.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --age2010 /tmp/age2010/lulea_forest_age_2010_source_crs_clip.tif \
+            --prior275 docs/data/biomass_full_forest_locked_anchor_backcast_275.json \
+            --assumptions235 docs/data/biomass_cellwise_fixed_noharvest_backcast_235.json \
+            --official339 docs/data/biomass_official_norrbotten_age_increment_339.json \
+            --workdir /tmp/biomass-a0-a2-339/rasters \
+            --output /tmp/biomass-a0-a2-339/age_sis_original_pixel_experiment_339.json
+      - name: Add separate audited registered-harvest V0/V2 source model comparison without incompatible cohort sum
+        run: |
+          mkdir -p /tmp/harvest293
+          gh run download 48746293424 --repo "$GH_REPO" \
+            --name harvest-V0-V1-V2-numerical-comparison-293 --dir /tmp/harvest293
+          python scripts/compile_biomass_a0_a2_event_reference_339.py \
+            --model /tmp/biomass-a0-a2-339/age_sis_original_pixel_experiment_339.json \
+            --harvest293 /tmp/harvest293/harvest_versioned_comparison_293.json \
+            --output /tmp/biomass-a0-a2-339/verified_model_and_harvest_reference_339.json
+      - name: Numerically verify 29 actual 2003-2018 year rows, benchmark, holdout blocks and all no-V4 rules
+        run: |
+          PYTHONPATH=scripts python scripts/test_biomass_a0_a2_339.py \
+            --model /tmp/biomass-a0-a2-339/verified_model_and_harvest_reference_339.json
+      - name: Preserve only aggregates, no raster clips, original private plots or sample coordinates
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-age-volume-SIS-A0-A2-20km-locked-cohort-339
+          path: /tmp/biomass-a0-a2-339/verified_model_and_harvest_reference_339.json
+          if-no-files-found: error
+          retention-days: 40
+      - name: Publish real verified numerical results only to this PR branch, never from failed source
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/biomass-a0-a2-339/verified_model_and_harvest_reference_339.json \
+            docs/data/biomass_a0_a2_locked_experiment_339.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_a0_a2_locked_experiment_339.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive real original A0-A2 20km age SIS experiment results 339 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          fi
