@@ -12,6 +12,24 @@ Vi har nu verifierat att det finns en **konkret fältkälla** för de saknade m�
   \`Year\`, \`Inventory_Date\`, \`Easting\`, \`Northing\`, \`MeanHeight\`, \`StandAge\`, \`SiteIndex\`, \`SISpecies\`, \`MeanDbhAll\`, \`PlotArea\`, \`BaPine\`, \`BaContorta\`, \`BaSpruce\`, \`BaBirch\`, \`BaOtherDec\` samt \`VolPine\`, \`VolContorta\`, \`VolSpruce\`, \`VolBirch\`, \`VolOtherDec\`.
 - Källworkbookens egen \`ReadMe\` anger **fältåldern grundytevägd om \`MeanHeight >= 7 m\`**, annars aritmetisk. \`StandAge=101\` är **toppkodad** och betyder >100 år, **inte** exakt 101. Detta är särskilt viktigt för äldre skog i Luleå.
 
+## Faktiska resultat från första godkända originalkörningen
+
+Den **verkliga** SLU-arbetsboken analyserades i [Actions #49534904507](https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/49534904507). Den godkända lilla resultatartefakten heter `real-nfi-lulea-age-species-G-readiness-332`. Den innehåller **enbart aggregerade antal, inga koordinater eller provyte-ID:n**.
+
+| Källmått | 2013–2017 (nära 2015) | 2016–2020 (nära 2018) |
+|---|---:|---:|
+| Originala provyterader inom arbetsgränsen | 101 | 70 |
+| Positiv summa av fem artvisa grundytor | 100 | 67 |
+| Ålder giltig som råklass 0–101, inklusive toppkodad >100 | 101 | 70 |
+| Ålder grundytevägd eftersom `MeanHeight >=7m` | 76 | 56 |
+| Giltig `SiteIndex` och `SISpecies` | 89 | 62 |
+| **Samma provyta:** inventeringsdatum, grundytevägd ålder, artvis positiv G, DGV-relevant medeldiameter och SIS/indikatorart | **66** | **48** |
+| Detsamma men `StandAge` inte toppkodad 101 | **51** | **39** |
+
+Det finns **43 892** ursprungliga nationella provyterader och **241** inom projektets ej juridiskt fastställda Luleå-arbetsgräns, för alla tillgängliga inventeringsår. **161 provytor** har centrala variabler på samma rad under hela 2007–2025-perioden. Uppgifterna är verkliga **provyteantal**, inte areal eller kommunmedel. Dessutom delar de två femårsperioderna kalenderåren **2016–2017**, så deras antal är inte oberoende.
+
+**Viktigt beslut:** Vi har nu belagd geografisk och tidsmässig *fältinformation* för ålder och artvis G i Luleå, men ännu inte bevisad representativitet, oberoende från SLU-modellernas träningsdata eller verkligt pixelvis överlapp med de 932 539 kandidaterna.
+
 ## Vad #332 faktiskt mäter
 
 \`scripts/audit_nfi_lulea_age_species_basal_332.py\` läser **den verkliga offentliga NFI-arbetsboken**, validerar källans exakta 47 kolumner och enhets-/CRS-/åldersbeskrivning i dess egen \`ReadMe\`. Den ursprungliga Luleå-arbetsgränsen har **EPSG:4326** och transformeras som **hel geometri** med \`shapely.ops.transform\`/\`pyproj.Transformer\` till **EPSG:3006**. Provytornas källkoordinater är explicit dokumenterade som SWEREF99 TM, EPSG:3006. Vi antar aldrig okänt CRS.
