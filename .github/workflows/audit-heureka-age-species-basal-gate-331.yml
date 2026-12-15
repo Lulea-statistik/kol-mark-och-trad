@@ -1,0 +1,110 @@
+name: Check real age and species basal-area requirements before Heureka growth 331
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_heureka_age_species_basal_gate_331.py"
+      - "scripts/publish_heureka_age_species_basal_331.sh"
+      - "docs/heureka-alder-artvis-grundyta-beslutsgrind-331.md"
+      - ".github/workflows/audit-heureka-age-species-basal-gate-331.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_heureka_age_species_basal_gate_331.py"
+      - "scripts/publish_heureka_age_species_basal_331.sh"
+      - "docs/heureka-alder-artvis-grundyta-beslutsgrind-331.md"
+      - ".github/workflows/audit-heureka-age-species-basal-gate-331.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: real-heureka-age-species-basal-331-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate code and non-fast-forward-safe publisher
+        run: |
+          python -m py_compile scripts/audit_heureka_age_species_basal_gate_331.py
+          bash -n scripts/publish_heureka_age_species_basal_331.sh
+      - name: Require actual original 2010 2015 2018 2025 source-based artifacts
+        run: |
+          for f in \
+            docs/data/heureka_slu2015_species_volume_candidates_328.json \
+            docs/data/heureka_species_conflict_decision_330.json \
+            docs/data/heureka_g_unit_scan_readiness_325.json \
+            docs/data/biomass_paired_age2010_2025_diagnostic_255.json \
+            docs/data/biomass_full_forest_historic_age_272.json \
+            docs/data/biomass_age2025_beta_method_gate_240.json
+          do
+            test -s "$f" || { echo "Missing real original source $f" >&2; exit 1; }
+          done
+      - name: Quantify exact 932539-cell old forest and unverified Heureka stand age
+        run: |
+          python scripts/audit_heureka_age_species_basal_gate_331.py \
+            --source328 docs/data/heureka_slu2015_species_volume_candidates_328.json \
+            --source330 docs/data/heureka_species_conflict_decision_330.json \
+            --age255 docs/data/biomass_paired_age2010_2025_diagnostic_255.json \
+            --age272 docs/data/biomass_full_forest_historic_age_272.json \
+            --beta240 docs/data/biomass_age2025_beta_method_gate_240.json \
+            --g325 docs/data/heureka_g_unit_scan_readiness_325.json \
+            --output /tmp/heureka_age_species_basal_gate_331.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/heureka_age_species_basal_gate_331.json",encoding="utf-8"))
+          assert x["status"]=="VERIFIED_REAL_HEUREKA_AGE_SPECIES_BASAL_REQUIREMENTS_331_NO_PHYSICAL_GROWTH"
+          assert x["target_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["locked_forest_cells"]==1286044
+          assert x["candidate_cells"]==932539
+          assert math.isclose(x["candidate_area_ha"],58283.6875,abs_tol=1e-10)
+          assert x["full_native_raster_reprojection_to_exact_25m_grid_verified_upstream"]
+          assert x["age2010_ge80_cells_on_candidate"]==392432
+          assert x["age2010_ge80_and_SLU2015_no_60pct_species_cells"]==174502
+          assert x["age2010_ge80_and_NMD2018_spruce_cells"]==124913
+          assert x["age2010_ge80_NMD2018_spruce_not_SLU2015_spruce_volume_dominant_cells"]==111238
+          assert math.isclose(x["age2010_ge80_percent_on_candidate"],42.0821,abs_tol=0.0001)
+          assert len(x["by_real_geographic_20km_block"])==17
+          assert sum(z["candidate_cells"] for z in x["by_real_geographic_20km_block"])==932539
+          assert sum(z["candidate_cells"]==0 for z in x["by_real_geographic_20km_block"])==2
+          d=x["different_cohort_modelled_age2010_to2025_diagnostics"]
+          assert d["pine"]["different_modelled_2025_comparison_cohort_valid_cells"]==61721
+          assert d["spruce"]["different_modelled_2025_comparison_cohort_valid_cells"]==61721
+          assert 32<d["pine"]["mean_absolute_difference_to_arithmetic_15yr_shift_years"]<33
+          assert 28<d["spruce"]["mean_absolute_difference_to_arithmetic_15yr_shift_years"]<30
+          assert x["different_cohort_historical_age2005_to2010_diagnostics"]["true_modelled_age2005_age2010_pairs"]==1247309
+          assert x["different_cohorts_not_exchangeable_and_no_marginal_product_join"]
+          h=x["Heureka_required_input_availability"]
+          assert h["MeanAge_basal_weighted_total_age_years"]["independently_measured_2015_or_2018"] is False
+          assert h["PropPine_PropSpruce_PropDeciduous"]["current_species_specific_basal_area_shares_measured"] is False
+          assert h["SiteIndexSpecies_for_SIS"]["selected_from_observed_stand_species"] is False
+          assert h["G_total_m2_per_ha"]["true_same_cell_positive_G_counts"]==1259534
+          assert x["Heureka_registered_forest_stand_eligibility_count"] is None
+          assert x["field_inventory_independence_or_dated_stand_ages_verified"] is False
+          assert x["species_specific_basal_area_shares_on_candidate_cells_verified"] is False
+          assert x["not_valid_to_add_5_or_8_years_to_SLU2010_as_observed_MeanAge"]
+          assert x["not_valid_to_subtract_7_or_10_years_from_2025_beta_as_observed_MeanAge"]
+          assert x["new_physical_annual_growth_model_authorized"] is False
+          assert x["biomass_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          print("PASS_REAL_HEUREKA_MEANAGE_AND_SPECIES_G_STOP_GATE_331_NO_V4")
+          PY
+      - name: Archive small audited result for reproducibility
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-heureka-age-species-basal-stop-gate-331
+          path: /tmp/heureka_age_species_basal_gate_331.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: After main merge archive small result on latest main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_age_species_basal_gate_331.json docs/data/heureka_age_species_basal_gate_331.json
+          bash scripts/publish_heureka_age_species_basal_331.sh
