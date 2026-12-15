@@ -38,6 +38,20 @@ Den godkända riktiga PR #326-körningen verifierade att **1 286 044 låsta skog
 
 Därför får vi **inte** rapportera ett verifierat pixelvis observationsdatum eller förbättrad fysisk tillväxtprecision bara för att ett rasterband heter \`UnixDay\`.
 
+## Faktisk blockerande realdatakörning den 15 december 2026
+
+**[GitHub Actions #49545059554](https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/49545059554) misslyckades på `HTTP 401 Unauthorized` vid första anropet till den officiellt dokumenterade `SkogligaGrunddata_3_1/ImageServer?f=json`.** Originalkontrollerna mot PR #326 och bandindex 7/8 hade passerat.
+
+Det betyder **inte** att `UnixDay` eller lövkoden saknas hos Skogsstyrelsen, och inte heller att bildtjänsten är otillgänglig för behöriga användare. Det betyder att **vår GitHub Actions-runner inte hade auktoriserad åtkomst till just denna tjänst**. Inga verkliga bandvärden från tjänsten har tagits emot. Ingen 25m-rasterjoin har gjorts och inga nya observationstider har fastställts.
+
+Skogsstyrelsens [geodatasida](https://skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/geodatatjanster/) anger att användarkonto krävs för att kunna använda rasterdata i egna system. Deras [REST-dokumentation](https://skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/geodatatjanster/rest/) anger detta som en separat tjänstfamilj från Skogsstyrelsens annat **OAuth2-baserade statistik-API**. Vi får därför **inte** anta att den andra API-produktens OAuth2-uppgifter är rätt autentiseringssätt för ArcGIS ImageServer, och vi får inte lägga in kontouppgifter i öppna script eller Actions-loggar.
+
+**Nästa faktiska beroende:** Skicka en fråga via Skogsstyrelsens officiella [REST-support / kontaktformulär](https://skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/geodatatjanster/rest/) eller geodatakontakten `kartor@skogsstyrelsen.se` (publicerad på [Skogsstyrelsens FTPS- och geodatasida](https://www.skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/geodatatjanster/ftp/)):
+
+> Vi använder originala Skogliga grunddata för Luleå i EPSG:3006 och behöver läsa `Omdrev=2`, band 8 (`UnixDay`) och band 9 (`LovAvLov`) från `SkogligaGrunddata_3_1/ImageServer` enligt den tekniska specifikationen daterad 2026-05-07. Vår autentiseringsfria GitHub Actions-körning får HTTP 401 redan vid tjänstmetadata. Vilket **officiellt och auktoriserat åtkomstsätt** ska användas till ArcGIS REST/ImageServer för automatiserade analyser, vilka rättigheter krävs och kan tjänsten användas för en begränsad kontroll av vår Luleå-studiegeografi? Vi vill även verifiera om `UnixDay` är **rasteriserat 2,5 km-metadatadatum** eller innehåller annan faktisk detaljnivå, samt vilken kodning av `LovAvLov` (1/2 eller 0/1) som gäller för aktuell källa och om den är samma produktversion som de nedladdningsbara originala omdrev2-rastret för grundyta.
+
+Detta är en **förberedd text**, inte ett skickat meddelande. Ingen registrerad behörighet eller svar har verifierats. **PR #335 ska förbli utkast och källkörningen får fortsätta misslyckas avsiktligt tills verkligt behörig åtkomst eller en officiellt belagd alternativ dataleverans finns.** Vi lägger inte in påhittade `UnixDay`-värden som ersättning.
+
 ## Steg 1 i denna PR: mät den verkliga källtillgängligheten
 
 \`scripts/audit_sks_imagery_scan_unixday_335.py\` gör följande mot **Skogsstyrelsens egen levande ArcGIS-tjänst**:
