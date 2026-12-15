@@ -38,8 +38,10 @@ jobs:
           assert 'Datat' not in page
           assert page.count('id="recon-scenario-chart"')==1
           assert 'forest-reconstruction.js' in page
+          # The nine original analyses now sit under Arbetsmaterial.
+          assert 'href="skog-rekonstruktion.html"' in Path('docs/arbetsmaterial.html').read_text(encoding='utf-8')
           for p in ('docs/index.html','docs/biomass-trend.html','docs/modelled-biomass-2000.html'):
-              assert 'href="skog-rekonstruktion.html"' in Path(p).read_text(encoding='utf-8')
+              assert 'href="arbetsmaterial.html"' in Path(p).read_text(encoding='utf-8')
           d=json.loads(Path('docs/data/bonitet_bakatrakning_scenarier.json').read_text(encoding='utf-8'))
           assert d['status']=='ILLUSTRATIVE_NOT_FIELD_CALIBRATED'
           assert d['cohorts']['age_ge20']['cell_count']==1617197
