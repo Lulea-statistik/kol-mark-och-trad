@@ -69,6 +69,34 @@ REQUIRED = {
     "G_positive_both_anchors_m3": 934864,
     "G_positive_both_anchors_m3_heightSGD2_ge7m": 932539,
 }
+# PR326 counts all cover the original locked cohort, but the 7m/G/M3
+# candidate key explicitly includes its scan-index date mask. Match that
+# exact original field; never silently insert a missing default count.
+PREV326_COUNT_KEY = {
+    key: (
+        "G_positive_both_anchors_m3_heightSGD2_ge7m_scan_index_date"
+        if key == "G_positive_both_anchors_m3_heightSGD2_ge7m"
+        else key
+    )
+    for key in REQUIRED
+}
+
+
+def check_original_pr326_counts(earlier):
+    """Fail closed on schema drift, with the PR326 exact original field names."""
+    for local_name, expected_count in REQUIRED.items():
+        original_key = PREV326_COUNT_KEY[local_name]
+        require(original_key in earlier,
+                "PR326 missing real source count key: " + original_key)
+        require(earlier[original_key] == expected_count,
+                "PR326 original exact cell counts changed: " + original_key)
+    require(earlier.get("scan_index_undated") == 0,
+            "PR326 scan metadata footprint coverage no longer 100 percent")
+    require(earlier.get("G_positive_both_anchors_m3_both_heights_ge7m_scan_index_date")
+            == 927942,
+            "PR326 original 2015+2018 7m sensitivity changed")
+
+
 MIN_NATIVE_NMD_COVERAGE = 0.99
 DOMINANT_SHARE_OF_25M_CELL = 0.50
 
@@ -180,8 +208,7 @@ def main():
             and not prior326["physical_growth_V4_authorized"],
             "Original PR326 fully covered scan-metadata cohort is required")
     earlier=prior326["same_cell_counts"]
-    for k,n in REQUIRED.items():
-        require(earlier[k]==n, "PR326 original exact cell counts changed: "+k)
+    check_original_pr326_counts(earlier)
     original_blocks={
         (int(b["east_block"]),int(b["north_block"])):b
         for b in prior326["20km_blocks"]
