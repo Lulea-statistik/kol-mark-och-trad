@@ -160,8 +160,8 @@ def run(opts):
     age_candidate=Counter()
     spp2010_candidate=Counter()
     slab=defaultdict(Counter)
-    paired_counts=defaultdict(Counter)
-    block_matrix=defaultdict(Counter)
+    paired_counts=Counter()
+    block_matrix=Counter()
     model_species_sum=Counter()
     model_species_frac=Counter()
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
