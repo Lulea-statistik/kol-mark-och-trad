@@ -1,0 +1,48 @@
+name: Check new A0-A2 homepage controls and legacy pages 339
+on:
+  pull_request:
+    paths:
+      - "docs/index.html"
+      - "docs/home-age-sis.js"
+      - "docs/home-summary.js"
+      - "docs/arbetsmaterial.html"
+      - ".github/workflows/verify-home-a0-a2-339.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Javascript syntax and preserved map JS
+        run: |
+          node --check docs/home-age-sis.js
+          node --check docs/home-summary.js
+          node --check docs/app.js
+      - name: Require 2-page navigation and all old links from site index
+        run: |
+          python scripts/test_two_page_home_337.py
+          python - <<'PY'
+          from pathlib import Path
+          x=Path("docs/index.html").read_text(encoding="utf-8")
+          js=Path("docs/home-age-sis.js").read_text(encoding="utf-8")
+          for item in ("a0a2-anchor","a0a2-scenario","a0a2-age","a0a2-status",
+                       "a0a2-chart","a0a2-years","a0a2-metrics","a0a2-harvest"):
+              assert ('id="'+item+'"') in x,item
+          assert 'src="home-age-sis.js"' in x
+          assert "1286044" in js and "biomass_a0_a2_locked_experiment_339.json" in js
+          assert "physical_historical_growth_V4_authorized" in js
+          assert 'source_2010_biomass_never_calibrates_any_model_parameter' in js
+          assert 'A0_A2_annual_and_V2_harvest_mass_CAN_BE_ADDED' in js
+          assert "Bättre block" in x
+          assert 'href="arbetsmaterial.html"' in x
+          print("PASS_TWO_HOME_PAGES_A0_A2_FAIL_CLOSED_NO_FAKE_BIOMASS_339")
+          PY
