@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="home.css">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
   <script defer src="home-summary.js"></script>
+  <script defer src="home-age-sis.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -26,7 +27,7 @@
       <h2>Vad vet vi om skogens biomassa över tid?</h2>
       <p class="landing-lead">Vi har jämfört skogsmodeller, historiska avverkningar och antaganden om tillväxt. Det finns användbara scenarier – men ännu ingen oberoende verifierad årsserie över Luleås faktiska biomassa.</p>
       <div class="landing-hero-actions">
-        <a class="landing-action landing-action-primary" href="#scenario">Utforska biomassascenarierna <span aria-hidden="true">↓</span></a>
+        <a class="landing-action landing-action-primary" href="#a0a2">Jämför A0–A2-modellerna <span aria-hidden="true">↓</span></a>
         <a class="landing-action landing-action-secondary" href="arbetsmaterial.html">Alla analyser och kartor <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -84,6 +85,58 @@
         </div>
       </details>
       <p class="landing-source-note"><strong>Källa:</strong> ursprungliga låsta skogsceller och antagna tillväxtbanor från <a href="data/biomass_full_forest_locked_anchor_backcast_275.json">verifierad källdata #275</a>. Tillväxtintervallen är <em>scenarioval</em>, inte konfidensintervall eller observerade förändringar. Registrerade avverkningar behandlas i separata <a href="biomass-model-decision.html">avverkningsmodeller</a>; diagrammet ovan visar enbart skogen utan registrerad avverkning under perioden.</p>
+    </section>
+
+    <section class="landing-panel landing-panel-chart" id="a0a2" aria-labelledby="a0a2-heading">
+      <div class="landing-section-head">
+        <div>
+          <p class="landing-kicker">01 / Fördjupad, källtestad modellprövning</p>
+          <h2 id="a0a2-heading">Går det att göra en bättre biomassamodell än en rak linje?</h2>
+        </div>
+        <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/blob/main/docs/biomassa-a0-a2-alder-volym-sis-339.md" class="landing-inline-link">Metod, datakällor och stoppregler ↗</a>
+      </div>
+      <p>Vi jämför fyra alternativ på samma <strong>1 286 044 låsta skogsceller</strong>: A0 med konstant tillväxtantagande, A1 med ålder och virkesvolym samt A2 med försiktiga, <strong>separata</strong> justeringar för tall- respektive gran-SIS. Tillväxtprofilen kommer från SLU:s officiella data för Norrbotten. Detta är <strong>experimentella rekonstruktioner</strong>, inte uppmätt biomassautveckling.</p>
+      <div class="landing-form-row">
+        <label for="a0a2-anchor">Biomassaankare
+          <select id="a0a2-anchor">
+            <option value="2015">SLU2015 – bakåt till 2003</option>
+            <option value="2018" selected>SGD2/2018 – bakåt till 2003</option>
+          </select>
+        </label>
+        <label for="a0a2-scenario">Antagen tillväxtnivå
+          <select id="a0a2-scenario">
+            <option value="low">Låg</option>
+            <option value="central" selected>Central</option>
+            <option value="high">Hög</option>
+          </select>
+        </label>
+        <div class="landing-scenario-context">Index 100 vid valt ankare · EPSG:3006/25 m</div>
+      </div>
+      <p class="landing-status" id="a0a2-status" role="status" aria-live="polite">Kontrollerar om originaldataberäkningarna är godkända …</p>
+      <div class="landing-chart-frame">
+        <canvas id="a0a2-chart" role="img" aria-label="Indexjämförelse A0 konstant, A1 ålder och volym samt A2 med tall- respektive gran-SIS, på en och samma skogspopulation och ett separat ankare"></canvas>
+      </div>
+      <details class="landing-table-details">
+        <summary>Visa modellernas årsvärden som tabell</summary>
+        <div class="table-scroll">
+          <table class="landing-data-table">
+            <caption>Beräknade indexvärden på samma skogsceller. Kurvorna bygger på scenarioräntor och osäkra modellerade åldrar, inte observerad årlig biomassa.</caption>
+            <thead><tr><th scope="col">År</th><th scope="col">A0</th><th scope="col">A1</th><th scope="col">A2 tall-SIS</th><th scope="col">A2 gran-SIS</th></tr></thead>
+            <tbody id="a0a2-years"><tr><td colspan="5">Originaldata måste först verifieras.</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+      <h3>Geografisk prövning mot 2010 års modellprodukt</h3>
+      <p class="landing-source-note">20 km-block som inte används för sin egen åldersnormalisering. Måttet visar skillnaden mot <strong>en annan modellerad biomassakarta från 2010</strong>, inte felet mot verklig skog. Därför betyder lägre MAE inte säkerställd fysisk förbättring.</p>
+      <div class="table-scroll">
+        <table class="landing-data-table">
+          <thead><tr><th scope="col">Modell</th><th scope="col">MAE, ton TS/ha</th><th scope="col">RMSE</th><th scope="col">MAE mot A0</th><th scope="col">Bättre block</th><th scope="col">5 %/60 %-grind</th></tr></thead>
+          <tbody id="a0a2-metrics"><tr><td colspan="6">Visas efter verifierad originaldatakörning.</td></tr></tbody>
+        </table>
+      </div>
+      <h3>Registrerade avverkningar – separat analys</h3>
+      <p id="a0a2-harvest" class="landing-source-note">V0/V2-jämförelsen från #293 visas när A0–A2:s datakontroller är godkända.</p>
+      <p class="landing-source-note"><strong>Metodbegränsning:</strong> SIS beskriver ståndortens potential och den modellerade 2010-åldern kan inte vara ett facit. Saknad ålder eller virkesvolym får A0 som uttrycklig reservmodell; saknat SIS får A1. Tall- och gran-SIS är två alternativa scenarier, inte två skogspopulationer. <a href="data/biomass_official_norrbotten_age_increment_339.json">Se den officiellt källförankrade ålderstillväxtprofilen</a>.</p>
     </section>
 
     <section class="landing-panel" aria-labelledby="findings-title">
