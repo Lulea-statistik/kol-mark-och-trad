@@ -78,6 +78,8 @@ jobs:
               assert len(members)==1
               with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
                   shutil.copyfileobj(src,dst,1024*1024)
+          import sys
+          sys.path.insert(0,"scripts")
           from fetch_and_compare_biomass_native import matches_expected_crs
           with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
               print("OFFICIAL_NMD_ORIGINAL_HEADER",ds.crs,ds.res,ds.count,ds.nodata)
