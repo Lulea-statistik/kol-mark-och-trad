@@ -26,6 +26,8 @@ import urllib.request
 from urllib.error import URLError, HTTPError
 
 SERVICE="https://geodata.skogsstyrelsen.se/arcgis/rest/services/Publikt/SkogligaGrunddata_3_1/ImageServer"
+BLOCKED_STATUS="SKS_ARCGIS_IMAGESERVER_ACCESS_BLOCKED_HTTP_401_OR_403_335_NOT_SOURCE_VERIFICATION"
+VERIFIED_STATUS="REAL_SKOGSSTYRELSEN_10BAND_OMDREV2_UNIXDAY_LEAF_STATE_SERVICE_PROBE_335_NOT_SAME_CELL_DATING"
 TECH_DOC="https://skogsstyrelsen.se/globalassets/sjalvservice/karttjanster/geodatatjanster/teknisk-beskrivning/skogliga-grunddata---teknisk-beskrivning.pdf"
 PREV326="REAL_20KM_LOCKED_G_SCANINDEX_HGV7M_SAME_CELL_OVERLAP_326_NOT_GROWTH"
 # ArcGIS raster function "Urval" band identifiers use ZERO-based indexing.
@@ -232,7 +234,7 @@ def audit(source326,out):
     # We do NOT assert these public block sample points are candidate cells
     # or that per-raster-pixel dates have an independent temporal resolution.
     report={
-        "status":"REAL_SKOGSSTYRELSEN_10BAND_OMDREV2_UNIXDAY_LEAF_STATE_SERVICE_PROBE_335_NOT_SAME_CELL_DATING",
+        "status":VERIFIED_STATUS,
         "official_technical_specification_revised_2026_05_07":TECH_DOC,
         "source_imagery_service":SERVICE,
         "imagery_service_band_count":count,
@@ -278,9 +280,76 @@ def audit(source326,out):
     print("PASS_REAL_SKOGSSTYRELSEN_UNIXDAY_BAND8_LEAF_BAND9_335_NO_GROWTH")
 
 
+def classify_explicit_authorization_block(source326,output,error):
+    """Emit an audit ACCESS DIAGNOSTIC, never a successful raster observation.
+
+    Only legitimate HTTP 401/403 counts as controlled external dependency.
+    All other source/schema/network exceptions still fail the workflow.
+    No source-service pixel, year, leaf code or even remote header was read.
+    """
+    require(isinstance(error,PermissionError),
+            "Only explicit HTTP authorization denials can be classified")
+    code=401 if "HTTP 401" in str(error) else 403 if "HTTP 403" in str(error) else None
+    require(code in (401,403),"Unrecognized authorization blocker: "+str(error))
+    original=json.loads(Path(source326).read_text(encoding="utf-8"))
+    blocks=check_baseline(original)
+    report={
+        "status":BLOCKED_STATUS,
+        "type":"SOURCE_ACCESS_DIAGNOSTIC_NOT_LIVE_RASTER_EVIDENCE",
+        "source_imagery_service":SERVICE,
+        "http_status":code,
+        "source_request_stage":"original_image_service_metadata_or_later_probe",
+        "official_technical_specification_revised_2026_05_07":TECH_DOC,
+        "previous_326_locked_forest_cells_original_source":1286044,
+        "previous_326_Heureka_candidate_cells_original_source":932539,
+        "previous_326_20km_source_blocks":len(blocks),
+        "previous_326_source_crs":"EPSG:3006",
+        "authenticated_image_service_access_confirmed":False,
+        "remote_service_band_count_verified":False,
+        "remote_service_crs_verified":False,
+        "remote_service_omdrev2_catalog_verified":False,
+        "real_unixday_values_verified":False,
+        "real_leaf_state_values_verified":False,
+        "observed_unixday_values":[],
+        "observed_leaf_state_codes":{},
+        "observed_acquisition_years":{},
+        "new_scanning_date_of_locked_forest_known":False,
+        "real_932539_candidate_cells_pixel_UNIXDAY_join_completed":False,
+        "current_zip_equals_authorized_image_server_verified":False,
+        "release_ready_original_service_data_335":False,
+        "publish_as_original_source_results_allowed":False,
+        "biomass_V4_authorized":False,
+        "V2_V3_changed":False,
+        "decision":"BLOCKED_EXTERNAL_ACCOUNT_REQUIRED_ASK_OFFICIAL_SOURCE_PROVIDER_AND_KEEP_PR_DRAFT",
+        "source_account_request_url":"https://www.skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/geodatatjanster/anvandarkonto/",
+    }
+    output.parent.mkdir(exist_ok=True,parents=True)
+    output.write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",
+                      encoding="utf-8")
+    print("PR335_EXPECTED_EXTERNAL_AUTH_BLOCK_NOT_SOURCE_VERIFICATION",
+          json.dumps({
+              "source":SERVICE,
+              "HTTP":code,
+              "original_real_dates":0,
+              "not_a_successful_data_validation":True,
+              "no_publish":True,
+              "V4":False
+          },ensure_ascii=False))
+    return report
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--source326",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument(
+        "--classify-auth-block",action="store_true",
+        help="Emit a separate, explicitly blocked access diagnostic for HTTP 401/403; "
+             "never mark source data verified or publish blocked reports as real data.")
     a=p.parse_args()
-    audit(a.source326,a.output)
+    try:
+        audit(a.source326,a.output)
+    except PermissionError as error:
+        if not a.classify_auth_block:
+            raise
+        classify_explicit_authorization_block(a.source326,a.output,error)
