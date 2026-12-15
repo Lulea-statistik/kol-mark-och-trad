@@ -1,4 +1,4 @@
-name: Probe real Skogsstyrelsen omdrev2 UnixDay and leaf-state image bands 335
+name: Classify Skogsstyrelsen raster access and verify real omdrev2 bands only when authorized 335
 on:
   pull_request:
     paths:
@@ -48,40 +48,100 @@ jobs:
           assert RULE_DAY["rasterFunctionArguments"]["BandIds"]==[7,9]
           assert RULE_LEAF["rasterFunctionArguments"]["BandIds"]==[8,9]
           assert MOSAIC=={"where":"Omdrev=2"}
-          print("PASS_REAL_PR326_SOURCE_AND_SYNTHETIC_2026_UNIXDAY_BAND_SAFETY_335")
+          from pathlib import Path
+          from audit_sks_imagery_scan_unixday_335 import (
+              BLOCKED_STATUS, classify_explicit_authorization_block)
+          for http in (401,403):
+              fake=Path("/tmp/pr335-source-auth-classification-selftest.json")
+              result=classify_explicit_authorization_block(
+                  "docs/data/heureka_locked_scan_height_326.json",
+                  fake,PermissionError("Synthetic test only, HTTP "+str(http)))
+              assert result["status"]==BLOCKED_STATUS and result["http_status"]==http
+              assert not result["release_ready_original_service_data_335"]
+              assert not result["publish_as_original_source_results_allowed"]
+              assert result["observed_unixday_values"]==[]
+              assert result["observed_leaf_state_codes"]=={}
+              fake.unlink()
+          print("PASS_REAL_PR326_SOURCE_AND_SYNTHETIC_AUTH_BLOCK_SAFETY_335")
           PY
       - name: Query actual official 10-band ArcGIS 3.1 Omdrev2 service and small public-block probes
         run: |
           python scripts/audit_sks_imagery_scan_unixday_335.py \
             --source326 docs/data/heureka_locked_scan_height_326.json \
-            --output /tmp/heureka_sks_unixday_leaf_source_probe_335.json
-      - name: Require actual dated source values, verified EPSG 3006 and NO physical growth claim
+            --output /tmp/heureka_sks_unixday_leaf_source_probe_335.json \
+            --classify-auth-block
+      - name: Classify successful original data or explicit ACCESS BLOCKED without inventing dates
+        id: classify
         run: |
           python - <<'PY'
-          import json
-          r=json.load(open("/tmp/heureka_sks_unixday_leaf_source_probe_335.json",encoding="utf-8"))
-          assert r["status"]=="REAL_SKOGSSTYRELSEN_10BAND_OMDREV2_UNIXDAY_LEAF_STATE_SERVICE_PROBE_335_NOT_SAME_CELL_DATING"
-          assert r["imagery_service_band_count"]==10
-          assert r["imagery_service_native_crs"]=="EPSG:3006"
-          assert r["forced_mosaicRule_omdrev2"]
-          assert r["live_omdrev2_source_image_records_count"]>0
-          assert r["real_20km_reference_blocks"]==17
-          assert r["real_omdrev2_unixday_probes"]>=2
-          assert r["real_omdrev2_unixday_and_leaf_probes"]>=1
-          assert sum(r["real_unixday_by_acquisition_year"].values())==r["real_omdrev2_unixday_probes"]
-          assert sum(r["observed_raw_leaf_state_codes"].values())==r["real_omdrev2_unixday_and_leaf_probes"]
-          assert r["old_metadata_vector_and_new_band8_are_proven_same_original_data_vintage"] is False
-          assert r["original_G_downloaded_zip_and_omdrev2_ImageServer_pixel_values_proven_equal"] is False
-          assert r["real_932539_candidate_cells_pixel_UNIXDAY_join_completed"] is False
-          assert r["full_10m_raster_grid_reprojected_to_25m_for_new_band8"] is False
-          assert r["this_probe_estimates_independent_pixel_date_resolution"] is False
-          assert r["2024_versus_2026_leaf_coding_documentation_discrepancy"]
-          assert r["NFI_traning_holdout_independence_verified"] is False
-          assert r["biomass_V4_authorized"] is False
-          assert r["V2_V3_changed"] is False
-          print("PASS_REAL_SKOGSSTYRELSEN_10BAND_UNIXDAY_LEAF_SOURCE_335_NOT_EXACT_MASK")
+          import json,os
+          p="/tmp/heureka_sks_unixday_leaf_source_probe_335.json"
+          r=json.load(open(p,encoding="utf-8"))
+          verified="REAL_SKOGSSTYRELSEN_10BAND_OMDREV2_UNIXDAY_LEAF_STATE_SERVICE_PROBE_335_NOT_SAME_CELL_DATING"
+          blocked="SKS_ARCGIS_IMAGESERVER_ACCESS_BLOCKED_HTTP_401_OR_403_335_NOT_SOURCE_VERIFICATION"
+          if r["status"] == verified:
+              assert r["imagery_service_band_count"]==10
+              assert r["imagery_service_native_crs"]=="EPSG:3006"
+              assert r["forced_mosaicRule_omdrev2"]
+              assert r["live_omdrev2_source_image_records_count"]>0
+              assert r["real_20km_reference_blocks"]==17
+              assert r["real_omdrev2_unixday_probes"]>=2
+              assert r["real_omdrev2_unixday_and_leaf_probes"]>=1
+              assert sum(r["real_unixday_by_acquisition_year"].values())==r["real_omdrev2_unixday_probes"]
+              assert sum(r["observed_raw_leaf_state_codes"].values())==r["real_omdrev2_unixday_and_leaf_probes"]
+              assert r["old_metadata_vector_and_new_band8_are_proven_same_original_data_vintage"] is False
+              assert r["original_G_downloaded_zip_and_omdrev2_ImageServer_pixel_values_proven_equal"] is False
+              assert r["real_932539_candidate_cells_pixel_UNIXDAY_join_completed"] is False
+              assert r["full_10m_raster_grid_reprojected_to_25m_for_new_band8"] is False
+              assert r["this_probe_estimates_independent_pixel_date_resolution"] is False
+              assert r["2024_versus_2026_leaf_coding_documentation_discrepancy"]
+              assert r["NFI_traning_holdout_independence_verified"] is False
+              assert r["biomass_V4_authorized"] is False
+              assert r["V2_V3_changed"] is False
+              classification="verified"
+              summary="**KÄLLPROV GODKÄNT:** Verkliga bandvärden lästa från källan; ännu ingen same-cell 932 539-join eller V4."
+              print("PASS_REAL_SKOGSSTYRELSEN_10BAND_UNIXDAY_LEAF_SOURCE_335_NOT_EXACT_MASK")
+          elif r["status"] == blocked:
+              assert r["type"]=="SOURCE_ACCESS_DIAGNOSTIC_NOT_LIVE_RASTER_EVIDENCE"
+              assert r["http_status"] in (401,403)
+              assert r["previous_326_locked_forest_cells_original_source"]==1286044
+              assert r["previous_326_Heureka_candidate_cells_original_source"]==932539
+              assert r["previous_326_20km_source_blocks"]==17
+              assert r["previous_326_source_crs"]=="EPSG:3006"
+              for key in ("authenticated_image_service_access_confirmed",
+                          "remote_service_band_count_verified","remote_service_crs_verified",
+                          "remote_service_omdrev2_catalog_verified",
+                          "real_unixday_values_verified","real_leaf_state_values_verified",
+                          "new_scanning_date_of_locked_forest_known",
+                          "real_932539_candidate_cells_pixel_UNIXDAY_join_completed",
+                          "current_zip_equals_authorized_image_server_verified",
+                          "release_ready_original_service_data_335",
+                          "publish_as_original_source_results_allowed",
+                          "biomass_V4_authorized","V2_V3_changed"):
+                  assert r[key] is False,(key,r[key])
+              assert r["observed_unixday_values"]==[]
+              assert r["observed_leaf_state_codes"]=={}
+              assert r["observed_acquisition_years"]=={}
+              classification="blocked_auth"
+              summary="**BLOCKERAD:** ImageServer svarade HTTP "+str(r["http_status"])+". Inga datum eller lövkoder hämtades. Detta är bara en godkänd *åtkomstdiagnos*, inte dataverifiering. PR #335 ska förbli utkast och inga resultat ska publiceras."
+              print("PASS_AUTHORIZATION_BLOCK_CLASSIFICATION_NOT_DATAVERIFICATION_335")
+          else:
+              raise AssertionError("Unexpected source status – stop instead of assuming data verified: "+str(r["status"]))
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as o:
+              o.write("classification="+classification+"\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as s:
+              s.write("### PR #335 – "+classification+"\n\n"+summary+"\n")
           PY
-      - name: Preserve only small source service probe aggregate, never GIS clips or NFI locations
+      - name: Archive explicit external authorization BLOCKED diagnostic – not source evidence
+        if: steps.classify.outputs.classification == 'blocked_auth'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sks-raster-access-blocked-http401-403-335-NOT-VERIFIED
+          path: /tmp/heureka_sks_unixday_leaf_source_probe_335.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve only real authorized source band data – not a 932539-cell join
+        if: steps.classify.outputs.classification == 'verified'
         uses: actions/upload-artifact@v4
         with:
           name: real-sks-unixday-leaf-original-service-probe-335
@@ -89,7 +149,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: After successful main merge archive small verified source summary with safe push retries
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.classify.outputs.classification == 'verified'
         run: |
           mkdir -p docs/data
           cp /tmp/heureka_sks_unixday_leaf_source_probe_335.json \
