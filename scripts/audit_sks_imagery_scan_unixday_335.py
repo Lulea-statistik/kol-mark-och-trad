@@ -68,10 +68,29 @@ def request_json(endpoint,params,timeout=40):
                     "ArcGIS image source REST error: "
                     +json.dumps(result["error"],ensure_ascii=False)[:700])
             return result
-        except (URLError,HTTPError,TimeoutError) as error:
+        except HTTPError as error:
+            if error.code in (401,403):
+                # Respect the image service access control. Never retry
+                # authorization denial, infer data values from 2.5km
+                # metadata, or substitute unrelated API credentials.
+                raise PermissionError(
+                    "SKS official ArcGIS ImageServer returned HTTP "
+                    +str(error.code)+
+                    "; this runner has no authorized image-service access. "
+                    "Ask Skogsstyrelsen for the legitimate REST/WMS "
+                    "connection method; do not infer UnixDay/leaf values."
+                ) from error
+            last_error="HTTP "+str(error.code)
+            if error.code not in (429,500,502,503,504):
+                raise RuntimeError(
+                    "Original SKS ArcGIS ImageServer source returned "
+                    +last_error+"; do not substitute another Omdrev"
+                ) from error
+            if attempt<2: time.sleep(attempt+1)
+        except (URLError,TimeoutError) as error:
             last_error=str(error)
             if attempt<2: time.sleep(attempt+1)
-    raise RuntimeError("Official SKS ImageServer not accessible: "+str(last_error))
+    raise RuntimeError("Official SKS ImageServer source request failed: "+str(last_error))
 
 
 def parse_pixel(result):
