@@ -141,6 +141,35 @@ def validate_327_source(pr327,pr326):
             "PR326 original exact candidate count changed")
 
 
+
+def close_20km_blocks_including_zero_candidates(observed, original):
+    """Complete original geographic inventory without inventing raster cells.
+
+    Source PR327 reports 17 geographic 20 km blocks, including two with
+    ZERO candidate cells. The raster loop visits only blocks containing
+    positive candidate counts. Empty original blocks must remain explicit
+    zero rows in the result and are not failed/missing geodata.
+    """
+    extras = set(observed) - set(original)
+    require(not extras,
+            "Unexpected 20km blocks not present in the original PR327 grid: "
+            + repr(sorted(extras)))
+    for key, source in original.items():
+        expected = int(source["candidate_cells"])
+        seen = int(observed[key]["candidate"]) if key in observed else 0
+        require(seen == expected,
+                f"20km original source mismatch for {key}: "
+                f"real={seen} original={expected}")
+        if key not in observed:
+            require(expected == 0,
+                    "Nonempty original block missing real raster samples: "
+                    + repr(key))
+            observed[key] = Counter()
+    require(set(observed) == set(original),
+            "Original 17 geographic block keys still do not close")
+    return observed
+
+
 def run(opts):
     source326=read_json(opts.source326)
     source327=read_json(opts.source327)
@@ -440,9 +469,14 @@ def run(opts):
             "True NMD2018 x SLU2015 x SLU2010 x AGE2010 same-cell cross-tab not closed")
     require(sum(z for z in block_matrix.values())==CANDIDATES,
             "True 20km block-level triple model cross-tab not closed")
+    # Original PR327 contains 17 geographic 20km blocks, but two
+    # legitimately have ZERO qualified Heureka candidate pixels.
+    # Preserve all source blocks (including explicit 0), never count them
+    # as missing geodata or generate synthetic candidate pixels.
+    close_20km_blocks_including_zero_candidates(slab, expected_blocks)
     require(len(slab)==17 and
             sum(x["candidate"] for x in slab.values())==CANDIDATES,
-            "All 17 original 20km geographic blocks not recovered")
+            "Original 17 geographic 20km blocks (including zeros) do not close")
     for key,priorblock in expected_blocks.items():
         b=slab[key]
         require(b["candidate"]==priorblock["candidate_cells"]

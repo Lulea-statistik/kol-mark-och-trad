@@ -1,42 +1,36 @@
 #!/usr/bin/env bash
-# Safely archive BOTH fully recomputed, original-source aggregate JSON files.
-# Never publish raw GIS or partial output; retry non-fast-forward main races.
+# Post-merge: archive only the newly verified original-source SLU2015 JSON.
+# Original PR327 same-cell data has already passed its separate real Actions
+# check and exists on main; never overwrite it with an older checkout copy.
+# Never add remote original forest raster clips or temporary geometries.
 set -euo pipefail
 
-files=(docs/data/heureka_species_age_candidates_327.json
-       docs/data/heureka_slu2015_species_volume_candidates_328.json)
-for file in "${files[@]}"; do
-  test -s "$file" || { echo "Missing real original-source verified evidence $file" >&2; exit 1; }
-done
-saved="$(mktemp -d)"
-trap 'rm -rf "$saved"' EXIT
-for file in "${files[@]}"; do
-  cp "$file" "$saved/$(basename "$file")"
-done
-
+output="docs/data/heureka_slu2015_species_volume_candidates_328.json"
+test -s "$output" || { echo "Missing verified real SLU2015 PR328 output" >&2; exit 1; }
+saved="$(mktemp)"
+trap 'rm -f "$saved"' EXIT
+cp "$output" "$saved"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for attempt in 1 2 3 4 5; do
   git fetch origin main
-  # Only temporary Actions checkout reset, never local user changes.
+  # Only the disposable Action checkout is reset, not any user's local tree.
   git reset --hard origin/main
   git checkout -B main origin/main
-  for file in "${files[@]}"; do
-    mkdir -p "$(dirname "$file")"
-    cp "$saved/$(basename "$file")" "$file"
-    git add "$file"
-  done
+  mkdir -p "$(dirname "$output")"
+  cp "$saved" "$output"
+  git add "$output"
   if git diff --cached --quiet; then
-    echo "PR327_PR328_REAL_EVIDENCE_ALREADY_ARCHIVED"
+    echo "PR328_REAL_SOURCE_RESULT_ALREADY_ARCHIVED"
     exit 0
   fi
-  git commit -m "Archive repaired actual 2018 cover/2010 age and 2015 volume species results [skip ci]"
+  git commit -m "Archive real original SLU2015 species vs NMD2018 on 17 blocks [skip ci]"
   if git push origin HEAD:main; then
-    echo "PR327_PR328_REAL_EVIDENCE_ARCHIVED"
+    echo "PR328_REAL_SOURCE_RESULT_ARCHIVED"
     exit 0
   fi
-  echo "PR327_PR328_MAIN_NONFASTFORWARD_RETRY $attempt" >&2
+  echo "PR328_REAL_SOURCE_RETRY_NONFASTFORWARD $attempt" >&2
   sleep "$((2*attempt))"
 done
-echo "ERROR: PR327/328 verified small aggregate JSONs could not be archived" >&2
+echo "ERROR: PR328 original source result could not be archived" >&2
 exit 1

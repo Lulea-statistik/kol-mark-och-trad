@@ -2,7 +2,7 @@
 
 ## Status och underlag
 
-PR #327 är mergad men dess verkliga GIS-jobb misslyckades på ett programmeringsfel i en geografisk heltalsräknare: `block_profile=defaultdict(Counter)` användes som om det vore en `Counter`. PR #328 innehåller nu **rättningen även i #327-koden** och räknar om **#327 från de faktiska originalrastren i samma GitHub Actions-jobb**. Innan stora GIS-filer hämtas verifieras #326:s låsta cellmask och #317:s verkliga källreferens. Först när den omräknade #327-rapporten är **numeriskt godkänd** får #328-analyserna starta. Den gamla misslyckade Actions-körningen används inte som resultatkälla.
+**Uppdatering i PR #329, 15 december 2026:** Den separata verkliga GIS-körningen av **PR #327 är nu godkänd**, [Actions #49491088675](https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/49491088675), och har permanent publicerat `docs/data/heureka_species_age_candidates_327.json`. PR #328:s fullständiga efter-merge-körning [#49491088697](https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/49491088697) misslyckades senare vid **redovisning av 20km-block**, inte vid de låsta cellantalssummorna. Koden hade endast skapat **15 20km-block** med kandidater trots att det ursprungliga geografiska källurvalet innehåller **17 block**, varav två verkligen har **noll** kandidatceller: (42,363) och (43,364) i `floor(EPSG:3006_east/20000)` respektive `floor(EPSG:3006_north/20000)`. PR #329 rättar detta med explicita nollposter, men kontrollerar att inga observerade positiva kandidater tappas bort eller saknar geografiskt block.
 
 Den låsta skogskohorten från #275/#287 omfattar **1 286 044 25-metersceller (80 377,75 ha)** i **EPSG:3006**. Originalet #326 verifierade **932 539** kandidatceller med positiv grundyta, både ankarnas HGV/DGV samt SIS och ålder och villkorad SGD2-medelhöjd minst 7 meter; **927 942** klarade även 2015 års höjdkrav. Dessa är **modellceller**, inte 932 539 fältinventerade bestånd.
 
@@ -48,9 +48,9 @@ Redovisa samstämmighet för tydligt klassad tall/gran för varje jämförelsepa
 
 Analyskod: **scripts/audit_slu2015_species_heu_cohort_328.py**.
 
-GitHub Actions: **.github/workflows/audit-heureka-slu2015-species-328.yml**. Tidig preflight kontrollerar #326 och #317. Originalraster hämtas sedan en gång; den rättade **#327-analysen körs först och kontrolleras för alla 17 block**, varefter #328 får använda exakt samma insamlade källor och räknar SLU2015:s artvolymer. Separata regressionskontroller stoppar ett nytt `Counter`/heltalsfel. Båda realdatabaserade aggregerade JSON-rapporterna ingår i Actions-artefakten. Ingen gammal misslyckad #327-fil kan passera.
+GitHub Actions: **.github/workflows/audit-heureka-slu2015-species-328.yml**. Tidig preflight verifierar #326, #317 och **PR #327:s faktiskt godkända originalraster-JSON** innan dyra GIS-hämtningar. Källdatan från #327 jämförs med 932 539 kandidater och **17 verkliga block**, varav två med exakt noll. Ett särskilt regressionstest rekonstruerar först de **15 positiva** originalblocken från PR #327 och prövar att funktionen uttryckligen återskapar de två tillåtna nollblocken; den måste samtidigt avvisa borttappade positiva block och främmande blocknycklar. Den fullständiga #328-analysen läser sedan källrastren på nytt och verifierar artvolymerna på samma celler. **Onödig andra körning av hela PR #327 har tagits bort** för att spara källservertrafik och körtid. Endast #328:s nya numeriska resultat arkiveras som Actions-artefakt.
 
-Efter godkänd körning och merge publiceras **både** `docs/data/heureka_species_age_candidates_327.json` och `docs/data/heureka_slu2015_species_volume_candidates_328.json` på main med säker publicering mot samtidiga pushar. Stora GeoTIFF och avverkningspolygoner publiceras inte. Inga syntetiska skogsceller får ersätta saknade myndighetskällor.
+Efter godkänd körning och merge publiceras **endast den nya** `docs/data/heureka_slu2015_species_volume_candidates_328.json` på main med säker publicering mot samtidiga pushar. Den separata, redan godkända `docs/data/heureka_species_age_candidates_327.json` lämnas oförändrad. Stora GeoTIFF och avverkningspolygoner publiceras inte. Inga syntetiska skogsceller får ersätta saknade myndighetskällor.
 
 ## Fysiska begränsningar och nästa beslut
 
@@ -59,3 +59,21 @@ En 2015-modellerad *virkesvolymandel* är **inte ett bestånds artvisa grundytea
 **Ingen fysisk tillväxt i m³sk/ha/år eller ton TS/ha/år skattas. Ingen V4 skapas. V2 och V3 är oförändrade.**
 
 När PR #327 och #328:s verkliga resultat är godkända avgör vi om kvalitetskontrollerad artvolym från 2015 ger rimlig information för *scenarier*. För att ta steget till en faktisk Heureka-baserad tillväxtmodell krävs fortfarande källsäkra **artvisa grundyteandelar**, **tidsrelevant medelålder**, platsfaktorer, skötsel-/gallringshistorik och oberoende validering. Om dessa inte går att hitta ska vi stoppa utvecklingen av en fysisk V4.
+
+
+## Numerisk reviderbarhet – rättning #329
+
+| Kontroll från publicerad #327 | Verkligt antal |
+|---|---:|
+| Ursprungliga 20 km-block inklusive nollkandidater | 17 |
+| 20 km-block med minst en kandidatcell | 15 |
+| 20 km-block utan kandidatceller | 2 |
+| Låst skogspopulation | 1 286 044 |
+| Kvalificerade kandidatceller | 932 539 |
+| Kandidatceller där båda höjdankarna är minst 7m, villkorad skala | 927 942 |
+
+**Stoppvillkor:** Det reella 2015-originalrastertestet måste ge exakt samma kandidatcellantal på hela populationen, de 15 icke-tomma blocken och de två nollblocken som 327:s publicerade källresultat. Vart och ett av de 17 blockens NMD2018-, SLU2010- och åldersgrupper måste sluta numeriskt. Testet får inte godkännas enbart för att summan över hela kommunen stämmer.
+
+En 20km-ruta utan kandidater betyder inte att den saknar skog. Den betyder att **ingen cell i just det låsta och restriktivt filtrerade Heureka-kandidaturvalet** ligger där.
+
+Resultatfilen för #328 rapporteras fortfarande **inte som verifierad** förrän den fullständiga faktiska originalrasterkörningen efter denna rättning är godkänd. Ingen ny V4 eller fysisk årlig tillväxt ingår.
