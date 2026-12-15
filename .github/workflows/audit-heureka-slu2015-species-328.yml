@@ -2,6 +2,7 @@ name: Audit real SLU2015 pine spruce deciduous volume on locked Heureka cells 32
 on:
   pull_request:
     paths:
+      - "scripts/audit_heureka_species_age_candidates_327.py"
       - "scripts/audit_slu2015_species_heu_cohort_328.py"
       - "scripts/publish_heureka_slu2015_species_328.sh"
       - "docs/heureka-slu2015-tradslagsvolym-328.md"
@@ -9,6 +10,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/audit_heureka_species_age_candidates_327.py"
       - "scripts/audit_slu2015_species_heu_cohort_328.py"
       - "scripts/publish_heureka_slu2015_species_328.sh"
       - "docs/heureka-slu2015-tradslagsvolym-328.md"
