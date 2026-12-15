@@ -2,7 +2,7 @@
 
 ## Status och underlag
 
-PR #327 är mergad men dess sista verkliga GIS-analys måste vara godkänd innan några nya resultat används. PR #328 har därför en uttrycklig **hård beroendespärr** mot en verkligt producerad resultatfil från #327. Om underlaget saknas eller avviker ska arbetsflödet avbrytas innan stora raster hämtas.
+PR #327 är mergad men dess verkliga GIS-jobb misslyckades på ett programmeringsfel i en geografisk heltalsräknare: `block_profile=defaultdict(Counter)` användes som om det vore en `Counter`. PR #328 innehåller nu **rättningen även i #327-koden** och räknar om **#327 från de faktiska originalrastren i samma GitHub Actions-jobb**. Innan stora GIS-filer hämtas verifieras #326:s låsta cellmask och #317:s verkliga källreferens. Först när den omräknade #327-rapporten är **numeriskt godkänd** får #328-analyserna starta. Den gamla misslyckade Actions-körningen används inte som resultatkälla.
 
 Den låsta skogskohorten från #275/#287 omfattar **1 286 044 25-metersceller (80 377,75 ha)** i **EPSG:3006**. Originalet #326 verifierade **932 539** kandidatceller med positiv grundyta, både ankarnas HGV/DGV samt SIS och ålder och villkorad SGD2-medelhöjd minst 7 meter; **927 942** klarade även 2015 års höjdkrav. Dessa är **modellceller**, inte 932 539 fältinventerade bestånd.
 
@@ -48,9 +48,9 @@ Redovisa samstämmighet för tydligt klassad tall/gran för varje jämförelsepa
 
 Analyskod: **scripts/audit_slu2015_species_heu_cohort_328.py**.
 
-GitHub Actions: **.github/workflows/audit-heureka-slu2015-species-328.yml**, som har tidig kontroll av #327:s verifierade verkliga resultat. Originala raster hämtas först när den spärren godkänts. Därefter verifieras samtliga cell-, CRS-, block-, volymkomponent- och stoppregler. Endast liten aggregerad JSON sparas som Actions-artefakt.
+GitHub Actions: **.github/workflows/audit-heureka-slu2015-species-328.yml**. Tidig preflight kontrollerar #326 och #317. Originalraster hämtas sedan en gång; den rättade **#327-analysen körs först och kontrolleras för alla 17 block**, varefter #328 får använda exakt samma insamlade källor och räknar SLU2015:s artvolymer. Separata regressionskontroller stoppar ett nytt `Counter`/heltalsfel. Båda realdatabaserade aggregerade JSON-rapporterna ingår i Actions-artefakten. Ingen gammal misslyckad #327-fil kan passera.
 
-Efter godkänd körning och merge publiceras **docs/data/heureka_slu2015_species_volume_candidates_328.json** på main med säker publicering mot samtidiga pushar. Stora GeoTIFF och avverkningspolygoner publiceras inte. Inga syntetiska skogsceller får ersätta saknade myndighetskällor.
+Efter godkänd körning och merge publiceras **både** `docs/data/heureka_species_age_candidates_327.json` och `docs/data/heureka_slu2015_species_volume_candidates_328.json` på main med säker publicering mot samtidiga pushar. Stora GeoTIFF och avverkningspolygoner publiceras inte. Inga syntetiska skogsceller får ersätta saknade myndighetskällor.
 
 ## Fysiska begränsningar och nästa beslut
 
