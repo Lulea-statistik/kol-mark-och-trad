@@ -1,29 +1,140 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kolförråd i mark och träd – Luleå kommun</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<header><h1>Kolförråd i mark och träd</h1><p>Luleå kommun · enbart värden inom kommungränsen</p></header>
-<nav class="site-nav" aria-label="Sidnavigation"><a href="index.html" aria-current="page">Karta</a><a href="trend.html">Trend markkol</a><a href="biomass-review.html">Granska biomassa</a><a href="water-cluster-review.html">Vattenkluster 2010</a><a href="biomass-trend.html">Trend biomassa</a><a href="skog-rekonstruktion.html">Rekonstruktion 2003–2018</a><a href="bonitet-tillvaxt.html">Bonitet och tillväxt</a><a href="modelled-biomass-2000.html">Biomassa 2000–2018 (modell)</a><a href="statistics.html">Diagram och tabeller</a></nav>
-<main><div class="controls"><label for="layer">Kartlager</label><select id="layer"><optgroup label="Trädbiomassa – prioriterat"><option value="preview_biomass" selected>Trädbiomassa SGD2 – omdrev, exakt år ej fastställt</option><option value="preview_biomass_2010" disabled>SLU Skogskarta – biomassa 2010 (väntar på raster)</option><option value="preview_biomass_2015_leaf" disabled>SLU Skogskarta – Biomass_leaf 2015 (delkomponent, väntar på raster)</option></optgroup>
-<optgroup label="Markklassning – kontrollunderlag"><option value="preview_nmd_productivity" disabled>NMDproduktivitet – produktiv/improduktiv skogsmark (väntar på verifierat lager)</option></optgroup>
-<optgroup label="Kolförråd"><option value="preview_soil">Kolförråd – markkol (Stock_SOC)</option><option value="preview_stock_dom">Kolförråd – dött organiskt material (Stock_DOM)</option><option value="preview_soil_all">Kolförråd (totalt) – Stock_All (inkl. dött material)</option></optgroup><optgroup label="Förändring i kolförråd"><option value="preview_change_soc">Förändring – markkol (Change_SOC)</option><option value="preview_change_dom">Förändring – dött organiskt material (Change_DOM)</option><option value="preview_change_all">Förändring – totalt (Change_All)</option></optgroup>
-<option value="biomass" disabled>Levande träd – verifierat kolförråd (ton C): ännu ej beräknat</option>
-<option value="soil">Kolförråd – markkol (SOC), bearbetad data ej tillgänglig</option>
-<option value="soil_all">Kolförråd (totalt, inkl. dött material) – bearbetad data ej tillgänglig</option>
-<option value="volume" disabled>Virkesvolym – ersättningsunderlag: ännu ej importerat</option>
-</select><div class="map-actions"><label for="baseMap">Bakgrundskarta</label><select id="baseMap"><option value="osm">Standard – OpenStreetMap</option><option value="imagery">Flyg-/satellitbild – Esri World Imagery</option></select><label class="check-label"><input id="showRaster" type="checkbox" checked> Visa rasterlagret</label><label for="overlayOpacity">Rasterlagrets opacitet</label><input type="range" id="overlayOpacity" min="0" max="100" value="60" step="5"><output id="opacityValue" for="overlayOpacity">60 %</output><button id="zoomLulea" type="button">Visa hela Luleå</button></div><div id="availability" role="status">Laddar OpenStreetMap och kommungränsen…</div></div>
-<div id="map" role="region" aria-label="Interaktiv OpenStreetMap-karta med Luleås kommungräns och SLU:s markkolslager"></div><p class="map-note">Bakgrund: OpenStreetMap eller Esri World Imagery (flyg-/satellitbild; lokalt fotograferingsdatum varierar). SLU:s rasterförhandsbilder för trädbiomassa och markkol ligger ovanpå. Biomassa (SGD2 samt publicerade arkivår): beige = noll, gul → orange/röd → mörkbrun = ökande positiva värden (logaritmisk kontrast). Färgskalorna normaliseras separat per årgång; 2015 Biomass_leaf är en separat produkt/komponent och inte en jämförbar totalbiomassa. SGD2 är inte ett verifierat 2020-lager. Förrådslagren Stock_SOC, Stock_DOM och Stock_All: beige = noll, <span class="scale-red">rött (lägre positiva)</span> → <span class="scale-black">svart (högre)</span>. Förändring: <strong style="color:#1664a7">blått (negativt)</strong> → vitt (noll) → <span class="scale-red">rött (positivt)</span>; <span class="scale-null">grått = NoData</span>. Färgerna är relativa för varje datalager, inte ton C.</p><p id="cellStatus" class="map-note" role="status">Klicka i rasterlagret för samplat råvärde och koordinat.</p>
-<section class="stats"><h2>Resultat för valt lager</h2><p id="summary">Inga rasterdata är ännu publicerade. Kommungränsen visas för att verifiera kartans geografiska omfattning.</p><p id="units"></p><p id="quality"></p></section>
-<section><h2>Definitioner och beräkningar</h2>
-<p><strong>Träd:</strong> förhandskartan visar Skogliga grunddata (SGD2_BIO), inte trädens kolmassa. Produkten är modellskattad; tillgången i Luleå kontrolleras vid publiceringskörning. Biomassa ovan mark är inte hela trädets biomassa; rötter, död ved och markkol redovisas separat. Biomassa ska avse torrsubstans om den omvandlas till kol. Ett preliminärt modellantagande är 0,5 ton C per ton torr biomassa. Kol uttryckt som CO₂-ekvivalenta massan: ton C × 44/12. Det är <em>bundet kol uttryckt som CO₂-massa</em>, inte observerade utsläpp eller ett årligt upptag.</p>
-<p><strong>Förändring:</strong> Change_SOC, Change_DOM och Change_All avser kolförrådsförändringar, inte en separat kolpool. Negativa rastervärden behålls. Tecknets innebörd som kolkälla eller kolsänka måste styrkas mot SLU:s dokumentation innan fysisk förändring/år redovisas.</p><p><strong>Mark:</strong> SLU:s Stock_SOC (kolförråd i markkol) och Stock_All (totalt kolförråd i mark inklusive dött organiskt material) är separata förrådslager, medan Change_SOC, Change_DOM och Change_All är separat publicerade förändringslager. De får inte summeras med varandra, då det skulle dubbelräkna SOC. Även Stock_DOM (dött organiskt material) ingår i Stock_All.</p>
-<p><strong>Virkesvolym:</strong> m³sk kan inte omvandlas till ton torr biomassa med en universell konstant utan antaganden om trädslag, densitet och expansion från stam till övriga träddelar. Volym används endast som reserv där biomassa saknas, och sådana uppskattningar måste märkas särskilt.</p>
-<p><strong>NMDproduktivitet:</strong> band 10 i Skogsstyrelsens tio-bandiga Skogliga grunddata (nollbaserat BandIds 9 i ArcGIS). Klass 0 = övrig mark, 1 = produktiv skogsmark och 2 = improduktiv skogsmark. Detta är en <em>fast marktäckesreferens</em> och säger inte hur marktypen faktiskt förändrats mellan 2010, 2015 och 2018. Lagret aktiveras först efter att en verifierad NMD-fil publicerats. Inget biomassavärde eller bonitetsmått.</p>
-<p><strong>Geografi och datakvalitet:</strong> gränsen här är en arbetsgeometri för Luleå kommun i EPSG:4326; kontroll mot officiell kommungräns krävs före skarpa totalsiffror. Lokalt rastervärde och rasterkällans pixelstorlek är inte automatiskt en giltig lokal skattning: markkolsprodukten bygger delvis på länsgenomsnitt. Saknade rasterceller behandlas aldrig som noll.</p></section>
-<section><h2>Datakällor</h2><p><a href="https://gis.slu.se/data/slu_forest_map">SLU Skogskarta</a> · <a href="https://www.skogsstyrelsen.se/laddanergeodata">Skogsstyrelsen, rasterdata: biomassa och volym (omdrev 1–3)</a> · <a href="https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/slu-kolkartor/">SLU Kolkartor – Stock_SOC och Stock_All</a>.</p>
-<p>Skogsstyrelsens raster kan kräva registrerad åtkomst. Data laddas därför inte automatiskt genom webbläsaren. Raster ska bearbetas och kontrolleras innan de publiceras.</p></section>
-</main><footer>Metodversion 1 · Ingen kommunal totalsiffra visas innan underlag, enhet och koordinatsystem är kontrollerade.</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script>
-</body></html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Samlad och källgranskad översikt över skogens biomassa, historiska scenarier och osäkerheter i Luleå 2003–2018.">
+  <title>Översikt – Kolförråd i mark och träd, Luleå</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script defer src="home-summary.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Kolförråd i mark och träd</h1>
+    <p>Luleå kommun · analys av skog, biomassa och markkol</p>
+  </header>
+  <nav class="site-nav home-primary-nav" aria-label="Huvudnavigation">
+    <a href="index.html" aria-current="page">Översikt</a>
+    <a href="arbetsmaterial.html">Arbetsmaterial</a>
+  </nav>
+
+  <main class="landing-page" id="innehall">
+    <div class="landing-hero">
+      <div class="landing-eyebrow">SAMLADE ANALYSRESULTAT · 2003–2018</div>
+      <h2>Vad vet vi om skogens biomassa över tid?</h2>
+      <p class="landing-lead">Vi har jämfört skogsmodeller, historiska avverkningar och antaganden om tillväxt. Det finns användbara scenarier – men ännu ingen oberoende verifierad årsserie över Luleås faktiska biomassa.</p>
+      <div class="landing-hero-actions">
+        <a class="landing-action landing-action-primary" href="#scenario">Utforska biomassascenarierna <span aria-hidden="true">↓</span></a>
+        <a class="landing-action landing-action-secondary" href="arbetsmaterial.html">Alla analyser och kartor <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <section class="landing-keyfigures" aria-label="Nyckeltal">
+      <div class="landing-figure">
+        <span class="landing-figure-label">Låst jämförelsepopulation</span>
+        <strong>80 377,75 <small>ha</small></strong>
+        <span>1 286 044 identiska 25-metersceller i EPSG:3006.</span>
+      </div>
+      <div class="landing-figure">
+        <span class="landing-figure-label">Modellvärde från SLU2015</span>
+        <strong>92,06 <small>ton TS/ha</small></strong>
+        <span>Medel på exakt samma skogsceller.</span>
+      </div>
+      <div class="landing-figure">
+        <span class="landing-figure-label">Modellvärde från SGD2</span>
+        <strong>100,09 <small>ton TS/ha</small></strong>
+        <span>8,7 % högre än SLU2015 – <b>inte verifierad tillväxt</b>.</span>
+      </div>
+    </section>
+
+    <section class="landing-panel landing-panel-chart" id="scenario" aria-labelledby="scenario-heading">
+      <div class="landing-section-head">
+        <div>
+          <p class="landing-kicker">01 / Historisk tillbakablick</p>
+          <h2 id="scenario-heading">Biomassascenarier från 2015 och 2018 till 2003</h2>
+        </div>
+        <a href="biomass-model-decision.html" class="landing-inline-link">Fördjupa dig i modellstyrningen <span aria-hidden="true">↗</span></a>
+      </div>
+      <p>Diagrammet använder <strong>samma fasta celler</strong> utan registrerad avverkning 2003–2018. Varje modellprodukt räknas bakåt separat till 2003 utifrån antagna tillväxttal. <strong>Index 100 vid respektive ankare.</strong> Kurvorna får inte fogas ihop till en observerad tidsserie.</p>
+      <div class="landing-form-row">
+        <label for="scenario-choice">Antaget tillväxtscenario
+          <select id="scenario-choice">
+            <option value="low">Låg</option>
+            <option value="central" selected>Central</option>
+            <option value="high">Hög</option>
+          </select>
+        </label>
+        <div class="landing-scenario-context">Två separata ankarserier · 25 m · EPSG:3006</div>
+      </div>
+      <p id="scenario-status" role="status" aria-live="polite" class="landing-status">Läser verifierade scenariodata …</p>
+      <div class="landing-chart-frame">
+        <canvas id="landing-backcast-chart" role="img" aria-label="Diagram med två separata illustrativa biomassascenarier, bakåträknade från 2015 respektive 2018 och indexerade till 100 vid eget ankare"></canvas>
+      </div>
+      <div id="scenario-highlights" class="landing-scenario-highlights" aria-live="polite"></div>
+      <details class="landing-table-details">
+        <summary>Visa årsvärden och scenariointervall i tabell</summary>
+        <div class="table-scroll">
+          <table class="landing-data-table">
+            <caption>Indextal på identiska skogsceller, eget ankare = 100. Intervallen speglar valda antaganden, inte statistisk osäkerhet.</caption>
+            <thead><tr><th scope="col">År</th><th scope="col">Från SLU2015</th><th scope="col">Från SGD2/2018</th></tr></thead>
+            <tbody id="scenario-table-rows"><tr><td colspan="3">Läser källdata …</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="landing-source-note"><strong>Källa:</strong> ursprungliga låsta skogsceller och antagna tillväxtbanor från <a href="data/biomass_full_forest_locked_anchor_backcast_275.json">verifierad källdata #275</a>. Tillväxtintervallen är <em>scenarioval</em>, inte konfidensintervall eller observerade förändringar. Registrerade avverkningar behandlas i separata <a href="biomass-model-decision.html">avverkningsmodeller</a>; diagrammet ovan visar enbart skogen utan registrerad avverkning under perioden.</p>
+    </section>
+
+    <section class="landing-panel" aria-labelledby="findings-title">
+      <p class="landing-kicker">02 / Slutsatser</p>
+      <h2 id="findings-title">Tre resultat att bära med sig</h2>
+      <div class="landing-insights">
+        <article class="landing-insight">
+          <span class="landing-insight-number">01</span>
+          <h3>Källskillnaden är betydande</h3>
+          <p>2015 och SGD2 ger olika biomassanivåer även på exakt samma skogsceller. Olika modeller, komponentdefinitioner och observationstidpunkter kan bidra. Differensen är <strong>inte ett direkt mått på tillväxt 2015–2018</strong>.</p>
+        </article>
+        <article class="landing-insight">
+          <span class="landing-insight-number">02</span>
+          <h3>Tillväxtantagandena styr historiken</h3>
+          <p>Antagen tillväxt påverkar de bakåträknade resultaten tydligt. Registrerade avverkningar ingår i separata känslighetsmodeller V0–V3, men tidigare biomassa på avverkade ytor är inte oberoende uppmätt.</p>
+        </article>
+        <article class="landing-insight">
+          <span class="landing-insight-number">03</span>
+          <h3>Fältvalidering återstår</h3>
+          <p>Riksskogstaxeringens provytor ger verkliga ålders- och grundyteuppgifter, men få ytor matchar våra kandidatceller. Positioner, observationsår och eventuellt träningsöverlapp måste kontrolleras innan kalibrering.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-panel landing-two-col" aria-labelledby="quality-title">
+      <div>
+        <p class="landing-kicker">03 / Hur resultaten får användas</p>
+        <h2 id="quality-title">Säkra slutsatser – och tydliga gränser</h2>
+        <p><strong>Verifierat:</strong> källprodukternas värden, jämförelsepopulationernas storlek, registrerade avverkningshändelser och deras konsekvenser för urval och scenarier.</p>
+        <p><strong>Antaget:</strong> hur biomassan kan ha utvecklats bakåt i tiden och vilken biomassa avverkade bestånd hade före avverkningen.</p>
+        <p><strong>Inte verifierat:</strong> en fysisk årsvis biomassaserie för hela kommunen, exakt samtidig observationstid och en oberoende validerad Heureka-modell.</p>
+      </div>
+      <aside class="landing-method-note" aria-labelledby="method-title">
+        <h3 id="method-title">Om geografisk och metodisk jämförbarhet</h3>
+        <p>Den låsta populationen är <strong>80 377,75 ha skog enligt NMD2018-baserad analys</strong>, inte en arealvägd skattning av all historisk kommunskog. Arbetsgeometrin behöver stämmas av mot officiell kommungräns före officiella kommunvärden.</p>
+        <p>Rasters käll-CRS är verifierade och materialet har omprojicerats till faktisk analysgrid i <strong>EPSG:3006/25m</strong>. Saknade värden har inte ersatts med noll.</p>
+      </aside>
+    </section>
+
+    <section class="landing-panel" aria-labelledby="next-title">
+      <p class="landing-kicker">04 / Fortsatt arbete</p>
+      <h2 id="next-title">Vad behöver klarläggas?</h2>
+      <div class="landing-next-steps">
+        <div><strong>Fältoberoende</strong><p>Kontrollera med SLU om provytorna har använts i modellträningen samt om det finns större oberoende underlag.</p></div>
+        <div><strong>Observationsdatum</strong><p>Skogsstyrelsens skanningsdatum kräver behörig åtkomst. Granska om fler detaljer tillförs jämfört med nuvarande 2,5-kilometersindex.</p></div>
+        <div><strong>Modellbeslut</strong><p>Ingen fysisk V4 ska införas innan tidsrelevant ålder, artvis grundyta och oberoende validering finns.</p></div>
+      </div>
+      <p class="landing-secondary-links"><a href="arbetsmaterial.html">Öppna arbetsmaterial med kartor, diagram och metodgranskningar</a> · <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/issues/336">Följ källfrågan hos Skogsstyrelsen</a></p>
+    </section>
+  </main>
+
+  <footer class="landing-footer">Luleå kommun · öppet analysunderlag. Scenarier ska inte användas som observerad årlig biomassa eller koldioxidbindning utan separat metodvalidering.</footer>
+</body>
+</html>

@@ -43,7 +43,10 @@ jobs:
               assert x in html,x
           for x in ('EPSG:3006','localStorage','csvCell','toLatLng','fitBounds'):
               assert x in js,x
+          # Legacy analytical views live under the two-page site's Arbetsmaterial.
+          material=Path('docs/arbetsmaterial.html').read_text(encoding='utf-8')
+          assert 'href="water-cluster-review.html"' in material
           for page in ('index.html','biomass-trend.html','biomass-review.html'):
-              assert 'water-cluster-review.html' in Path('docs',page).read_text()
-          print('Valid georeferenced source, 82/115 published cells, interactive review and navigation')
+              assert 'href="arbetsmaterial.html"' in Path('docs',page).read_text(encoding='utf-8')
+          print('Valid georeferenced source, 82/115 published cells, archive entry and two-page navigation')
           PY

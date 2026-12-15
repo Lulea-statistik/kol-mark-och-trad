@@ -1,0 +1,57 @@
+name: Verify two-page homepage and original analysis archive 337
+on:
+  pull_request:
+    paths:
+      - "docs/*.html"
+      - "docs/home.css"
+      - "docs/home-summary.js"
+      - "scripts/test_two_page_home_337.py"
+      - ".github/workflows/verify-two-page-home-337.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/*.html"
+      - "docs/home.css"
+      - "docs/home-summary.js"
+      - "scripts/test_two_page_home_337.py"
+      - ".github/workflows/verify-two-page-home-337.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check homepage JS syntax and independent legacy map JS
+        run: |
+          node --check docs/home-summary.js
+          node --check docs/app.js
+      - name: Test two-page navigation, legacy URLs, original map and scenario integrity
+        run: |
+          python scripts/test_two_page_home_337.py
+      - name: Require only two main navigation pages and original backcast index
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html=Path("docs/index.html").read_text(encoding="utf-8")
+          material=Path("docs/arbetsmaterial.html").read_text(encoding="utf-8")
+          assert 'href="arbetsmaterial.html"' in html
+          assert 'href="index.html"' in material
+          assert 'href="karta.html"' in material
+          assert 'href="biomass-trend.html#backcast-model-version-history"' in material
+          assert "Inte verifierat" in html
+          assert "Låst jämförelsepopulation" in html
+          assert 'id="scenario-choice"' in html
+          assert 'id="scenario-table-rows"' in html
+          assert 'src="home-summary.js"' in html
+          assert 'id="map"' in Path("docs/karta.html").read_text(encoding="utf-8")
+          print("PASS_HOMEPAGE_TWO_TABS_AND_LEGACY_ANALYSIS_PRESERVATION_337")
+          PY
