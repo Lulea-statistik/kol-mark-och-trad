@@ -172,8 +172,6 @@ def original_nfi_points(region,official332):
         require(nationwide_valid>40000,"Original nationwide plot source unexpectedly incomplete")
         require(len(pts)==official332["Lulea_working_area_plot_rows_if_at_least10"]==241,
                 "Original NFI Lulea working-boundary sample changed")
-        for a,z in official332["inventory_windows"]:
-            pass
     finally:
         wb.close()
     byyear={q["nominal_map_year"]:q for q in official332["inventory_windows"]}
@@ -509,7 +507,7 @@ def run(opt):
         "NFI_plot_radius_7m_vs_raster_pixel_25m_are_different_spatial_support":True,
         "7m_circle_nominal_single_cell_fit_ignores_GNSS_position_error":True,
         "NFI_temporary_plot_training_independence_from_SLU_kNN_maps_proven":False,
-        "G_SKS_omdrev2_and_NFI_plot_basal_share_are_not_same_year_observations_proven":True,
+        "S_KS_omdrev2_and_NFI_plot_basal_share_true_pixel_acquisition_time_match_not_proven":True,
         "count_overlap_does_not_authorize_species_G_bias_or_age_model_error_estimation":True,
         "independent_field_validation_completed":False,
         "any_Heureka_stand_register_rows_generated":False,
