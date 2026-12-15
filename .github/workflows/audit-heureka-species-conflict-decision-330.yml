@@ -1,0 +1,113 @@
+name: Verify NMD2018 SLU2015 spruce species-proxy conflict and Heureka gate 330
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_heureka_species_conflict_decision_330.py"
+      - "scripts/publish_heureka_species_conflict_330.sh"
+      - "docs/heureka-tradslagskonflikt-beslut-330.md"
+      - ".github/workflows/audit-heureka-species-conflict-decision-330.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_heureka_species_conflict_decision_330.py"
+      - "scripts/publish_heureka_species_conflict_330.sh"
+      - "docs/heureka-tradslagskonflikt-beslut-330.md"
+      - ".github/workflows/audit-heureka-species-conflict-decision-330.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: real-species-conflict-330-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify script and safe publisher syntax
+        run: |
+          python -m py_compile scripts/audit_heureka_species_conflict_decision_330.py
+          bash -n scripts/publish_heureka_species_conflict_330.sh
+      - name: Obtain completed real source SLU2015 and original NMD age source
+        run: |
+          test -s docs/data/heureka_species_age_candidates_327.json
+          mkdir -p /tmp/source328
+          if test -s docs/data/heureka_slu2015_species_volume_candidates_328.json; then
+            cp docs/data/heureka_slu2015_species_volume_candidates_328.json \
+              /tmp/source328/heureka_slu2015_species_volume_candidates_328.json
+          else
+            # Genuine successful full original-raster job for PR329.
+            gh run download 49511505489 --repo "$GH_REPO" \
+              --name real-slu2015-species-17-block-zero-closure-329 \
+              --dir /tmp/source328
+          fi
+          test -s /tmp/source328/heureka_slu2015_species_volume_candidates_328.json
+      - name: Audit true four-dimensional source-cell matrix and 17 real blocks
+        run: |
+          python scripts/audit_heureka_species_conflict_decision_330.py \
+            --source327 docs/data/heureka_species_age_candidates_327.json \
+            --source328 /tmp/source328/heureka_slu2015_species_volume_candidates_328.json \
+            --output /tmp/heureka_species_conflict_decision_330.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("/tmp/heureka_species_conflict_decision_330.json",encoding="utf-8"))
+          assert x["status"]=="VERIFIED_REAL_SOURCE_2015_2018_SPECIES_PROXY_DISAGREEMENT_330_NOT_FIELD_ACCURACY"
+          assert x["analysis_crs"]=="EPSG:3006"
+          assert x["locked_source_cells"]==1286044
+          assert x["candidate_cells"]==932539
+          assert x["original_SLU2015_volume_component_closed_cells"]==932539
+          assert math.isclose(x["candidate_area_ha"],58283.6875,abs_tol=1e-10)
+          assert x["modelled_SLU2015_species_dominance_threshold"]==0.60
+          assert x["NMD2018_cover_majority_threshold"]==0.50
+          spr=x["species_source_by_NMD2018_spruce"]
+          assert spr["NMD2018_spruce_cells"]==169918
+          assert spr["SLU2015_spruce_dominant_cells"]==15070
+          assert spr["SLU2015_pine_dominant_cells"]==37672
+          assert spr["SLU2015_no_species_60pct_cells"]==117087
+          assert sum(spr[k] for k in (
+              "SLU2015_spruce_dominant_cells",
+              "SLU2015_pine_dominant_cells",
+              "SLU2015_no_species_60pct_cells",
+              "SLU2015_deciduous_dominant_cells"))==169918
+          assert len(x["geographic_20km_blocks"])==17
+          assert sum(z["candidate_cells"] for z in x["geographic_20km_blocks"])==932539
+          assert sum(z["candidate_cells"]==0 for z in x["geographic_20km_blocks"])==2
+          assert sum(z["NMD2018_spruce_cells"] for z in x["geographic_20km_blocks"])==169918
+          assert len(x["real_2010_model_age_breakdown_for_NMD2018_spruce"])==4
+          assert sum(z["NMD2018_spruce_cells"] for z in x["real_2010_model_age_breakdown_for_NMD2018_spruce"])==169918
+          conf=x["pairwise_conifer_model_agreement"]
+          assert conf["NMD2018_and_SLU2015_joint_labelled_cells"]==301949
+          assert conf["NMD2018_and_SLU2015_matching_cells"]==263785
+          assert conf["all_three_matching_cells"]==168029
+          assert conf["all_three_matching_pine"]==166886
+          assert conf["all_three_matching_spruce"]==1143
+          assert x["cannot_infer_field_species_basal_area_shares"]
+          assert x["cannot_infer_real_2018_stand_mean_age_from_2010_model"]
+          assert x["Heureka_register_stands_verified"] is False
+          assert x["model_V4_authorized"] is False
+          assert x["V2_V3_changed"] is False
+          print("PASS_REAL_SAME_CELL_SPECIES_CONFLICT_17_BLOCKS_330_NO_PHYSICAL_GROWTH")
+          PY
+      - name: Keep a small, reproducible source-qualified decision record
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-heureka-species-conflict-decision-330
+          path: /tmp/heureka_species_conflict_decision_330.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Only after merge archive the verified small result on latest main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_species_conflict_decision_330.json docs/data/heureka_species_conflict_decision_330.json
+          bash scripts/publish_heureka_species_conflict_330.sh
