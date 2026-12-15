@@ -1,0 +1,206 @@
+name: Join real NMD2018 species and SLU2010 age volume on locked Heureka candidates 327
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_heureka_species_age_candidates_327.py"
+      - "scripts/publish_heureka_species_age_327.sh"
+      - "docs/heureka-tradslag-alder-327.md"
+      - "docs/data/heureka_source_2010_species_age_reference_327.json"
+      - ".github/workflows/audit-heureka-species-age-327.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_heureka_species_age_candidates_327.py"
+      - "scripts/publish_heureka_species_age_327.sh"
+      - "docs/heureka-tradslag-alder-327.md"
+      - "docs/data/heureka_source_2010_species_age_reference_327.json"
+      - ".github/workflows/audit-heureka-species-age-327.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: real-heureka-2010-species-nmd2018-age-327-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original GIS dependencies; no geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Compile real audit and verify source age/species class logic and archive safety
+        run: |
+          python -m py_compile scripts/audit_heureka_species_age_candidates_327.py
+          bash -n scripts/publish_heureka_species_age_327.sh
+          PYTHONPATH=scripts python - <<'PY'
+          import json, numpy as np
+          from audit_heureka_species_age_candidates_327 import (
+              LABELS,NMD_CODES,AGE_LABELS,SPECIES_LABELS,
+              classify_nmd_fraction,source_reference)
+          x=json.load(open("docs/data/heureka_source_2010_species_age_reference_327.json"))
+          a,s=source_reference(x)
+          assert sum(a.values())==1286044 and sum(s.values())==1286044
+          assert len(NMD_CODES)==5 and len(LABELS)==7
+          v=np.zeros((5,1,4),dtype="float64")
+          v[0,0,0]=.8
+          v[1,0,1]=.9
+          v[0,0,2]=.5
+          v[1,0,2]=.5
+          v[3,0,3]=.6
+          k=np.array([[1.,1.,1.,.8]])
+          out=classify_nmd_fraction(v,k)
+          assert out.tolist()==[[0,1,5,6]]
+          print("PASS_NMD_NATIVE_BINARY_MAJORITY_UNIT_TEST_NOT_SOURCE_OBSERVATION_327")
+          PY
+      - name: Preflight exact PR326 source schema before expensive original GIS downloads
+        run: |
+          mkdir -p /tmp/source326
+          if test -s docs/data/heureka_locked_scan_height_326.json; then
+            cp docs/data/heureka_locked_scan_height_326.json /tmp/source326/heureka_locked_scan_height_326.json
+          else
+            gh run download 49307979898 --repo "$GH_REPO" \
+              --name real-locked-scan-index-7m-height-326 --dir /tmp/source326
+          fi
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from audit_heureka_species_age_candidates_327 import check_original_pr326_counts
+          p=json.load(open("/tmp/source326/heureka_locked_scan_height_326.json",encoding="utf-8"))
+          assert p["status"]=="REAL_20KM_LOCKED_G_SCANINDEX_HGV7M_SAME_CELL_OVERLAP_326_NOT_GROWTH"
+          assert p["analysis_crs"]=="EPSG:3006" and p["cell_size_m"]==25
+          assert p["scan_index_same_exact_raster_transform_and_shape_as_locked_grid"] is True
+          assert p["date_coverage_percent_of_locked"]==100.0
+          assert p["locked_forest_cells"]==1286044
+          assert p["physical_growth_V4_authorized"] is False
+          check_original_pr326_counts(p["same_cell_counts"])
+          print("PASS_REAL_ORIGINAL_PR326_FIELD_SCHEMA_AND_932539_7M_CANDIDATES")
+          PY
+      - name: Retrieve genuine original SLU2015 and SGD2 biomass source clips
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_327.json
+      - name: Download original Naturvardsverket NMD2018 Norrbotten 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile("/tmp/nmd/nmd2018_bd.zip") as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              assert len(members)==1
+              with z.open(members[0]) as src, open("/tmp/nmd/nmd2018_bd_source.tif","wb") as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open("/tmp/nmd/nmd2018_bd_source.tif") as src:
+              assert matches_expected_crs(src.crs,3006) and src.res==(10.,10.) and src.count==1
+          print("PASS_GENUINE_NATIVE_NMD2018_NORRBOTTEN_10M_327")
+          PY
+      - name: Rebuild original registered 2003-2018 harvest timeline on 25m EPSG3006 grid
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_327.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_327.json
+      - name: Retrieve verified original 2015 and SGD2 height and diameter clips
+        run: bash scripts/load_structure_release_282.sh /tmp/original_structure_276
+      - name: Retrieve and SHA-check real original 2010 age
+        run: |
+          mkdir -p /tmp/age2010-327
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --dir /tmp/age2010-327 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010-327 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Retrieve real original SLU2010 total wood volume
+        run: |
+          mkdir -p /tmp/volume327
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" \
+            --dir /tmp/volume327 --pattern 'lulea_total_volume_2010_*'
+          test -s /tmp/volume327/lulea_total_volume_2010_source_crs_clip.tif
+      - name: Fetch genuine original SLU2010 pine and spruce wood-volume models
+        run: PYTHONPATH=scripts python scripts/fetch_original_species_2010_300.py
+      - name: Cross genuine NMD2018 conifer cover vs original 2010 age and wood-volume species
+        run: |
+          PYTHONPATH=scripts python scripts/audit_heureka_species_age_candidates_327.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --age2010 /tmp/age2010-327/lulea_forest_age_2010_source_crs_clip.tif \
+            --volume2010 /tmp/volume327/lulea_total_volume_2010_source_crs_clip.tif \
+            --pine2010 /tmp/species2010-300/pine_2010_source_crs_clip.tif \
+            --spruce2010 /tmp/species2010-300/spruce_2010_source_crs_clip.tif \
+            --source326 /tmp/source326/heureka_locked_scan_height_326.json \
+            --source317 docs/data/heureka_source_2010_species_age_reference_327.json \
+            --workdir /tmp/heureka-species-327 \
+            --output /tmp/heureka_species_age_candidates_327.json
+      - name: Require 932539 exact original candidate cells and original 17-block/source margins
+        run: |
+          python - <<'PY'
+          import json, math
+          x=json.load(open("/tmp/heureka_species_age_candidates_327.json",encoding="utf-8"))
+          assert x["status"]=="REAL_2018_NMD_CROWN_COVER_2010_SLU_MODELLED_AGE_SPECIES_LOCKED_HEUREKA_CANDIDATES_327_NOT_GROWTH"
+          assert x["analysis_crs"]=="EPSG:3006" and x["cell_size_m"]==25
+          assert x["native_NMD2018_crs"]=="EPSG:3006" and x["native_NMD2018_pixel_m"]==10
+          assert x["native_NMD_species_classification_before_full_25m_raster_reprojection"]
+          assert x["exact_original_locked_forest_cells"]==1286044
+          assert x["candidate_cells_with_G_both_M3_HGVSGD2_ge7m"]==932539
+          assert x["candidate_cells_with_both_HGV_ge7m"]==927942
+          assert sum(x["candidate_NMD2018_cover_majority_counts"].values())==932539
+          assert sum(x["candidate_SLU2010_modelled_age_counts"].values())==932539
+          assert sum(x["candidate_SLU2010_modelled_species_counts"].values())==932539
+          assert sum(x["baseline_original_PR317_age2010"].values())==1286044
+          assert sum(x["baseline_original_PR317_species2010"].values())==1286044
+          assert sum(z["candidate_cells"] for z in x["by_20km_block"])==932539
+          assert len(x["by_20km_block"])==17
+          assert sum(z["candidate_cells"] for z in x["joint_count_matrix_NMD2018_x_AGE2010_x_SPECIESVOL2010"])==932539
+          assert sum(z["candidate_cells"] for z in x["by_20km_NMD2018_age2010_species2010"])==932539
+          assert x["candidate_certain_pine_or_spruce_labels_both_proxies"]==(
+              x["candidate_pine_or_spruce_proxy_agreement"]+
+              x["candidate_pine_or_spruce_proxy_opposition"])
+          assert x["NMD_cover_is_not_basal_area_species_percentage"] is True
+          assert x["SLU2010_age_and_species_are_model_proxies_not_field_stand_register"] is True
+          assert x["original_skanning_index_coverage_proven_100_percent_by_pr326"] is True
+          assert x["model_site_indicator_species_verified"] is False
+          assert x["basal_area_species_shares_verified"] is False
+          assert x["field_observed_annual_biomass_growth_estimated"] is False
+          assert x["V4_authorized"] is False and x["V2_V3_changed"] is False
+          print("PASS_REAL_NMD2018_SPECIES_SOURCE_AGAINST_MODELLED_2010_AGE_SPECIES_327_NO_V4")
+          PY
+      - name: Export only small anonymized aggregate JSON, no original raster data
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-locked-heureka-nmd2018-species-slu2010-age-327
+          path: /tmp/heureka_species_age_candidates_327.json
+          retention-days: 30
+      - name: Archive verified small source audit after merge using main race-safe retry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_species_age_candidates_327.json docs/data/heureka_species_age_candidates_327.json
+          bash scripts/publish_heureka_species_age_327.sh

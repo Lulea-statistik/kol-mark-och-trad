@@ -1,0 +1,27 @@
+{
+  "status": "REAL_ORIGINAL_PR317_AGE_SPECIES_2010_LOCKED_FOREST_REFERENCE_NOT_GROWTH",
+  "provenance": {
+    "actions_run_id": 49233725641,
+    "artifact_name": "real-locked-biomass-sis-h100-bonitet-317",
+    "source_file": "bonitet_reference_317.json",
+    "original_status": "REAL_LOCKED_2015_SGD2_SIS_H100_AGE2010_SPECIES2010_BONITET_REFERENCE_317_NOT_GROWTH"
+  },
+  "locked_forest_cells": 1286044,
+  "analysis_crs": "EPSG:3006",
+  "analysis_cell_m": 25,
+  "2010_source_age_classes": {
+    "unknown_model_age2010": 141584,
+    "age2010_0_39": 149426,
+    "age2010_40_79": 500473,
+    "age2010_80_119": 456233,
+    "age2010_120plus": 38328
+  },
+  "2010_source_species_classes": {
+    "pine_dominant_model2010": 349908,
+    "spruce_dominant_model2010": 21001,
+    "other_mixed_model2010": 829955,
+    "unresolved_model2010": 85180
+  },
+  "source_is_modelled_2010_not_2018_field_observations": true,
+  "note": "Computed strictly from actual original GitHub Actions #49233725641 PR317 artifact, selecting SIS_map=pine exactly once per locked cell. Independently revalidated against live raster in PR327."
+}
