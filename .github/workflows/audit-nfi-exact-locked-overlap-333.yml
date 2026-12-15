@@ -1,0 +1,173 @@
+name: Audit real NFI plot center against locked 25m Heureka raster cells 333
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nfi_exact_locked_pixel_overlap_333.py"
+      - "scripts/publish_nfi_exact_locked_overlap_333.sh"
+      - "docs/heureka-nfi-provyta-pixeloverlapp-333.md"
+      - ".github/workflows/audit-nfi-exact-locked-overlap-333.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_nfi_exact_locked_pixel_overlap_333.py"
+      - "scripts/publish_nfi_exact_locked_overlap_333.sh"
+      - "docs/heureka-nfi-provyta-pixeloverlapp-333.md"
+      - ".github/workflows/audit-nfi-exact-locked-overlap-333.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: real-nfi-exact-locked-pixel-overlap-333-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original raster and public NFI XLSX tools without geopandas
+        run: python -m pip install numpy rasterio fiona shapely pyproj openpyxl
+      - name: Synthetic grid-edge tests and verify accepted original source baselines
+        run: |
+          python -m py_compile scripts/audit_nfi_exact_locked_pixel_overlap_333.py
+          bash -n scripts/publish_nfi_exact_locked_overlap_333.sh
+          PYTHONPATH=scripts python - <<'PY'
+          from audit_nfi_exact_locked_pixel_overlap_333 import synthetic_tests,source_reference
+          import json
+          synthetic_tests()
+          def load(p):
+              return json.load(open("docs/data/"+p,encoding="utf-8"))
+          source_reference(
+              load("heureka_nfi_lulea_age_species_basal_332.json"),
+              load("heureka_locked_scan_height_326.json"),
+              load("heureka_species_age_candidates_327.json"))
+          print("PASS_REAL_SOURCE_332_326_327_PRECHECK_333")
+          PY
+      - name: Retrieve genuine SLU 2015 and SGD2 biomass source clips and verify SHA
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 \
+            --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py \
+            --directory /tmp/model-raster \
+            --output /tmp/biomass_source_validation_333.json
+      - name: Download original Naturvardsverket NMD2018 native 10m categorical raster
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile("/tmp/nmd/nmd2018_bd.zip") as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              assert len(members)==1
+              with z.open(members[0]) as src, open("/tmp/nmd/nmd2018_bd_source.tif","wb") as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open("/tmp/nmd/nmd2018_bd_source.tif") as src:
+              assert matches_expected_crs(src.crs,3006) and src.res==(10.,10.) and src.count==1
+          print("PASS_ORIGINAL_NMD2018_NATIVE_10M_333")
+          PY
+      - name: Rebuild original registered 2003-2018 harvest timeline on true 25m grid
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_333.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_event_raster_qa_333.json
+      - name: Retrieve and verify 2015 SGD2 height and diameter original raster releases
+        run: bash scripts/load_structure_release_282.sh /tmp/original_structure_276
+      - name: Retrieve SHA-verified SLU2010 native EPSG3021 age original
+        run: |
+          mkdir -p /tmp/age2010-333
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" \
+            --dir /tmp/age2010-333 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010-333 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Reconstruct exact locked 1286044 and candidate 932539 25m cells then privately sample NFI centers
+        run: |
+          PYTHONPATH=scripts python scripts/audit_nfi_exact_locked_pixel_overlap_333.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --age2010 /tmp/age2010-333/lulea_forest_age_2010_source_crs_clip.tif \
+            --source332 docs/data/heureka_nfi_lulea_age_species_basal_332.json \
+            --source326 docs/data/heureka_locked_scan_height_326.json \
+            --source327 docs/data/heureka_species_age_candidates_327.json \
+            --workdir /tmp/nfi-original-pixel333 \
+            --output /tmp/heureka_nfi_exact_locked_pixel_overlap_333.json
+      - name: Fail unless full actual source-grid and private-center counts close without calling them independent validation
+        run: |
+          python - <<'PY'
+          import json
+          p="/tmp/heureka_nfi_exact_locked_pixel_overlap_333.json"
+          x=json.load(open(p,encoding="utf-8"))
+          assert x["status"]=="REAL_NFI_TEMP_PLOT_NOMINAL_EXACT_25M_HEUREKA_MASK_OVERLAP_333_NOT_FIELD_VALIDATION"
+          assert x["original_plot_coordinate_crs"]=="EPSG:3006"
+          assert x["working_boundary_native_crs"]=="EPSG:4326"
+          assert x["working_boundary_full_geometry_reprojected_to"]=="EPSG:3006"
+          assert x["original_NMD_source_crs"]=="EPSG:3006"
+          assert x["original_SLU2010_age_source_crs"]=="EPSG:3021"
+          assert x["whole_source_raster_grids_resampled_to_actual_EPSG3006_25m"]
+          assert x["NMD_native_categorical_codes_to_indicators_before_resampling"]
+          assert x["real_locked_full_population_cells"]==1286044
+          assert x["real_Heureka_candidate_cells"]==932539
+          assert x["real_both_2015_2018_height_ge7m_candidate_cells"]==927942
+          assert x["all_17_real_20km_candidate_blocks_closed_including_2_zero"]
+          assert x["original_NFI_Lulea_working_area_plot_rows"]==241
+          assert [z["map_anchor_year"] for z in x["inventory_windows"]]==[2015,2018]
+          assert [z["NFI_working_area_rows"] for z in x["inventory_windows"]]==[101,70]
+          assert [z["NFI_same_plot_age_speciesG_SIS_Dbh"] for z in x["inventory_windows"]]==[66,48]
+          assert [z["NFI_same_plot_non_topcoded_age_and_speciesG"] for z in x["inventory_windows"]]==[51,39]
+          assert x["minimum_public_plot_count"]==10
+          assert x["no_NFI_plot_ids_tract_ids_coordinates_dates_or_field_values_persisted"]
+          assert x["GPS_before2024_Garmin_navigation_to_theoretical_plot_not_centimeter_accuracy"]
+          assert x["2024plus_RTK_navigation_2_5cm_not_applicable_to_2015_2018"]
+          assert x["actual_pre2024_ground_position_accuracy_2015_2018_not_proven"]
+          assert x["NFI_temporary_plot_training_independence_from_SLU_kNN_maps_proven"] is False
+          assert x["2015_2018_plot_to_pixel_accuracy_not_independently_validated"]
+          assert x["NFI_plot_radius_7m_vs_raster_pixel_25m_are_different_spatial_support"]
+          assert x["7m_circle_nominal_single_cell_fit_ignores_GNSS_position_error"]
+          assert not x["independent_field_validation_completed"]
+          assert not x["any_Heureka_stand_register_rows_generated"]
+          assert not x["annual_volume_growth_estimated"]
+          assert not x["new_biomass_V4_authorized"]
+          assert not x["V2_V3_changed"]
+          print("PASS_REAL_241_NFI_CENTERS_ON_1286044_LOCKED_932539_CANDIDATE_CELLS_333_NO_V4")
+          PY
+      - name: Publish only anonymous small aggregate, never original plot coordinates or GIS raster
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-nfi-nominal-plot-to-locked25m-overlap-333
+          path: /tmp/heureka_nfi_exact_locked_pixel_overlap_333.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: After successful main merge archive anonymous aggregated original-source result
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/data
+          cp /tmp/heureka_nfi_exact_locked_pixel_overlap_333.json \
+            docs/data/heureka_nfi_exact_locked_pixel_overlap_333.json
+          bash scripts/publish_nfi_exact_locked_overlap_333.sh
