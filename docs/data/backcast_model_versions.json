@@ -2572,6 +2572,18 @@
       "comparable_year_scenario_points": 348,
       "metric_is_across_cohorts_and_scenarios_not_a_prediction_error": true,
       "zero_means_unchanged_curve_not_validated_model": true
+    },
+    {
+      "commit": "69fb750b7ddf313c61edec461f9d5e62513e5e2f",
+      "pr": 332,
+      "checked_utc": "2026-12-15T12:09:21.943493+00:00",
+      "status": "UNCHANGED_NUMERIC_MODEL",
+      "plotted_version_id": "v1",
+      "fingerprint": "d7878dd5f750291a1a38a6dcb85194e173f295f9a2c27fe5857e5a5aab5685eb",
+      "max_absolute_numeric_change_tTS": 0.0,
+      "comparable_year_scenario_points": 348,
+      "metric_is_across_cohorts_and_scenarios_not_a_prediction_error": true,
+      "zero_means_unchanged_curve_not_validated_model": true
     }
   ]
 }
