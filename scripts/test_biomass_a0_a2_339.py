@@ -129,8 +129,15 @@ def test_actual_result(path):
                 x=row["model_metrics"][m]
                 assert x["mae_against_different_2010_model_tTS_ha"]>=0
                 assert x["rmse_against_different_2010_model_tTS_ha"]>=0
-    assert len(d["age_shape_normalizations_by_anchor_and_year_NOT_calibrated_with_2010"])==29
-    for x in d["age_shape_normalizations_by_anchor_and_year_NOT_calibrated_with_2010"]:
+    # There are 29 published anchor-year biomass stocks (13 + 16), but
+    # only 27 annual BACKWARD growth transitions (12 + 15). The two
+    # anchor years have index 100 and need no age-shape normalization.
+    normalizers=d["age_shape_normalizations_by_anchor_and_year_NOT_calibrated_with_2010"]
+    expected={(anchor,year) for anchor in ANCHORS for year in range(2003,anchor)}
+    actual={(row["anchor"],row["year"]) for row in normalizers}
+    assert len(normalizers)==len(expected)==27
+    assert actual==expected, "Duplicate or missing year-specific anchor normalizer"
+    for x in normalizers:
         assert 0<x["biomass_weighted_age_volume_increment_over_source_volume"]<0.3
     hr=d["registered_harvest_separate_reference"]
     assert hr["status"]=="VERSIONED_HARVEST_SENSITIVITY_V0_V1_V2_293_NOT_VALIDATED_TOTAL_BIOMASS"
