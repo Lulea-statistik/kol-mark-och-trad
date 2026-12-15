@@ -61,6 +61,18 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
+          # A pure HTML navigation change must never rewrite the model
+          # decision ledger with serialization-only float differences.
+          # Rebuild/archive the source decision only when its input builder,
+          # documentation or chart logic is actually changed by this PR.
+          git fetch origin main
+          if git diff --quiet origin/main...HEAD -- \
+              scripts/build_biomass_physical_version_gate_249.py \
+              docs/rekonstruktion-biomassa-beslutsgrind-249.md \
+              docs/biomass-model-decision.js; then
+            echo "PR249_SOURCE_UNCHANGED_SKIP_REWRITING_MODEL_LEDGER"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/biomass_physical_version_gate_249.json
