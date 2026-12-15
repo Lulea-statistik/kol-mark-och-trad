@@ -83,3 +83,12 @@ body{background:#f4f6f1;color:var(--landing-text)}
 .material-note{margin-top:20px;font-size:.89rem;color:#62766b}
 @media(max-width:850px){.landing-insights{grid-template-columns:1fr}.landing-two-col{grid-template-columns:1fr}.landing-next-steps{grid-template-columns:1fr}}
 @media(max-width:710px){.landing-keyfigures{grid-template-columns:1fr}.material-groups{grid-template-columns:1fr}.landing-scenario-highlights{grid-template-columns:1fr}.landing-form-row{flex-direction:column;align-items:flex-start}.landing-chart-frame{height:290px}.landing-page{padding:0 12px}.landing-hero{border-radius:12px}.landing-action{width:100%}.home-primary-nav{margin-top:10px}.home-primary-nav a{flex:1;min-width:0}}
+
+/* PR341 source-quality comparison: avoid reducing three model products
+ * into an unsupported single reliability grade. */
+.landing-source-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.landing-source-table{min-width:800px}
+.landing-source-table td,.landing-source-table th{vertical-align:top;white-space:normal;line-height:1.55}
+.landing-source-table th:first-child{min-width:155px}
+.landing-source-table td:last-child{font-weight:650}
+@media(max-width:850px){.landing-source-facts{grid-template-columns:1fr}}
