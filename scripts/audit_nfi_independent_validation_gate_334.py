@@ -156,7 +156,7 @@ def assess(source332,source333,source331):
         "nominal_7m_circle_count_does_not_certify_2015_2018_GPS_accuracy":True,
         "same_NFI_inventories_can_be_in_2015_and_2018_windows":True,
         "age101_topcoded_not_exact_101yrs":True,
-        "SLU_forest_map_uses_NFI_field_data_for_training":True,
+        "SLU_forest_map_uses_NFI_field_data_as_model_input":True,
         "this_public_subset_SLU2010_SLU2015_training_overlap_unknown":True,
         "NFI_public_data_intended_for_remote_sensing_validation":True,
         "NFI_public_data_not_design_representative_for_Lulea_means":True,
