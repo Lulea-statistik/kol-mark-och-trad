@@ -34,7 +34,7 @@
        d.selected_historical_growth_model!==null||
        d.model_A0_selected_as_historically_most_accurate!==false||
        d.model_A1_A2_rejected_as_biologically_inaccurate!==false||
-       d.2010_reference_can_be_sole_model_selection_criterion!==false||
+       d["2010_reference_can_be_sole_model_selection_criterion"]!==false||
        d.new_physical_V4_authorized!==false||d.V2_V3_changed!==false||
        !Array.isArray(d.source_product_quality_evidence)||
        d.source_product_quality_evidence.length!==3||
