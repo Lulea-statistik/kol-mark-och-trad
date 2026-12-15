@@ -62,6 +62,9 @@ jobs:
             cp docs/data/heureka_species_age_candidates_327.json \
               /tmp/source327/heureka_species_age_candidates_327.json
           else
+            # Explicit dependency: await the original completed full-real-data
+            # PR327 run, and fail if it fails. Never use a partial artifact.
+            gh run watch 49485835173 --repo "$GH_REPO" --interval 20 --exit-status
             gh run download 49485835173 --repo "$GH_REPO" \
               --name real-locked-heureka-nmd2018-species-slu2010-age-327 \
               --dir /tmp/source327
