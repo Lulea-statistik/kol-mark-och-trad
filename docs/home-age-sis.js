@@ -5,12 +5,13 @@
   "use strict";
   const anchorChoice=document.getElementById("a0a2-anchor");
   const scenarioChoice=document.getElementById("a0a2-scenario");
+  const ageChoice=document.getElementById("a0a2-age");
   const status=document.getElementById("a0a2-status");
   const canvas=document.getElementById("a0a2-chart");
   const table=document.getElementById("a0a2-metrics");
   const years=document.getElementById("a0a2-years");
   const harvest=document.getElementById("a0a2-harvest");
-  if(!anchorChoice||!scenarioChoice||!status||!canvas||!table||!years||!harvest)return;
+  if(!anchorChoice||!scenarioChoice||!ageChoice||!status||!canvas||!table||!years||!harvest)return;
   const EXPECTED="REAL_LOCKED_PIXEL_A0_A1_A2_AGE_VOLUME_SIS_SPATIAL_DIAGNOSTIC_339_NOT_VALIDATED_BIOMASS_GROWTH";
   const MODELS=[
     {key:"A0_constant",label:"A0 · konstant nettoprocent",color:"#6b7584"},
@@ -32,6 +33,9 @@
        d.independent_field_validation_completed!==false||
        d.confidence_intervals_statistically_calibrated!==false||
        !Array.isArray(d.annual)||d.annual.length!==29||
+       !Array.isArray(d.annual_by_2010_modelled_age_group)||
+       d.annual_by_2010_modelled_age_group.length!==145||
+       d.age_groups_2010_are_remote_sensing_model_proxies_not_field_stand_ages!==true||
        !d.registered_harvest_separate_reference||
        d.registered_harvest_separate_reference.A0_A2_annual_and_V2_harvest_mass_CAN_BE_ADDED!==false) {
       throw new Error("Källstatus, metodgräns eller ursprungspopulation är inte verifierad.");
@@ -55,8 +59,12 @@
     if(!source)return;
     const anchor=Number(anchorChoice.value);
     const sc=scenarioChoice.value;
-    if(![2015,2018].includes(anchor)||!["low","central","high"].includes(sc))return;
-    const rows=source.annual.filter(r=>r.anchor===anchor).sort((a,b)=>a.year-b.year);
+    const group=ageChoice.value;
+    if(![2015,2018].includes(anchor)||!["low","central","high"].includes(sc)||
+       !["all","0_39","40_79","80_119","120plus","unknown"].includes(group))return;
+    const rows=(group==="all"?source.annual:
+      source.annual_by_2010_modelled_age_group.filter(r=>r.model_age2010_group===group))
+      .filter(r=>r.anchor===anchor).sort((a,b)=>a.year-b.year);
     const metrics=metricsFor(anchor);
     const n=metrics.different_2010_model_reference_valid_comparison_cells;
     const reliability=metrics.eligible_geographical_20km_blocks_min1000cells;
@@ -138,9 +146,12 @@
       data:rows.map(r=>r.models[m.key][sc].index_to_own_anchor_100)
     }));
     chart.update();
-    status.textContent="Verkliga GIS-indata verifierade för "+fmt(1286044,0)+
-      " identiska skogsceller. Årsserierna är modellscenarier, inte observerad fysisk biomassautveckling. "+
-      "Jämförelsetabellen bygger på "+fmt(n,0)+" matchade celler mot en ANNAN, modellerad 2010-källa.";
+    const nCells=rows[0].same_locked_original_group_cells??
+      rows[0].locked_same_source_cells;
+    status.textContent="Verkliga GIS-indata verifierade för "+fmt(nCells,0)+
+      " celler i det valda urvalet. Åldersgrupper är från 2010 års MODELL, inte fältålder. "+
+      "Årsserier är scenarier, inte observerad biomassa. MAE-tabellen gäller HELA "+
+      "skogsurvalet, "+fmt(n,0)+" jämförbara celler mot en annan modellerad 2010-källa.";
   }
   fetch("data/biomass_a0_a2_locked_experiment_339.json",{cache:"no-store"})
     .then(res=>{if(!res.ok)throw new Error("Numerisk originaldatakörning saknas (HTTP "+res.status+").");return res.json()})
@@ -148,11 +159,13 @@
       source=verify(data);
       anchorChoice.addEventListener("change",render);
       scenarioChoice.addEventListener("change",render);
+      ageChoice.addEventListener("change",render);
       render();
     })
     .catch(error=>{
       status.textContent="A0–A2 är ännu inte verifierad och visas därför inte: "+error.message;
       anchorChoice.disabled=true;
       scenarioChoice.disabled=true;
+      ageChoice.disabled=true;
     });
 })();
