@@ -44,6 +44,13 @@ def load(path):
     return d
 
 
+def same_counts(observed, expected):
+    """Treat explicit real-source zero classes as true zero, not missing data."""
+    return (set(observed).issubset(set(expected))
+            and all(observed[k] == v for k,v in expected.items())
+            and sum(observed.values()) == sum(expected.values()))
+
+
 def analyze(a,b):
     require(a["status"]==STATUS327 and b["status"]==STATUS328,
             "Original published real-source statuses not verified")
@@ -106,9 +113,9 @@ def analyze(a,b):
             elif v==DECID2015:spruce_by_age[ag]["SLU2015_deciduous"]+=ct
             else:
                 raise ValueError("Non-classified 2015 component on NMD spruce")
-    require(dict(nmd)==margNMD and dict(s2015)==marg2015
-            and dict(s2010)==marg2010 and dict(age)==margAge,
-            "True joint source matrix does not reproduce original four margins")
+    require(same_counts(nmd,margNMD) and same_counts(s2015,marg2015)
+            and same_counts(s2010,marg2010) and same_counts(age,margAge),
+            "True joint source matrix does not reproduce original four margins, including explicit zero classes")
     require(sum(pair.values())==N, "True NMD x SLU2015 cell matrix unclosed")
     source_conf=b["source_model_concordance_counts"]
     matched = pair[(PINE_NMD,PINE2015)]+pair[(SPRUCE_NMD,SPRUCE2015)]
