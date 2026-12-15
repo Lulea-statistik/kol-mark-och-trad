@@ -1,0 +1,68 @@
+{
+  "status": "PINNED_OFFICIAL_SLU_PXWEB_NORRBOTTEN_AGE_VOLUME_INCREMENT_339_SHAPE_REFERENCE_NOT_BIOMASS",
+  "original_pr": 319,
+  "original_workflow_run": 49266205906,
+  "original_artifact_id": 16740617325,
+  "original_artifact_name": "real-SLU-Norrbotten-age-increment-PxWeb-319",
+  "original_json_sha256": "4c1ad6008ec5bf1d36310486416d222a118c5fe8fc54f95bebfb7c58ff760575",
+  "official_source": "https://skogsstatistik.slu.se/pxweb/sv/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_alder_tab.px/",
+  "geography": "Norrbottens län",
+  "protection": "excl_formally_protected",
+  "unit": "m3sk/ha/year",
+  "stand_age_unit": "years",
+  "mean_2010_is_rolling_nine_years_2006_2014": true,
+  "age_class_order": [
+    "0_20",
+    "21_40",
+    "41_60",
+    "61_80",
+    "81_100",
+    "101_120",
+    "121_plus"
+  ],
+  "profiles": {
+    "2010": {
+      "average_growth_year": 2010,
+      "growth_year_start": 2006,
+      "growth_year_end": 2014,
+      "0_20": 0.8,
+      "21_40": 3.8,
+      "41_60": 3.7,
+      "61_80": 3.5,
+      "81_100": 3.2,
+      "101_120": 3.3,
+      "121_plus": 2.6,
+      "all": 3
+    },
+    "2015": {
+      "average_growth_year": 2015,
+      "growth_year_start": 2011,
+      "growth_year_end": 2019,
+      "0_20": 0.7,
+      "21_40": 3.4,
+      "41_60": 3.5,
+      "61_80": 3.5,
+      "81_100": 3.2,
+      "101_120": 2.8,
+      "121_plus": 2.5,
+      "all": 2.8
+    },
+    "2018": {
+      "average_growth_year": 2018,
+      "growth_year_start": 2014,
+      "growth_year_end": 2022,
+      "0_20": 0.6,
+      "21_40": 3.6,
+      "41_60": 3.6,
+      "61_80": 3.4,
+      "81_100": 2.9,
+      "101_120": 3,
+      "121_plus": 2.5,
+      "all": 2.8
+    }
+  },
+  "true_stock_biomass_observed": false,
+  "relative_or_net_growth_tTS_ha_per_year_derived": false,
+  "intended_use": "A1/A2 exploratory absolute m3sk volume increment AGE SHAPE; scaled source biomass by source volume ratio within same anchor; no independently calibrated mass conversion",
+  "unavailable_field_observation_is_not_replaced": true
+}
