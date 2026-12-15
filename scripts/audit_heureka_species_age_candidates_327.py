@@ -220,7 +220,7 @@ def main():
     species2010=Counter()
     byblock=defaultdict(Counter)
     nmd_age_species=defaultdict(Counter)
-    block_profile=defaultdict(Counter)
+    block_profile=Counter()
     area_fraction_sums=Counter()
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
                       CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".zip,.tif,.tiff",
