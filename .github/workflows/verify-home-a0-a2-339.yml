@@ -34,7 +34,7 @@ jobs:
           from pathlib import Path
           x=Path("docs/index.html").read_text(encoding="utf-8")
           js=Path("docs/home-age-sis.js").read_text(encoding="utf-8")
-          for item in ("a0a2-anchor","a0a2-scenario","a0a2-status",
+          for item in ("a0a2-anchor","a0a2-scenario","a0a2-age","a0a2-status",
                        "a0a2-chart","a0a2-years","a0a2-metrics","a0a2-harvest"):
               assert ('id="'+item+'"') in x,item
           assert 'src="home-age-sis.js"' in x
