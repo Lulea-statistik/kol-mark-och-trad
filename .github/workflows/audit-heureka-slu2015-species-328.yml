@@ -55,27 +55,38 @@ jobs:
           assert len(VOLUME_LABELS)==7 and CANDIDATES==932539
           print("PASS_SYNTHETIC_2015_CLOSURE_CLASSIFICATION_ONLY_NO_SOURCE_VALUES")
           PY
-      - name: Require actual completed PR327 original source audit BEFORE GIS downloads
+      - name: Verify genuine PR326 and PR317 evidence before downloading original GIS rasters
         run: |
-          mkdir -p /tmp/source327
-          if test -s docs/data/heureka_species_age_candidates_327.json; then
-            cp docs/data/heureka_species_age_candidates_327.json \
-              /tmp/source327/heureka_species_age_candidates_327.json
-          else
-            # Explicit dependency: await the original completed full-real-data
-            # PR327 run, and fail if it fails. Never use a partial artifact.
-            gh run watch 49485835173 --repo "$GH_REPO" --interval 20 --exit-status
-            gh run download 49485835173 --repo "$GH_REPO" \
-              --name real-locked-heureka-nmd2018-species-slu2010-age-327 \
-              --dir /tmp/source327
-          fi
+          test -s docs/data/heureka_locked_scan_height_326.json
+          test -s docs/data/heureka_source_2010_species_age_reference_327.json
           PYTHONPATH=scripts python - <<'PY'
-          import json
-          from audit_slu2015_species_heu_cohort_328 import validate_327_source
-          p327=json.load(open("/tmp/source327/heureka_species_age_candidates_327.json",encoding="utf-8"))
+          import json,ast
+          from audit_heureka_species_age_candidates_327 import check_original_pr326_counts,source_reference
           p326=json.load(open("docs/data/heureka_locked_scan_height_326.json",encoding="utf-8"))
-          validate_327_source(p327,p326)
-          print("PASS_REPRODUCED_SOURCE_PR327_BEFORE_REAL_GIS_JOB_328")
+          p317=json.load(open("docs/data/heureka_source_2010_species_age_reference_327.json",encoding="utf-8"))
+          assert p326["status"]=="REAL_20KM_LOCKED_G_SCANINDEX_HGV7M_SAME_CELL_OVERLAP_326_NOT_GROWTH"
+          assert p326["analysis_crs"]=="EPSG:3006" and p326["cell_size_m"]==25
+          assert p326["date_coverage_percent_of_locked"]==100.0
+          assert p326["locked_forest_cells"]==1286044
+          check_original_pr326_counts(p326["same_cell_counts"])
+          a,s=source_reference(p317)
+          assert sum(a.values())==1286044 and sum(s.values())==1286044
+          # Regression test: all integer-valued count-by-class and per-block
+          # matrices must be Counter, not defaultdict(Counter).
+          for path,fields in (
+              ("scripts/audit_heureka_species_age_candidates_327.py",("block_profile",)),
+              ("scripts/audit_slu2015_species_heu_cohort_328.py",("paired_counts","block_matrix")),
+          ):
+              tree=ast.parse(open(path,encoding="utf-8").read())
+              assigned={}
+              for node in ast.walk(tree):
+                  if isinstance(node,ast.Assign) and isinstance(node.value,ast.Call):
+                      for target in node.targets:
+                          if isinstance(target,ast.Name):
+                              assigned[target.id]=node.value.func
+              for field in fields:
+                  assert isinstance(assigned.get(field),ast.Name) and assigned[field].id=="Counter", (path,field)
+          print("PASS_PREVIOUS_ORIGINAL_326_317_SOURCE_PLUS_COUNTER_BUG_REGRESSION")
           PY
       - name: Retrieve genuine SLU 2015 and SGD2 biomass source clips and verify SHA
         run: |
@@ -130,6 +141,40 @@ jobs:
             --dir /tmp/volume328 --pattern 'lulea_total_volume_2010_*'
           test -s /tmp/volume328/lulea_total_volume_2010_source_crs_clip.tif
           PYTHONPATH=scripts python scripts/fetch_original_species_2010_300.py
+      - name: Recompute real PR327 NMD2018 species and modelled 2010 age source on exact same cohort
+        run: |
+          mkdir -p /tmp/source327
+          PYTHONPATH=scripts python scripts/audit_heureka_species_age_candidates_327.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --height2015 /tmp/original_structure_276/height2015.tif \
+            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
+            --height2018 /tmp/original_structure_276/height2018.tif \
+            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
+            --age2010 /tmp/age2010-328/lulea_forest_age_2010_source_crs_clip.tif \
+            --volume2010 /tmp/volume328/lulea_total_volume_2010_source_crs_clip.tif \
+            --pine2010 /tmp/species2010-300/pine_2010_source_crs_clip.tif \
+            --spruce2010 /tmp/species2010-300/spruce_2010_source_crs_clip.tif \
+            --source326 docs/data/heureka_locked_scan_height_326.json \
+            --source317 docs/data/heureka_source_2010_species_age_reference_327.json \
+            --workdir /tmp/heureka-species-327-repair \
+            --output /tmp/source327/heureka_species_age_candidates_327.json
+      - name: Verify PR327 repaired actual NMD by age and tree species before PR328 runs
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from audit_slu2015_species_heu_cohort_328 import validate_327_source
+          p327=json.load(open("/tmp/source327/heureka_species_age_candidates_327.json",encoding="utf-8"))
+          p326=json.load(open("docs/data/heureka_locked_scan_height_326.json",encoding="utf-8"))
+          validate_327_source(p327,p326)
+          assert p327["candidate_cells_with_G_both_M3_HGVSGD2_ge7m"]==932539
+          assert p327["candidate_cells_with_both_HGV_ge7m"]==927942
+          assert len(p327["by_20km_block"])==17
+          assert sum(z["candidate_cells"] for z in p327["by_20km_NMD2018_age2010_species2010"])==932539
+          print("PASS_REAL_RECOMPUTED_327_SOURCE_BEFORE_328_HEUREKA_ANALYSIS")
+          PY
       - name: Compare original 2015 species+total volume rasters to PR327 NMD/2010 on exact candidate cells
         run: |
           PYTHONPATH=scripts python scripts/audit_slu2015_species_heu_cohort_328.py \
@@ -194,14 +239,18 @@ jobs:
       - name: Retain small aggregate only, never raw GIS rasters
         uses: actions/upload-artifact@v4
         with:
-          name: real-locked-slu2015-species-volume-vs-nmd2018-2010-328
-          path: /tmp/heureka_slu2015_species_volume_candidates_328.json
+          name: real-repaired-327-and-slu2015-same-cohort-328
+          path: |
+            /tmp/source327/heureka_species_age_candidates_327.json
+            /tmp/heureka_slu2015_species_volume_candidates_328.json
           retention-days: 30
           if-no-files-found: error
       - name: After main merge archive real verified result with race-safe retries
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p docs/data
+          cp /tmp/source327/heureka_species_age_candidates_327.json \
+            docs/data/heureka_species_age_candidates_327.json
           cp /tmp/heureka_slu2015_species_volume_candidates_328.json \
             docs/data/heureka_slu2015_species_volume_candidates_328.json
           bash scripts/publish_heureka_slu2015_species_328.sh
