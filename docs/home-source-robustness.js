@@ -43,9 +43,9 @@
     }
     const a=d.source_validity_and_cross_product_disagreement;
     if(a.locked_same_cell_stand_without_registered_2003_2018_harvest!==1286044||
-       a.2010_model_product_reference_valid_on_locked_cells!==1204333||
-       a.2010_model_product_reference_missing_on_locked_cells!==81711||
-       a.2015_vs_SGD2_same_locked_source_product_levels.this_difference_cannot_be_labelled_2015_2018_observed_growth!==true) {
+       a["2010_model_product_reference_valid_on_locked_cells"]!==1204333||
+       a["2010_model_product_reference_missing_on_locked_cells"]!==81711||
+       a["2015_vs_SGD2_same_locked_source_product_levels"].this_difference_cannot_be_labelled_2015_2018_observed_growth!==true) {
       throw new Error("Ursprungspopulation eller källskillnader har ändrats.");
     }
     for(const src of d.source_product_quality_evidence){
@@ -76,8 +76,8 @@
     const figures=[
       {
         title:"2010 saknar värde på låsta celler",
-        value:nfmt(a.2010_model_product_reference_missing_on_locked_cells)+" celler",
-        detail:nfmt(100*a.2010_model_product_reference_missing_fraction_of_locked,2)+
+        value:nfmt(a["2010_model_product_reference_missing_on_locked_cells"])+" celler",
+        detail:nfmt(100*a["2010_model_product_reference_missing_fraction_of_locked"],2)+
           " % av den låsta populationen; MAE mot 2010 gäller endast 1 204 333 celler."
       },
       {
