@@ -42,6 +42,7 @@ YEARS = range(2003, 2019)
 ANCHORS = (2015, 2018)
 MODELS = ("A0_constant", "A1_age_volume", "A2_pine_SIS", "A2_spruce_SIS")
 SCENARIOS = ("low", "central", "high")
+AGE_STRATA=("0_39","40_79","80_119","120plus","unknown")
 AGE_CODES = ("0_20", "21_40", "41_60", "61_80", "81_100", "101_120", "121_plus")
 BAND_NAMES = {"A2_pine_SIS": "pine", "A2_spruce_SIS": "spruce"}
 CELL_HA = 0.0625
@@ -75,6 +76,15 @@ def source_age_increment(age, values):
         sel = np.isfinite(a) & (a > 0) & (a <= 300) & (a > lo) & (a <= hi)
         ret[sel] = float(values[code])
     return ret
+
+
+def age_stratum(age):
+    """Same original SLU2010 estimated age, no inferred actual 2015 age."""
+    group=np.full(np.asarray(age).shape,4,dtype="uint8")
+    good=np.isfinite(age)&(age>0)&(age<300)
+    for code,(lo,hi) in enumerate(((0,40),(40,80),(80,120),(120,300))):
+        group[good&(age>=lo)&(age<hi)]=code
+    return group
 
 
 def spatial_block_values(target, window, rr, cc):
@@ -335,6 +345,9 @@ def run(opts):
     # Second pass: use precommitted A0 growth-rate assumptions; normalize the
     # age-shape by anchor-B weights, never by 2010 observed/model raster labels.
     sums=defaultdict(float)
+    age_strata_sums=defaultdict(float)
+    age_strata_source=defaultdict(float)
+    age_strata_counts=Counter()
     quality=Counter()
     evals=defaultdict(lambda:defaultdict(lambda:[0,0.,0.,0.]))
     anchor_offsets=defaultdict(float)
@@ -349,6 +362,7 @@ def run(opts):
                 if not locked.any():continue
                 rr,cc=np.nonzero(locked)
                 ag=read_valid(age,w)[rr,cc]
+                age_groups=age_stratum(ag)
                 vmap={y:read_valid(v,w)[rr,cc] for y,v in volumes.items()}
                 bs={2015:b15[rr,cc],2018:b18[rr,cc]}
                 sx={k:read_valid(v,w)[rr,cc] for k,v in sis.items()}
@@ -361,6 +375,11 @@ def run(opts):
                 for anchor in ANCHORS:
                     base=bs[anchor]
                     av=vmap[anchor]
+                    for ix,key in enumerate(AGE_STRATA):
+                        group_sel=(age_groups==ix)
+                        age_strata_counts[anchor,key]+=int(group_sel.sum())
+                        age_strata_source[anchor,key]+=float(
+                            np.sum(base[group_sel],dtype="float64"))*CELL_HA
                     eligibility=(np.isfinite(ag)&(ag>0)&(ag<300)
                                  &np.isfinite(av)&(av>0)&(base>0))
                     for kind,(resp,good) in responses.items():
@@ -377,6 +396,10 @@ def run(opts):
                                         "Nonfinite or negative trial biomass in "+model)
                                 sums[anchor,year,model,sc]+=float(
                                     value.sum(dtype="float64"))*CELL_HA
+                                for ix,key in enumerate(AGE_STRATA):
+                                    ss=(age_groups==ix)
+                                    age_strata_sums[anchor,year,key,model,sc]+=float(
+                                        np.sum(value[ss],dtype="float64"))*CELL_HA
                         if year==2010:
                             for ix,key in enumerate(keys):
                                 sel=valid2010&(inverse==ix)
@@ -415,6 +438,7 @@ def run(opts):
                                 response=np.where(available,factor,1.)
                                 pred[name,sc]/=1.+rate*ratio*response
     annual=[]
+    annual_age_groups=[]
     for anchor in ANCHORS:
         ref=sums[anchor,anchor,"A0_constant","central"]
         require(math.isclose(ref,anchored_sum[anchor]*CELL_HA,
@@ -432,6 +456,29 @@ def run(opts):
                            "locked_same_source_cells":required,
                            "source_anchor_mass_tTS_from_raw_model_product":ref,
                            "models":values})
+            for group in AGE_STRATA:
+                group_anchor=age_strata_source[anchor,group]
+                group_models={}
+                for model in MODELS:
+                    group_models[model]={}
+                    for scenario in SCENARIOS:
+                        value=age_strata_sums[anchor,year,group,model,scenario]
+                        group_models[model][scenario]={
+                            "scenario_tTS_assumed_source_biomass":value,
+                            "index_to_own_anchor_100":
+                                100*value/group_anchor if group_anchor>0 else None}
+                annual_age_groups.append({
+                    "anchor":anchor,"year":year,"model_age2010_group":group,
+                    "same_locked_original_group_cells":age_strata_counts[anchor,group],
+                    "source_anchor_mass_tTS_from_raw_model_product":group_anchor,
+                    "models":group_models})
+            for model in MODELS:
+                for scenario in SCENARIOS:
+                    by_groups=sum(age_strata_sums[anchor,year,group,model,scenario]
+                                  for group in AGE_STRATA)
+                    require(math.isclose(by_groups,sums[anchor,year,model,scenario],
+                                         abs_tol=.2,rel_tol=1e-10),
+                            "Age strata must sum to the exact full cohort model mass")
         for model in MODELS:
             for sc in SCENARIOS:
                 require(math.isclose(sums[anchor,anchor,model,sc],ref,
@@ -542,6 +589,9 @@ def run(opts):
         "blockwise_diagnostic_2010":summary,
         "blocks_20km":report_blocks,
         "annual":annual,
+        "age_groups_2010_are_remote_sensing_model_proxies_not_field_stand_ages":True,
+        "age_groups_modelled_source_2010":list(AGE_STRATA),
+        "annual_by_2010_modelled_age_group":annual_age_groups,
         "no_registered_harvest_does_not_prove_no_other_disturbance":True,
         "historical_forest_mask_2003_independently_validated":False,
         "independent_field_validation_completed":False,
