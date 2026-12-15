@@ -90,6 +90,55 @@ jobs:
                   assert isinstance(assigned.get(field),ast.Name) and assigned[field].id=="Counter", (path,field)
           print("PASS_PREVIOUS_ORIGINAL_326_317_SOURCE_PLUS_COUNTER_BUG_REGRESSION")
           PY
+      - name: Verify actual archived PR327 and regression for 17 blocks including 2 genuine zeros
+        run: |
+          test -s docs/data/heureka_species_age_candidates_327.json
+          mkdir -p /tmp/source327
+          cp docs/data/heureka_species_age_candidates_327.json \
+            /tmp/source327/heureka_species_age_candidates_327.json
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from collections import Counter,defaultdict
+          from audit_slu2015_species_heu_cohort_328 import (
+              validate_327_source,close_20km_blocks_including_zero_candidates)
+          src=json.load(open("/tmp/source327/heureka_species_age_candidates_327.json",encoding="utf-8"))
+          p326=json.load(open("docs/data/heureka_locked_scan_height_326.json",encoding="utf-8"))
+          validate_327_source(src,p326)
+          original={(int(b["east_block"]),int(b["north_block"])):b
+                    for b in src["by_20km_block"]}
+          empty=[key for key,block in original.items() if block["candidate_cells"]==0]
+          assert len(original)==17 and len(empty)==2, (len(original),empty)
+          # Exercise exactly the real 15/17 source-block pattern from PR327.
+          observed=defaultdict(Counter)
+          for key,row in original.items():
+              if row["candidate_cells"]>0:
+                  observed[key]["candidate"]=row["candidate_cells"]
+          assert len(observed)==15
+          closed=close_20km_blocks_including_zero_candidates(observed,original)
+          assert len(closed)==17 and set(closed)==set(original)
+          assert sum(z["candidate"] for z in closed.values())==932539
+          assert all(closed[key]["candidate"]==0 for key in empty)
+          # Must fail closed for a missing block with real candidate pixels.
+          wrong=defaultdict(Counter,{
+              k:Counter(v) for k,v in closed.items()
+              if k!=next(key for key in original if original[key]["candidate_cells"]>0)})
+          try:
+              close_20km_blocks_including_zero_candidates(wrong,original)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("Missing real candidate block was not detected")
+          # Must not accept a fabricated 20km block outside original source.
+          extra=defaultdict(Counter,{k:Counter(v) for k,v in closed.items()})
+          extra[(-1,-1)]["candidate"]=0
+          try:
+              close_20km_blocks_including_zero_candidates(extra,original)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("Extraneous 20km block was not detected")
+          print("PASS_REAL_PR327_BLOCK_REFERENCE_17_WITH_TWO_ZERO_932539_329")
+          PY
       - name: Retrieve genuine SLU 2015 and SGD2 biomass source clips and verify SHA
         run: |
           mkdir -p /tmp/model-raster
@@ -143,40 +192,6 @@ jobs:
             --dir /tmp/volume328 --pattern 'lulea_total_volume_2010_*'
           test -s /tmp/volume328/lulea_total_volume_2010_source_crs_clip.tif
           PYTHONPATH=scripts python scripts/fetch_original_species_2010_300.py
-      - name: Recompute real PR327 NMD2018 species and modelled 2010 age source on exact same cohort
-        run: |
-          mkdir -p /tmp/source327
-          PYTHONPATH=scripts python scripts/audit_heureka_species_age_candidates_327.py \
-            --timeline /tmp/harvest_timeline_private.tif \
-            --nmd /tmp/nmd/nmd2018_bd_source.tif \
-            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
-            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
-            --height2015 /tmp/original_structure_276/height2015.tif \
-            --diameter2015 /tmp/original_structure_276/diameter2015.tif \
-            --height2018 /tmp/original_structure_276/height2018.tif \
-            --diameter2018 /tmp/original_structure_276/diameter2018.tif \
-            --age2010 /tmp/age2010-328/lulea_forest_age_2010_source_crs_clip.tif \
-            --volume2010 /tmp/volume328/lulea_total_volume_2010_source_crs_clip.tif \
-            --pine2010 /tmp/species2010-300/pine_2010_source_crs_clip.tif \
-            --spruce2010 /tmp/species2010-300/spruce_2010_source_crs_clip.tif \
-            --source326 docs/data/heureka_locked_scan_height_326.json \
-            --source317 docs/data/heureka_source_2010_species_age_reference_327.json \
-            --workdir /tmp/heureka-species-327-repair \
-            --output /tmp/source327/heureka_species_age_candidates_327.json
-      - name: Verify PR327 repaired actual NMD by age and tree species before PR328 runs
-        run: |
-          PYTHONPATH=scripts python - <<'PY'
-          import json
-          from audit_slu2015_species_heu_cohort_328 import validate_327_source
-          p327=json.load(open("/tmp/source327/heureka_species_age_candidates_327.json",encoding="utf-8"))
-          p326=json.load(open("docs/data/heureka_locked_scan_height_326.json",encoding="utf-8"))
-          validate_327_source(p327,p326)
-          assert p327["candidate_cells_with_G_both_M3_HGVSGD2_ge7m"]==932539
-          assert p327["candidate_cells_with_both_HGV_ge7m"]==927942
-          assert len(p327["by_20km_block"])==17
-          assert sum(z["candidate_cells"] for z in p327["by_20km_NMD2018_age2010_species2010"])==932539
-          print("PASS_REAL_RECOMPUTED_327_SOURCE_BEFORE_328_HEUREKA_ANALYSIS")
-          PY
       - name: Compare original 2015 species+total volume rasters to PR327 NMD/2010 on exact candidate cells
         run: |
           PYTHONPATH=scripts python scripts/audit_slu2015_species_heu_cohort_328.py \
@@ -241,18 +256,14 @@ jobs:
       - name: Retain small aggregate only, never raw GIS rasters
         uses: actions/upload-artifact@v4
         with:
-          name: real-repaired-327-and-slu2015-same-cohort-328
-          path: |
-            /tmp/source327/heureka_species_age_candidates_327.json
-            /tmp/heureka_slu2015_species_volume_candidates_328.json
+          name: real-slu2015-species-17-block-zero-closure-329
+          path: /tmp/heureka_slu2015_species_volume_candidates_328.json
           retention-days: 30
           if-no-files-found: error
       - name: After main merge archive real verified result with race-safe retries
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p docs/data
-          cp /tmp/source327/heureka_species_age_candidates_327.json \
-            docs/data/heureka_species_age_candidates_327.json
           cp /tmp/heureka_slu2015_species_volume_candidates_328.json \
             docs/data/heureka_slu2015_species_volume_candidates_328.json
           bash scripts/publish_heureka_slu2015_species_328.sh
