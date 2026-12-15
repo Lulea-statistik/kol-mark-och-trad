@@ -1,0 +1,116 @@
+{
+  "status": "VERIFIED_NFI_PLOT_SAMPLE_AND_TRAINING_INDEPENDENCE_DECISION_334_NO_CALIBRATION",
+  "original_real_NFI_333_source_workflow_run": 49537275003,
+  "original_2015_source_sluskogskarta_method_documentation": "https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/slu-skogskarta/",
+  "original_field_NFI_validation_dataset_documentation": "https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/riksskogstaxeringens-ytdata/",
+  "original_NFI_PDF_Garmin_GNSS_reference": "https://www.slu.se/globalassets/slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/riksskogstaxeringen/dokument/dokument/info-data-for-calibration.pdf",
+  "SLU_NFI_data_support": "https://www.slu.se/om-slu/organisation/institutioner/skoglig-resurshushallning/miljoanalys/riksskogstaxeringen/vara-data/",
+  "source_NFI_241_original_rows": 241,
+  "original_native_NFI_crs": "EPSG:3006",
+  "original_target_grid_crs": "EPSG:3006",
+  "original_25m_candidate_cells": 932539,
+  "actual_locked_25m_source_cells": 1286044,
+  "original_raster_reprojection_already_verified_in_PR333": true,
+  "actual_NFI_7m_circle_within_single25m_pixel_nominal_all_years": 42,
+  "nominal_7m_circle_count_does_not_certify_2015_2018_GPS_accuracy": true,
+  "same_NFI_inventories_can_be_in_2015_and_2018_windows": true,
+  "age101_topcoded_not_exact_101yrs": true,
+  "SLU_forest_map_uses_NFI_field_data_as_model_input": true,
+  "this_public_subset_SLU2010_SLU2015_training_overlap_unknown": true,
+  "NFI_public_data_intended_for_remote_sensing_validation": true,
+  "NFI_public_data_not_design_representative_for_Lulea_means": true,
+  "historical_2015_2018_Garmin_GPS_theoretical_position_uncertainty_unquantified": true,
+  "recent_RTK_accuracy_not_valid_for_pre2024_plots": true,
+  "historical_pixel_vs_plot_surface_and_acquisition_date_not_harmonized": true,
+  "original_dataset_geocoordinates_plotIDs_not_exported": true,
+  "source_NFI_7m_radius_not_equivalent_to_25m_pixel": true,
+  "published_minimum_group_count": 10,
+  "source_window_attrition_and_nonrepresentativeness": [
+    {
+      "map_anchor_year": 2015,
+      "NFI_field_inventory_years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "original_working_area_plot_rows": 101,
+      "strict_NMD_forest_nominal_centers": 58,
+      "locked_forest_nominal_centers": 47,
+      "exact_932539_mask_nominal_centers": 31,
+      "candidate_centers_with_all_reference_fields": 29,
+      "candidate_centers_with_all_fields_and_age_not_topcoded": 21,
+      "candidate_center_coverage_percent_of_all_NFI": 30.69,
+      "non_topcoded_field_age_on_candidate_percent_of_all_NFI": 20.79,
+      "complete_reference_percent_of_candidate_centers": 93.55,
+      "non_topcoded_age_percent_of_candidate_centers": 67.74,
+      "strict_full_7m_circle_and_non_topcoded_age_count_publicly_suppressed_below10": true,
+      "same_exact_inventory_year_candidate_count_suppressed_below10": true,
+      "cannot_infer_held_out_independent_validation_from_nominal_overlap": true
+    },
+    {
+      "map_anchor_year": 2018,
+      "NFI_field_inventory_years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "original_working_area_plot_rows": 70,
+      "strict_NMD_forest_nominal_centers": 39,
+      "locked_forest_nominal_centers": 34,
+      "exact_932539_mask_nominal_centers": 18,
+      "candidate_centers_with_all_reference_fields": 15,
+      "candidate_centers_with_all_fields_and_age_not_topcoded": 11,
+      "candidate_center_coverage_percent_of_all_NFI": 25.71,
+      "non_topcoded_field_age_on_candidate_percent_of_all_NFI": 15.71,
+      "complete_reference_percent_of_candidate_centers": 83.33,
+      "non_topcoded_age_percent_of_candidate_centers": 61.11,
+      "strict_full_7m_circle_and_non_topcoded_age_count_publicly_suppressed_below10": true,
+      "same_exact_inventory_year_candidate_count_suppressed_below10": true,
+      "cannot_infer_held_out_independent_validation_from_nominal_overlap": true
+    }
+  ],
+  "formal_holdout_identifiers_available_to_this_project": false,
+  "defensible_plot_age_model_error_estimates_computed": false,
+  "defensible_species_specific_G_model_bias_estimates_computed": false,
+  "Heureka_stand_register_importable_records_generated": false,
+  "Heureka_new_physical_biomass_V4_authorized": false,
+  "V2_V3_changed": false,
+  "decision": "STOP_DIRECT_NFI_PLOT_TO_2015_2018_PIXEL_MODEL_CALIBRATION_BEFORE_HOLDOUT_ID_AND_POSITION_DATE_EVIDENCE",
+  "producer_questions": [
+    {
+      "code": "TRAINING_LEAKAGE",
+      "ask": "Were any public 2007-2025 temporary NFI plots or their ancestor plot/tract records used as training or tuning observations for SLU Forest Map 2010 and/or 2015? Can a privacy-preserving in-training/holdout flag be provided for our inventory plot-year pairs?",
+      "status": "NOT_VERIFIED",
+      "needed_before_independent_accuracy_claim": true
+    },
+    {
+      "code": "GARMIN_POSITION_PRECISION",
+      "ask": "Does public SWEREF99 TM refer to theoretical plot positions or observed plot center coordinates? What error quantiles or documented GNSS navigation error apply to temporary NFI plots observed 2013-2020 with handheld Garmin GPS? Is error metadata available without releasing individual positions?",
+      "status": "NOT_VERIFIED",
+      "needed_before_independent_accuracy_claim": true
+    },
+    {
+      "code": "YEAR_AND_SENSOR",
+      "ask": "What field reference inventory dates, remote-sensing image dates and laser observation dates underlie SLU Forest Map 2015, SLU Forest Map 2010 and SGD2 omdrev2 in this geography? How should mismatch and 2019-2020 harvests be treated?",
+      "status": "NOT_VERIFIED",
+      "needed_before_independent_accuracy_claim": true
+    },
+    {
+      "code": "SPATIAL_SUPPORT",
+      "ask": "Do you recommend averaging the source rasters over entire 7m plot circles and what buffer/shift/sensitivity is appropriate for 2013-2020 temporary NFI location uncertainty? Can a plot-safe, training-independent aggregated extraction be supplied?",
+      "status": "NOT_VERIFIED",
+      "needed_before_independent_accuracy_claim": true
+    },
+    {
+      "code": "INDEPENDENT_REFERENCE",
+      "ask": "Is a larger dated, spatially defensible, producer-confirmed independent stand inventory or protected holdout NFI sample with basal-weighted MeanAge and pine/spruce/deciduous basal area available in the Lulea region for 2013-2020?",
+      "status": "NOT_VERIFIED",
+      "needed_before_physical_growth_V4": true
+    }
+  ],
+  "next_stage": "Obtain written source-producer confirmation of overlap and positional/date definitions; only then design privacy-preserving, spatial-support-aware, date-matched independent comparisons. Otherwise retain observational source availability and stop before calibration."
+}
