@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchad biomassajämförelse – trädslag, höjd, ålder och geografi</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17364a;background:#f4f7f9}body{max-width:1080px;padding:1.3rem;margin:auto}h1{line-height:1.2}a{color:#08669b}section{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:1.2rem;margin:1.2rem 0}table{width:100%;border-collapse:collapse}td,th{padding:.55rem;border-bottom:1px solid #dce5eb;text-align:right}td:first-child,th:first-child{text-align:left}.note{color:#526a77}.error{color:#982626}svg{width:100%;height:auto}svg text{font:12px system-ui;fill:#17364a}.bar{fill:#217aa6}.grid{stroke:#dbe4e9}.scroll{overflow:auto}#chart{min-width:600px}@media(max-width:600px){body{padding:.7rem}section{padding:.8rem}}
+</style></head>
+<body><p><a href="index.html">← Startsidan</a> · <a href="biomassa-tradslag-hojd-kallskillnader-345.html">Analys #345</a></p>
+<h1>Matchad analys av biomassaskillnader</h1>
+<p>SGD2 minus SLU2015 efter modellerat trädslag, med jämförbara grupper för <strong>20 km-block × modellerad ålder × SLU2015:s HGV-råhöjd</strong>. Ingen fältvaliderad biomassa eller biologisk tillväxt påstås.</p>
+<section><h2>Underlag och gemensamt stöd</h2><p id="status" role="status">Kontrollerar originaldatakörning och källverifierad rapport …</p><p id="support" class="note">Inga matchade resultat visas före godkänd källrapport.</p></section>
+<section><h2>Trädslag – före och efter matchning</h2><p class="note">Matchningen använder enbart de strata där tall, gran, löv och blandad skog alla har minst 30 celler. För varje stratum används samma vikt för de fyra trädslagsgrupperna. Resultatet gäller därför endast den gemensamma delpopulationen, inte automatiskt all kommunskog.</p>
+<div class="scroll"><table><thead><tr><th>Volymdominans (modellerad)</th><th>Ojusterad skillnad (ton TS/ha)</th><th>Matchad skillnad (ton TS/ha)</th><th>Antal egna celler i matchad population</th></tr></thead><tbody id="species"><tr><td colspan="4">Ingen verifierad rapport ännu.</td></tr></tbody></table></div>
+<svg id="chart" role="img" aria-label="Matchade och ojusterade produktskillnader" viewBox="0 0 900 310"></svg></section>
+<section><h2>Höjdprodukter: överensstämmelse och samband</h2><p id="corr" class="note">Samvariation redovisas först när båda HGV-råvärdena och båda biomassaprodukterna har verifierats på samma celler.</p>
+<div class="scroll"><table><thead><tr><th>SLU2015 HGV-råklass</th><th>SGD2 HGV-råklass</th><th>Celler</th><th>Produktdifferens (ton TS/ha)</th></tr></thead><tbody id="heightpairs"><tr><td colspan="4">Ingen verifierad rapport ännu.</td></tr></tbody></table></div>
+<p class="note">En korrelation mellan två källskillnader är inte hur stor andel av biomassaskillnaden höjden *orsakar*. HGV-råskalan är inte oberoende harmoniserad mellan källprodukterna. Resultatet är en explorativ produktassociation.</p></section>
+<section><h2>Metod och begränsningar</h2><p>Trädslag definieras av SLU2015:s modellerade artvisa virkesvolym (minst 60 % och sluten volymsumma). Ålder kommer från SLU2010:s modell. Höjdklass väljs från SLU2015 HGV, vilket kan ge matematisk koppling till den ena biomassaprodukten. Olika källfamiljer och observationstider kan bidra.</p><p>Alla källraster kontrolleras för CRS och omprojiceras fullständigt till samma EPSG:3006/25 m-grid. Varje källpopulation måste sluta mot den låsta populationen på 1 286 044 skogsceller. Okända klasser ingår i totalen men inte i matchningen.</p><p><strong>Ingen A0–A2-kvalitetsranking, ingen fysisk V4, oförändrade V2/V3.</strong> För validering mot oberoende biomassa, se <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/issues/340">ärende #340</a>.</p></section>
+<script>
+"use strict";
+const SOURCE="data/matched_biomass_species_height_346.json", EXPECT="REAL_MATCHED_SPECIES_HEIGHT_AGE_BLOCK_PRODUCT_DIAGNOSTIC_346_NO_CAUSAL_OR_FIELD_TRUTH";
+const status=document.getElementById("status"),support=document.getElementById("support"),spec=document.getElementById("species"),pairs=document.getElementById("heightpairs"),corr=document.getElementById("corr"),svg=document.getElementById("chart");
+const d=new Intl.NumberFormat("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2}),n=new Intl.NumberFormat("sv-SE");
+const names=["Tall","Gran","Löv","Blandad","Okänd"],heights=["0–69","70–99","100–149","150–199","200+","Okänd"];
+function require(x,msg){if(!x)throw Error(msg)}
+function node(t,a,txt){let e=document.createElementNS("http://www.w3.org/2000/svg",t);for(let k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
+function cellRow(target,values){const tr=document.createElement("tr");for(const v of values){const td=document.createElement("td");td.textContent=v;tr.append(td)}target.append(tr)}
+fetch(SOURCE).then(r=>{require(r.ok,"Verifierad resultatrapport saknas; inga numeriska värden publiceras");return r.json()}).then(data=>{
+ require(data.status===EXPECT,"Källstatus avviker");
+ require(data.analysis_crs==="EPSG:3006"&&data.cell_size_m===25&&data.locked_population_cells===1286044,"CRS eller låst cellpopulation stämmer inte");
+ require(data.source_pairing_mass_conserved&&data.no_independent_field_accuracy_estimated&&!data.V4_authorized&&!data.correlation_is_causal_attribution,"Metodspärr saknas");
+ require(data.matching_source.joint_full_cells.reduce((s,x)=>s+x.metric.n,0)===1286044,"Matchad källpopulation summerar inte");
+ const m=data.matched_species,raw=data.unadjusted_species;
+ require(raw.reduce((s,x)=>s+x.metric.n,0)===1286044,"Artklassernas total ändrad");
+ status.textContent=n.format(data.locked_population_cells)+" parade skogsceller verifierade. Total produktdifferens: "+d.format(data.overall.mean_SGD2_minus_SLU2015_tTS_ha)+" ton TS/ha.";
+ support.textContent=m.comparison_not_estimated?"Gemensamt stöd saknas: jämförelsen ska inte skattas.":"Gemensamt stöd: "+n.format(m.eligible_source_cells)+" celler ("+d.format(m.fraction_of_locked_cells_eligible*100)+" % av den låsta populationen) i "+n.format(m.eligible_matched_strata)+" jämförbara block × ålder × HGV-strata.";
+ spec.replaceChildren();let bars=[];for(let i=0;i<4;i++){const un=raw.find(x=>Number(x.code)===i),match=m.species_standardized.find(x=>x.species_code===i);
+  require(un,"Saknar trädslagsgrupp "+i);
+  const a=un.metric.mean_SGD2_minus_SLU2015_tTS_ha,b=match?.standardized_mean_product_delta_tTS_ha;
+  cellRow(spec,[names[i],d.format(a),b===undefined?"Ej skattad":d.format(b),match?n.format(match.cells_of_species_within_common_support):"–"]);
+  if(b!==undefined)bars.push({name:names[i],un:a,matched:b});
+ }
+ svg.replaceChildren();const l=145,r=855,min=Math.min(0,...bars.flatMap(x=>[x.un,x.matched])),max=Math.max(0,...bars.flatMap(x=>[x.un,x.matched])),scale=(max-min)||1,x=v=>l+(v-min)/scale*(r-l),zero=x(0);
+ bars.forEach((v,i)=>{const y=35+i*62;svg.append(node("text",{x:130,y:y+14,"text-anchor":"end"},v.name));[["un",v.un,0],["matched",v.matched,23]].forEach(([kind,value,off])=>{const rect=node("rect",{x:Math.min(zero,x(value)),y:y+off,width:Math.max(1,Math.abs(x(value)-zero)),height:18,fill:kind==="matched"?"#b65b29":"#217aa6"});rect.append(node("title",{},kind+": "+d.format(value)));svg.append(rect)})});
+ svg.append(node("text",{x:145,y:304},"Blå = ojusterat; orange = matchat gemensamt stöd. Enhet: ton TS/ha."));
+ const h=data.conditional_height_raw_difference_association;
+ const r=h.pearson_r_between_raw_SGD2_minus_SLU_HGV_and_biomass_product_difference;
+ corr.textContent="Par med båda modellerade HGV-värden: "+n.format(h.n_valid_both_raw_HGV)+" celler. Explorativ Pearsons korrelation mellan rå-HGV-skillnad och biomassa-produktskillnad: "+(r===null?"ej skattbar":d.format(r))+". Inte en kausal effekt eller fysisk meterbaserad regressionskoefficient.";
+ pairs.replaceChildren();for(const hpair of data.height_pair_raw_classes){const v=hpair.metric;cellRow(pairs,[heights[hpair.height2015_class],heights[hpair.height2018_class],n.format(v.n),d.format(v.mean_SGD2_minus_SLU2015_tTS_ha)])}
+}).catch(e=>{status.className="error";status.textContent="Analys ej tillgänglig: "+e.message;support.textContent="Ingen matchad skattning utan godkänd originaldatakörning.";spec.textContent="Inga resultat.";pairs.textContent="Inga resultat.";corr.textContent="Ingen verifierad HGV-association.";svg.replaceChildren()});
+</script></body></html>
