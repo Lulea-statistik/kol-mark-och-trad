@@ -1,0 +1,62 @@
+name: Reconcile recorded 2003-2018 harvest and biomass proxies 349
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_harvest_reconciliation_349.py"
+      - "scripts/test_biomass_harvest_reconciliation_349.py"
+      - "docs/biomassa-avverkningar-fran-2003-349.html"
+      - ".github/workflows/verify-biomass-harvest-349.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and check official source constraints
+        run: |
+          python -m py_compile scripts/audit_biomass_harvest_reconciliation_349.py scripts/test_biomass_harvest_reconciliation_349.py
+      - name: Recompute annual dated harvest coverage and V2 illustrated preharvest proxies 2003 onward
+        run: |
+          mkdir -p /tmp/harvest-349
+          python scripts/audit_biomass_harvest_reconciliation_349.py \
+            --prior270 docs/data/biomass_full_forest_historical_harvest_270.json \
+            --prior339 docs/data/biomass_a0_a2_locked_experiment_339.json \
+            --prior348 docs/data/biomass_model_decision_stop_348.json \
+            --output /tmp/harvest-349/biomass_harvest_2003_2018_349.json
+      - name: Audit count closure, alternate anchor coverage, and NO observed harvest stock assertions
+        run: |
+          PYTHONPATH=scripts python scripts/test_biomass_harvest_reconciliation_349.py \
+            --prior270 docs/data/biomass_full_forest_historical_harvest_270.json \
+            --prior339 docs/data/biomass_a0_a2_locked_experiment_339.json \
+            --prior348 docs/data/biomass_model_decision_stop_348.json \
+            --report /tmp/harvest-349/biomass_harvest_2003_2018_349.json
+      - name: Archive source-verified aggregates only
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-2003-2018-harvest-reconciliation-349
+          path: /tmp/harvest-349/biomass_harvest_2003_2018_349.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish only CI-verified aggregate to same PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/harvest-349/biomass_harvest_2003_2018_349.json docs/data/biomass_harvest_2003_2018_349.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_harvest_2003_2018_349.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive source-verified annual harvest reconciliation 349 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_349_NO_PUSH"
+          fi
