@@ -15,10 +15,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/**"
+      # Never rewrite the historic bonitet ledger on unrelated biomass QA
+      # scripts, documentation, website edits or workflow-only changes.
+      - "scripts/build_versioned_biomass_backcast_185.py"
+      - "scripts/bonitet_backcast_scenarios.py"
       - "docs/data/gran_tall_balans_2005_2010.json"
       - "docs/data/bonitet_bakatrakning_scenarier.json"
-      - ".github/workflows/versioned-biomass-backcast-185.yml"
   workflow_dispatch:
 permissions:
   contents: write

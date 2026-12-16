@@ -1,0 +1,383 @@
+{
+  "status": "REAL_SOURCE_PRODUCT_BIOMASS_ROBUSTNESS_2010_2015_SGD2_341_NO_FIELD_GROUND_TRUTH",
+  "analysis_crs": "EPSG:3006",
+  "raster_working_cell_m": 25,
+  "based_only_on_source_verified_public_original_numeric_records": true,
+  "no_additional_raster_reprojection_claimed_in_this_aggregate_only_audit": true,
+  "raster_full_warp_verified_in_source339": true,
+  "source_input_provenance": {
+    "joint_anchor_275": {
+      "repository_path": "docs/data/biomass_full_forest_locked_anchor_backcast_275.json",
+      "status": "REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH",
+      "actual_repository_file_sha256": "4f874aaee007317b529995929625b5a25541fe9cade370cb98dc650cbf123132",
+      "source_pr": 275
+    },
+    "a0a2_model_339": {
+      "repository_path": "docs/data/biomass_a0_a2_locked_experiment_339.json",
+      "status": "REAL_LOCKED_PIXEL_A0_A1_A2_AGE_VOLUME_SIS_SPATIAL_DIAGNOSTIC_339_NOT_VALIDATED_BIOMASS_GROWTH",
+      "actual_repository_file_sha256": "1295a5322524a9f6f08b156ddc0d88fbe80dbc9e0908ed1e64ab1e32a8b097ff",
+      "source_pr": 339
+    },
+    "2010_missingness_sample_226": {
+      "repository_path": "docs/data/biomass2010_missingness_226.json",
+      "status": "REAL_SAME_FOREST_CELLS_2010_MISSINGNESS_STRATIFICATION_NOT_CAUSAL_OR_FIELD_VALIDATION",
+      "actual_repository_file_sha256": "f61dc34f0b5637f7a9f1a6ba629e4f23d4f3da647ba84c5cf7a458e3d2086497",
+      "source_pr": 226
+    },
+    "2010_pilot_originals_225": {
+      "repository_path": "docs/data/biomass_historical_common_pixels_225.json",
+      "status": "REAL_ORIGINAL_2010_AND_2015_SGD2_PIXELWISE_VALIDITY_ON_SHARED_FOREST_SAMPLE_NOT_HISTORICAL_STOCK",
+      "actual_repository_file_sha256": "9de8f9de495be32088b00cfc51b6fbeb7723dd07c9c1c2e87a449adf2ca1f99a",
+      "source_pr": 225
+    },
+    "sgd2_raster_scan_provenance_231": {
+      "repository_path": "docs/data/biomass_original_sgd2_lineage_231.json",
+      "status": "REAL_ORIGINAL_SLU_SGD2_RASTER_HEADER_AND_SKS_VECTOR_DATES_NO_PIXEL_LINEAGE_PROOF",
+      "actual_repository_file_sha256": "a3a97ef58adc4a3fd9414e2480a44bbdf39165cc9302ddc5df091ba24cac2dc9",
+      "source_pr": 231
+    },
+    "nfi_holdout_status_334": {
+      "repository_path": "docs/data/heureka_nfi_independent_validation_gate_334.json",
+      "status": "VERIFIED_NFI_PLOT_SAMPLE_AND_TRAINING_INDEPENDENCE_DECISION_334_NO_CALIBRATION",
+      "actual_repository_file_sha256": "b314c6134e8cd14df904379b02d403d83252581d0081ea054fb4e1e93e85fde6",
+      "source_pr": 334
+    }
+  },
+  "source_product_quality_evidence": [
+    {
+      "id": "SLU_SKOGSKARTA_2010",
+      "exact_original_raster": "BIOMASS_XX_P_10.tif",
+      "nominal_map_year": 2010,
+      "original_crs": "EPSG:3021",
+      "native_cell_m": 25,
+      "estimator": "SLU kNN, Landsat and SPOT satellite inputs according to producer reply #233",
+      "product_generational_group": "EARLIER_SATELLITE_ONLY_KNN",
+      "unit": "ton TS/ha confirmed for exact raster by SLU producer communication 2026-11-25",
+      "aboveground_inclusion": "stems branches tops and conifer needles; no broadleaf leaves; excludes stumps and roots (source confirmation for exact 2010 raster)",
+      "exact_component_equivalence_with_both_new_products_confirmed": false,
+      "exact_image_acquisition_dates_per_pixel_confirmed": false,
+      "local_independently_field_validated_rmse_tTS_ha": null,
+      "local_independently_field_validated_bias_tTS_ha": null,
+      "known_quality_concerns": [
+        "Historical water/nonforest misclassification and differing source pixel validity",
+        "2010 absence is associated with different later-source forest structure in systematic pilot #226",
+        "Model generation and training/reference field-data overlap not quantified",
+        "Remote-sensing age and biomass are separate modeled, potentially dependent inputs"
+      ],
+      "permitted_role": "SECONDARY_CROSS_GENERATION_MODEL_DIAGNOSTIC_NOT_GROUND_TRUTH",
+      "evidence": [
+        "docs/rekonstruktion-referens2010-inte-facit-182.md",
+        "docs/rekonstruktion-slu-metodskillnader-2010-2015-2018-233.md",
+        "docs/biomassa-2010-exakt-kalla-skala-och-enheter.md",
+        "docs/data/biomass2010_missingness_226.json"
+      ]
+    },
+    {
+      "id": "SLU_SKOGSKARTA_2015",
+      "exact_original_raster": "Biomass_leaf.tif",
+      "nominal_map_year": 2015,
+      "original_crs": "EPSG:3006",
+      "native_cell_m": 12.5,
+      "estimator": "SLU kNN, Sentinel-2 and three-dimensional Lantmateriet surface data per producer reply #233",
+      "product_generational_group": "SENTINEL2_3D_KNN",
+      "unit": "ton TS/ha, above-stump biomass on original product",
+      "aboveground_inclusion": "stems branches tops; detailed foliage/needle treatment for exact file not fully confirmed",
+      "exact_component_equivalence_with_both_new_products_confirmed": false,
+      "exact_image_acquisition_dates_per_pixel_confirmed": false,
+      "local_independently_field_validated_rmse_tTS_ha": null,
+      "local_independently_field_validated_bias_tTS_ha": null,
+      "known_quality_concerns": [
+        "kNN modeled training reference not proven independent of public NFI reference",
+        "Threshold at approximately 3m height and component coding not harmonized at original pixel level",
+        "Nominal map year is not independently exact scan year"
+      ],
+      "permitted_role": "SEPARATE_ANCHOR_MODEL_PRODUCT_NOT_INDEPENDENT_FIELD_TRUTH",
+      "evidence": [
+        "docs/rekonstruktion-slu-metodskillnader-2010-2015-2018-233.md",
+        "docs/biomassa-komponenter-2015-sgd2-308.md",
+        "docs/data/heureka_nfi_independent_validation_gate_334.json"
+      ]
+    },
+    {
+      "id": "SGD2_OMDREV2_BIOMASS",
+      "exact_original_raster": "SGD2_BIO.tif",
+      "nominal_map_year": 2018,
+      "original_crs": "EPSG:3006",
+      "native_cell_m": 10,
+      "estimator": "laser-scanning based Skogliga grunddata omdrev 2; different product family from SLU Skogskarta 2018 species-fraction product",
+      "product_generational_group": "LASER_OMDREV2_OTHER_ESTIMATOR",
+      "unit": "ton TS/ha, above-stump biomass on original product",
+      "aboveground_inclusion": "stems branches tops; detailed foliage/needle treatment for exact file not fully confirmed",
+      "exact_component_equivalence_with_both_new_products_confirmed": false,
+      "exact_image_acquisition_dates_per_pixel_confirmed": false,
+      "local_independently_field_validated_rmse_tTS_ha": null,
+      "local_independently_field_validated_bias_tTS_ha": null,
+      "known_quality_concerns": [
+        "Skogsstyrelsen omdrev2 regional date vector is 2.5km metadata, not proven exact BIO pixel scan time",
+        "Raw single-band BIO is not same verified version as current ten-band ImageServer; service authorization blocked",
+        "Separate training/product method and original zero/foliage rules not fully harmonized",
+        "Later map year does not imply a proven independent lower model error"
+      ],
+      "permitted_role": "SEPARATE_ANCHOR_MODEL_PRODUCT_NOT_INDEPENDENT_FIELD_TRUTH",
+      "evidence": [
+        "docs/biomassa-komponenter-2015-sgd2-308.md",
+        "docs/rekonstruktion-slu-metodskillnader-2010-2015-2018-233.md",
+        "docs/data/biomass_original_sgd2_lineage_231.json"
+      ]
+    }
+  ],
+  "source_validity_and_cross_product_disagreement": {
+    "original_strict_NMD2018_forest_cells": 1425058,
+    "original_SLU2015_valid_cells_in_strict_NMD2018_forest": 1298054,
+    "original_SGD2_valid_cells_in_strict_NMD2018_forest": 1425058,
+    "2015_missing_from_original_strict_NMD2018_cells": 127004,
+    "2018_missing_from_original_strict_NMD2018_cells": 0,
+    "two_anchor_common_source_valid_cells": 1298054,
+    "locked_same_cell_stand_without_registered_2003_2018_harvest": 1286044,
+    "locked_area_ha": 80377.75,
+    "2010_model_product_reference_valid_on_locked_cells": 1204333,
+    "2010_model_product_reference_missing_on_locked_cells": 81711,
+    "2010_model_product_reference_missing_fraction_of_locked": 0.06353670636463449,
+    "2010_model_product_ref_is_not_independent_field_validation": true,
+    "2010_model_product_vs_source2015_SGD2_reference_may_be_nonignorable_selection": true,
+    "source2010_missingness_systematic_pilot_not_generalizable": {
+      "cells": 132527,
+      "missing_2010_cells": 15592,
+      "valid_2010_cells": 116935,
+      "2010_missing_fraction_of_systematic_sample": 0.11765149743071224,
+      "sample_is_representative_population_estimate": false,
+      "differences_in_later_modelled_biomass_when_2010_missing": {
+        "SLU_SKOGSKARTA_2015": {
+          "mean_on_source2010_valid_cells_tTS_ha": 82.41491141822351,
+          "mean_on_source2010_missing_cells_tTS_ha": 66.01557957067993,
+          "missing_minus_valid_tTS_ha_source_diagnostic": -16.39933184754358,
+          "not_a_proof_of_missingness_mechanism": true
+        },
+        "SGD2_OMDREV2_BIOMASS": {
+          "mean_on_source2010_valid_cells_tTS_ha": 88.21482824048658,
+          "mean_on_source2010_missing_cells_tTS_ha": 70.81122638247697,
+          "missing_minus_valid_tTS_ha_source_diagnostic": -17.40360185800961,
+          "not_a_proof_of_missingness_mechanism": true
+        }
+      }
+    },
+    "2015_vs_SGD2_same_locked_source_product_levels": {
+      "mean_2015_tTS_ha": 92.0598200113395,
+      "mean_SGD2_tTS_ha": 100.09222896670319,
+      "SGD2_minus_2015_source_product_mean_tTS_ha": 8.032408955363666,
+      "SGD2_div_2015_minus_1_source_product_percent": 8.725206017537612,
+      "20km_blocks_total": 17,
+      "20km_blocks_min1000cells": 15,
+      "20km_blocks_min1000_with_SGD2_higher_than_2015": 15,
+      "min_block_level_product_difference_percent_min1000": 4.931270718513336,
+      "median_block_level_product_difference_percent_min1000": 7.921846879821071,
+      "max_block_level_product_difference_percent_min1000": 13.347655318118834,
+      "this_difference_cannot_be_labelled_2015_2018_observed_growth": true,
+      "different_model_production_and_component_equivalence_not_confirmed": true
+    }
+  },
+  "a0a2_reference_dependence_diagnostics": {
+    "by_anchor_2010_cross_product_diagnostic": {
+      "2015": {
+        "fixed_common_2010_reference_cells": 1204333,
+        "2010_reference_geographic_20km_blocks_min1000": 15,
+        "2010_model_reference_lowest_MAE_code": "A0_constant",
+        "2010_model_reference_winner_must_not_select_physical_model": true,
+        "model_diagnostics": {
+          "A0_constant": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 33.67515182213742,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 43.17938030105462,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -13.048624512294328,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 0.0,
+            "20km_blocks_min1000_where_MAE_better_than_A0": null,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          },
+          "A1_age_volume": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 34.31418413783806,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 43.92645753423252,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -12.897098627363375,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 1.8976375194262651,
+            "20km_blocks_min1000_where_MAE_better_than_A0": 0,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          },
+          "A2_pine_SIS": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 34.27946340735339,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 43.88769800091048,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -12.797971705929477,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 1.794532622771139,
+            "20km_blocks_min1000_where_MAE_better_than_A0": 0,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          },
+          "A2_spruce_SIS": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 34.25736117455835,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 43.88064662332729,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -12.633077761549192,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 1.7288989682837652,
+            "20km_blocks_min1000_where_MAE_better_than_A0": 0,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          }
+        }
+      },
+      "2018": {
+        "fixed_common_2010_reference_cells": 1204333,
+        "2010_reference_geographic_20km_blocks_min1000": 15,
+        "2010_model_reference_lowest_MAE_code": "A0_constant",
+        "2010_model_reference_winner_must_not_select_physical_model": true,
+        "model_diagnostics": {
+          "A0_constant": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 33.03685933017619,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 42.81273827431784,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -9.120464257699927,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 0.0,
+            "20km_blocks_min1000_where_MAE_better_than_A0": null,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          },
+          "A1_age_volume": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 34.23717798353324,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 44.315359172309,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -8.721221354424237,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 3.6332710726550976,
+            "20km_blocks_min1000_where_MAE_better_than_A0": 0,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          },
+          "A2_pine_SIS": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 34.18168091742338,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 44.244440160408026,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -8.553565387829542,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 3.465285776125504,
+            "20km_blocks_min1000_where_MAE_better_than_A0": 0,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          },
+          "A2_spruce_SIS": {
+            "2010_cross_product_MAE_tTS_ha_not_true_error": 34.17597960589405,
+            "2010_cross_product_RMSE_tTS_ha_not_true_error": 44.269010654316766,
+            "2010_cross_product_signed_bias_tTS_ha_not_field_bias": -8.28341702456544,
+            "relative_MAE_change_against_A0_in_2010_reference_percent": 3.448028350193,
+            "20km_blocks_min1000_where_MAE_better_than_A0": 0,
+            "2010_MAE_screen_is_physical_accuracy_metric": false
+          }
+        }
+      }
+    },
+    "same_nominal_year_but_different_anchor_paths": [
+      {
+        "target_year": 2003,
+        "model": "A0_constant",
+        "2015_anchor_assumed_historical_tTS": 6337130.083045359,
+        "SGD2_anchor_assumed_historical_tTS": 6628183.52956854,
+        "relative_different_anchor_path_percent": 4.59282739519391,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2003,
+        "model": "A1_age_volume",
+        "2015_anchor_assumed_historical_tTS": 6368548.929495031,
+        "SGD2_anchor_assumed_historical_tTS": 6688407.607723943,
+        "relative_different_anchor_path_percent": 5.022473435785857,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2003,
+        "model": "A2_pine_SIS",
+        "2015_anchor_assumed_historical_tTS": 6389618.32126039,
+        "SGD2_anchor_assumed_historical_tTS": 6716048.692868313,
+        "relative_different_anchor_path_percent": 5.108761669249939,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2003,
+        "model": "A2_spruce_SIS",
+        "2015_anchor_assumed_historical_tTS": 6416723.306473017,
+        "SGD2_anchor_assumed_historical_tTS": 6750887.891150742,
+        "relative_different_anchor_path_percent": 5.207713792811175,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2010,
+        "model": "A0_constant",
+        "2015_anchor_assumed_historical_tTS": 6936793.073328064,
+        "SGD2_anchor_assumed_historical_tTS": 7255388.0059477845,
+        "relative_different_anchor_path_percent": 4.592827395193844,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2010,
+        "model": "A1_age_volume",
+        "2015_anchor_assumed_historical_tTS": 6948198.549801595,
+        "SGD2_anchor_assumed_historical_tTS": 7285439.343662208,
+        "relative_different_anchor_path_percent": 4.853643594716273,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2010,
+        "model": "A2_pine_SIS",
+        "2015_anchor_assumed_historical_tTS": 6958051.729596588,
+        "SGD2_anchor_assumed_historical_tTS": 7302037.134453541,
+        "relative_different_anchor_path_percent": 4.943702895938329,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2010,
+        "model": "A2_spruce_SIS",
+        "2015_anchor_assumed_historical_tTS": 6970442.716276892,
+        "SGD2_anchor_assumed_historical_tTS": 7322365.316214161,
+        "relative_different_anchor_path_percent": 5.048784048041655,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2015,
+        "model": "A0_constant",
+        "2015_anchor_assumed_historical_tTS": 7399561.197916443,
+        "SGD2_anchor_assumed_historical_tTS": 7739410.271738492,
+        "relative_different_anchor_path_percent": 4.592827395193955,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2015,
+        "model": "A1_age_volume",
+        "2015_anchor_assumed_historical_tTS": 7399561.197916443,
+        "SGD2_anchor_assumed_historical_tTS": 7749906.279150605,
+        "relative_different_anchor_path_percent": 4.734673744340556,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2015,
+        "model": "A2_pine_SIS",
+        "2015_anchor_assumed_historical_tTS": 7399561.197916443,
+        "SGD2_anchor_assumed_historical_tTS": 7756682.988863435,
+        "relative_different_anchor_path_percent": 4.826256333247825,
+        "not_independent_validation_or_observed_historical_change": true
+      },
+      {
+        "target_year": 2015,
+        "model": "A2_spruce_SIS",
+        "2015_anchor_assumed_historical_tTS": 7399561.197916443,
+        "SGD2_anchor_assumed_historical_tTS": 7764819.935535977,
+        "relative_different_anchor_path_percent": 4.936221592739609,
+        "not_independent_validation_or_observed_historical_change": true
+      }
+    ],
+    "same_nominal_year_anchor_path_disagreement_includes_source_and_assumption_differences": true,
+    "lower_2010_MAE_cannot_rank_true_field_accuracy": true
+  },
+  "assumed_source_quality_weights": null,
+  "numeric_product_accuracy_weights_empirically_validated": false,
+  "independent_spatial_field_validation_accuracy_available": false,
+  "model_A0_selected_as_historically_most_accurate": false,
+  "model_A1_A2_rejected_as_biologically_inaccurate": false,
+  "selected_historical_growth_model": null,
+  "selection_decision": "NO_PHYSICAL_MODEL_SELECTED_2010_IS_MODELED_CROSS_GENERATION_REFERENCE_WITH_NONRANDOM_PILOT_MISSINGNESS_AND_NO_INDEPENDENT_FIELD_TRUTH",
+  "2010_reference_can_be_sole_model_selection_criterion": false,
+  "cross_product_differences_can_be_corrected_as_biological_growth": false,
+  "future_validation_requires": [
+    "Independent dated plot or stand biomass references with original above-stump component definitions",
+    "Explicit SLU2010/SLU2015 training overlap and comparable local per-product bias/variance",
+    "Exact SGD2 product-producer component and acquisition-time lineage",
+    "Coverage- and structure-stratified original-raster comparisons on identical real cells",
+    "Spatially held-out field or genuinely independent reference: no selected model from raster-to-raster alone"
+  ],
+  "V2_V3_changed": false,
+  "new_physical_V4_authorized": false,
+  "source_status_is_not_a_ordinal_quality_ranking": true,
+  "decision": "Preserve source-specific known facts, measured coverage and within-product model-to-model comparisons. A0 remains reference; A1/A2 remain unvalidated alternatives. No ranking by arbitrary source quality weights, no V4 and no calibrated confidence interval."
+}
