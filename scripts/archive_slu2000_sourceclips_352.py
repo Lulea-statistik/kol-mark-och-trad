@@ -150,7 +150,10 @@ def prepare(args):
  "target_analysis_crs":"EPSG:3006","target_analysis_resolution_m":25,
  "all_new_source_clips_read_from_original_slu_once":True,
  "new_archive_source_tifs":7,
- "previously_archived_and_reused_source_tifs":2,\n "beech_P_Lulea_source_valid_cells_in_failed_run_49820628593":0,\n "beech_P_archived":False,\n "beech_P_not_archived_reason":"Original SLU2000 BEECHVOL_XX_P_00.tif yielded zero source-valid pixels within Lulea project boundary in GitHub Actions run 49820628593; no biological absence inference.",
+ "previously_archived_and_reused_source_tifs":2,
+ "beech_P_Lulea_source_valid_cells_in_failed_run_49820628593":0,
+ "beech_P_archived":False,
+ "beech_P_not_archived_reason":"Original SLU2000 BEECHVOL_XX_P_00.tif yielded zero source-valid pixels within Lulea project boundary in GitHub Actions run 49820628593; no biological absence inference.",
  "source_p_variables_covered":9,
  "source_g_variant_semantics_verified":False,
  "g_variants_archived":False,
@@ -165,7 +168,7 @@ def prepare(args):
  "source_description":"https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/slu-skogskarta/",
  "licence_status":"Producer reuse terms should be confirmed for redistribution; attribution and transformation are recorded, not asserted as CC BY.",
  "products":source_manifest,
- "decision":"REUSE_VERIFIED_P_NATIVE_CROPS_FROM_GITHUB_RELEASES_NO_NEW_SLU_CALLS_FOR_THOSE_10_VARIABLES"}
+ "decision":"REUSE_VERIFIED_P_NATIVE_CROPS_FROM_GITHUB_RELEASES_NO_NEW_SLU_CALLS_FOR_THOSE_9_VARIABLES"}
 
 def verify(args):
  meta=args.directory/"slu2000_release_manifest_352.json"
