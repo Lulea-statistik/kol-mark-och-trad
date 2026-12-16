@@ -1,0 +1,194 @@
+{
+  "status": "SOURCE_VERIFIED_BIOMASS_MODEL_DECISION_AND_STOP_GATE_348_NOT_FIELD_VALIDATION",
+  "source_reports": {
+    "a0a2": "docs/data/biomass_a0_a2_locked_experiment_339.json",
+    "robust": "docs/data/biomass_source_robustness_341.json",
+    "product": "docs/data/paired_biomass_product_strata_344.json",
+    "species": "docs/data/paired_biomass_species_height_345.json",
+    "matched": "docs/data/matched_biomass_species_height_346.json",
+    "sensitivity": "docs/data/biomass_matching_sensitivity_347.json",
+    "nfi": "docs/data/heureka_nfi_independent_validation_gate_334.json"
+  },
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "locked_cells": 1286044,
+  "locked_area_ha": 80377.75,
+  "input_is_verified_aggregate_not_new_raster_or_field_measurement": true,
+  "two_anchor_diagnostic": {
+    "SLU2015_mean_tTS_ha": 92.0598200113395,
+    "SGD2_mean_tTS_ha": 100.09222896670319,
+    "SGD2_minus_SLU2015_tTS_ha": 8.032408955363666,
+    "relative_difference_of_means_pct": 8.725206017537587,
+    "absolute_pairwise_difference_not_field_MAE": 15.552369275759157,
+    "different_model_production_and_component_equivalence_not_confirmed": true,
+    "this_is_not_observed_2015_2018_growth": true
+  },
+  "source_2010_reference": {
+    "missing_on_locked_cells": 81711,
+    "missing_fraction_of_locked": 0.06353670636463449,
+    "2010_kNN_model_product_is_not_independent_field_reference": true,
+    "missingness_may_be_nonrandom": true
+  },
+  "model_options": [
+    {
+      "code": "A0_constant",
+      "label": "A0 – antagen konstant nettotakt",
+      "role": "referens",
+      "field_accuracy_rank": null,
+      "cross_product_2010": [
+        {
+          "source_anchor": "2015",
+          "mae_against_other_2010_model_product_not_field_error": 33.67515182213742,
+          "relative_mae_change_vs_A0_percent": 0.0,
+          "not_a_selection_score": true
+        },
+        {
+          "source_anchor": "2018",
+          "mae_against_other_2010_model_product_not_field_error": 33.03685933017619,
+          "relative_mae_change_vs_A0_percent": 0.0,
+          "not_a_selection_score": true
+        }
+      ]
+    },
+    {
+      "code": "A1_age_volume",
+      "label": "A1 – ålders- och volymprofil",
+      "role": "kanslighetsalternativ",
+      "field_accuracy_rank": null,
+      "cross_product_2010": [
+        {
+          "source_anchor": "2015",
+          "mae_against_other_2010_model_product_not_field_error": 34.31418413783806,
+          "relative_mae_change_vs_A0_percent": 1.8976375194262651,
+          "not_a_selection_score": true
+        },
+        {
+          "source_anchor": "2018",
+          "mae_against_other_2010_model_product_not_field_error": 34.23717798353324,
+          "relative_mae_change_vs_A0_percent": 3.6332710726550976,
+          "not_a_selection_score": true
+        }
+      ]
+    },
+    {
+      "code": "A2_pine_SIS",
+      "label": "A2 – tall-SIS/H100-känslighet",
+      "role": "kanslighetsalternativ",
+      "field_accuracy_rank": null,
+      "cross_product_2010": [
+        {
+          "source_anchor": "2015",
+          "mae_against_other_2010_model_product_not_field_error": 34.27946340735339,
+          "relative_mae_change_vs_A0_percent": 1.794532622771139,
+          "not_a_selection_score": true
+        },
+        {
+          "source_anchor": "2018",
+          "mae_against_other_2010_model_product_not_field_error": 34.18168091742338,
+          "relative_mae_change_vs_A0_percent": 3.465285776125504,
+          "not_a_selection_score": true
+        }
+      ]
+    },
+    {
+      "code": "A2_spruce_SIS",
+      "label": "A2 – gran-SIS/H100-känslighet",
+      "role": "kanslighetsalternativ",
+      "field_accuracy_rank": null,
+      "cross_product_2010": [
+        {
+          "source_anchor": "2015",
+          "mae_against_other_2010_model_product_not_field_error": 34.25736117455835,
+          "relative_mae_change_vs_A0_percent": 1.7288989682837652,
+          "not_a_selection_score": true
+        },
+        {
+          "source_anchor": "2018",
+          "mae_against_other_2010_model_product_not_field_error": 34.17597960589405,
+          "relative_mae_change_vs_A0_percent": 3.448028350193,
+          "not_a_selection_score": true
+        }
+      ]
+    }
+  ],
+  "matched_species_sensitivity": [
+    {
+      "threshold": 10,
+      "matched_cells": 769363,
+      "fraction_of_locked_population": 0.5982400291125343,
+      "matched_20km_blocks": 14,
+      "matched_species_strata": 62,
+      "standardized_blandad_minus_tall_tTS_ha": 10.551417232549746,
+      "leave_one_block_out_min": 9.494108183841778,
+      "leave_one_block_out_max": 11.009361491963649,
+      "CI_or_causal_effect": false
+    },
+    {
+      "threshold": 30,
+      "matched_cells": 541413,
+      "fraction_of_locked_population": 0.42099103918683967,
+      "matched_20km_blocks": 10,
+      "matched_species_strata": 32,
+      "standardized_blandad_minus_tall_tTS_ha": 11.284815029587168,
+      "leave_one_block_out_min": 9.952768856628937,
+      "leave_one_block_out_max": 12.181428584102534,
+      "CI_or_causal_effect": false
+    },
+    {
+      "threshold": 50,
+      "matched_cells": 317960,
+      "fraction_of_locked_population": 0.24723881920058724,
+      "matched_20km_blocks": 7,
+      "matched_species_strata": 16,
+      "standardized_blandad_minus_tall_tTS_ha": 12.393348560842716,
+      "leave_one_block_out_min": 10.849637018398067,
+      "leave_one_block_out_max": 13.540217415615858,
+      "CI_or_causal_effect": false
+    },
+    {
+      "threshold": 100,
+      "matched_cells": 163535,
+      "fraction_of_locked_population": 0.12716127908531902,
+      "matched_20km_blocks": 6,
+      "matched_species_strata": 8,
+      "standardized_blandad_minus_tall_tTS_ha": 12.158132788418722,
+      "leave_one_block_out_min": 10.848225492544099,
+      "leave_one_block_out_max": 12.929439970658247,
+      "CI_or_causal_effect": false
+    }
+  ],
+  "independent_validation": {
+    "plot_date_pixel_and_area_harmonized": false,
+    "training_holdout_independence_verified": false,
+    "stand_or_plot_representative_Lulea_biomass_error_available": false,
+    "component_equivalence_verified_between_all_anchors": false,
+    "physical_growth_model_ranking_possible": false,
+    "blocked_by": "PR334 NFI field-inventory independence/position/date and PR341 original biomass component uncertainties"
+  },
+  "decision_gates": {
+    "keep_A0_as_reference_without_claiming_true_accuracy": true,
+    "keep_A1_and_both_A2_as_unvalidated_sensitivity": true,
+    "permit_new_V4": false,
+    "permit_source_ratio_8_73_as_growth_or_bias_correction": false,
+    "permit_CI_from_17_block_deletions": false,
+    "permit_field_accuracy_ranking": false,
+    "V2_V3_changed": false,
+    "pause_further_unvalidated_age_height_species_model_iterations": true,
+    "resume_only_if": [
+      "Independent dated plot/stand biomass measurements represent the Lulea target population",
+      "2010/2015/SGD2 training overlap or a genuine spatial holdout is established",
+      "Exact biomass component definitions and scan-date lineage are harmonized",
+      "Method predefines 20km spatial validation and uncertainty/calibration criteria"
+    ],
+    "stopping_rationale": "PR341-347 add robust product-to-product structure but no independent physical validation; adding covariates cannot establish which product or backcast is closer to truth.",
+    "marginal_information_gain_new_unvalidated_V4": "LOW_WITHOUT_NEW_INDEPENDENT_EVIDENCE",
+    "next_priority": "Resolve source component equivalence and independent dated field/plot holdout, not new physical growth complexity."
+  },
+  "method_warnings": [
+    "A0's lowest 2010 cross-generation model-to-model MAE is NOT validation of accurate historical growth.",
+    "Modeled biomass, species, raw HGV and modeled age may share estimator inputs and unverified units.",
+    "Matched 10-100-cell analysis changes common-support population substantially.",
+    "No recorded logging does not exclude other disturbances or missing events."
+  ],
+  "decision": "STOP_NEW_PHYSICAL_V4_AND_NO_MODEL_RANKING_UNTIL_INDEPENDENT_VALIDATION"
+}
