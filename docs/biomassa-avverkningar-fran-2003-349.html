@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avverkningar från 2003 – biomassans historiska avstämning</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17364a;background:#f4f7f9}body{max-width:1100px;margin:auto;padding:1.4rem}section{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:1.2rem;margin:1.3rem 0}a{color:#08669b}label{font-weight:650}select{font:inherit;margin-left:.5rem;padding:.4rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.5rem;border-bottom:1px solid #dce5eb;text-align:right}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}.note{color:#526a77}.error{color:#a12727}svg{width:100%;height:auto}.grid{stroke:#dbe4e9}svg text{font:12px system-ui;fill:#17364a}
+</style></head>
+<body><p><a href="index.html">← Startsidan</a> · <a href="biomassa-modellbeslut-stoppregel-348.html">Modellbeslut #348</a></p>
+<h1>Avverkningar och biomassascenarier från 2003</h1>
+<p>Årsvis avstämning av <strong>registrerade avverkningar</strong> och en separat <strong>illustrativ rekonstruktion av biomassa före senare avverkning</strong>. 2015- och 2018-produkterna redovisas separat. Detta är inte uppmätt avverkad biomassa eller verifierat historiskt totalt kolförråd.</p>
+<section><h2>Verifierat underlag</h2><p id="status" role="status">Kontrollerar om originaldataverifierat årsunderlag har publicerats …</p><p id="population" class="note">Inga numeriska resultat innan källkontroll.</p></section>
+<section><h2>Årsvis redovisning</h2>
+<label for="anchor">Biomassaankare</label><select id="anchor"><option value="2018" selected>SGD2 2018</option><option value="2015">SLU2015</option></select>
+<label for="scenario">Modellscenario</label><select id="scenario"><option value="central" selected>Central</option><option value="low">Låg</option><option value="high">Hög</option></select>
+<div class="scroll"><svg id="chart" role="img" aria-label="Registrerade senare avverkningar per historiskt målår" viewBox="0 0 980 310"></svg></div>
+<div class="scroll"><table><thead><tr><th>Målår</th><th>Senare avverkade celler</th><th>Registrerad yta, ha</th><th>Utan senare registrerad avverkning, celler</th><th>Illustrativ biomassa utan avverkade celler, ton TS</th><th>Modellerad biomassa på senare avverkade celler, ton TS</th></tr></thead><tbody id="results"><tr><td colspan="6">Kontrollerar källrapport …</td></tr></tbody></table></div>
+<p class="note">Begreppet <em>senare avverkade celler</em> avser registrerad Avvdatum-händelse efter målåret och fram till respektive ankare. Det är inte ett årsvis nyavverkat flöde; samma senare avverkade cell kan ingå i flera äldre målår.</p></section>
+<section><h2>Vad kan jämföras?</h2><p>De äldre årens modellerade tillägg för senare avverkade celler kommer från tidigare V2-känslighetsanalys (#293) och gäller en <strong>annan, varierande cellpopulation</strong> än A0–A2:s fasta 1 286 044 skogsceller. Serierna får därför inte adderas eller användas som ett färdigt totalt kommunförråd.</p>
+<p>Originalmasken bygger på <strong>NMD2018-skog</strong> och är inte en oberoende karta över all skog år 2003. 2000–2002 års avverkningshistorik omfattas inte. Årsserier från respektive ankare har olika täckning. Ingen biomassaförlust mättes från avverkningspolygonerna.</p>
+<p><strong>Ingen ny V4, oförändrade V2/V3, ingen fysisk modellranking.</strong> Avverkningar är observerade händelser, medan biomassan före avverkning är ett scenario med antaganden.</p></section>
+<script>
+"use strict";
+const SOURCE="data/biomass_harvest_2003_2018_349.json",EXPECT="SOURCE_VERIFIED_ANNUAL_HARVEST_EVENT_AND_PROXY_RECONCILIATION_2003_2018_349_NOT_OBSERVED_STOCK";
+const status=document.getElementById("status"),population=document.getElementById("population"),a=document.getElementById("anchor"),scenario=document.getElementById("scenario"),results=document.getElementById("results"),svg=document.getElementById("chart");
+const number=new Intl.NumberFormat("sv-SE"),decimal=new Intl.NumberFormat("sv-SE",{maximumFractionDigits:1});let source=null;
+function require(v,msg){if(!v)throw Error(msg)}
+function el(tag,attrs,t){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v]of Object.entries(attrs||{}))e.setAttribute(k,String(v));if(t!==undefined)e.textContent=t;return e}
+function render(){
+ if(!source)return;
+ const records=source.annual.filter(r=>r.source_anchor===Number(a.value));
+ results.replaceChildren();svg.replaceChildren();
+ const max=Math.max(1,...records.map(r=>r.registered_later_cut_area_ha)),L=50,R=965,top=25,base=265;
+ records.forEach((r,i)=>{
+   const w=(R-L)/records.length,x=L+i*w,val=r.registered_later_cut_area_ha;
+   const h=val/max*190,rect=el("rect",{x:x+w*.16,y:base-h,width:w*.68,height:h,fill:"#217aa6"});
+   rect.append(el("title",{},r.target_year+": "+decimal.format(val)+" hektar med senare registrerad avverkning"));svg.append(rect);
+   svg.append(el("text",{x:x+w/2,y:base+21,"text-anchor":"middle"},String(r.target_year)));
+   const s=r.scenarios[scenario.value],tr=document.createElement("tr");
+   for(const v of [r.target_year,number.format(r.registered_later_cut_cells),decimal.format(r.registered_later_cut_area_ha),number.format(r.no_registered_later_cut_cells_in_anchor_valid),number.format(Math.round(s.unchanged_event_clear_illustrative_tTS)),number.format(Math.round(s.increment_from_cut_cell_proxy_tTS_not_observed))]){const td=document.createElement("td");td.textContent=v;tr.append(td)}results.append(tr);
+ });
+ svg.append(el("text",{x:65,y:302},"Registrerad yta med avverkning efter respektive målår – inte nyavverkad yta just det året."));
+}
+for(const input of [a,scenario])input.addEventListener("change",render);
+fetch(SOURCE).then(r=>{require(r.ok,"Verifierad resultatfil är ännu inte publicerad");return r.json()}).then(j=>{
+ require(j.status===EXPECT,"Källstatus ändrad");
+ require(j.analysis_crs==="EPSG:3006"&&j.cell_size_m===25&&j.analysis_start_year===2003&&j.analysis_end_year===2018,"CRS eller tidsgräns fel");
+ require(j.annual.length===29&&j.fixed_unharvested_2003_2018_A0_A2_cells===1286044,"Källpopulation eller årsserie ändrad");
+ require(!j.total_Lulea_historical_biomass_verified&&!j.source_harvest_events_measured_biomass_removed&&!j.V2_proxy_can_be_added_to_fixed_A0_A2&&!j.physical_growth_V4_authorized&&!j.V2_V3_changed,"Otillåtet påstående om observerad biomassa");
+ source=j;status.textContent="Källverifierad årsserie 2003–2018, separat för 2015 och 2018. Avverkningshändelser från verklig Avvdatum-källa och modellproxy från tidigare V2-analys.";
+ population.textContent=number.format(j.full_NMD2018_strict_forest_cells)+" celler i NMD2018:s strikta skogsmask, "+number.format(j.joint_2015_2018_valid_cells)+" celler med båda biomassaprodukterna och "+number.format(j.fixed_unharvested_2003_2018_A0_A2_cells)+" celler utan registrerad avverkning under 2003–2018.";
+ render();
+}).catch(e=>{status.className="error";status.textContent="Resultat saknas eller ej verifierade: "+e.message;results.replaceChildren();svg.replaceChildren()});
+</script></body></html>
