@@ -95,7 +95,7 @@ jobs:
             --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
             --age2010 /tmp/age2010/lulea_forest_age_2010_source_crs_clip.tif \
             --prior275 docs/data/biomass_full_forest_locked_anchor_backcast_275.json \
-            --prior344 docs/data/paired_biomass_species_height_345.json \
+            --prior344 docs/data/paired_biomass_product_strata_344.json \
             --workdir /tmp/biomass-345/work \
             --output /tmp/biomass-345/paired_species_height_345.json
       - name: Check real group totals against PR344 and refuse physical field claims
