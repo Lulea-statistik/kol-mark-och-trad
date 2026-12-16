@@ -24,7 +24,7 @@ from audit_biomass_species_height_345 import (
     load_raster_views,
 )
 from audit_biomass_stratified_products_344 import (
-    PRIOR_STATUS, SOURCE344_STATUS, build_required_layers, age_code,
+    PRIOR_STATUS, STATUS as SOURCE344_STATUS, build_required_layers, age_code,
     accumulate, empty_stats, summary, require,
 )
 from audit_biomass_age_sis_a0_a2_339 import (
