@@ -3,9 +3,10 @@
 
 Age P (2000) and total stem volume P (2000) ALREADY exist in separate GitHub
 Releases, so do not re-fetch them. P/G meaning needs producer confirmation;
-this archive is P-only. All 8 newly cached originals must independently pass
+this archive is P-only. All 7 newly cached originals must independently pass
 native EPSG:3021/25m, source scales, NoData and polygon sample checks.
-Beech P returned zero source-valid municipal pixels in CI run 49820628593; keep it explicitly unarchived, with a source coverage warning.\nThe clips are DERIVATIVES in native source CRS, not national source originals
+Beech P returned zero source-valid municipal pixels in CI run 49820628593; keep it explicitly unarchived, with a source coverage warning.
+The clips are DERIVATIVES in native source CRS, not national source originals
 and NOT a harmonized 2003 landcover/biomass estimate.
 
 To avoid malicious manifests, source file list and provenance reference tags
@@ -26,12 +27,11 @@ from audit_slu_forest_map_2000_351 import STATUS as INVENTORY_STATUS,REQUIRED,UR
 from fetch_and_compare_biomass_native import crop_source,EXPECTED,matches_expected_crs
 
 ROOT=Path(__file__).resolve().parents[1]
-STATUS="VERIFIED_SOURCE_CRS_SLU2000_8_P_CLIPS_PLUS_2_PRIOR_RELEASE_REFERENCES_352"
+STATUS="VERIFIED_SOURCE_CRS_SLU2000_7_P_CLIPS_PLUS_2_PRIOR_RELEASE_REFERENCES_352"
 TAG="slu-forest-map-2000-lulea-v1"
 LAYERS=(
  "height","pine_stem_volume","spruce_stem_volume","birch_stem_volume",
- "other_deciduous_volume","contorta_stem_volume","oak_stem_volume",
-
+ "other_deciduous_volume","contorta_stem_volume","oak_stem_volume"
 )
 ALREADY=(
  ("age","forest-age-lulea-2000-2005-v1","lulea_forest_age_2000_source_crs_clip.tif"),
