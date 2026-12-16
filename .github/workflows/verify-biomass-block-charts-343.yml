@@ -1,0 +1,47 @@
+name: Verify paired source-product 20km blocks 343
+on:
+  pull_request:
+    paths:
+      - "docs/biomassa-produktdifferenser-20km.html"
+      - "docs/index.html"
+      - "docs/data/biomass_full_forest_locked_anchor_backcast_275.json"
+      - ".github/workflows/verify-biomass-block-charts-343.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate source block accounting and front-end script
+        run: |
+          python - <<'PY'
+          import json,math,re
+          from pathlib import Path
+          source=json.loads(Path("docs/data/biomass_full_forest_locked_anchor_backcast_275.json").read_text())
+          html=Path("docs/biomassa-produktdifferenser-20km.html").read_text()
+          index=Path("docs/index.html").read_text()
+          assert source["status"]=="REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH"
+          assert source["analysis_crs"]=="EPSG:3006" and source["cell_size_m"]==25
+          blocks=source["geographic_20km_blocks"]
+          assert len(blocks)==17
+          assert sum(b["cells"] for b in blocks)==source["locked_2003_2018_no_registered_harvest_cells"]==1286044
+          for name,field in [("2015","sum2015"),("2018","sum2018")]:
+              assert math.isclose(sum(b[field] for b in blocks),source[f"locked_{name}_model_product_raw_sum"],abs_tol=.01)
+          assert sum(b["cells"]>=1000 for b in blocks)==15
+          assert all(math.isclose(b["sum2018"]-b["sum2015"],b["paired_delta"],abs_tol=.001) for b in blocks)
+          assert "biomassa-produktdifferenser-20km.html" in index
+          assert "inte uppmätt tillväxt 2015–2018" in html
+          script=re.findall(r"<script>(.*?)</script>",html,re.S)
+          assert len(script)==1
+          Path("/tmp/biomassa-343.js").write_text(script[0])
+          print("PASS_REAL_275_20KM_SOURCE_EVIDENCE_AND_HTML_343")
+          PY
+          node --check /tmp/biomassa-343.js

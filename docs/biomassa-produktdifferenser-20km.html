@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLU2015–SGD2: geografiska produktdifferenser | Luleå</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17364a;background:#f4f7f9}body{max-width:1120px;padding:1.5rem;margin:auto}h1{line-height:1.15}a{color:#08669b}section{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:1.25rem;margin:1.3rem 0}label{font-weight:650}select{font:inherit;margin:.3rem 1rem .3rem .4rem;padding:.3rem}table{border-collapse:collapse;width:100%}td,th{padding:.45rem;border-bottom:1px solid #e0e6ea;text-align:right}td:first-child,th:first-child{text-align:left}thead{background:#edf4f8}svg{width:100%;height:auto;overflow:visible}svg text{font:11px system-ui;fill:#17364a}svg .grid{stroke:#dbe4e9}svg .bar{fill:#217aa6}svg .bar.selected{fill:#b85b25}.note{color:#4d6574}.error{color:#9e2525}.scroll{overflow:auto}#chart{min-width:620px}button{padding:.5rem .85rem;font:inherit;border:1px solid #c0d0da;border-radius:6px;cursor:pointer;background:#fff}@media(max-width:600px){body{padding:.7rem}section{padding:.8rem}}
+</style></head>
+<body><p><a href="index.html">← Startsidan</a> · <a href="arbetsmaterial.html">Arbetsmaterial</a></p>
+<header><h1>Skillnader mellan SLU2015 och SGD2 – samma skogsceller</h1>
+<p>Geografisk källrobusthet på den låsta NMD2018-skogspopulationen. <strong>Alla differenser är skillnader mellan två modellerade biomassaprodukter, inte uppmätt tillväxt 2015–2018.</strong></p></header>
+<section aria-labelledby="meta"><h2 id="meta">Datagrund och metod</h2><p id="status" role="status">Läser verifierade aggregat från PR #275 …</p><p class="note">Originalprodukter: SLU2015 <code>Biomass_leaf.tif</code> (EPSG:3006, 12,5 m), SGD2 <code>SGD2_BIO.tif</code> (EPSG:3006, 10 m). Originalrastren omprojicerades i tidigare källkörning till gemensamt EPSG:3006/25 m-rastergrid. Denna sida använder endast publicerade aggregat, ingen ny rasterkörning.</p></section>
+<section><h2>Geografisk variation – 20 km-block</h2>
+<p><label for="metric">Redovisa</label><select id="metric"><option value="pct">Relativ produktskillnad (%)</option><option value="absolute">Absolut produktskillnad (ton TS/ha)</option><option value="means">Produktnivåer (ton TS/ha)</option></select>
+<label for="threshold">Minsta blockstorlek</label><select id="threshold"><option value="1000">1 000 celler (huvudjämförelse)</option><option value="1">Alla block (inkl. små)</option><option value="10000">10 000 celler</option></select></p>
+<p id="selection" class="note" aria-live="polite"></p><div class="scroll"><svg id="chart" viewBox="0 0 1000 500" role="img" aria-label="Stapeldiagram med biomassaprodukternas skillnader för geografiska block"></svg></div>
+<p class="note">Blocknamn motsvarar koordinatrutor på 20 km i analys-CRS. Små block är känsliga för få celler och visas separat vid val. Staplarnas skillnad kan bero på metod, komponenter, observationsår och faktisk skogsförändring; orsaksfördelningen är inte skattad.</p></section>
+<section><h2>Tabell – exakt samma celler per block</h2><div class="scroll"><table><thead><tr><th>20 km-block (E/N)</th><th>Celler</th><th>SLU2015 (ton TS/ha)</th><th>SGD2 (ton TS/ha)</th><th>Skillnad (ton TS/ha)</th><th>Skillnad (%)</th></tr></thead><tbody id="rows"><tr><td colspan="6">Läser underlag …</td></tr></tbody></table></div><p><button id="export" disabled>Exportera tabell som CSV</button></p></section>
+<section><h2>Vad analyseras inte i denna etapp?</h2><p>PR #275 innehåller <strong>inte</strong> cellvisa korsklassificerade par för trädslag, ålder, höjd och biomassanivå. Sådana samband kan därför inte härledas ur blockmedelvärden. Fördelningens median/p10/p90 och variation inom block kräver också originalpar eller tillräcklig statistik. Ingen oberoende fältvaliderad bias eller RMSE kan beräknas av dessa två kartprodukter.</p><p>Fortsättning: säkert aggregat av parade originalceller, med låst cellmask, stratumdefinitioner och totaler som stämmer mot #275; därefter kan motsvarande stratifierade diagram införas. Se <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/issues/340">ärende #340</a> och <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/pull/342">PR #342</a>.</p></section>
+<script>
+"use strict";
+const SOURCE="data/biomass_full_forest_locked_anchor_backcast_275.json";
+const status=document.getElementById("status"), metric=document.getElementById("metric"), threshold=document.getElementById("threshold"), svg=document.getElementById("chart"), rows=document.getElementById("rows"), selection=document.getElementById("selection"), exportBtn=document.getElementById("export");
+const nFmt=new Intl.NumberFormat("sv-SE"), dFmt=new Intl.NumberFormat("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2});
+let blocks=[];
+function assert(ok,msg){if(!ok)throw Error(msg)}
+function num(x){return dFmt.format(x)}
+function makeSvg(name,attributes,text){const e=document.createElementNS("http://www.w3.org/2000/svg",name);Object.entries(attributes||{}).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e}
+function safeBlock(b){const cells=b.cells,a=b.sum2015/cells,z=b.sum2018/cells;return {id:b.east_block+"/"+b.north_block,cells,a,z,delta:z-a,pct:100*(z/a-1)}}
+function selected(){return blocks.filter(b=>b.cells>=Number(threshold.value)).sort((a,b)=>a.id.localeCompare(b.id,"sv"))}
+function render(){
+ const b=selected();selection.textContent=b.length+" block visas av "+blocks.length+" i källfilen. Endast jämförda par från den låsta populationen.";
+ rows.replaceChildren();svg.replaceChildren();
+ const m=metric.value, vals=b.flatMap(v=>m==="means"?[v.a,v.z]:[m==="pct"?v.pct:v.delta]);
+ const minimum=Math.min(0,...vals), maximum=Math.max(0,...vals);const scale=maximum-minimum||1;
+ const L=92,R=960,T=22,H=405,W=R-L,y=v=>T+(maximum-v)/scale*H;
+ for(let i=0;i<=5;i++){const value=minimum+scale*i/5;const yp=y(value);svg.append(makeSvg("line",{x1:L,x2:R,y1:yp,y2:yp,class:"grid"}),makeSvg("text",{x:L-6,y:yp+4,"text-anchor":"end"},num(value)))}
+ if(!b.length){svg.append(makeSvg("text",{x:400,y:220},"Inga block uppfyller filtret"));exportBtn.disabled=true;return}
+ const bw=(R-L)/b.length,base=y(0);
+ b.forEach((v,i)=>{const x=L+i*bw;const data=m==="means"?[v.a,v.z]:[m==="pct"?v.pct:v.delta];
+ data.forEach((value,j)=>{const gap=m==="means"?2:0,w=m==="means"?bw*.35:bw*.72,xx=m==="means"?x+bw*.1+j*(bw*.38+gap):x+bw*.14;const yp=y(value);const r=makeSvg("rect",{x:xx,y:Math.min(yp,base),width:w,height:Math.max(1,Math.abs(yp-base)),class:j?"bar selected":"bar"});r.append(makeSvg("title",{},v.id+" • "+(j?"SGD2":"SLU2015")+" • "+num(value)));svg.append(r)});
+ svg.append(makeSvg("text",{x:x+bw/2,y:453,"text-anchor":"middle"},v.id))});
+ rows.replaceChildren(...b.map(v=>{const tr=document.createElement("tr");[v.id,nFmt.format(v.cells),num(v.a),num(v.z),num(v.delta),num(v.pct)].forEach(s=>{const td=document.createElement("td");td.textContent=s;tr.append(td)});return tr}));exportBtn.disabled=false;
+}
+function csv(){const b=selected(),lines=[["block","cells","SLU2015_tTS_ha","SGD2_tTS_ha","delta_tTS_ha","delta_percent"],...b.map(v=>[v.id,v.cells,v.a,v.z,v.delta,v.pct])];const blob=new Blob([lines.map(line=>line.join(";")).join("\n")+"\n"],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="biomassa_produktdifferens_20km_275.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+metric.addEventListener("change",render);threshold.addEventListener("change",render);exportBtn.addEventListener("click",csv);
+fetch(SOURCE).then(r=>{assert(r.ok,"Källfilen kunde inte hämtas");return r.json()}).then(data=>{
+ assert(data.status==="REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH","Fel källstatus");
+ assert(data.analysis_crs==="EPSG:3006"&&data.cell_size_m===25,"Fel CRS/grid");
+ assert(data.locked_2003_2018_no_registered_harvest_cells===1286044,"Låst population har ändrats");
+ assert(Array.isArray(data.geographic_20km_blocks)&&data.geographic_20km_blocks.length===17,"Fel antal block");
+ const source=data.geographic_20km_blocks;for(const b of source){assert(Number.isInteger(b.cells)&&b.cells>0&&[b.sum2015,b.sum2018].every(x=>Number.isFinite(x)&&x>=0),"Ogiltiga blockvärden");assert(Math.abs((b.sum2018-b.sum2015)-b.paired_delta)<0.001,"Fel blockdifferens")}
+ const cells=source.reduce((n,b)=>n+b.cells,0),sa=source.reduce((n,b)=>n+b.sum2015,0),sz=source.reduce((n,b)=>n+b.sum2018,0);
+ assert(cells===1286044,"Summan av blockceller avviker");assert(Math.abs(sa-data.locked_2015_model_product_raw_sum)<0.01&&Math.abs(sz-data.locked_2018_model_product_raw_sum)<0.01,"Blocksummering matchar inte källans totalsummor");
+ blocks=source.map(safeBlock);const main=blocks.filter(b=>b.cells>=1000);
+ status.textContent=nFmt.format(cells)+" parvis jämförda celler ("+num(data.locked_area_ha)+" ha), "+blocks.length+" geografiska block varav "+main.length+" har minst 1 000 celler. SLU2015: "+num(sa/cells)+"; SGD2: "+num(sz/cells)+" ton TS/ha. Differens "+num(sz/cells-sa/cells)+" ton TS/ha ("+num(100*(sz/sa-1))+" %). Verifierat mot publicerade block- och totalsummor från #275.";render();
+}).catch(e=>{status.className="error";status.textContent="Källdata kunde inte verifieras: "+e.message;rows.textContent="Ingen tabell visas utan verifierad källa.";svg.replaceChildren();exportBtn.disabled=true});
+</script></body></html>
