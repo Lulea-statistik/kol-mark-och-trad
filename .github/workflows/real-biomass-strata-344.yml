@@ -50,12 +50,23 @@ jobs:
           python - <<'PY'
           import shutil,zipfile,rasterio
           with zipfile.ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
-              members=[x for x in z.namelist() if x.lower().endswith(('.tif','.tiff'))]
-              assert len(members)==1
-              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+              members=[x for x in z.namelist() if x.lower().endswith(('.tif','.tiff')) and not x.endswith('/')]
+              print("OFFICIAL_NMD_ARCHIVE_TIFF_MEMBERS",members,flush=True)
+              # Do not silently use colour rasters, change layers or fall back
+              # to another NMD generation: inspect each candidate in its own
+              # native archive and require exactly one named original BAS.
+              candidates=[x for x in members
+                          if 'nmd2018bas' in x.lower().replace('_','')
+                          and 'ogeneraliserad' in x.lower()]
+              if len(candidates)!=1:
+                  raise ValueError(f"Expected one NMD2018 ogeneraliserad BAS TIFF, found {candidates}")
+              selected=candidates[0]
+              print("OFFICIAL_NMD_SELECTED_MEMBER",selected,flush=True)
+              with z.open(selected) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
                   shutil.copyfileobj(src,dst,1024*1024)
           with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
-              assert str(ds.crs)=='EPSG:3006' and ds.res==(10.,10.) and ds.count==1
+              print("OFFICIAL_NMD_SELECTED_HEADER",str(ds.crs),ds.res,ds.count,ds.nodata,flush=True)
+              assert str(ds.crs)=='EPSG:3006' and ds.res==(10.,10.) and ds.count==1 and ds.nodata is not None
           PY
       - name: Reproduce actual harvested timeline and shared EPSG3006/25m raster grid
         run: |
