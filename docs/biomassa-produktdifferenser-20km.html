@@ -43,7 +43,7 @@ function render(){
 function csv(){const b=selected(),lines=[["block","cells","SLU2015_tTS_ha","SGD2_tTS_ha","delta_tTS_ha","delta_percent"],...b.map(v=>[v.id,v.cells,v.a,v.z,v.delta,v.pct])];const blob=new Blob([lines.map(line=>line.join(";")).join("\n")+"\n"],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="biomassa_produktdifferens_20km_275.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
 metric.addEventListener("change",render);threshold.addEventListener("change",render);exportBtn.addEventListener("click",csv);
 fetch(SOURCE).then(r=>{assert(r.ok,"Källfilen kunde inte hämtas");return r.json()}).then(data=>{
- assert(data.status==="REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275","Fel källstatus");
+ assert(data.status==="REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH","Fel källstatus");
  assert(data.analysis_crs==="EPSG:3006"&&data.cell_size_m===25,"Fel CRS/grid");
  assert(data.locked_2003_2018_no_registered_harvest_cells===1286044,"Låst population har ändrats");
  assert(Array.isArray(data.geographic_20km_blocks)&&data.geographic_20km_blocks.length===17,"Fel antal block");
