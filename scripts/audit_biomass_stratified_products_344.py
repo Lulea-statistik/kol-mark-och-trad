@@ -138,7 +138,7 @@ def run(opts):
                       GDAL_CACHEMAX=256):
       with ExitStack() as st:
         target,forest,water,bm,age=build_required_layers(st,opts)
-        require(str(target.crs)=="EPSG:3006" and tuple(target.res)==(25,25),
+        require(matches_expected_crs(target.crs,3006) and tuple(target.res)==(25,25),
                 "Incorrect true analysis CRS/grid")
         for _,window in target.block_windows(1):
             _,_,locked,_,_,b15,b18,_,_=locked_in_window(target,forest,water,bm,window)
