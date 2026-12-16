@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stratifierade biomassaskillnader: SLU2015–SGD2</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17364a;background:#f4f7f9}body{max-width:1120px;padding:1.5rem;margin:auto}h1{line-height:1.15}a{color:#08669b}section{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:1.2rem;margin:1.3rem 0}label{font-weight:650}select{font:inherit;margin:.3rem 1rem .3rem .4rem;padding:.3rem}table{border-collapse:collapse;width:100%}td,th{padding:.5rem;border-bottom:1px solid #e0e6ea;text-align:right}td:first-child,th:first-child{text-align:left}thead{background:#edf4f8}svg{width:100%;height:auto;overflow:visible}svg text{font:12px system-ui;fill:#17364a}svg .grid{stroke:#dbe4e9}svg .bar{fill:#217aa6}.scroll{overflow:auto}#chart{min-width:650px}.note{color:#4d6574}.error{color:#9e2525}.pending{padding:1rem 0;font-weight:650}@media(max-width:600px){body{padding:.7rem}section{padding:.8rem}}
+</style></head>
+<body><p><a href="index.html">← Startsidan</a> · <a href="biomassa-produktdifferenser-20km.html">Geografiska block</a></p>
+<h1>Var varierar skillnaden mellan SLU2015 och SGD2?</h1>
+<p>Parvis jämförda biomassaprodukter på samma skogsceller, uppdelade efter åldersproxy och modellerad biomassanivå. Detta är <strong>inte biologisk tillväxt eller en oberoende skattning av produkternas fel</strong>.</p>
+<section><h2>Verifierat underlag</h2><p id="status" role="status" class="pending">Kontrollerar om originaldatakörningen är publicerad …</p><p class="note">Parade celler från NMD2018-skogsmask utan registrerad avverkning 2003–2018; båda källorna måste ha giltig biomassa. Analysgrid EPSG:3006/25 m. Ursprungligt SLU2015-raster 12,5 m och SGD2 10 m omprojiceras fullständigt via GDAL. Ålder kommer från SLU:s modellerade 2010-raster (EPSG:3021), inte från oberoende fältmätning.</p></section>
+<section><h2>Stratifiering</h2><label for="dimension">Indelning</label><select id="dimension"><option value="age2010_model">Ålder – modellerad 2010</option><option value="biomass2015">Biomassanivå – SLU2015</option><option value="block">Geografiska 20 km-block</option></select>
+<label for="metric">Mått</label><select id="metric"><option value="mean_SGD2_minus_SLU2015_tTS_ha">Skillnad (ton TS/ha)</option><option value="relative_difference_of_means_pct">Skillnad mellan medel (%)</option><option value="mean_absolute_product_difference_tTS_ha_not_field_MAE">Absolut produktdifferens (ton TS/ha)</option></select>
+<div class="scroll"><svg id="chart" role="img" aria-label="Stapeldiagram över parvisa biomassedifferenser" viewBox="0 0 1000 500"></svg></div>
+<p class="note" id="selection">Inga numeriska strata visas utan godkänd originaldatakörning.</p></section>
+<section><h2>Numerisk tabell</h2><div class="scroll"><table><thead><tr><th>Grupp</th><th>Celler</th><th>SLU2015 (ton TS/ha)</th><th>SGD2 (ton TS/ha)</th><th>Produktdifferens (ton TS/ha)</th><th>Differens (%)</th></tr></thead><tbody id="rows"><tr><td colspan="6">Kontrollerar källrapport …</td></tr></tbody></table></div></section>
+<section><h2>Begränsningar och tolkning</h2><p>En skillnad efter trädslag eller höjd redovisas <strong>inte</strong> i denna etapp eftersom exakta jämförbara ursprungsraster för dessa strata inte har låsts och kontrollerats här. Medelvärden inom 2015-biomassaklasser är dessutom matematiskt beroende av den SLU2015-variabel som ligger i differensen, och är därför inte ett oberoende bevis på nivåberoende källfel.</p><p>MAE-liknande mått mot en annan modellprodukt är inte en validerad felstatistik. Inga relativa differenser tolkas som tillväxt 2015–2018 och ingen fysisk modell A0–A2 väljs. <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/issues/340">Fältvalideringsfrågan #340</a> kvarstår.</p></section>
+<script>
+"use strict";
+const SOURCE="data/paired_biomass_product_strata_344.json",EXPECT="REAL_PAIRED_SLU2015_SGD2_STRATIFIED_SOURCE_PRODUCT_DIAGNOSTICS_344_NO_FIELD_TRUTH";
+const status=document.getElementById("status"),dimension=document.getElementById("dimension"),metric=document.getElementById("metric"),svg=document.getElementById("chart"),rows=document.getElementById("rows"),selection=document.getElementById("selection");
+const number=new Intl.NumberFormat("sv-SE"),decimal=new Intl.NumberFormat("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2});
+let data=null;
+function require(c,message){if(!c)throw Error(message)}
+function makeSvg(name,attrs,text){const e=document.createElementNS("http://www.w3.org/2000/svg",name);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e}
+function label(code,group){if(group==="age2010_model")return data.age_class_labels[code]||code;if(group==="biomass2015")return (data.biomass2015_class_labels[code]||code)+" ton TS/ha";if(group==="block"){const v=Number(code);return Math.floor(v/1000)+"/"+(v%1000)}return code}
+function render(){
+ if(!data)return;
+ const group=dimension.value,key=metric.value;
+ const values=data.strata[group].filter(r=>group!=="block"||r.metric.n>=1000);
+ const points=values.map(r=>r.metric[key]),min=Math.min(0,...points),max=Math.max(0,...points),span=max-min||1;
+ const L=100,R=970,T=25,H=400,y=v=>T+(max-v)/span*H,base=y(0);
+ svg.replaceChildren();for(let i=0;i<5;i++){const value=min+span*i/4,yy=y(value);svg.append(makeSvg("line",{class:"grid",x1:L,x2:R,y1:yy,y2:yy}),makeSvg("text",{x:L-6,y:yy+4,"text-anchor":"end"},decimal.format(value)))}
+ rows.replaceChildren();
+ const width=(R-L)/Math.max(values.length,1);
+ for(let i=0;i<values.length;i++){
+    const r=values[i],m=r.metric,val=m[key],name=label(r.code,group),x=L+i*width;
+    const rect=makeSvg("rect",{x:x+width*.18,y:Math.min(y(val),base),width:width*.64,height:Math.max(1,Math.abs(y(val)-base)),class:"bar"});
+    rect.append(makeSvg("title",{},name+": "+decimal.format(val)+"; "+number.format(m.n)+" celler"));svg.append(rect);
+    svg.append(makeSvg("text",{x:x+width/2,y:455,"text-anchor":"middle"},name));
+    const tr=document.createElement("tr");[name,number.format(m.n),decimal.format(m.mean_SLU2015_tTS_ha),decimal.format(m.mean_SGD2_tTS_ha),decimal.format(m.mean_SGD2_minus_SLU2015_tTS_ha),m.relative_difference_of_means_pct===null?"–":decimal.format(m.relative_difference_of_means_pct)].forEach(s=>{const td=document.createElement("td");td.textContent=s;tr.append(td)});rows.append(tr);
+ }
+ selection.textContent=number.format(values.reduce((s,r)=>s+r.metric.n,0))+" celler i "+values.length+" redovisade grupper. "+(group==="block"?"20 km-block med färre än 1 000 celler visas inte.":"Alla låsta celler ingår i denna uppdelning.");
+}
+dimension.addEventListener("change",render);metric.addEventListener("change",render);
+fetch(SOURCE).then(r=>{require(r.ok,"Verifierad resultatfil är ännu inte publicerad");return r.json()}).then(j=>{
+  require(j.status===EXPECT,"Källfilens status har ändrats");
+  require(j.analysis_crs==="EPSG:3006"&&j.cell_size_m===25&&j.locked_population_cells===1286044,"CRS eller låst population stämmer inte");
+  require(j.field_accuracy_estimated===false&&j.forest_growth_estimated===false,"Otillåtet fält- eller tillväxtpåstående");
+  require(j.model_decision==="NO_A0_A1_A2_RANKING_NO_V4_V2_V3_UNCHANGED","Modellspärr saknas");
+  for(const name of ["age2010_model","biomass2015","block","block_age2010_model"]){
+    require(Array.isArray(j.strata[name])&&j.strata[name].reduce((s,r)=>s+r.metric.n,0)===1286044,"Stratasummor avviker: "+name);
+  }
+  data=j;status.className="";status.textContent="Originaldata verifierad: "+number.format(j.locked_population_cells)+" parade celler, "+decimal.format(j.overall.mean_SLU2015_tTS_ha)+" respektive "+decimal.format(j.overall.mean_SGD2_tTS_ha)+" ton TS/ha; skillnad "+decimal.format(j.overall.relative_difference_of_means_pct)+" %. Detta är produktnivåskillnad, inte tillväxt.";render();
+}).catch(e=>{status.className="error";status.textContent="Analys ej tillgänglig: "+e.message;rows.textContent="Inga numeriska resultat får visas utan giltig verifierad källfil.";svg.replaceChildren()});
+</script></body></html>
