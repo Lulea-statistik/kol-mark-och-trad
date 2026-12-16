@@ -64,9 +64,13 @@ jobs:
               print("OFFICIAL_NMD_SELECTED_MEMBER",selected,flush=True)
               with z.open(selected) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
                   shutil.copyfileobj(src,dst,1024*1024)
+          from rasterio.crs import CRS
           with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
               print("OFFICIAL_NMD_SELECTED_HEADER",str(ds.crs),ds.res,ds.count,ds.nodata,flush=True)
-              assert str(ds.crs)=='EPSG:3006' and ds.res==(10.,10.) and ds.count==1 and ds.nodata is not None
+              # Some official GeoTIFFs expose EPSG:3006 as full WKT.
+              # Compare geodetic CRS objects, never serialized WKT strings.
+              assert ds.crs is not None and ds.crs==CRS.from_epsg(3006), "NMD2018 CRS is not EPSG:3006"
+              assert ds.res==(10.,10.) and ds.count==1 and ds.nodata is not None, "NMD2018 pixel/band/NoData mismatch"
           PY
       - name: Reproduce actual harvested timeline and shared EPSG3006/25m raster grid
         run: |
