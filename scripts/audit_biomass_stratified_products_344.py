@@ -18,9 +18,14 @@ import numpy as np
 import rasterio
 
 from audit_biomass_age_sis_a0_a2_339 import (
-    build_layers, locked_in_window, read_valid, spatial_block_values,
-    original_json,
+    locked_in_window, read_valid, spatial_block_values, original_json,
+    exact_source_vrt,
 )
+from audit_locked_full_forest_backcast_275 import check_coordinate_system
+from fetch_and_compare_biomass_native import matches_expected_crs
+from join_nmd2018_to_2010_2003_eligibility import make_indicators
+from make_native_nmd_water_indicators_263 import make_water_indicators_263
+from rasterio.enums import Resampling
 
 STATUS = "REAL_PAIRED_SLU2015_SGD2_STRATIFIED_SOURCE_PRODUCT_DIAGNOSTICS_344_NO_FIELD_TRUTH"
 PRIOR_STATUS = "REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH"
@@ -85,6 +90,41 @@ def summary(st):
     }
 
 
+def build_required_layers(stack, opts):
+    """Reuse exact #339 mask, product and age logic without unrelated SIS/vol downloads."""
+    target=stack.enter_context(rasterio.open(opts.timeline))
+    native=stack.enter_context(rasterio.open(opts.nmd))
+    check_coordinate_system(target,25,"Original Avvdatum timeline")
+    check_coordinate_system(native,10,"Original NMD2018")
+    require(target.count==4 and target.tags().get("YEAR_ZERO")=="2003"
+            and target.tags().get("YEAR_FIELD")=="Avvdatum (NOT Arendear)",
+            "Avvdatum metadata changed")
+    opts.workdir.mkdir(parents=True,exist_ok=True)
+    maskpath=opts.workdir/"native_nmd_344.tif"
+    make_indicators(native,maskpath,target.bounds)
+    masksrc=stack.enter_context(rasterio.open(maskpath))
+    waterpath=opts.workdir/"native_water_344.tif"
+    make_water_indicators_263(native,masksrc,waterpath)
+    watersrc=stack.enter_context(rasterio.open(waterpath))
+    forest=exact_source_vrt(stack,masksrc,target,Resampling.average)
+    water=exact_source_vrt(stack,watersrc,target,Resampling.average)
+    bm={}
+    for year,path,size in ((2015,opts.biomass2015,12.5),(2018,opts.biomass2018,10)):
+        src=stack.enter_context(rasterio.open(path))
+        check_coordinate_system(src,size,"Original biomass "+str(year))
+        require(src.count==1 and src.nodata is not None
+                and src.scales[0]==1 and src.offsets[0]==0,
+                "Biomass raster metadata changed")
+        bm[year]=exact_source_vrt(stack,src,target,Resampling.average)
+    age_src=stack.enter_context(rasterio.open(opts.age2010))
+    require(matches_expected_crs(age_src.crs,3021)
+            and all(abs(v-25)<.01 for v in age_src.res)
+            and age_src.count==1 and age_src.nodata is not None,
+            "SLU2010 age original header differs")
+    age=exact_source_vrt(stack,age_src,target,Resampling.nearest)
+    return target,forest,water,bm,age
+
+
 def run(opts):
     prior=original_json(opts.prior275,PRIOR_STATUS)
     require(prior["analysis_crs"]=="EPSG:3006" and prior["cell_size_m"]==25
@@ -97,7 +137,7 @@ def run(opts):
                       GDAL_HTTP_MAX_RETRY="3",GDAL_HTTP_TIMEOUT="45",
                       GDAL_CACHEMAX=256):
       with ExitStack() as st:
-        target,forest,water,bm,age,volumes,sis=build_layers(st,opts)
+        target,forest,water,bm,age=build_required_layers(st,opts)
         require(str(target.crs)=="EPSG:3006" and tuple(target.res)==(25,25),
                 "Incorrect true analysis CRS/grid")
         for _,window in target.block_windows(1):
@@ -178,13 +218,11 @@ def run(opts):
 
 def main():
     p=argparse.ArgumentParser()
-    for arg in ("timeline","nmd","biomass2010","biomass2015","biomass2018",
+    for arg in ("timeline","nmd","biomass2015","biomass2018",
                 "age2010","prior275","workdir","output"):
         p.add_argument("--"+arg,required=True,type=Path)
     opt=p.parse_args()
-    # Existing #339 build_layers also reads source volumes and official SIS.
-    # This first implementation must explicitly supply the same source
-    # environment; it reuses full mask lineage without redefining pixels.
+    # Inputs are exact original sources; no unrelated volume/SIS downloads.
     run(opt)
 
 if __name__=="__main__":
