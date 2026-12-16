@@ -1,0 +1,1079 @@
+{
+  "status": "SOURCE_VERIFIED_ANNUAL_HARVEST_EVENT_AND_PROXY_RECONCILIATION_2003_2018_349_NOT_OBSERVED_STOCK",
+  "analysis_start_year": 2003,
+  "analysis_end_year": 2018,
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "full_NMD2018_strict_forest_cells": 1425058,
+  "full_NMD2018_strict_forest_area_ha": 89066.125,
+  "joint_2015_2018_valid_cells": 1298054,
+  "fixed_unharvested_2003_2018_A0_A2_cells": 1286044,
+  "joint_valid_later_registered_harvest_cells": 11976,
+  "joint_valid_undated_harvest_cells": 34,
+  "both_anchors_retained_separately": true,
+  "2003_is_first_annual_reporting_year": true,
+  "2000_2002_harvest_history_not_covered": true,
+  "historical_2003_forest_mask_not_independently_verified": true,
+  "data_are_real_event_raster_aggregates_not_new_raster_run": true,
+  "source_harvest_events_measured_biomass_removed": false,
+  "preharvest_mass_is_scenario_proxy_not_field_observation": true,
+  "V2_proxy_can_be_added_to_fixed_A0_A2": false,
+  "total_Lulea_historical_biomass_verified": false,
+  "missing_source_cells_implicitly_zero_filled": false,
+  "unregistered_harvest_automatically_detected": false,
+  "physical_growth_V4_authorized": false,
+  "V2_V3_changed": false,
+  "source_references": {
+    "harvest_strata": "docs/data/biomass_full_forest_historical_harvest_270.json",
+    "A0_A2_and_separate_V2_PR293": "docs/data/biomass_a0_a2_locked_experiment_339.json",
+    "stopping_decision": "docs/data/biomass_model_decision_stop_348.json"
+  },
+  "annual": [
+    {
+      "source_anchor": 2015,
+      "target_year": 2003,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 3498,
+      "registered_later_cut_area_ha": 218.625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1294522,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 6947565.875508609,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6966424.728310302,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 18858.85280169241,
+          "fraction_of_proxy_in_illustrative_total": 0.002707106376252572,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6392851.8004536,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6410204.907030507,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 17353.106576907816,
+          "fraction_of_proxy_in_illustrative_total": 0.002707106376252573,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 5550355.850003843,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 5565422.039493493,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 15066.189489649427,
+          "fraction_of_proxy_in_illustrative_total": 0.002707106376252572,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2004,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 2954,
+      "registered_later_cut_area_ha": 184.625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1295066,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 6990841.164687561,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7006886.064477811,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 16044.899790250025,
+          "fraction_of_proxy_in_illustrative_total": 0.002289875936700531,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6477433.063283476,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6492299.623966246,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 14866.560682770214,
+          "fraction_of_proxy_in_illustrative_total": 0.002289875936700531,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 5690411.3670679685,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 5703471.609462131,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 13060.242394161978,
+          "fraction_of_proxy_in_illustrative_total": 0.0022898759367005303,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2005,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 2649,
+      "registered_later_cut_area_ha": 165.5625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1295371,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7033502.444301354,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7047999.651974328,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 14497.207672973725,
+          "fraction_of_proxy_in_illustrative_total": 0.002056925140300295,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6562308.9255433865,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6575834.925720566,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 13526.000177179356,
+          "fraction_of_proxy_in_illustrative_total": 0.002056925140300295,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 5833267.990471585,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 5845291.317134177,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 12023.326662592313,
+          "fraction_of_proxy_in_illustrative_total": 0.002056925140300295,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2006,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 1907,
+      "registered_later_cut_area_ha": 119.1875,
+      "no_registered_later_cut_cells_in_anchor_valid": 1296113,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7078022.217567531,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7088524.232336016,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 10502.014768484816,
+          "fraction_of_proxy_in_illustrative_total": 0.0014815516494360473,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6649798.318726826,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6659664.956327565,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 9866.637600738548,
+          "fraction_of_proxy_in_illustrative_total": 0.0014815516494360477,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 5981061.254513336,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 5989935.653560885,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 8874.399047548917,
+          "fraction_of_proxy_in_illustrative_total": 0.0014815516494360473,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2007,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 1312,
+      "registered_later_cut_area_ha": 82.0,
+      "no_registered_later_cut_cells_in_anchor_valid": 1296708,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7122770.699379968,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7129994.81371455,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 7224.1143345814935,
+          "fraction_of_proxy_in_illustrative_total": 0.001013200503412135,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6738403.815685526,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6745238.094318324,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 6834.278632798036,
+          "fraction_of_proxy_in_illustrative_total": 0.001013200503412135,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6132553.11951017,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6138772.927330474,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 6219.80782030402,
+          "fraction_of_proxy_in_illustrative_total": 0.0010132005034121348,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2008,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 882,
+      "registered_later_cut_area_ha": 55.125,
+      "no_registered_later_cut_cells_in_anchor_valid": 1297138,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7167083.767929944,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7171946.487439315,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 4862.719509370432,
+          "fraction_of_proxy_in_illustrative_total": 0.0006780194913454557,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6827505.560442826,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6832137.883095124,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 4632.322652298175,
+          "fraction_of_proxy_in_illustrative_total": 0.0006780194913454558,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6287251.692341979,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6291517.463812584,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 4265.77147060526,
+          "fraction_of_proxy_in_illustrative_total": 0.0006780194913454557,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2009,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 270,
+      "registered_later_cut_area_ha": 16.875,
+      "no_registered_later_cut_cells_in_anchor_valid": 1297750,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7212587.614061236,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7214071.826850336,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 1484.212789099365,
+          "fraction_of_proxy_in_illustrative_total": 0.00020573856550404936,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 6918663.201364442,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6920086.930122608,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 1423.728758166746,
+          "fraction_of_proxy_in_illustrative_total": 0.00020573856550404936,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6446670.343302219,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6447996.944944046,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 1326.601641827281,
+          "fraction_of_proxy_in_illustrative_total": 0.00020573856550404936,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2010,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 202,
+      "registered_later_cut_area_ha": 12.625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1297818,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7255914.478178202,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7257019.34595941,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 1104.8677812074993,
+          "fraction_of_proxy_in_illustrative_total": 0.00015224815155311273,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7008655.984226385,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7009723.201626732,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 1067.2174003466373,
+          "fraction_of_proxy_in_illustrative_total": 0.00015224815155311273,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6607885.294132759,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6608891.485645263,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 1006.1915125045965,
+          "fraction_of_proxy_in_illustrative_total": 0.00015224815155311273,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2011,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 94,
+      "registered_later_cut_area_ha": 5.875,
+      "no_registered_later_cut_cells_in_anchor_valid": 1297926,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7299595.017915691,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7300073.986188386,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 478.9682726943192,
+          "fraction_of_proxy_in_illustrative_total": 6.561142717190524e-05,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7099910.079969879,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7100375.945769139,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 465.86579925897956,
+          "fraction_of_proxy_in_illustrative_total": 6.561142717190524e-05,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6773218.248588894,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6773662.678264395,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 444.42967550199694,
+          "fraction_of_proxy_in_illustrative_total": 6.561142717190524e-05,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2012,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 85,
+      "registered_later_cut_area_ha": 5.3125,
+      "no_registered_later_cut_cells_in_anchor_valid": 1297935,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7343405.30826842,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7343835.927298173,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 430.6190297526255,
+          "fraction_of_proxy_in_illustrative_total": 5.8636798808637325e-05,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7192221.760881357,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7192643.514472017,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 421.75359066034576,
+          "fraction_of_proxy_in_illustrative_total": 5.8636798808637325e-05,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6942561.738558542,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6942968.852026253,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 407.113467710899,
+          "fraction_of_proxy_in_illustrative_total": 5.863679880863732e-05,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2013,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 81,
+      "registered_later_cut_area_ha": 5.0625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1297939,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7387453.2283984255,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7387862.807130505,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 409.578732080282,
+          "fraction_of_proxy_in_illustrative_total": 5.543940687217026e-05,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7285708.601821285,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7286112.539578883,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 403.93775759813536,
+          "fraction_of_proxy_in_illustrative_total": 5.543940687217025e-05,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7116114.504643771,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7116509.0396839315,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 394.53504016051517,
+          "fraction_of_proxy_in_illustrative_total": 5.543940687217026e-05,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2014,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 5,
+      "registered_later_cut_area_ha": 0.3125,
+      "no_registered_later_cut_cells_in_anchor_valid": 1298015,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7431901.276790023,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7431930.465515512,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 29.18872548950457,
+          "fraction_of_proxy_in_illustrative_total": 3.927475589948205e-06,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7380545.491317518,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7380574.478343622,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 28.987026103489278,
+          "fraction_of_proxy_in_illustrative_total": 3.927475589948205e-06,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7294138.9396176115,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7294167.587282759,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 28.647665148044425,
+          "fraction_of_proxy_in_illustrative_total": 3.927475589948205e-06,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2015,
+      "target_year": 2015,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1298054,
+      "anchor_product_missing_cells": 127004,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 0,
+      "registered_later_cut_area_ha": 0.0,
+      "no_registered_later_cut_cells_in_anchor_valid": 1298020,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7476498.40624994,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7476498.40624994,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 0.0,
+          "fraction_of_proxy_in_illustrative_total": 0.0,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7476498.40624994,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7476498.40624994,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 0.0,
+          "fraction_of_proxy_in_illustrative_total": 0.0,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7476498.40624994,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7476498.40624994,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 0.0,
+          "fraction_of_proxy_in_illustrative_total": 0.0,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2003,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 11752,
+      "registered_later_cut_area_ha": 734.5,
+      "no_registered_later_cut_cells_in_anchor_valid": 1413272,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7903146.909730056,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7971749.034263859,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 68602.12453380255,
+          "fraction_of_proxy_in_illustrative_total": 0.008605655325944105,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7122416.66004488,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7184241.768482693,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 61825.10843781316,
+          "fraction_of_proxy_in_illustrative_total": 0.008605655325944104,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 5969114.280239038,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6020928.314051988,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51814.03381294913,
+          "fraction_of_proxy_in_illustrative_total": 0.008605655325944102,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2004,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 11193,
+      "registered_later_cut_area_ha": 699.5625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1413831,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 7952270.020359843,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8018112.399822494,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 65842.3794626511,
+          "fraction_of_proxy_in_illustrative_total": 0.008211705720676692,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7216556.109585999,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7276307.001414917,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 59750.891828918735,
+          "fraction_of_proxy_in_illustrative_total": 0.00821170572067669,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6119656.9544765,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6170325.854595118,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 50668.90011861803,
+          "fraction_of_proxy_in_illustrative_total": 0.008211705720676692,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2005,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 10888,
+      "registered_later_cut_area_ha": 680.5,
+      "no_registered_later_cut_cells_in_anchor_valid": 1414136,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8000688.046449317,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8065160.488348509,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 64472.4418991921,
+          "fraction_of_proxy_in_illustrative_total": 0.007993944074929874,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7311016.416734755,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7369931.234862323,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 58914.81812756827,
+          "fraction_of_proxy_in_illustrative_total": 0.007993944074929874,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6273203.877882177,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6323755.626705584,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 50551.74882340756,
+          "fraction_of_proxy_in_illustrative_total": 0.007993944074929874,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2006,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 10140,
+      "registered_later_cut_area_ha": 633.75,
+      "no_registered_later_cut_cells_in_anchor_valid": 1414884,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8051077.08514691,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8111546.769472472,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 60469.684325562375,
+          "fraction_of_proxy_in_illustrative_total": 0.007454766155468394,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7408255.43242571,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7463897.039463403,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 55641.60703769253,
+          "fraction_of_proxy_in_illustrative_total": 0.007454766155468395,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6431942.294481043,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6480251.050692685,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 48308.75621164233,
+          "fraction_of_proxy_in_illustrative_total": 0.007454766155468394,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2007,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 9544,
+      "registered_later_cut_area_ha": 596.5,
+      "no_registered_later_cut_cells_in_anchor_valid": 1415480,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8101592.813706793,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8158853.238772969,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 57260.425066175514,
+          "fraction_of_proxy_in_illustrative_total": 0.007018195252496914,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7506610.995804187,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7559666.209304791,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 53055.21350060422,
+          "fraction_of_proxy_in_illustrative_total": 0.007018195252496914,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6594542.023260759,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6641150.917098254,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 46608.893837494485,
+          "fraction_of_proxy_in_illustrative_total": 0.007018195252496913,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2008,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 9089,
+      "registered_later_cut_area_ha": 568.0625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1415935,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8151822.694746161,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8206750.430318267,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 54927.735572105834,
+          "fraction_of_proxy_in_illustrative_total": 0.006692994509639996,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7605709.8512167465,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7656957.827919557,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51247.97670281058,
+          "fraction_of_proxy_in_illustrative_total": 0.006692994509639995,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6760752.095535239,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6806306.668699773,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 45554.573164533664,
+          "fraction_of_proxy_in_illustrative_total": 0.006692994509639995,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2009,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8463,
+      "registered_later_cut_area_ha": 528.9375,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416561,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8202634.476419946,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8254218.428834216,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51583.952414269486,
+          "fraction_of_proxy_in_illustrative_total": 0.006249404817550357,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7706370.971123282,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7754834.068510334,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 48463.09738705211,
+          "fraction_of_proxy_in_illustrative_total": 0.0062494048175503565,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 6931379.662822108,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 6974969.068118674,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 43589.40529656556,
+          "fraction_of_proxy_in_illustrative_total": 0.0062494048175503565,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2010,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8391,
+      "registered_later_cut_area_ha": 524.4375,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416633,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8251894.78742598,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8303354.02086162,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51459.23343563984,
+          "fraction_of_proxy_in_illustrative_total": 0.006197403279006528,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7806596.852411248,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7855279.18539231,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 48682.33298106203,
+          "fraction_of_proxy_in_illustrative_total": 0.006197403279006528,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7104704.792041676,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7149010.090618929,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 44305.298577252506,
+          "fraction_of_proxy_in_illustrative_total": 0.006197403279006528,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2011,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8282,
+      "registered_later_cut_area_ha": 517.625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416742,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8301553.720690809,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8352643.276948204,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51089.55625739519,
+          "fraction_of_proxy_in_illustrative_total": 0.0061165734682328875,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 7908224.045315128,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7956892.965718812,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 48668.92040368459,
+          "fraction_of_proxy_in_illustrative_total": 0.006116573468232888,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7282453.975636485,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7327271.771750104,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 44817.79611361846,
+          "fraction_of_proxy_in_illustrative_total": 0.006116573468232887,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2012,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8273,
+      "registered_later_cut_area_ha": 517.0625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416751,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8351340.5948268445,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8402681.512840576,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51340.918013732386,
+          "fraction_of_proxy_in_illustrative_total": 0.006110063547603899,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8011010.187639844,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8060258.88161666,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 49248.69397681652,
+          "fraction_of_proxy_in_illustrative_total": 0.006110063547603898,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7464497.156960155,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7510386.093256996,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 45888.93629684082,
+          "fraction_of_proxy_in_illustrative_total": 0.006110063547603898,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2013,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8269,
+      "registered_later_cut_area_ha": 516.8125,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416755,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8401407.729696952,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8453031.121081866,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51623.39138491499,
+          "fraction_of_proxy_in_illustrative_total": 0.006107086398412306,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8115114.468031939,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8164978.698384168,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 49864.23035222815,
+          "fraction_of_proxy_in_illustrative_total": 0.006107086398412304,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7651073.996811563,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7698086.87848093,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 47012.88166936713,
+          "fraction_of_proxy_in_illustrative_total": 0.006107086398412306,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2014,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8193,
+      "registered_later_cut_area_ha": 512.0625,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416831,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8451955.543004233,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8503493.1691094,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51537.6261051671,
+          "fraction_of_proxy_in_illustrative_total": 0.006060759393843884,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8220747.069933699,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8270874.852390633,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 50127.78245693368,
+          "fraction_of_proxy_in_illustrative_total": 0.006060759393843884,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 7842481.58694213,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 7890302.813841392,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 47821.22689926206,
+          "fraction_of_proxy_in_illustrative_total": 0.006060759393843885,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2015,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8188,
+      "registered_later_cut_area_ha": 511.75,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416836,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8502648.695748717,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8554463.764952784,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51815.06920406832,
+          "fraction_of_proxy_in_illustrative_total": 0.006057079745471844,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8327599.037171122,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8378347.355237056,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 50748.318065933956,
+          "fraction_of_proxy_in_illustrative_total": 0.006057079745471843,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 8038527.227285657,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8087513.94418822,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 48986.71690256357,
+          "fraction_of_proxy_in_illustrative_total": 0.006057079745471843,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2016,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 8127,
+      "registered_later_cut_area_ha": 507.9375,
+      "no_registered_later_cut_cells_in_anchor_valid": 1416897,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8553837.170388963,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8605564.90217138,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51727.73178241861,
+          "fraction_of_proxy_in_illustrative_total": 0.0060109629490292405,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8436028.374611102,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8487043.67971667,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 51015.3051055697,
+          "fraction_of_proxy_in_illustrative_total": 0.0060109629490292405,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 8239657.548635656,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8289485.337868102,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 49827.7892324463,
+          "fraction_of_proxy_in_illustrative_total": 0.006010962949029241,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2017,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 7069,
+      "registered_later_cut_area_ha": 441.8125,
+      "no_registered_later_cut_cells_in_anchor_valid": 1417955,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8609826.231679298,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8655279.50973865,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 45453.2780593528,
+          "fraction_of_proxy_in_illustrative_total": 0.005251508978792677,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8550330.771171693,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8595469.95883747,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 45139.187665777696,
+          "fraction_of_proxy_in_illustrative_total": 0.005251508978792677,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 8450229.146068282,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8494839.873939682,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 44610.727871400304,
+          "fraction_of_proxy_in_illustrative_total": 0.005251508978792678,
+          "measured_harvest_biomass": false
+        }
+      }
+    },
+    {
+      "source_anchor": 2018,
+      "target_year": 2018,
+      "full_strict_2018_NMD_forest_cells": 1425058,
+      "anchor_product_valid_cells": 1425058,
+      "anchor_product_missing_cells": 0,
+      "undated_harvest_cells_excluded": 34,
+      "registered_later_cut_cells": 0,
+      "registered_later_cut_area_ha": 0.0,
+      "no_registered_later_cut_cells_in_anchor_valid": 1425024,
+      "recorded_cut_not_a_measured_stock_or_removed_mass": true,
+      "source2018_NMD_mask_is_not_reconstructed_2003_forest_mask": true,
+      "scenarios": {
+        "low": {
+          "unchanged_event_clear_illustrative_tTS": 8668372.578094099,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8668372.578094099,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 0.0,
+          "fraction_of_proxy_in_illustrative_total": 0.0,
+          "measured_harvest_biomass": false
+        },
+        "central": {
+          "unchanged_event_clear_illustrative_tTS": 8668372.578094099,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8668372.578094099,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 0.0,
+          "fraction_of_proxy_in_illustrative_total": 0.0,
+          "measured_harvest_biomass": false
+        },
+        "high": {
+          "unchanged_event_clear_illustrative_tTS": 8668372.578094099,
+          "same_scenario_with_preharvest_cut_proxy_illustrative_tTS": 8668372.578094099,
+          "increment_from_cut_cell_proxy_tTS_not_observed": 0.0,
+          "fraction_of_proxy_in_illustrative_total": 0.0,
+          "measured_harvest_biomass": false
+        }
+      }
+    }
+  ],
+  "next_evidence": "Need 2003-period forest extent, complete event lineage, pre-event biomass observations or validated model and component harmonization for total historical stock.",
+  "decision": "PUBLISH_EVENT_COVERAGE_AND_ASSUMPTION_BASED_V2_PROXY_ONLY_NOT_FULL_MUNICIPAL_STOCK"
+}
