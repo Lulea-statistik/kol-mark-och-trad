@@ -1,0 +1,3707 @@
+{
+  "status": "REAL_PAIRED_SPECIES_VOLUME_DOMINANCE_RAW_HEIGHT_PRODUCT_DIFFERENCES_345_NO_FIELD_TRUTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "locked_population_cells": 1286044,
+  "locked_population_matches_pr344": true,
+  "raster_grids_fully_reprojected_to_actual_working_grid": true,
+  "species_definition": "SLU2015 modeled tree-species wood volume, 60% of modeled total after max(1 raw,5%) sum-closure; NOT basal area or field forest type",
+  "height_definition": "Original HGV raw model values, not verified as metres for exact raster versions",
+  "HGV_raw_to_metre_scale_independently_verified": false,
+  "tree_species_field_observed": false,
+  "height_field_observed": false,
+  "product_differences_are_biological_growth": false,
+  "field_accuracy_estimated": false,
+  "A0_A1_A2_physical_ranking_authorized": false,
+  "V4_authorized": false,
+  "V2_V3_changed": false,
+  "source_rasters": {
+    "SLU2015_species": [
+      "VolTot_leaf.tif",
+      "TallVol_leaf.tif",
+      "GranVol_leaf.tif",
+      "LovVol_leaf.tif"
+    ],
+    "SLU2015_HGV": "HGV_leaf.tif",
+    "SGD2_HGV": "SGD2_HGV.tif"
+  },
+  "overall": {
+    "n": 1286044,
+    "area_ha": 80377.75,
+    "mean_SLU2015_tTS_ha": 92.0598200113395,
+    "mean_SGD2_tTS_ha": 100.09222896670319,
+    "mean_SGD2_minus_SLU2015_tTS_ha": 8.032408955363666,
+    "relative_difference_of_means_pct": 8.725206017537587,
+    "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.552369275759157,
+    "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.1776085562452,
+    "SGD2_higher_cell_count": 942678,
+    "SLU2015_higher_cell_count": 343089,
+    "equal_cell_count": 277
+  },
+  "groups": {
+    "species2015_volume": [
+      {
+        "code": "0",
+        "metric": {
+          "n": 478469,
+          "area_ha": 29904.3125,
+          "mean_SLU2015_tTS_ha": 81.85560523938464,
+          "mean_SGD2_tTS_ha": 84.18234855208662,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.3267433127019577,
+          "relative_difference_of_means_pct": 2.842497231432662,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.426615397641333,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.169296703747776,
+          "SGD2_higher_cell_count": 294437,
+          "SLU2015_higher_cell_count": 183902,
+          "equal_cell_count": 130
+        }
+      },
+      {
+        "code": "1",
+        "metric": {
+          "n": 20735,
+          "area_ha": 1295.9375,
+          "mean_SLU2015_tTS_ha": 151.67031991009773,
+          "mean_SGD2_tTS_ha": 161.56728356621022,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.89696365611249,
+          "relative_difference_of_means_pct": 6.525313365185024,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 21.402600483771316,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 27.238807057496775,
+          "SGD2_higher_cell_count": 14322,
+          "SLU2015_higher_cell_count": 6410,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "2",
+        "metric": {
+          "n": 159317,
+          "area_ha": 9957.3125,
+          "mean_SLU2015_tTS_ha": 99.23350406200855,
+          "mean_SGD2_tTS_ha": 109.79813385476713,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.564629792758545,
+          "relative_difference_of_means_pct": 10.646232734215422,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.51204393228599,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.92654115627221,
+          "SGD2_higher_cell_count": 126689,
+          "SLU2015_higher_cell_count": 32603,
+          "equal_cell_count": 25
+        }
+      },
+      {
+        "code": "3",
+        "metric": {
+          "n": 626364,
+          "area_ha": 39147.75,
+          "mean_SLU2015_tTS_ha": 96.22702028436674,
+          "mean_SGD2_tTS_ha": 107.80355183830247,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.576531553935729,
+          "relative_difference_of_means_pct": 12.030437521316948,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.1533424747186,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.25832338712329,
+          "SGD2_higher_cell_count": 506113,
+          "SLU2015_higher_cell_count": 120174,
+          "equal_cell_count": 77
+        }
+      },
+      {
+        "code": "4",
+        "metric": {
+          "n": 1159,
+          "area_ha": 72.4375,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 66.69156182460274,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 66.69156182460274,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 66.69156182460274,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 80.47238922800439,
+          "SGD2_higher_cell_count": 1117,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 42
+        }
+      }
+    ],
+    "height2015_raw": [
+      {
+        "code": "0",
+        "metric": {
+          "n": 10186,
+          "area_ha": 636.625,
+          "mean_SLU2015_tTS_ha": 17.94659336334271,
+          "mean_SGD2_tTS_ha": 34.89039937707113,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 16.94380601372842,
+          "relative_difference_of_means_pct": 94.412380504132,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.232802675128912,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 31.275283814461776,
+          "SGD2_higher_cell_count": 9009,
+          "SLU2015_higher_cell_count": 1134,
+          "equal_cell_count": 43
+        }
+      },
+      {
+        "code": "1",
+        "metric": {
+          "n": 162955,
+          "area_ha": 10184.6875,
+          "mean_SLU2015_tTS_ha": 47.10869104955924,
+          "mean_SGD2_tTS_ha": 56.99338746182057,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.884696412261327,
+          "relative_difference_of_means_pct": 20.982744780283614,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.149061762532732,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.320906943932023,
+          "SGD2_higher_cell_count": 141654,
+          "SLU2015_higher_cell_count": 21270,
+          "equal_cell_count": 31
+        }
+      },
+      {
+        "code": "2",
+        "metric": {
+          "n": 683931,
+          "area_ha": 42745.6875,
+          "mean_SLU2015_tTS_ha": 79.24927270925986,
+          "mean_SGD2_tTS_ha": 87.79343746316084,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.544164753900981,
+          "relative_difference_of_means_pct": 10.78137938911664,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.821742924294153,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.057670516172788,
+          "SGD2_higher_cell_count": 514556,
+          "SLU2015_higher_cell_count": 169229,
+          "equal_cell_count": 146
+        }
+      },
+      {
+        "code": "3",
+        "metric": {
+          "n": 406576,
+          "area_ha": 25411.0,
+          "mean_SLU2015_tTS_ha": 128.6521277695262,
+          "mean_SGD2_tTS_ha": 134.6625863464253,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.010458576899088,
+          "relative_difference_of_means_pct": 4.671868768207644,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.383190469451876,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.065741306931972,
+          "SGD2_higher_cell_count": 262173,
+          "SLU2015_higher_cell_count": 144348,
+          "equal_cell_count": 55
+        }
+      },
+      {
+        "code": "4",
+        "metric": {
+          "n": 22396,
+          "area_ha": 1399.75,
+          "mean_SLU2015_tTS_ha": 179.74980279261948,
+          "mean_SGD2_tTS_ha": 191.3301599998999,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.580357207280437,
+          "relative_difference_of_means_pct": 6.442486738436592,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 29.677531570313253,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 36.762579705709015,
+          "SGD2_higher_cell_count": 15286,
+          "SLU2015_higher_cell_count": 7108,
+          "equal_cell_count": 2
+        }
+      }
+    ],
+    "height2018_raw": [
+      {
+        "code": "0",
+        "metric": {
+          "n": 6450,
+          "area_ha": 403.125,
+          "mean_SLU2015_tTS_ha": 46.92856589128607,
+          "mean_SGD2_tTS_ha": 20.765985168398814,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -26.162580722887252,
+          "relative_difference_of_means_pct": -55.74979807287325,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 33.43483941923944,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 56.587250295995304,
+          "SGD2_higher_cell_count": 3404,
+          "SLU2015_higher_cell_count": 3002,
+          "equal_cell_count": 44
+        }
+      },
+      {
+        "code": "1",
+        "metric": {
+          "n": 126213,
+          "area_ha": 7888.3125,
+          "mean_SLU2015_tTS_ha": 46.66826911640322,
+          "mean_SGD2_tTS_ha": 54.37589018380751,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.707621067404285,
+          "relative_difference_of_means_pct": 16.51576373698241,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.93211919401674,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.643291590732018,
+          "SGD2_higher_cell_count": 105328,
+          "SLU2015_higher_cell_count": 20860,
+          "equal_cell_count": 25
+        }
+      },
+      {
+        "code": "2",
+        "metric": {
+          "n": 701847,
+          "area_ha": 43865.4375,
+          "mean_SLU2015_tTS_ha": 77.01244929447736,
+          "mean_SGD2_tTS_ha": 85.72860478099253,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.716155486515158,
+          "relative_difference_of_means_pct": 11.317852589243909,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.800541309606267,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.195306717061005,
+          "SGD2_higher_cell_count": 536161,
+          "SLU2015_higher_cell_count": 165540,
+          "equal_cell_count": 146
+        }
+      },
+      {
+        "code": "3",
+        "metric": {
+          "n": 423789,
+          "area_ha": 26486.8125,
+          "mean_SLU2015_tTS_ha": 125.57641499272319,
+          "mean_SGD2_tTS_ha": 132.72460352950657,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.148188536783367,
+          "relative_difference_of_means_pct": 5.692301804600478,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.71093320814483,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.52980179151784,
+          "SGD2_higher_cell_count": 278163,
+          "SLU2015_higher_cell_count": 145566,
+          "equal_cell_count": 60
+        }
+      },
+      {
+        "code": "4",
+        "metric": {
+          "n": 27745,
+          "area_ha": 1734.0625,
+          "mean_SLU2015_tTS_ha": 177.7360905872592,
+          "mean_SGD2_tTS_ha": 191.40510334324935,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 13.669012755990144,
+          "relative_difference_of_means_pct": 7.690623052879273,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 28.482419495987287,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 34.86456444623139,
+          "SGD2_higher_cell_count": 19622,
+          "SLU2015_higher_cell_count": 8121,
+          "equal_cell_count": 2
+        }
+      }
+    ],
+    "species2015_x_age2010": [
+      {
+        "code": "0",
+        "metric": {
+          "n": 16528,
+          "area_ha": 1033.0,
+          "mean_SLU2015_tTS_ha": 55.30578916601642,
+          "mean_SGD2_tTS_ha": 58.90810941117892,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 3.602320245162512,
+          "relative_difference_of_means_pct": 6.513459620563589,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.446149674584262,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.938396278631418,
+          "SGD2_higher_cell_count": 11199,
+          "SLU2015_higher_cell_count": 5323,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "1",
+        "metric": {
+          "n": 172640,
+          "area_ha": 10790.0,
+          "mean_SLU2015_tTS_ha": 71.3002963776387,
+          "mean_SGD2_tTS_ha": 75.67588783426726,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.375591456628533,
+          "relative_difference_of_means_pct": 6.136848903759693,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.87194865164917,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 16.097598410838028,
+          "SGD2_higher_cell_count": 118850,
+          "SLU2015_higher_cell_count": 53751,
+          "equal_cell_count": 39
+        }
+      },
+      {
+        "code": "2",
+        "metric": {
+          "n": 223207,
+          "area_ha": 13950.4375,
+          "mean_SLU2015_tTS_ha": 93.65409686975644,
+          "mean_SGD2_tTS_ha": 94.41422812194801,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.7601312521915786,
+          "relative_difference_of_means_pct": 0.8116369465915448,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.327260603385351,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.514945778378905,
+          "SGD2_higher_cell_count": 124671,
+          "SLU2015_higher_cell_count": 98471,
+          "equal_cell_count": 65
+        }
+      },
+      {
+        "code": "3",
+        "metric": {
+          "n": 25484,
+          "area_ha": 1592.75,
+          "mean_SLU2015_tTS_ha": 91.85870546255039,
+          "mean_SGD2_tTS_ha": 89.73855618844132,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -2.1201492741090684,
+          "relative_difference_of_means_pct": -2.308054814656,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.053267904941416,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.160993580151706,
+          "SGD2_higher_cell_count": 11259,
+          "SLU2015_higher_cell_count": 14217,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "4",
+        "metric": {
+          "n": 40610,
+          "area_ha": 2538.125,
+          "mean_SLU2015_tTS_ha": 66.40766026339115,
+          "mean_SGD2_tTS_ha": 70.90646734771192,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.49880708432078,
+          "relative_difference_of_means_pct": 6.774530327491236,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.095191550417367,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.483927756820291,
+          "SGD2_higher_cell_count": 28458,
+          "SLU2015_higher_cell_count": 12140,
+          "equal_cell_count": 12
+        }
+      },
+      {
+        "code": "10",
+        "metric": {
+          "n": 146,
+          "area_ha": 9.125,
+          "mean_SLU2015_tTS_ha": 97.9041095890411,
+          "mean_SGD2_tTS_ha": 120.36876668015572,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 22.46465709111462,
+          "relative_difference_of_means_pct": 22.945571115871935,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 23.48123263006341,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.824827031875586,
+          "SGD2_higher_cell_count": 141,
+          "SLU2015_higher_cell_count": 5,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "11",
+        "metric": {
+          "n": 1990,
+          "area_ha": 124.375,
+          "mean_SLU2015_tTS_ha": 142.92169179101685,
+          "mean_SGD2_tTS_ha": 160.80391991198363,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 17.882228120966772,
+          "relative_difference_of_means_pct": 12.511906273202074,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 24.264861234348622,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 29.824712847845866,
+          "SGD2_higher_cell_count": 1660,
+          "SLU2015_higher_cell_count": 330,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "12",
+        "metric": {
+          "n": 16793,
+          "area_ha": 1049.5625,
+          "mean_SLU2015_tTS_ha": 154.338285793381,
+          "mean_SGD2_tTS_ha": 163.41558437140696,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.07729857802597,
+          "relative_difference_of_means_pct": 5.881430217631237,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 21.39522693187437,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 27.353559753168494,
+          "SGD2_higher_cell_count": 11349,
+          "SLU2015_higher_cell_count": 5442,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "13",
+        "metric": {
+          "n": 1572,
+          "area_ha": 98.25,
+          "mean_SLU2015_tTS_ha": 139.8303117048346,
+          "mean_SGD2_tTS_ha": 146.0460305711392,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.215718866304587,
+          "relative_difference_of_means_pct": 4.44518702026871,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.873123350944226,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.21385141121875,
+          "SGD2_higher_cell_count": 979,
+          "SLU2015_higher_cell_count": 592,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "14",
+        "metric": {
+          "n": 234,
+          "area_ha": 14.625,
+          "mean_SLU2015_tTS_ha": 147.69159548506778,
+          "mean_SGD2_tTS_ha": 165.39194777073004,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 17.70035228566227,
+          "relative_difference_of_means_pct": 11.984671319670214,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 26.722185623951447,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 32.333053246385035,
+          "SGD2_higher_cell_count": 193,
+          "SLU2015_higher_cell_count": 41,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "20",
+        "metric": {
+          "n": 57827,
+          "area_ha": 3614.1875,
+          "mean_SLU2015_tTS_ha": 96.32533389824782,
+          "mean_SGD2_tTS_ha": 107.82230786164527,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.496973963397437,
+          "relative_difference_of_means_pct": 11.935566167403206,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.845067917859847,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.00792204382483,
+          "SGD2_higher_cell_count": 47034,
+          "SLU2015_higher_cell_count": 10782,
+          "equal_cell_count": 11
+        }
+      },
+      {
+        "code": "21",
+        "metric": {
+          "n": 46010,
+          "area_ha": 2875.625,
+          "mean_SLU2015_tTS_ha": 103.57147359278088,
+          "mean_SGD2_tTS_ha": 113.07516983420182,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.503696241420956,
+          "relative_difference_of_means_pct": 9.17597858922747,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.364953680924234,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.24043535018263,
+          "SGD2_higher_cell_count": 35850,
+          "SLU2015_higher_cell_count": 10151,
+          "equal_cell_count": 9
+        }
+      },
+      {
+        "code": "22",
+        "metric": {
+          "n": 2396,
+          "area_ha": 149.75,
+          "mean_SLU2015_tTS_ha": 101.59432387312286,
+          "mean_SGD2_tTS_ha": 109.83730983465462,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.242985961531756,
+          "relative_difference_of_means_pct": 8.113628446236913,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.547017611226373,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.651052543105227,
+          "SGD2_higher_cell_count": 1775,
+          "SLU2015_higher_cell_count": 621,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "23",
+        "metric": {
+          "n": 325,
+          "area_ha": 20.3125,
+          "mean_SLU2015_tTS_ha": 83.38153846153845,
+          "mean_SGD2_tTS_ha": 88.96209233210637,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.5805538705679085,
+          "relative_difference_of_means_pct": 6.692793121275952,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.589784686748798,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.068722049107627,
+          "SGD2_higher_cell_count": 257,
+          "SLU2015_higher_cell_count": 68,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "24",
+        "metric": {
+          "n": 52759,
+          "area_ha": 3297.4375,
+          "mean_SLU2015_tTS_ha": 98.62841568849285,
+          "mean_SGD2_tTS_ha": 109.23249599463941,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.604080306146567,
+          "relative_difference_of_means_pct": 10.751546835790617,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.322517629123197,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.568653601007956,
+          "SGD2_higher_cell_count": 41773,
+          "SLU2015_higher_cell_count": 10981,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "30",
+        "metric": {
+          "n": 74803,
+          "area_ha": 4675.1875,
+          "mean_SLU2015_tTS_ha": 76.46691532011906,
+          "mean_SGD2_tTS_ha": 90.82444219776534,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 14.357526877646283,
+          "relative_difference_of_means_pct": 18.77612928093191,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.20314198086266,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.54637640539434,
+          "SGD2_higher_cell_count": 65957,
+          "SLU2015_higher_cell_count": 8837,
+          "equal_cell_count": 9
+        }
+      },
+      {
+        "code": "31",
+        "metric": {
+          "n": 279601,
+          "area_ha": 17475.0625,
+          "mean_SLU2015_tTS_ha": 91.13877453948783,
+          "mean_SGD2_tTS_ha": 103.57809438917408,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.439319849686266,
+          "relative_difference_of_means_pct": 13.6487679503488,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.044951710186975,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.886590101714607,
+          "SGD2_higher_cell_count": 233790,
+          "SLU2015_higher_cell_count": 45781,
+          "equal_cell_count": 30
+        }
+      },
+      {
+        "code": "32",
+        "metric": {
+          "n": 213240,
+          "area_ha": 13327.5,
+          "mean_SLU2015_tTS_ha": 110.18922028390425,
+          "mean_SGD2_tTS_ha": 120.01473965147697,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.825519367572726,
+          "relative_difference_of_means_pct": 8.916951533241747,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.97273008026895,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.549197520122522,
+          "SGD2_higher_cell_count": 160706,
+          "SLU2015_higher_cell_count": 52502,
+          "equal_cell_count": 32
+        }
+      },
+      {
+        "code": "33",
+        "metric": {
+          "n": 10814,
+          "area_ha": 675.875,
+          "mean_SLU2015_tTS_ha": 104.43692589899695,
+          "mean_SGD2_tTS_ha": 109.54845165765416,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.111525758657214,
+          "relative_difference_of_means_pct": 4.894366350461784,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.222395017712795,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.425442066333027,
+          "SGD2_higher_cell_count": 6815,
+          "SLU2015_higher_cell_count": 3999,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "34",
+        "metric": {
+          "n": 47906,
+          "area_ha": 2994.125,
+          "mean_SLU2015_tTS_ha": 92.77676943763615,
+          "mean_SGD2_tTS_ha": 104.22878940242897,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.452019964792843,
+          "relative_difference_of_means_pct": 12.343628727545644,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.6123051618186,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.227311036429754,
+          "SGD2_higher_cell_count": 38845,
+          "SLU2015_higher_cell_count": 9055,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "40",
+        "metric": {
+          "n": 122,
+          "area_ha": 7.625,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 19.41639358293815,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 19.41639358293815,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.41639358293815,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 32.97166654463046,
+          "SGD2_higher_cell_count": 114,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "41",
+        "metric": {
+          "n": 232,
+          "area_ha": 14.5,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 54.0156897658418,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 54.0156897658418,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 54.0156897658418,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 71.29579589276294,
+          "SGD2_higher_cell_count": 226,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "42",
+        "metric": {
+          "n": 597,
+          "area_ha": 37.3125,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 85.31330000265959,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 85.31330000265959,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 85.31330000265959,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 93.14200049322741,
+          "SGD2_higher_cell_count": 595,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "43",
+        "metric": {
+          "n": 133,
+          "area_ha": 8.3125,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 82.38556399022727,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 82.38556399022727,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 82.38556399022727,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 86.94329499034265,
+          "SGD2_higher_cell_count": 133,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "44",
+        "metric": {
+          "n": 75,
+          "area_ha": 4.6875,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 6.743466661771138,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.743466661771138,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 6.743466661771138,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 10.926004640584642,
+          "SGD2_higher_cell_count": 49,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 26
+        }
+      }
+    ],
+    "species2015_x_block": [
+      {
+        "code": "393640",
+        "metric": {
+          "n": 14069,
+          "area_ha": 879.3125,
+          "mean_SLU2015_tTS_ha": 78.82693036663926,
+          "mean_SGD2_tTS_ha": 82.63041114530903,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 3.803480778669766,
+          "relative_difference_of_means_pct": 4.825103249586205,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.715605518712612,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 16.75007386757616,
+          "SGD2_higher_cell_count": 9315,
+          "SLU2015_higher_cell_count": 4749,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "393641",
+        "metric": {
+          "n": 1364,
+          "area_ha": 85.25,
+          "mean_SLU2015_tTS_ha": 152.2168255076031,
+          "mean_SGD2_tTS_ha": 172.10934004475993,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 19.892514537156853,
+          "relative_difference_of_means_pct": 13.068538560583265,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 25.375239242906094,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 30.309138175712153,
+          "SGD2_higher_cell_count": 1178,
+          "SLU2015_higher_cell_count": 186,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393642",
+        "metric": {
+          "n": 4602,
+          "area_ha": 287.625,
+          "mean_SLU2015_tTS_ha": 91.44406417472015,
+          "mean_SGD2_tTS_ha": 107.25831771378722,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 15.814253539067069,
+          "relative_difference_of_means_pct": 17.293909322371242,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 21.384334449662298,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.41325290504491,
+          "SGD2_higher_cell_count": 3819,
+          "SLU2015_higher_cell_count": 783,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393643",
+        "metric": {
+          "n": 23220,
+          "area_ha": 1451.25,
+          "mean_SLU2015_tTS_ha": 93.71080605805085,
+          "mean_SGD2_tTS_ha": 109.59695921546934,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 15.8861531574185,
+          "relative_difference_of_means_pct": 16.952317268061417,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.335333664770378,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.247332927161676,
+          "SGD2_higher_cell_count": 20314,
+          "SLU2015_higher_cell_count": 2904,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "393644",
+        "metric": {
+          "n": 3,
+          "area_ha": 0.1875,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 17.65333350499471,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 17.65333350499471,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.65333350499471,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.77160266938644,
+          "SGD2_higher_cell_count": 3,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393650",
+        "metric": {
+          "n": 38,
+          "area_ha": 2.375,
+          "mean_SLU2015_tTS_ha": 59.21052631578947,
+          "mean_SGD2_tTS_ha": 69.20526303743061,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.99473672164114,
+          "relative_difference_of_means_pct": 16.87999979654948,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.92631550839073,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.492241290342935,
+          "SGD2_higher_cell_count": 25,
+          "SLU2015_higher_cell_count": 13,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393652",
+        "metric": {
+          "n": 1,
+          "area_ha": 0.0625,
+          "mean_SLU2015_tTS_ha": 138.0,
+          "mean_SGD2_tTS_ha": 168.24000549316406,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 30.240005493164062,
+          "relative_difference_of_means_pct": 21.91304745881454,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 30.240005493164062,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 30.240005493164062,
+          "SGD2_higher_cell_count": 1,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393653",
+        "metric": {
+          "n": 39,
+          "area_ha": 2.4375,
+          "mean_SLU2015_tTS_ha": 99.7051282051282,
+          "mean_SGD2_tTS_ha": 116.37624007004958,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 16.671111864921375,
+          "relative_difference_of_means_pct": 16.72041565467233,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 30.045811971028645,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 38.20702584667335,
+          "SGD2_higher_cell_count": 26,
+          "SLU2015_higher_cell_count": 13,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403630",
+        "metric": {
+          "n": 11008,
+          "area_ha": 688.0,
+          "mean_SLU2015_tTS_ha": 80.4625802452481,
+          "mean_SGD2_tTS_ha": 83.39605449200717,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.9334742467590544,
+          "relative_difference_of_means_pct": 3.645762089430754,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.099405405739713,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.123518880326305,
+          "SGD2_higher_cell_count": 6974,
+          "SLU2015_higher_cell_count": 4029,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "403631",
+        "metric": {
+          "n": 196,
+          "area_ha": 12.25,
+          "mean_SLU2015_tTS_ha": 144.80102040816325,
+          "mean_SGD2_tTS_ha": 144.87775498993543,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.07673458177216198,
+          "relative_difference_of_means_pct": 0.052993122255536276,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.766938735027702,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.298947568899468,
+          "SGD2_higher_cell_count": 98,
+          "SLU2015_higher_cell_count": 98,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403632",
+        "metric": {
+          "n": 1874,
+          "area_ha": 117.125,
+          "mean_SLU2015_tTS_ha": 106.33266631159991,
+          "mean_SGD2_tTS_ha": 105.8386747407048,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -0.49399157089510237,
+          "relative_difference_of_means_pct": -0.4645717896770284,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.564490547302311,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.9306064403457,
+          "SGD2_higher_cell_count": 1100,
+          "SLU2015_higher_cell_count": 774,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403633",
+        "metric": {
+          "n": 13769,
+          "area_ha": 860.5625,
+          "mean_SLU2015_tTS_ha": 93.9043321952346,
+          "mean_SGD2_tTS_ha": 100.23937262424899,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.33504042901438,
+          "relative_difference_of_means_pct": 6.7462706788046,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.140260697242281,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.226260495517458,
+          "SGD2_higher_cell_count": 10105,
+          "SLU2015_higher_cell_count": 3659,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "403634",
+        "metric": {
+          "n": 5,
+          "area_ha": 0.3125,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 11.088000202178955,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.088000202178955,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.088000202178955,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.296327665319666,
+          "SGD2_higher_cell_count": 5,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403640",
+        "metric": {
+          "n": 70221,
+          "area_ha": 4388.8125,
+          "mean_SLU2015_tTS_ha": 84.02784898125924,
+          "mean_SGD2_tTS_ha": 86.18547563340415,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.157626652144921,
+          "relative_difference_of_means_pct": 2.5677518564424244,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.411491689418511,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.462484513404526,
+          "SGD2_higher_cell_count": 42741,
+          "SLU2015_higher_cell_count": 27459,
+          "equal_cell_count": 21
+        }
+      },
+      {
+        "code": "403641",
+        "metric": {
+          "n": 2658,
+          "area_ha": 166.125,
+          "mean_SLU2015_tTS_ha": 158.60073363431152,
+          "mean_SGD2_tTS_ha": 168.9669443168884,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.366210682576899,
+          "relative_difference_of_means_pct": 6.536042075617665,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 21.91796518161478,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 29.0200288371934,
+          "SGD2_higher_cell_count": 1837,
+          "SLU2015_higher_cell_count": 821,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403642",
+        "metric": {
+          "n": 40075,
+          "area_ha": 2504.6875,
+          "mean_SLU2015_tTS_ha": 98.11096901611104,
+          "mean_SGD2_tTS_ha": 109.12594408576145,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.014975069650392,
+          "relative_difference_of_means_pct": 11.227057667569868,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.301596239524784,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.764348496470333,
+          "SGD2_higher_cell_count": 31657,
+          "SLU2015_higher_cell_count": 8413,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "403643",
+        "metric": {
+          "n": 104731,
+          "area_ha": 6545.6875,
+          "mean_SLU2015_tTS_ha": 98.40461276985823,
+          "mean_SGD2_tTS_ha": 109.56268027799635,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.158067508138119,
+          "relative_difference_of_means_pct": 11.338967954920792,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.86510984634299,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.484538464033626,
+          "SGD2_higher_cell_count": 83086,
+          "SLU2015_higher_cell_count": 21631,
+          "equal_cell_count": 14
+        }
+      },
+      {
+        "code": "403644",
+        "metric": {
+          "n": 88,
+          "area_ha": 5.5,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 9.580909082158046,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.580909082158046,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.580909082158046,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 12.906659309324084,
+          "SGD2_higher_cell_count": 80,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "403650",
+        "metric": {
+          "n": 21918,
+          "area_ha": 1369.875,
+          "mean_SLU2015_tTS_ha": 85.65255345514164,
+          "mean_SGD2_tTS_ha": 85.80932476962121,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.15677131447955384,
+          "relative_difference_of_means_pct": 0.18303168808815357,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.020608912662187,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.5872061325121,
+          "SGD2_higher_cell_count": 12765,
+          "SLU2015_higher_cell_count": 9149,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "403651",
+        "metric": {
+          "n": 1989,
+          "area_ha": 124.3125,
+          "mean_SLU2015_tTS_ha": 163.4104658983172,
+          "mean_SGD2_tTS_ha": 171.90325011794684,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.492784219629625,
+          "relative_difference_of_means_pct": 5.197209476726107,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.945353496488224,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.885257593215993,
+          "SGD2_higher_cell_count": 1344,
+          "SLU2015_higher_cell_count": 645,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403652",
+        "metric": {
+          "n": 11889,
+          "area_ha": 743.0625,
+          "mean_SLU2015_tTS_ha": 102.96678302013144,
+          "mean_SGD2_tTS_ha": 113.36199026923623,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.395207249104784,
+          "relative_difference_of_means_pct": 10.095690031485567,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.366131603900538,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.730203976114826,
+          "SGD2_higher_cell_count": 9377,
+          "SLU2015_higher_cell_count": 2508,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "403653",
+        "metric": {
+          "n": 42169,
+          "area_ha": 2635.5625,
+          "mean_SLU2015_tTS_ha": 103.02758147866996,
+          "mean_SGD2_tTS_ha": 113.59367134905983,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.566089870389863,
+          "relative_difference_of_means_pct": 10.255593423376034,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.515426320847528,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.354395031724305,
+          "SGD2_higher_cell_count": 33236,
+          "SLU2015_higher_cell_count": 8930,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "403654",
+        "metric": {
+          "n": 15,
+          "area_ha": 0.9375,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 11.426666553815206,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.426666553815206,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.426666553815206,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.053363137187455,
+          "SGD2_higher_cell_count": 15,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403660",
+        "metric": {
+          "n": 21572,
+          "area_ha": 1348.25,
+          "mean_SLU2015_tTS_ha": 93.20056863835126,
+          "mean_SGD2_tTS_ha": 95.15775771238754,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 1.9571890740362796,
+          "relative_difference_of_means_pct": 2.099975464345947,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.514079454412187,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.883032045383455,
+          "SGD2_higher_cell_count": 12595,
+          "SLU2015_higher_cell_count": 8970,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "403661",
+        "metric": {
+          "n": 663,
+          "area_ha": 41.4375,
+          "mean_SLU2015_tTS_ha": 163.03004022888828,
+          "mean_SGD2_tTS_ha": 174.90915697192713,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.879116743038862,
+          "relative_difference_of_means_pct": 7.286458818485852,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 23.072993167744862,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 28.1000465986391,
+          "SGD2_higher_cell_count": 477,
+          "SLU2015_higher_cell_count": 186,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403662",
+        "metric": {
+          "n": 4696,
+          "area_ha": 293.5,
+          "mean_SLU2015_tTS_ha": 97.70522785349247,
+          "mean_SGD2_tTS_ha": 107.92862322870674,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.223395375214267,
+          "relative_difference_of_means_pct": 10.463509066827104,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.408510196147894,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 24.12682879574936,
+          "SGD2_higher_cell_count": 3765,
+          "SLU2015_higher_cell_count": 930,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "403663",
+        "metric": {
+          "n": 23553,
+          "area_ha": 1472.0625,
+          "mean_SLU2015_tTS_ha": 106.60858843284359,
+          "mean_SGD2_tTS_ha": 118.37835382109401,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.769765388250418,
+          "relative_difference_of_means_pct": 11.040166239199946,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.817504881405426,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.554811412619244,
+          "SGD2_higher_cell_count": 18700,
+          "SLU2015_higher_cell_count": 4852,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "403664",
+        "metric": {
+          "n": 19,
+          "area_ha": 1.1875,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 8.81052631453464,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.81052631453464,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 8.81052631453464,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 10.36775156270621,
+          "SGD2_higher_cell_count": 19,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403670",
+        "metric": {
+          "n": 7795,
+          "area_ha": 487.1875,
+          "mean_SLU2015_tTS_ha": 91.31467821171476,
+          "mean_SGD2_tTS_ha": 91.7349388544035,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.42026064268871827,
+          "relative_difference_of_means_pct": 0.4602333939285601,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.958067911047968,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.07684548677389,
+          "SGD2_higher_cell_count": 4110,
+          "SLU2015_higher_cell_count": 3681,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "403671",
+        "metric": {
+          "n": 149,
+          "area_ha": 9.3125,
+          "mean_SLU2015_tTS_ha": 166.89093959731542,
+          "mean_SGD2_tTS_ha": 184.97645323068502,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 18.0855136333696,
+          "relative_difference_of_means_pct": 10.836725874398827,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.67933880082713,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 33.756657513095405,
+          "SGD2_higher_cell_count": 115,
+          "SLU2015_higher_cell_count": 34,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403672",
+        "metric": {
+          "n": 2413,
+          "area_ha": 150.8125,
+          "mean_SLU2015_tTS_ha": 84.09410830330599,
+          "mean_SGD2_tTS_ha": 98.0749284263671,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 13.980820123061108,
+          "relative_difference_of_means_pct": 16.625207645505743,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.444325775908112,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.467324862357806,
+          "SGD2_higher_cell_count": 2161,
+          "SLU2015_higher_cell_count": 252,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403673",
+        "metric": {
+          "n": 5488,
+          "area_ha": 343.0,
+          "mean_SLU2015_tTS_ha": 99.6374514089055,
+          "mean_SGD2_tTS_ha": 113.8066771949693,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 14.169225786063778,
+          "relative_difference_of_means_pct": 14.220783034598321,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.10107590800953,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 24.698879488173624,
+          "SGD2_higher_cell_count": 4417,
+          "SLU2015_higher_cell_count": 1071,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403674",
+        "metric": {
+          "n": 23,
+          "area_ha": 1.4375,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 12.29391304306362,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.29391304306362,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.29391304306362,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.181739603859874,
+          "SGD2_higher_cell_count": 22,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "413630",
+        "metric": {
+          "n": 12358,
+          "area_ha": 772.375,
+          "mean_SLU2015_tTS_ha": 71.5657131681557,
+          "mean_SGD2_tTS_ha": 71.25061415443336,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -0.3150990137223247,
+          "relative_difference_of_means_pct": -0.4402932630349767,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.44262127481561,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 12.916564861772862,
+          "SGD2_higher_cell_count": 6392,
+          "SLU2015_higher_cell_count": 5959,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "413631",
+        "metric": {
+          "n": 378,
+          "area_ha": 23.625,
+          "mean_SLU2015_tTS_ha": 123.44576719576719,
+          "mean_SGD2_tTS_ha": 122.27925919224977,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -1.1665080035174336,
+          "relative_difference_of_means_pct": -0.9449558539075057,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.500740838429284,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.284569836061788,
+          "SGD2_higher_cell_count": 193,
+          "SLU2015_higher_cell_count": 185,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413632",
+        "metric": {
+          "n": 6000,
+          "area_ha": 375.0,
+          "mean_SLU2015_tTS_ha": 88.7985,
+          "mean_SGD2_tTS_ha": 93.66638665628433,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.867886656284332,
+          "relative_difference_of_means_pct": 5.481946943117657,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.83110329389572,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.102788421068635,
+          "SGD2_higher_cell_count": 4241,
+          "SLU2015_higher_cell_count": 1758,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "413633",
+        "metric": {
+          "n": 22108,
+          "area_ha": 1381.75,
+          "mean_SLU2015_tTS_ha": 84.27997783607744,
+          "mean_SGD2_tTS_ha": 90.61608079257527,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.336102956497844,
+          "relative_difference_of_means_pct": 7.517921953920555,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.988584414256596,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.99037360413546,
+          "SGD2_higher_cell_count": 15988,
+          "SLU2015_higher_cell_count": 6117,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "413634",
+        "metric": {
+          "n": 184,
+          "area_ha": 11.5,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 79.10869609499755,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 79.10869609499755,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 79.10869609499755,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 83.83879671530639,
+          "SGD2_higher_cell_count": 184,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413640",
+        "metric": {
+          "n": 56715,
+          "area_ha": 3544.6875,
+          "mean_SLU2015_tTS_ha": 87.21656528255461,
+          "mean_SGD2_tTS_ha": 85.60238595980243,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -1.614179322752176,
+          "relative_difference_of_means_pct": -1.8507714876442745,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.437744512164906,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.245782251953788,
+          "SGD2_higher_cell_count": 28619,
+          "SLU2015_higher_cell_count": 28081,
+          "equal_cell_count": 15
+        }
+      },
+      {
+        "code": "413641",
+        "metric": {
+          "n": 5432,
+          "area_ha": 339.5,
+          "mean_SLU2015_tTS_ha": 152.0960972017673,
+          "mean_SGD2_tTS_ha": 162.76408692478958,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.667989723022275,
+          "relative_difference_of_means_pct": 7.013979924067583,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 21.290666335197894,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 26.660261505071077,
+          "SGD2_higher_cell_count": 3758,
+          "SLU2015_higher_cell_count": 1672,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413642",
+        "metric": {
+          "n": 15717,
+          "area_ha": 982.3125,
+          "mean_SLU2015_tTS_ha": 104.54278806388103,
+          "mean_SGD2_tTS_ha": 118.03879871522075,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 13.496010651339713,
+          "relative_difference_of_means_pct": 12.909556843933562,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 20.0363109551158,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 24.174267225270746,
+          "SGD2_higher_cell_count": 12874,
+          "SLU2015_higher_cell_count": 2841,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413643",
+        "metric": {
+          "n": 87187,
+          "area_ha": 5449.1875,
+          "mean_SLU2015_tTS_ha": 103.99284296970905,
+          "mean_SGD2_tTS_ha": 116.66260566800074,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.669762698291697,
+          "relative_difference_of_means_pct": 12.183302558602168,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.982461141631248,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.122232004733387,
+          "SGD2_higher_cell_count": 70043,
+          "SLU2015_higher_cell_count": 17135,
+          "equal_cell_count": 9
+        }
+      },
+      {
+        "code": "413644",
+        "metric": {
+          "n": 64,
+          "area_ha": 4.0,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 22.074999956414104,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 22.074999956414104,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 22.074999956414104,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 30.25783941337695,
+          "SGD2_higher_cell_count": 47,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 17
+        }
+      },
+      {
+        "code": "413650",
+        "metric": {
+          "n": 54328,
+          "area_ha": 3395.5,
+          "mean_SLU2015_tTS_ha": 82.74199461301535,
+          "mean_SGD2_tTS_ha": 85.13569810184904,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.3937034888337014,
+          "relative_difference_of_means_pct": 2.892972909378197,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.807516910174321,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.315538510185803,
+          "SGD2_higher_cell_count": 33568,
+          "SLU2015_higher_cell_count": 20745,
+          "equal_cell_count": 15
+        }
+      },
+      {
+        "code": "413651",
+        "metric": {
+          "n": 3651,
+          "area_ha": 228.1875,
+          "mean_SLU2015_tTS_ha": 148.6709120788825,
+          "mean_SGD2_tTS_ha": 154.0030566993657,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.332144620483198,
+          "relative_difference_of_means_pct": 3.5865419441659467,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 22.79825792910791,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 29.022859237810774,
+          "SGD2_higher_cell_count": 2308,
+          "SLU2015_higher_cell_count": 1343,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413652",
+        "metric": {
+          "n": 31070,
+          "area_ha": 1941.875,
+          "mean_SLU2015_tTS_ha": 102.68104280656596,
+          "mean_SGD2_tTS_ha": 111.81894433023004,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.137901523664073,
+          "relative_difference_of_means_pct": 8.899307285842784,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.596163825237383,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.111736780369064,
+          "SGD2_higher_cell_count": 24133,
+          "SLU2015_higher_cell_count": 6931,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "413653",
+        "metric": {
+          "n": 117020,
+          "area_ha": 7313.75,
+          "mean_SLU2015_tTS_ha": 95.64798752343576,
+          "mean_SGD2_tTS_ha": 106.86459930086468,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.216611777428913,
+          "relative_difference_of_means_pct": 11.726971019312463,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.168043276982687,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.944574462911433,
+          "SGD2_higher_cell_count": 93476,
+          "SLU2015_higher_cell_count": 23525,
+          "equal_cell_count": 19
+        }
+      },
+      {
+        "code": "413654",
+        "metric": {
+          "n": 63,
+          "area_ha": 3.9375,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 32.26730151119686,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 32.26730151119686,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 32.26730151119686,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 57.33815578330666,
+          "SGD2_higher_cell_count": 59,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "413660",
+        "metric": {
+          "n": 98436,
+          "area_ha": 6152.25,
+          "mean_SLU2015_tTS_ha": 82.7534489414444,
+          "mean_SGD2_tTS_ha": 86.91445709288658,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.161008151442174,
+          "relative_difference_of_means_pct": 5.028199071662217,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.363854156106795,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.863289286039596,
+          "SGD2_higher_cell_count": 65274,
+          "SLU2015_higher_cell_count": 33138,
+          "equal_cell_count": 24
+        }
+      },
+      {
+        "code": "413661",
+        "metric": {
+          "n": 2284,
+          "area_ha": 142.75,
+          "mean_SLU2015_tTS_ha": 151.37149737302977,
+          "mean_SGD2_tTS_ha": 163.82989485251298,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.458397479483208,
+          "relative_difference_of_means_pct": 8.2303456698863,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 22.213651393215628,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 27.91033537831504,
+          "SGD2_higher_cell_count": 1658,
+          "SLU2015_higher_cell_count": 626,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413662",
+        "metric": {
+          "n": 25401,
+          "area_ha": 1587.5625,
+          "mean_SLU2015_tTS_ha": 100.77814521727977,
+          "mean_SGD2_tTS_ha": 110.01571074918351,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.237565531903734,
+          "relative_difference_of_means_pct": 9.166238882435621,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.068158807160746,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.97527305703618,
+          "SGD2_higher_cell_count": 20242,
+          "SLU2015_higher_cell_count": 5154,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "413663",
+        "metric": {
+          "n": 94865,
+          "area_ha": 5929.0625,
+          "mean_SLU2015_tTS_ha": 91.52988457293483,
+          "mean_SGD2_tTS_ha": 103.80047617542947,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.270591602494639,
+          "relative_difference_of_means_pct": 13.406104093485357,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.1031126186527,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.102464745566365,
+          "SGD2_higher_cell_count": 79394,
+          "SLU2015_higher_cell_count": 15459,
+          "equal_cell_count": 12
+        }
+      },
+      {
+        "code": "413664",
+        "metric": {
+          "n": 34,
+          "area_ha": 2.125,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 10.4329412141267,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.4329412141267,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.4329412141267,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.4596075634354,
+          "SGD2_higher_cell_count": 30,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "413670",
+        "metric": {
+          "n": 63210,
+          "area_ha": 3950.625,
+          "mean_SLU2015_tTS_ha": 72.86121921650974,
+          "mean_SGD2_tTS_ha": 75.88256100895397,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 3.021341792444235,
+          "relative_difference_of_means_pct": 4.146707706696767,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.763408432917998,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.647616049986144,
+          "SGD2_higher_cell_count": 41542,
+          "SLU2015_higher_cell_count": 21656,
+          "equal_cell_count": 12
+        }
+      },
+      {
+        "code": "413671",
+        "metric": {
+          "n": 135,
+          "area_ha": 8.4375,
+          "mean_SLU2015_tTS_ha": 143.57962962962964,
+          "mean_SGD2_tTS_ha": 156.11140701859085,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.531777388961228,
+          "relative_difference_of_means_pct": 8.728102601523304,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.90525919596354,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.843259024027745,
+          "SGD2_higher_cell_count": 101,
+          "SLU2015_higher_cell_count": 34,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413672",
+        "metric": {
+          "n": 4166,
+          "area_ha": 260.375,
+          "mean_SLU2015_tTS_ha": 94.7650624099856,
+          "mean_SGD2_tTS_ha": 103.37691791493677,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.611855504951166,
+          "relative_difference_of_means_pct": 9.087584903066254,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.86366063965895,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.422427668895935,
+          "SGD2_higher_cell_count": 3278,
+          "SLU2015_higher_cell_count": 888,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413673",
+        "metric": {
+          "n": 21659,
+          "area_ha": 1353.6875,
+          "mean_SLU2015_tTS_ha": 85.19029041062923,
+          "mean_SGD2_tTS_ha": 95.42413215117858,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.233841740549352,
+          "relative_difference_of_means_pct": 12.012920358905681,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.473552716086951,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.967662426319684,
+          "SGD2_higher_cell_count": 17828,
+          "SLU2015_higher_cell_count": 3830,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "413674",
+        "metric": {
+          "n": 27,
+          "area_ha": 1.6875,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 17.376296484911883,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 17.376296484911883,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.376296484911883,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 34.72850365812154,
+          "SGD2_higher_cell_count": 25,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "423630",
+        "metric": {
+          "n": 4724,
+          "area_ha": 295.25,
+          "mean_SLU2015_tTS_ha": 78.98645215918712,
+          "mean_SGD2_tTS_ha": 78.68367482866906,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -0.30277733051807165,
+          "relative_difference_of_means_pct": -0.3833281812783065,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.496358994000246,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 11.877147397781375,
+          "SGD2_higher_cell_count": 2201,
+          "SLU2015_higher_cell_count": 2523,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423631",
+        "metric": {
+          "n": 139,
+          "area_ha": 8.6875,
+          "mean_SLU2015_tTS_ha": 132.13129496402877,
+          "mean_SGD2_tTS_ha": 141.09582744570946,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.96453248168067,
+          "relative_difference_of_means_pct": 6.784564159551423,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.184964131965913,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.064101639016048,
+          "SGD2_higher_cell_count": 102,
+          "SLU2015_higher_cell_count": 37,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423632",
+        "metric": {
+          "n": 706,
+          "area_ha": 44.125,
+          "mean_SLU2015_tTS_ha": 82.89235127478753,
+          "mean_SGD2_tTS_ha": 98.91252135690144,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 16.0201700821139,
+          "relative_difference_of_means_pct": 19.326475646718176,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.102067990613726,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.31348976020507,
+          "SGD2_higher_cell_count": 662,
+          "SLU2015_higher_cell_count": 44,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423633",
+        "metric": {
+          "n": 4797,
+          "area_ha": 299.8125,
+          "mean_SLU2015_tTS_ha": 88.37242026266416,
+          "mean_SGD2_tTS_ha": 99.60419429280446,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.231774030140297,
+          "relative_difference_of_means_pct": 12.70959197083972,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.686416509078397,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.339188603265438,
+          "SGD2_higher_cell_count": 3887,
+          "SLU2015_higher_cell_count": 909,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423634",
+        "metric": {
+          "n": 1,
+          "area_ha": 0.0625,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 0.0,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.0,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 0.0,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 0.0,
+          "SGD2_higher_cell_count": 0,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423640",
+        "metric": {
+          "n": 13356,
+          "area_ha": 834.75,
+          "mean_SLU2015_tTS_ha": 73.32708146151542,
+          "mean_SGD2_tTS_ha": 76.7990895495082,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 3.472008087992775,
+          "relative_difference_of_means_pct": 4.734960152225621,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.446561855554366,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.550124575299986,
+          "SGD2_higher_cell_count": 8312,
+          "SLU2015_higher_cell_count": 5042,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "423641",
+        "metric": {
+          "n": 804,
+          "area_ha": 50.25,
+          "mean_SLU2015_tTS_ha": 135.42412935323384,
+          "mean_SGD2_tTS_ha": 145.17029825846353,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.74616890522971,
+          "relative_difference_of_means_pct": 7.196774276324324,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.668781090731645,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.32977888222038,
+          "SGD2_higher_cell_count": 576,
+          "SLU2015_higher_cell_count": 228,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423642",
+        "metric": {
+          "n": 5531,
+          "area_ha": 345.6875,
+          "mean_SLU2015_tTS_ha": 85.65462845778393,
+          "mean_SGD2_tTS_ha": 101.53367565777823,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 15.879047199994295,
+          "relative_difference_of_means_pct": 18.538457857908405,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.911251154326447,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.260435465474757,
+          "SGD2_higher_cell_count": 5025,
+          "SLU2015_higher_cell_count": 505,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423643",
+        "metric": {
+          "n": 36032,
+          "area_ha": 2252.0,
+          "mean_SLU2015_tTS_ha": 92.97494588143873,
+          "mean_SGD2_tTS_ha": 105.82725243242606,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.852306550987343,
+          "relative_difference_of_means_pct": 13.823408477566153,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.4678921388664,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.32317778111988,
+          "SGD2_higher_cell_count": 30658,
+          "SLU2015_higher_cell_count": 5371,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "423644",
+        "metric": {
+          "n": 80,
+          "area_ha": 5.0,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 121.68450025320053,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 121.68450025320053,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 121.68450025320053,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 125.28089097259061,
+          "SGD2_higher_cell_count": 80,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423650",
+        "metric": {
+          "n": 7936,
+          "area_ha": 496.0,
+          "mean_SLU2015_tTS_ha": 80.00197412602407,
+          "mean_SGD2_tTS_ha": 84.33458669702974,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.332612571005656,
+          "relative_difference_of_means_pct": 5.415632074504382,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.748032274475467,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.855032356447143,
+          "SGD2_higher_cell_count": 5096,
+          "SLU2015_higher_cell_count": 2838,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "423651",
+        "metric": {
+          "n": 628,
+          "area_ha": 39.25,
+          "mean_SLU2015_tTS_ha": 136.57165605095543,
+          "mean_SGD2_tTS_ha": 142.92127398472684,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.3496179337714125,
+          "relative_difference_of_means_pct": 4.649294090277667,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.51484086710936,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.847592875259792,
+          "SGD2_higher_cell_count": 376,
+          "SLU2015_higher_cell_count": 251,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423652",
+        "metric": {
+          "n": 1887,
+          "area_ha": 117.9375,
+          "mean_SLU2015_tTS_ha": 100.5434552199258,
+          "mean_SGD2_tTS_ha": 113.28998405767864,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.746528837752836,
+          "relative_difference_of_means_pct": 12.677631587129616,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.528563783986264,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.342090532693362,
+          "SGD2_higher_cell_count": 1603,
+          "SLU2015_higher_cell_count": 284,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423653",
+        "metric": {
+          "n": 13499,
+          "area_ha": 843.6875,
+          "mean_SLU2015_tTS_ha": 93.49708620429318,
+          "mean_SGD2_tTS_ha": 105.5151955231321,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.018109318838919,
+          "relative_difference_of_means_pct": 12.853993430960069,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.207833698373534,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.47425761766674,
+          "SGD2_higher_cell_count": 11154,
+          "SLU2015_higher_cell_count": 2342,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "423654",
+        "metric": {
+          "n": 533,
+          "area_ha": 33.3125,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 88.11699822606558,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 88.11699822606558,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 88.11699822606558,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 93.12163741184024,
+          "SGD2_higher_cell_count": 532,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423660",
+        "metric": {
+          "n": 20732,
+          "area_ha": 1295.75,
+          "mean_SLU2015_tTS_ha": 77.19124220228608,
+          "mean_SGD2_tTS_ha": 82.58982871801449,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.398586515728414,
+          "relative_difference_of_means_pct": 6.993781110013709,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.044465907148952,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.491024776639977,
+          "SGD2_higher_cell_count": 14872,
+          "SLU2015_higher_cell_count": 5853,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "423661",
+        "metric": {
+          "n": 265,
+          "area_ha": 16.5625,
+          "mean_SLU2015_tTS_ha": 134.20188679245283,
+          "mean_SGD2_tTS_ha": 144.9846039106261,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.782717118173275,
+          "relative_difference_of_means_pct": 8.034698599170268,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.288151262391288,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.39945845450622,
+          "SGD2_higher_cell_count": 201,
+          "SLU2015_higher_cell_count": 64,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423662",
+        "metric": {
+          "n": 3289,
+          "area_ha": 205.5625,
+          "mean_SLU2015_tTS_ha": 99.96685922772879,
+          "mean_SGD2_tTS_ha": 113.8117481642271,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 13.844888936498311,
+          "relative_difference_of_means_pct": 13.849478760715149,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.78642129477631,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.890958522221506,
+          "SGD2_higher_cell_count": 2751,
+          "SLU2015_higher_cell_count": 538,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423663",
+        "metric": {
+          "n": 16177,
+          "area_ha": 1011.0625,
+          "mean_SLU2015_tTS_ha": 86.62799035597216,
+          "mean_SGD2_tTS_ha": 99.158740738572,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.53075038259984,
+          "relative_difference_of_means_pct": 14.465013364743218,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 16.72830014795613,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.079446241905345,
+          "SGD2_higher_cell_count": 13767,
+          "SLU2015_higher_cell_count": 2409,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423664",
+        "metric": {
+          "n": 20,
+          "area_ha": 1.25,
+          "mean_SLU2015_tTS_ha": 0.0,
+          "mean_SGD2_tTS_ha": 9.7900000333786,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.7900000333786,
+          "relative_difference_of_means_pct": null,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.7900000333786,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.395313206576821,
+          "SGD2_higher_cell_count": 16,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "433640",
+        "metric": {
+          "n": 53,
+          "area_ha": 3.3125,
+          "mean_SLU2015_tTS_ha": 54.825471698113205,
+          "mean_SGD2_tTS_ha": 59.0664155348292,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.240943836715986,
+          "relative_difference_of_means_pct": 7.73535312211812,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 8.017169952392578,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 10.178792351713623,
+          "SGD2_higher_cell_count": 36,
+          "SLU2015_higher_cell_count": 17,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "433643",
+        "metric": {
+          "n": 51,
+          "area_ha": 3.1875,
+          "mean_SLU2015_tTS_ha": 69.54901960784314,
+          "mean_SGD2_tTS_ha": 76.07294112560795,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.523921517764821,
+          "relative_difference_of_means_pct": 9.380321325232757,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.373725517123352,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.394339291147562,
+          "SGD2_higher_cell_count": 34,
+          "SLU2015_higher_cell_count": 17,
+          "equal_cell_count": 0
+        }
+      }
+    ],
+    "height2018_raw_x_age2010": [
+      {
+        "code": "0",
+        "metric": {
+          "n": 1485,
+          "area_ha": 92.8125,
+          "mean_SLU2015_tTS_ha": 30.681144781190838,
+          "mean_SGD2_tTS_ha": 20.663865317058082,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -10.017279464132756,
+          "relative_difference_of_means_pct": -32.649627435915875,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.660202014473892,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 36.078657759956236,
+          "SGD2_higher_cell_count": 946,
+          "SLU2015_higher_cell_count": 531,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "1",
+        "metric": {
+          "n": 2011,
+          "area_ha": 125.6875,
+          "mean_SLU2015_tTS_ha": 50.492043759365096,
+          "mean_SGD2_tTS_ha": 18.77282945393093,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -31.719214305434164,
+          "relative_difference_of_means_pct": -62.82022264062343,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 38.53295872588325,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 60.76451995483932,
+          "SGD2_higher_cell_count": 956,
+          "SLU2015_higher_cell_count": 1048,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "2",
+        "metric": {
+          "n": 1005,
+          "area_ha": 62.8125,
+          "mean_SLU2015_tTS_ha": 86.62960199008641,
+          "mean_SGD2_tTS_ha": 11.116616927450568,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -75.51298506263585,
+          "relative_difference_of_means_pct": -87.16764631018077,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 77.89652735032871,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 94.95570076158765,
+          "SGD2_higher_cell_count": 186,
+          "SLU2015_higher_cell_count": 817,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "3",
+        "metric": {
+          "n": 38,
+          "area_ha": 2.375,
+          "mean_SLU2015_tTS_ha": 50.07236842112769,
+          "mean_SGD2_tTS_ha": 16.403157999641017,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -33.669210421486675,
+          "relative_difference_of_means_pct": -67.24109820073976,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 39.80763175605496,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 61.818277961645705,
+          "SGD2_higher_cell_count": 20,
+          "SLU2015_higher_cell_count": 18,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "4",
+        "metric": {
+          "n": 1911,
+          "area_ha": 119.4375,
+          "mean_SLU2015_tTS_ha": 34.86276818346616,
+          "mean_SGD2_tTS_ha": 28.10417807033585,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -6.758590113130312,
+          "relative_difference_of_means_pct": -19.386269264572075,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.264696112526948,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 33.05894648452178,
+          "SGD2_higher_cell_count": 1296,
+          "SLU2015_higher_cell_count": 588,
+          "equal_cell_count": 27
+        }
+      },
+      {
+        "code": "10",
+        "metric": {
+          "n": 29014,
+          "area_ha": 1813.375,
+          "mean_SLU2015_tTS_ha": 48.88205406583163,
+          "mean_SGD2_tTS_ha": 59.98044751653042,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.098393450698797,
+          "relative_difference_of_means_pct": 22.70443348340497,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.211736388839606,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.714159937336339,
+          "SGD2_higher_cell_count": 25796,
+          "SLU2015_higher_cell_count": 3212,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "11",
+        "metric": {
+          "n": 58220,
+          "area_ha": 3638.75,
+          "mean_SLU2015_tTS_ha": 45.39684243678898,
+          "mean_SGD2_tTS_ha": 53.72839486576855,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.331552428979567,
+          "relative_difference_of_means_pct": 18.35271349671622,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.771027263911813,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.83419052019646,
+          "SGD2_higher_cell_count": 50069,
+          "SLU2015_higher_cell_count": 8144,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "12",
+        "metric": {
+          "n": 14364,
+          "area_ha": 897.75,
+          "mean_SLU2015_tTS_ha": 45.680427921214445,
+          "mean_SGD2_tTS_ha": 48.63114799247482,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.95072007126038,
+          "relative_difference_of_means_pct": 6.459484303320276,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.802466500936381,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.54745081855616,
+          "SGD2_higher_cell_count": 10712,
+          "SLU2015_higher_cell_count": 3647,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "13",
+        "metric": {
+          "n": 1028,
+          "area_ha": 64.25,
+          "mean_SLU2015_tTS_ha": 47.32757782101167,
+          "mean_SGD2_tTS_ha": 49.57762645747411,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.250048636462438,
+          "relative_difference_of_means_pct": 4.754201968610996,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 7.931313196508801,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.553136788193289,
+          "SGD2_higher_cell_count": 742,
+          "SLU2015_higher_cell_count": 286,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "14",
+        "metric": {
+          "n": 23587,
+          "area_ha": 1474.1875,
+          "mean_SLU2015_tTS_ha": 47.65624072550062,
+          "mean_SGD2_tTS_ha": 52.78758488476905,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.131344159268426,
+          "relative_difference_of_means_pct": 10.767412790330878,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.34434282266656,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.209583929170009,
+          "SGD2_higher_cell_count": 18009,
+          "SLU2015_higher_cell_count": 5571,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "20",
+        "metric": {
+          "n": 94720,
+          "area_ha": 5920.0,
+          "mean_SLU2015_tTS_ha": 78.98026463993506,
+          "mean_SGD2_tTS_ha": 91.92696518590925,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.946700545974194,
+          "relative_difference_of_means_pct": 16.392323582349597,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.117081688153096,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.11987731138047,
+          "SGD2_higher_cell_count": 80257,
+          "SLU2015_higher_cell_count": 14446,
+          "equal_cell_count": 17
+        }
+      },
+      {
+        "code": "21",
+        "metric": {
+          "n": 308274,
+          "area_ha": 19267.125,
+          "mean_SLU2015_tTS_ha": 74.84982028969287,
+          "mean_SGD2_tTS_ha": 84.69000528350878,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.840184993815898,
+          "relative_difference_of_means_pct": 13.146571302016781,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.915737737462965,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.030478580834647,
+          "SGD2_higher_cell_count": 247216,
+          "SLU2015_higher_cell_count": 61003,
+          "equal_cell_count": 55
+        }
+      },
+      {
+        "code": "22",
+        "metric": {
+          "n": 195224,
+          "area_ha": 12201.5,
+          "mean_SLU2015_tTS_ha": 76.66327953186251,
+          "mean_SGD2_tTS_ha": 82.03419556440117,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.370916032538654,
+          "relative_difference_of_means_pct": 7.005852169820643,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.816026606334823,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.439569110363362,
+          "SGD2_higher_cell_count": 132813,
+          "SLU2015_higher_cell_count": 62358,
+          "equal_cell_count": 53
+        }
+      },
+      {
+        "code": "23",
+        "metric": {
+          "n": 17951,
+          "area_ha": 1121.9375,
+          "mean_SLU2015_tTS_ha": 74.75017640642609,
+          "mean_SGD2_tTS_ha": 74.98437491356314,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.23419850713704823,
+          "relative_difference_of_means_pct": 0.3133083002556162,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.259132138906093,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 12.84598246801038,
+          "SGD2_higher_cell_count": 8837,
+          "SLU2015_higher_cell_count": 9107,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "24",
+        "metric": {
+          "n": 85678,
+          "area_ha": 5354.875,
+          "mean_SLU2015_tTS_ha": 83.8878105616558,
+          "mean_SGD2_tTS_ha": 93.28213706680278,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.39432650514697,
+          "relative_difference_of_means_pct": 11.198678857212917,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.192882006140358,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.795278432060687,
+          "SGD2_higher_cell_count": 67038,
+          "SLU2015_higher_cell_count": 18626,
+          "equal_cell_count": 14
+        }
+      },
+      {
+        "code": "30",
+        "metric": {
+          "n": 23411,
+          "area_ha": 1463.1875,
+          "mean_SLU2015_tTS_ha": 133.2152620562986,
+          "mean_SGD2_tTS_ha": 143.99439203197883,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.779129975680238,
+          "relative_difference_of_means_pct": 8.09151279612754,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 22.493815161957414,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 27.99691621033013,
+          "SGD2_higher_cell_count": 16823,
+          "SLU2015_higher_cell_count": 6585,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "31",
+        "metric": {
+          "n": 126088,
+          "area_ha": 7880.5,
+          "mean_SLU2015_tTS_ha": 126.49319787228467,
+          "mean_SGD2_tTS_ha": 135.66194029947607,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.168742427191422,
+          "relative_difference_of_means_pct": 7.248407488637255,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.781774303232474,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 24.55232129309695,
+          "SGD2_higher_cell_count": 87706,
+          "SLU2015_higher_cell_count": 38367,
+          "equal_cell_count": 15
+        }
+      },
+      {
+        "code": "32",
+        "metric": {
+          "n": 226264,
+          "area_ha": 14141.5,
+          "mean_SLU2015_tTS_ha": 124.24802958794605,
+          "mean_SGD2_tTS_ha": 129.77597483118305,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.527945243237006,
+          "relative_difference_of_means_pct": 4.449121053725991,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.65372097990831,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.325361722477314,
+          "SGD2_higher_cell_count": 142074,
+          "SLU2015_higher_cell_count": 84151,
+          "equal_cell_count": 39
+        }
+      },
+      {
+        "code": "33",
+        "metric": {
+          "n": 18356,
+          "area_ha": 1147.25,
+          "mean_SLU2015_tTS_ha": 117.97434081540801,
+          "mean_SGD2_tTS_ha": 118.39959075929397,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 0.42524994388596116,
+          "relative_difference_of_means_pct": 0.3604596905960601,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.105938556277952,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.64948578146749,
+          "SGD2_higher_cell_count": 9201,
+          "SLU2015_higher_cell_count": 9153,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "34",
+        "metric": {
+          "n": 29670,
+          "area_ha": 1854.375,
+          "mean_SLU2015_tTS_ha": 130.48646219534473,
+          "mean_SGD2_tTS_ha": 142.69826449762903,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.211802302284312,
+          "relative_difference_of_means_pct": 9.358673763415117,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 21.467963475123486,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 26.22858606652346,
+          "SGD2_higher_cell_count": 22359,
+          "SLU2015_higher_cell_count": 7310,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "40",
+        "metric": {
+          "n": 796,
+          "area_ha": 49.75,
+          "mean_SLU2015_tTS_ha": 194.73523869346732,
+          "mean_SGD2_tTS_ha": 217.61786460397232,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 22.882625910504977,
+          "relative_difference_of_means_pct": 11.750634381343025,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 35.304007597305066,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 41.528831121936925,
+          "SGD2_higher_cell_count": 623,
+          "SLU2015_higher_cell_count": 173,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "41",
+        "metric": {
+          "n": 5880,
+          "area_ha": 367.5,
+          "mean_SLU2015_tTS_ha": 182.5581349223651,
+          "mean_SGD2_tTS_ha": 200.9277760836543,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 18.369641161289177,
+          "relative_difference_of_means_pct": 10.062351463604223,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 31.71012077461278,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 37.87199028143179,
+          "SGD2_higher_cell_count": 4429,
+          "SLU2015_higher_cell_count": 1451,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "42",
+        "metric": {
+          "n": 19376,
+          "area_ha": 1211.0,
+          "mean_SLU2015_tTS_ha": 176.17864884393063,
+          "mean_SGD2_tTS_ha": 187.64527604601582,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.466627202085185,
+          "relative_difference_of_means_pct": 6.50852261458935,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.147265647286527,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 33.4765335337912,
+          "SGD2_higher_cell_count": 13311,
+          "SLU2015_higher_cell_count": 6063,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "43",
+        "metric": {
+          "n": 955,
+          "area_ha": 59.6875,
+          "mean_SLU2015_tTS_ha": 166.7931937172775,
+          "mean_SGD2_tTS_ha": 178.0441048746958,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.250911157418296,
+          "relative_difference_of_means_pct": 6.745425821445169,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 23.999580958501205,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 30.438042644902133,
+          "SGD2_higher_cell_count": 643,
+          "SLU2015_higher_cell_count": 312,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "44",
+        "metric": {
+          "n": 738,
+          "area_ha": 46.125,
+          "mean_SLU2015_tTS_ha": 176.03218157181573,
+          "mean_SGD2_tTS_ha": 203.2634957166222,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 27.231314144806486,
+          "relative_difference_of_means_pct": 15.469508985035755,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 36.26315679782775,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 42.28603293028114,
+          "SGD2_higher_cell_count": 616,
+          "SLU2015_higher_cell_count": 122,
+          "equal_cell_count": 0
+        }
+      }
+    ],
+    "height2018_raw_x_block": [
+      {
+        "code": "393640",
+        "metric": {
+          "n": 156,
+          "area_ha": 9.75,
+          "mean_SLU2015_tTS_ha": 54.593482897840985,
+          "mean_SGD2_tTS_ha": 15.459826189738054,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -39.13365670810293,
+          "relative_difference_of_means_pct": -71.68191994881967,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 43.47044589426887,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 64.54185974612304,
+          "SGD2_higher_cell_count": 50,
+          "SLU2015_higher_cell_count": 106,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393641",
+        "metric": {
+          "n": 3389,
+          "area_ha": 211.8125,
+          "mean_SLU2015_tTS_ha": 42.40407691476056,
+          "mean_SGD2_tTS_ha": 48.77971220452654,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.37563528976598,
+          "relative_difference_of_means_pct": 15.035429971939012,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.180968061735863,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.002149460888615,
+          "SGD2_higher_cell_count": 2569,
+          "SLU2015_higher_cell_count": 816,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "393642",
+        "metric": {
+          "n": 25324,
+          "area_ha": 1582.75,
+          "mean_SLU2015_tTS_ha": 74.4361146209252,
+          "mean_SGD2_tTS_ha": 86.90440161581044,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.468286994885249,
+          "relative_difference_of_means_pct": 16.750319463047592,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.182592075406921,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.253627988857655,
+          "SGD2_higher_cell_count": 21366,
+          "SLU2015_higher_cell_count": 3955,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "393643",
+        "metric": {
+          "n": 12846,
+          "area_ha": 802.875,
+          "mean_SLU2015_tTS_ha": 124.42314728260719,
+          "mean_SGD2_tTS_ha": 136.59099056066316,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.16784327805598,
+          "relative_difference_of_means_pct": 9.779404832461502,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 20.984861653336896,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.798613454688706,
+          "SGD2_higher_cell_count": 9403,
+          "SLU2015_higher_cell_count": 3443,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393644",
+        "metric": {
+          "n": 1543,
+          "area_ha": 96.4375,
+          "mean_SLU2015_tTS_ha": 180.06896738285997,
+          "mean_SGD2_tTS_ha": 202.6185460266786,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 22.549578643818606,
+          "relative_difference_of_means_pct": 12.522745574407624,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 33.395081248750024,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 39.607341618771265,
+          "SGD2_higher_cell_count": 1241,
+          "SLU2015_higher_cell_count": 302,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393651",
+        "metric": {
+          "n": 13,
+          "area_ha": 0.8125,
+          "mean_SLU2015_tTS_ha": 40.61538461538461,
+          "mean_SGD2_tTS_ha": 50.697948749248795,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.082564133864183,
+          "relative_difference_of_means_pct": 24.82449502655954,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.742051344651442,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.871316093535961,
+          "SGD2_higher_cell_count": 8,
+          "SLU2015_higher_cell_count": 5,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393652",
+        "metric": {
+          "n": 46,
+          "area_ha": 2.875,
+          "mean_SLU2015_tTS_ha": 64.43478260869566,
+          "mean_SGD2_tTS_ha": 76.18086939272673,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.74608678403108,
+          "relative_difference_of_means_pct": 18.22941943540586,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 20.939130202583645,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 27.483000082069616,
+          "SGD2_higher_cell_count": 31,
+          "SLU2015_higher_cell_count": 15,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393653",
+        "metric": {
+          "n": 16,
+          "area_ha": 1.0,
+          "mean_SLU2015_tTS_ha": 138.96875,
+          "mean_SGD2_tTS_ha": 154.19750213623047,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 15.228752136230469,
+          "relative_difference_of_means_pct": 10.95840045782269,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 35.701250076293945,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 44.122667884237295,
+          "SGD2_higher_cell_count": 10,
+          "SLU2015_higher_cell_count": 6,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "393654",
+        "metric": {
+          "n": 3,
+          "area_ha": 0.1875,
+          "mean_SLU2015_tTS_ha": 187.0,
+          "mean_SGD2_tTS_ha": 235.38666788736978,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 48.38666788736979,
+          "relative_difference_of_means_pct": 25.875223469181705,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 48.38666788736979,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 51.322008125182705,
+          "SGD2_higher_cell_count": 3,
+          "SLU2015_higher_cell_count": 0,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403630",
+        "metric": {
+          "n": 72,
+          "area_ha": 4.5,
+          "mean_SLU2015_tTS_ha": 24.75347222222222,
+          "mean_SGD2_tTS_ha": 26.06722232368257,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 1.313750101460351,
+          "relative_difference_of_means_pct": 5.3073366421739525,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 4.956805540455712,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 8.905445277618297,
+          "SGD2_higher_cell_count": 52,
+          "SLU2015_higher_cell_count": 20,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403631",
+        "metric": {
+          "n": 3338,
+          "area_ha": 208.625,
+          "mean_SLU2015_tTS_ha": 47.47580886758538,
+          "mean_SGD2_tTS_ha": 52.66289036226816,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.187081494682774,
+          "relative_difference_of_means_pct": 10.925735902994397,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 7.267248542813072,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 8.9449115217502,
+          "SGD2_higher_cell_count": 2620,
+          "SLU2015_higher_cell_count": 717,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "403632",
+        "metric": {
+          "n": 16037,
+          "area_ha": 1002.3125,
+          "mean_SLU2015_tTS_ha": 79.12296564219085,
+          "mean_SGD2_tTS_ha": 84.06902711959509,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.946061477404235,
+          "relative_difference_of_means_pct": 6.251107295157854,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.610891028652393,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.310281985729434,
+          "SGD2_higher_cell_count": 11284,
+          "SLU2015_higher_cell_count": 4747,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "403633",
+        "metric": {
+          "n": 7279,
+          "area_ha": 454.9375,
+          "mean_SLU2015_tTS_ha": 131.19216238494297,
+          "mean_SGD2_tTS_ha": 134.07274762895315,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.880585244010153,
+          "relative_difference_of_means_pct": 2.1956991878508436,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.222744130059771,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.212159633140207,
+          "SGD2_higher_cell_count": 4255,
+          "SLU2015_higher_cell_count": 3021,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "403634",
+        "metric": {
+          "n": 126,
+          "area_ha": 7.875,
+          "mean_SLU2015_tTS_ha": 176.5873015873016,
+          "mean_SGD2_tTS_ha": 184.26000007750497,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.672698490203373,
+          "relative_difference_of_means_pct": 4.344988807935393,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 25.277301122271826,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 30.00322581578568,
+          "SGD2_higher_cell_count": 71,
+          "SLU2015_higher_cell_count": 55,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403640",
+        "metric": {
+          "n": 1694,
+          "area_ha": 105.875,
+          "mean_SLU2015_tTS_ha": 49.01165879578245,
+          "mean_SGD2_tTS_ha": 20.954049584399712,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -28.05760921138274,
+          "relative_difference_of_means_pct": -57.246805965680046,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 36.09456313800183,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 59.286984301418755,
+          "SGD2_higher_cell_count": 925,
+          "SLU2015_higher_cell_count": 761,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "403641",
+        "metric": {
+          "n": 19407,
+          "area_ha": 1212.9375,
+          "mean_SLU2015_tTS_ha": 46.401062331527406,
+          "mean_SGD2_tTS_ha": 52.4656532432268,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.064590911699397,
+          "relative_difference_of_means_pct": 13.069939796569667,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.349721398586025,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.01049881802916,
+          "SGD2_higher_cell_count": 15206,
+          "SLU2015_higher_cell_count": 4198,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "403642",
+        "metric": {
+          "n": 119592,
+          "area_ha": 7474.5,
+          "mean_SLU2015_tTS_ha": 78.68746097829958,
+          "mean_SGD2_tTS_ha": 87.9663352744062,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.278874296106622,
+          "relative_difference_of_means_pct": 11.792062141470735,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.619588933211748,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.24809293257638,
+          "SGD2_higher_cell_count": 91879,
+          "SLU2015_higher_cell_count": 27684,
+          "equal_cell_count": 29
+        }
+      },
+      {
+        "code": "403643",
+        "metric": {
+          "n": 72856,
+          "area_ha": 4553.5,
+          "mean_SLU2015_tTS_ha": 129.03124542452048,
+          "mean_SGD2_tTS_ha": 136.6599691274125,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.628723702892011,
+          "relative_difference_of_means_pct": 5.912307269292066,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.969516802582845,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.65815162329894,
+          "SGD2_higher_cell_count": 48534,
+          "SLU2015_higher_cell_count": 24314,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "403644",
+        "metric": {
+          "n": 4224,
+          "area_ha": 264.0,
+          "mean_SLU2015_tTS_ha": 181.17151988636385,
+          "mean_SGD2_tTS_ha": 194.02297549897975,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.85145561261587,
+          "relative_difference_of_means_pct": 7.093529722925925,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 29.185248338814702,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 35.119055719226104,
+          "SGD2_higher_cell_count": 2857,
+          "SLU2015_higher_cell_count": 1367,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403650",
+        "metric": {
+          "n": 595,
+          "area_ha": 37.1875,
+          "mean_SLU2015_tTS_ha": 62.833613445403394,
+          "mean_SGD2_tTS_ha": 17.610048467622082,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -45.22356497778131,
+          "relative_difference_of_means_pct": -71.97352260677545,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 52.137813147306225,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 74.4104521346135,
+          "SGD2_higher_cell_count": 267,
+          "SLU2015_higher_cell_count": 328,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403651",
+        "metric": {
+          "n": 6760,
+          "area_ha": 422.5,
+          "mean_SLU2015_tTS_ha": 45.86178500920387,
+          "mean_SGD2_tTS_ha": 52.50494508559887,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.643160076395006,
+          "relative_difference_of_means_pct": 14.485175566240628,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.161289324703718,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.504525325485885,
+          "SGD2_higher_cell_count": 5444,
+          "SLU2015_higher_cell_count": 1316,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403652",
+        "metric": {
+          "n": 38676,
+          "area_ha": 2417.25,
+          "mean_SLU2015_tTS_ha": 79.0868001686946,
+          "mean_SGD2_tTS_ha": 87.87862630755446,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.791826138859859,
+          "relative_difference_of_means_pct": 11.116679547164154,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.74199577805076,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.79134035403986,
+          "SGD2_higher_cell_count": 29860,
+          "SLU2015_higher_cell_count": 8809,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "403653",
+        "metric": {
+          "n": 29370,
+          "area_ha": 1835.625,
+          "mean_SLU2015_tTS_ha": 132.59569288441466,
+          "mean_SGD2_tTS_ha": 139.45527139299372,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.859578508579045,
+          "relative_difference_of_means_pct": 5.173304169509206,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.617192605875527,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.52872282110766,
+          "SGD2_higher_cell_count": 19340,
+          "SLU2015_higher_cell_count": 10026,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "403654",
+        "metric": {
+          "n": 2579,
+          "area_ha": 161.1875,
+          "mean_SLU2015_tTS_ha": 182.46994959286545,
+          "mean_SGD2_tTS_ha": 194.1611069068746,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.691157314009146,
+          "relative_difference_of_means_pct": 6.40716859959404,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.398090426151768,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 34.19416012688258,
+          "SGD2_higher_cell_count": 1826,
+          "SLU2015_higher_cell_count": 753,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403660",
+        "metric": {
+          "n": 190,
+          "area_ha": 11.875,
+          "mean_SLU2015_tTS_ha": 35.964035086894846,
+          "mean_SGD2_tTS_ha": 20.636698083501113,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -15.32733700339373,
+          "relative_difference_of_means_pct": -42.618513096098475,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 23.61571560971405,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 45.757213603846324,
+          "SGD2_higher_cell_count": 121,
+          "SLU2015_higher_cell_count": 69,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403661",
+        "metric": {
+          "n": 5169,
+          "area_ha": 323.0625,
+          "mean_SLU2015_tTS_ha": 47.25772231919927,
+          "mean_SGD2_tTS_ha": 56.09438648830878,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.83666416910951,
+          "relative_difference_of_means_pct": 18.698878692085128,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.430835854962814,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 19.45871109673725,
+          "SGD2_higher_cell_count": 4312,
+          "SLU2015_higher_cell_count": 856,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "403662",
+        "metric": {
+          "n": 22507,
+          "area_ha": 1406.6875,
+          "mean_SLU2015_tTS_ha": 75.26319959744485,
+          "mean_SGD2_tTS_ha": 83.68200690547052,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.418807308025656,
+          "relative_difference_of_means_pct": 11.185821693808869,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.407951569087906,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.70858915542301,
+          "SGD2_higher_cell_count": 16749,
+          "SLU2015_higher_cell_count": 5752,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "403663",
+        "metric": {
+          "n": 18416,
+          "area_ha": 1151.0,
+          "mean_SLU2015_tTS_ha": 128.34962804207697,
+          "mean_SGD2_tTS_ha": 133.0003787589322,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 4.650750716855192,
+          "relative_difference_of_means_pct": 3.623501515197638,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.845981163268004,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.972298282371295,
+          "SGD2_higher_cell_count": 11342,
+          "SLU2015_higher_cell_count": 7072,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "403664",
+        "metric": {
+          "n": 4221,
+          "area_ha": 263.8125,
+          "mean_SLU2015_tTS_ha": 184.70587538497986,
+          "mean_SGD2_tTS_ha": 198.3498558716818,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 13.643980486701942,
+          "relative_difference_of_means_pct": 7.386868695034192,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.873783758651925,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 34.136469782040564,
+          "SGD2_higher_cell_count": 3032,
+          "SLU2015_higher_cell_count": 1189,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403670",
+        "metric": {
+          "n": 100,
+          "area_ha": 6.25,
+          "mean_SLU2015_tTS_ha": 19.75750000019907,
+          "mean_SGD2_tTS_ha": 18.460400021076204,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -1.297099979122868,
+          "relative_difference_of_means_pct": -6.565101754320125,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.033500034610043,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.508211574755407,
+          "SGD2_higher_cell_count": 61,
+          "SLU2015_higher_cell_count": 38,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "403671",
+        "metric": {
+          "n": 1942,
+          "area_ha": 121.375,
+          "mean_SLU2015_tTS_ha": 47.212881907375795,
+          "mean_SGD2_tTS_ha": 53.81022313989154,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.597341232515745,
+          "relative_difference_of_means_pct": 13.973604164767329,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 9.75832256303375,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 12.460171940727195,
+          "SGD2_higher_cell_count": 1504,
+          "SLU2015_higher_cell_count": 438,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "403672",
+        "metric": {
+          "n": 7759,
+          "area_ha": 484.9375,
+          "mean_SLU2015_tTS_ha": 76.3162886104198,
+          "mean_SGD2_tTS_ha": 82.51491798846313,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.198629378043307,
+          "relative_difference_of_means_pct": 8.122288820524457,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.818711234239068,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.945506834677884,
+          "SGD2_higher_cell_count": 5396,
+          "SLU2015_higher_cell_count": 2361,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "403673",
+        "metric": {
+          "n": 5325,
+          "area_ha": 332.8125,
+          "mean_SLU2015_tTS_ha": 125.94312988997625,
+          "mean_SGD2_tTS_ha": 132.53458649756203,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.591456607585782,
+          "relative_difference_of_means_pct": 5.233676988450318,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 20.856125031233955,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 25.876939345891987,
+          "SGD2_higher_cell_count": 3232,
+          "SLU2015_higher_cell_count": 2091,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "403674",
+        "metric": {
+          "n": 742,
+          "area_ha": 46.375,
+          "mean_SLU2015_tTS_ha": 175.12893082446487,
+          "mean_SGD2_tTS_ha": 204.60718534834623,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 29.47825452388136,
+          "relative_difference_of_means_pct": 16.832315703125026,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 36.71661030956999,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 43.48210683088675,
+          "SGD2_higher_cell_count": 632,
+          "SLU2015_higher_cell_count": 110,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413630",
+        "metric": {
+          "n": 116,
+          "area_ha": 7.25,
+          "mean_SLU2015_tTS_ha": 34.01293103451839,
+          "mean_SGD2_tTS_ha": 30.592069158780163,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -3.420861875738222,
+          "relative_difference_of_means_pct": -10.057533331268992,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.543448375756771,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.05069031953955,
+          "SGD2_higher_cell_count": 74,
+          "SLU2015_higher_cell_count": 42,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413631",
+        "metric": {
+          "n": 6209,
+          "area_ha": 388.0625,
+          "mean_SLU2015_tTS_ha": 53.22495570945421,
+          "mean_SGD2_tTS_ha": 58.615345435742306,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.3903897262881015,
+          "relative_difference_of_means_pct": 10.127560754983627,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 7.977031689485623,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 10.15055442570714,
+          "SGD2_higher_cell_count": 4786,
+          "SLU2015_higher_cell_count": 1421,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413632",
+        "metric": {
+          "n": 27282,
+          "area_ha": 1705.125,
+          "mean_SLU2015_tTS_ha": 77.05258351044871,
+          "mean_SGD2_tTS_ha": 82.15009764829398,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.097514137845263,
+          "relative_difference_of_means_pct": 6.615630398887293,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.991930511513202,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.710356908020053,
+          "SGD2_higher_cell_count": 18222,
+          "SLU2015_higher_cell_count": 9053,
+          "equal_cell_count": 7
+        }
+      },
+      {
+        "code": "413633",
+        "metric": {
+          "n": 7333,
+          "area_ha": 458.3125,
+          "mean_SLU2015_tTS_ha": 119.39588163098337,
+          "mean_SGD2_tTS_ha": 120.42374470470287,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 1.0278630737195096,
+          "relative_difference_of_means_pct": 0.8608865395343568,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 15.659241758393497,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 20.256219094884155,
+          "SGD2_higher_cell_count": 3863,
+          "SLU2015_higher_cell_count": 3468,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413634",
+        "metric": {
+          "n": 88,
+          "area_ha": 5.5,
+          "mean_SLU2015_tTS_ha": 170.7556818181818,
+          "mean_SGD2_tTS_ha": 168.79136458310214,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -1.9643172350796787,
+          "relative_difference_of_means_pct": -1.1503671293182824,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.612954833290793,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 34.93677338735976,
+          "SGD2_higher_cell_count": 53,
+          "SLU2015_higher_cell_count": 35,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413640",
+        "metric": {
+          "n": 776,
+          "area_ha": 48.5,
+          "mean_SLU2015_tTS_ha": 78.76707474231293,
+          "mean_SGD2_tTS_ha": 10.987835064107918,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -67.77923967820502,
+          "relative_difference_of_means_pct": -86.05021819071649,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 70.61287371331363,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 88.2539775734926,
+          "SGD2_higher_cell_count": 152,
+          "SLU2015_higher_cell_count": 607,
+          "equal_cell_count": 17
+        }
+      },
+      {
+        "code": "413641",
+        "metric": {
+          "n": 8108,
+          "area_ha": 506.75,
+          "mean_SLU2015_tTS_ha": 47.791718056241756,
+          "mean_SGD2_tTS_ha": 55.66921560965445,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.877497553412702,
+          "relative_difference_of_means_pct": 16.48297628501739,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.773795018832612,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.85405578816854,
+          "SGD2_higher_cell_count": 6875,
+          "SLU2015_higher_cell_count": 1231,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413642",
+        "metric": {
+          "n": 82872,
+          "area_ha": 5179.5,
+          "mean_SLU2015_tTS_ha": 78.79951612124812,
+          "mean_SGD2_tTS_ha": 87.4138995087484,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.614383387500279,
+          "relative_difference_of_means_pct": 10.932025742703043,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.893556092912075,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.290990310755546,
+          "SGD2_higher_cell_count": 60573,
+          "SLU2015_higher_cell_count": 22282,
+          "equal_cell_count": 17
+        }
+      },
+      {
+        "code": "413643",
+        "metric": {
+          "n": 69153,
+          "area_ha": 4322.0625,
+          "mean_SLU2015_tTS_ha": 126.56305583271886,
+          "mean_SGD2_tTS_ha": 133.7570274555145,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.19397162279564,
+          "relative_difference_of_means_pct": 5.684100763420306,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.30198629969865,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.808614344165907,
+          "SGD2_higher_cell_count": 44719,
+          "SLU2015_higher_cell_count": 24426,
+          "equal_cell_count": 8
+        }
+      },
+      {
+        "code": "413644",
+        "metric": {
+          "n": 4206,
+          "area_ha": 262.875,
+          "mean_SLU2015_tTS_ha": 178.67082738944364,
+          "mean_SGD2_tTS_ha": 193.3923156854373,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 14.721488295993632,
+          "relative_difference_of_means_pct": 8.239447094463625,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 28.936129159605397,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 35.064680542725974,
+          "SGD2_higher_cell_count": 3022,
+          "SLU2015_higher_cell_count": 1183,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "413650",
+        "metric": {
+          "n": 925,
+          "area_ha": 57.8125,
+          "mean_SLU2015_tTS_ha": 40.3272972973383,
+          "mean_SGD2_tTS_ha": 21.042291867765222,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -19.285005429573072,
+          "relative_difference_of_means_pct": -47.82121967505602,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 26.89263782281312,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 47.632069791833935,
+          "SGD2_higher_cell_count": 530,
+          "SLU2015_higher_cell_count": 390,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "413651",
+        "metric": {
+          "n": 18195,
+          "area_ha": 1137.1875,
+          "mean_SLU2015_tTS_ha": 46.72555647155841,
+          "mean_SGD2_tTS_ha": 55.70443088896296,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.97887441740454,
+          "relative_difference_of_means_pct": 19.216195793986813,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.34522231438196,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 15.912928276288145,
+          "SGD2_higher_cell_count": 15627,
+          "SLU2015_higher_cell_count": 2563,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "413652",
+        "metric": {
+          "n": 110853,
+          "area_ha": 6928.3125,
+          "mean_SLU2015_tTS_ha": 78.65106642728823,
+          "mean_SGD2_tTS_ha": 88.50729753446895,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.85623110718072,
+          "relative_difference_of_means_pct": 12.531592456273513,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 14.642586572011032,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.714918085927174,
+          "SGD2_higher_cell_count": 87222,
+          "SLU2015_higher_cell_count": 23609,
+          "equal_cell_count": 22
+        }
+      },
+      {
+        "code": "413653",
+        "metric": {
+          "n": 72514,
+          "area_ha": 4532.125,
+          "mean_SLU2015_tTS_ha": 126.67167949174133,
+          "mean_SGD2_tTS_ha": 133.39550711878,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.723827627038665,
+          "relative_difference_of_means_pct": 5.308074901996576,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.39799947554779,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 23.245281029363372,
+          "SGD2_higher_cell_count": 47858,
+          "SLU2015_higher_cell_count": 24644,
+          "equal_cell_count": 12
+        }
+      },
+      {
+        "code": "413654",
+        "metric": {
+          "n": 3645,
+          "area_ha": 227.8125,
+          "mean_SLU2015_tTS_ha": 172.66968449931412,
+          "mean_SGD2_tTS_ha": 178.79635670979818,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.126672210484048,
+          "relative_difference_of_means_pct": 3.5482037441890295,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.14378586548019,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 33.4450348746561,
+          "SGD2_higher_cell_count": 2307,
+          "SLU2015_higher_cell_count": 1338,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413660",
+        "metric": {
+          "n": 1227,
+          "area_ha": 76.6875,
+          "mean_SLU2015_tTS_ha": 37.63936430320303,
+          "mean_SGD2_tTS_ha": 27.730757916080535,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -9.9086063871225,
+          "relative_difference_of_means_pct": -26.32511619299399,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.496870379454478,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 38.57501583566595,
+          "SGD2_higher_cell_count": 810,
+          "SLU2015_higher_cell_count": 413,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "413661",
+        "metric": {
+          "n": 26108,
+          "area_ha": 1631.75,
+          "mean_SLU2015_tTS_ha": 47.96775254067982,
+          "mean_SGD2_tTS_ha": 56.6697867648496,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.702034224169775,
+          "relative_difference_of_means_pct": 18.14142577722372,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.885531482002964,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.3339714599298,
+          "SGD2_higher_cell_count": 22824,
+          "SLU2015_higher_cell_count": 3280,
+          "equal_cell_count": 4
+        }
+      },
+      {
+        "code": "413662",
+        "metric": {
+          "n": 122777,
+          "area_ha": 7673.5625,
+          "mean_SLU2015_tTS_ha": 77.14919325287008,
+          "mean_SGD2_tTS_ha": 85.72881216333191,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 8.579618910461829,
+          "relative_difference_of_means_pct": 11.120814811816134,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.569634314686438,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 16.6860198426487,
+          "SGD2_higher_cell_count": 95778,
+          "SLU2015_higher_cell_count": 26973,
+          "equal_cell_count": 26
+        }
+      },
+      {
+        "code": "413663",
+        "metric": {
+          "n": 66394,
+          "area_ha": 4149.625,
+          "mean_SLU2015_tTS_ha": 123.302332791154,
+          "mean_SGD2_tTS_ha": 130.9116747919887,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.609342000834694,
+          "relative_difference_of_means_pct": 6.171287946127656,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 19.55387716235589,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 24.441509415479366,
+          "SGD2_higher_cell_count": 43987,
+          "SLU2015_higher_cell_count": 22396,
+          "equal_cell_count": 11
+        }
+      },
+      {
+        "code": "413664",
+        "metric": {
+          "n": 4514,
+          "area_ha": 282.125,
+          "mean_SLU2015_tTS_ha": 172.19583517944173,
+          "mean_SGD2_tTS_ha": 186.25573757764877,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 14.059902398207043,
+          "relative_difference_of_means_pct": 8.165065306925401,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 27.916459783707037,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 34.140573138763415,
+          "SGD2_higher_cell_count": 3199,
+          "SLU2015_higher_cell_count": 1315,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "413670",
+        "metric": {
+          "n": 317,
+          "area_ha": 19.8125,
+          "mean_SLU2015_tTS_ha": 23.512618296574313,
+          "mean_SGD2_tTS_ha": 18.043028394506557,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -5.469589902067756,
+          "relative_difference_of_means_pct": -23.26235995105935,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.428138786282082,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.90981942581146,
+          "SGD2_higher_cell_count": 174,
+          "SLU2015_higher_cell_count": 141,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413671",
+        "metric": {
+          "n": 15820,
+          "area_ha": 988.75,
+          "mean_SLU2015_tTS_ha": 42.851632953986325,
+          "mean_SGD2_tTS_ha": 49.33536496439716,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 6.483732010410835,
+          "relative_difference_of_means_pct": 15.130653287759197,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 8.589304611926922,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 10.949173336814438,
+          "SGD2_higher_cell_count": 12971,
+          "SLU2015_higher_cell_count": 2847,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413672",
+        "metric": {
+          "n": 51894,
+          "area_ha": 3243.375,
+          "mean_SLU2015_tTS_ha": 69.84803156456323,
+          "mean_SGD2_tTS_ha": 75.58072133309975,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.732689768536518,
+          "relative_difference_of_means_pct": 8.207374839529402,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.519419270654844,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.419612466581661,
+          "SGD2_higher_cell_count": 37802,
+          "SLU2015_higher_cell_count": 14083,
+          "equal_cell_count": 9
+        }
+      },
+      {
+        "code": "413673",
+        "metric": {
+          "n": 20291,
+          "area_ha": 1268.1875,
+          "mean_SLU2015_tTS_ha": 118.67229724192383,
+          "mean_SGD2_tTS_ha": 120.65034020711387,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 1.978042965190042,
+          "relative_difference_of_means_pct": 1.6668110512410734,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.264210877379274,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.91133716994635,
+          "SGD2_higher_cell_count": 11235,
+          "SLU2015_higher_cell_count": 9054,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "413674",
+        "metric": {
+          "n": 875,
+          "area_ha": 54.6875,
+          "mean_SLU2015_tTS_ha": 167.80457142857142,
+          "mean_SGD2_tTS_ha": 181.7523198678153,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 13.947748439243862,
+          "relative_difference_of_means_pct": 8.311900158918455,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 25.852274335588728,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 32.55256917617905,
+          "SGD2_higher_cell_count": 592,
+          "SLU2015_higher_cell_count": 283,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423630",
+        "metric": {
+          "n": 26,
+          "area_ha": 1.625,
+          "mean_SLU2015_tTS_ha": 28.826923076923077,
+          "mean_SGD2_tTS_ha": 31.163076804234432,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.3361537273113546,
+          "relative_difference_of_means_pct": 8.104068967324245,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 6.6069230666527385,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 8.321203771765576,
+          "SGD2_higher_cell_count": 17,
+          "SLU2015_higher_cell_count": 8,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423631",
+        "metric": {
+          "n": 896,
+          "area_ha": 56.0,
+          "mean_SLU2015_tTS_ha": 49.951171875,
+          "mean_SGD2_tTS_ha": 61.40535700108324,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.454185126083237,
+          "relative_difference_of_means_pct": 22.930763575971135,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.62532350208078,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.31038614098827,
+          "SGD2_higher_cell_count": 790,
+          "SLU2015_higher_cell_count": 106,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423632",
+        "metric": {
+          "n": 6196,
+          "area_ha": 387.25,
+          "mean_SLU2015_tTS_ha": 75.72962395093609,
+          "mean_SGD2_tTS_ha": 81.47734668379526,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.7477227328591685,
+          "relative_difference_of_means_pct": 7.589794367106615,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 11.864339893752332,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.357276497031014,
+          "SGD2_higher_cell_count": 3990,
+          "SLU2015_higher_cell_count": 2206,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423633",
+        "metric": {
+          "n": 3213,
+          "area_ha": 200.8125,
+          "mean_SLU2015_tTS_ha": 110.01314970432618,
+          "mean_SGD2_tTS_ha": 115.73390604156295,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.720756337236772,
+          "relative_difference_of_means_pct": 5.200065949036098,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.621266745867997,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 17.004055561298006,
+          "SGD2_higher_cell_count": 2026,
+          "SLU2015_higher_cell_count": 1186,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423634",
+        "metric": {
+          "n": 36,
+          "area_ha": 2.25,
+          "mean_SLU2015_tTS_ha": 159.55555555555554,
+          "mean_SGD2_tTS_ha": 178.65111033121744,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 19.095554775661892,
+          "relative_difference_of_means_pct": 11.967966085024862,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 24.296111212836372,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 29.339351646279777,
+          "SGD2_higher_cell_count": 29,
+          "SLU2015_higher_cell_count": 7,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423640",
+        "metric": {
+          "n": 59,
+          "area_ha": 3.6875,
+          "mean_SLU2015_tTS_ha": 44.03813559322034,
+          "mean_SGD2_tTS_ha": 27.40271197335195,
+          "mean_SGD2_minus_SLU2015_tTS_ha": -16.63542361986839,
+          "relative_difference_of_means_pct": -37.77504064552045,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 25.412373065948486,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 39.530141002746696,
+          "SGD2_higher_cell_count": 34,
+          "SLU2015_higher_cell_count": 25,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423641",
+        "metric": {
+          "n": 4608,
+          "area_ha": 288.0,
+          "mean_SLU2015_tTS_ha": 46.524251302083336,
+          "mean_SGD2_tTS_ha": 57.81690972877873,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 11.2926584266954,
+          "relative_difference_of_means_pct": 24.272627953477073,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 12.961616751220491,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 14.983834512037916,
+          "SGD2_higher_cell_count": 4195,
+          "SLU2015_higher_cell_count": 413,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423642",
+        "metric": {
+          "n": 32131,
+          "area_ha": 2008.1875,
+          "mean_SLU2015_tTS_ha": 75.57250785845446,
+          "mean_SGD2_tTS_ha": 85.83442906088857,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.261921202434122,
+          "relative_difference_of_means_pct": 13.578907850530065,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.354438704746244,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 16.130499678509057,
+          "SGD2_higher_cell_count": 25677,
+          "SLU2015_higher_cell_count": 6448,
+          "equal_cell_count": 6
+        }
+      },
+      {
+        "code": "423643",
+        "metric": {
+          "n": 18688,
+          "area_ha": 1168.0,
+          "mean_SLU2015_tTS_ha": 118.59562285958918,
+          "mean_SGD2_tTS_ha": 130.71072556241734,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.115102702828146,
+          "relative_difference_of_means_pct": 10.21547204754072,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.10607768146127,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 21.260107082646737,
+          "SGD2_higher_cell_count": 14481,
+          "SLU2015_higher_cell_count": 4207,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423644",
+        "metric": {
+          "n": 317,
+          "area_ha": 19.8125,
+          "mean_SLU2015_tTS_ha": 159.46135646687696,
+          "mean_SGD2_tTS_ha": 183.67659321493156,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 24.215236748054576,
+          "relative_difference_of_means_pct": 15.185645779380112,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 28.614038196647957,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 40.01318723471893,
+          "SGD2_higher_cell_count": 264,
+          "SLU2015_higher_cell_count": 53,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423650",
+        "metric": {
+          "n": 42,
+          "area_ha": 2.625,
+          "mean_SLU2015_tTS_ha": 14.29166666676853,
+          "mean_SGD2_tTS_ha": 17.285714121091935,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 2.9940474543234035,
+          "relative_difference_of_means_pct": 20.94960317878995,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 6.502618840692559,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 8.354894149130816,
+          "SGD2_higher_cell_count": 31,
+          "SLU2015_higher_cell_count": 10,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423651",
+        "metric": {
+          "n": 1105,
+          "area_ha": 69.0625,
+          "mean_SLU2015_tTS_ha": 48.70882352941177,
+          "mean_SGD2_tTS_ha": 57.897027070058414,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.188203540646652,
+          "relative_difference_of_means_pct": 18.863530003139072,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.454158306553353,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 12.39620006166139,
+          "SGD2_higher_cell_count": 956,
+          "SLU2015_higher_cell_count": 149,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "423652",
+        "metric": {
+          "n": 14222,
+          "area_ha": 888.875,
+          "mean_SLU2015_tTS_ha": 74.8959007171987,
+          "mean_SGD2_tTS_ha": 85.08743943016064,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 10.191538712961934,
+          "relative_difference_of_means_pct": 13.607605510272743,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.710708642572547,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 18.64017313487584,
+          "SGD2_higher_cell_count": 11136,
+          "SLU2015_higher_cell_count": 3083,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "423653",
+        "metric": {
+          "n": 8739,
+          "area_ha": 546.1875,
+          "mean_SLU2015_tTS_ha": 113.15878056252163,
+          "mean_SGD2_tTS_ha": 125.7646327969793,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.605852234457679,
+          "relative_difference_of_means_pct": 11.139968256809546,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 18.75144158605717,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 26.86190980200127,
+          "SGD2_higher_cell_count": 6354,
+          "SLU2015_higher_cell_count": 2383,
+          "equal_cell_count": 2
+        }
+      },
+      {
+        "code": "423654",
+        "metric": {
+          "n": 375,
+          "area_ha": 23.4375,
+          "mean_SLU2015_tTS_ha": 170.714,
+          "mean_SGD2_tTS_ha": 187.34698649088543,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 16.63298649088542,
+          "relative_difference_of_means_pct": 9.743188309620427,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 22.470693196614583,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 28.821004541802548,
+          "SGD2_higher_cell_count": 284,
+          "SLU2015_higher_cell_count": 90,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423660",
+        "metric": {
+          "n": 155,
+          "area_ha": 9.6875,
+          "mean_SLU2015_tTS_ha": 20.73064516133013,
+          "mean_SGD2_tTS_ha": 22.40800000467608,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 1.6773548433459513,
+          "relative_difference_of_means_pct": 8.091184959717522,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 8.941870941614521,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.287158774978376,
+          "SGD2_higher_cell_count": 106,
+          "SLU2015_higher_cell_count": 44,
+          "equal_cell_count": 5
+        }
+      },
+      {
+        "code": "423661",
+        "metric": {
+          "n": 5137,
+          "area_ha": 321.0625,
+          "mean_SLU2015_tTS_ha": 44.6186003500282,
+          "mean_SGD2_tTS_ha": 54.29577612807274,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.677175778044536,
+          "relative_difference_of_means_pct": 21.688658322152897,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 10.957147235509767,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 13.016281299861184,
+          "SGD2_higher_cell_count": 4637,
+          "SLU2015_higher_cell_count": 499,
+          "equal_cell_count": 1
+        }
+      },
+      {
+        "code": "423662",
+        "metric": {
+          "n": 23589,
+          "area_ha": 1474.3125,
+          "mean_SLU2015_tTS_ha": 73.02915553827508,
+          "mean_SGD2_tTS_ha": 82.66599782316028,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 9.636842284885203,
+          "relative_difference_of_means_pct": 13.195883498658926,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.578960461636516,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 16.39258899360837,
+          "SGD2_higher_cell_count": 19134,
+          "SLU2015_higher_cell_count": 4452,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "423663",
+        "metric": {
+          "n": 11351,
+          "area_ha": 709.4375,
+          "mean_SLU2015_tTS_ha": 120.35123190343448,
+          "mean_SGD2_tTS_ha": 127.47270663586306,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 7.121474732428593,
+          "relative_difference_of_means_pct": 5.9172429062816825,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 17.787093183960174,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 22.40725704930326,
+          "SGD2_higher_cell_count": 7520,
+          "SLU2015_higher_cell_count": 3828,
+          "equal_cell_count": 3
+        }
+      },
+      {
+        "code": "423664",
+        "metric": {
+          "n": 251,
+          "area_ha": 15.6875,
+          "mean_SLU2015_tTS_ha": 178.70019920318725,
+          "mean_SGD2_tTS_ha": 198.98517933879717,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 20.284980135609903,
+          "relative_difference_of_means_pct": 11.351403202715684,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 25.765059756092818,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 31.037089765572336,
+          "SGD2_higher_cell_count": 210,
+          "SLU2015_higher_cell_count": 41,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "433641",
+        "metric": {
+          "n": 9,
+          "area_ha": 0.5625,
+          "mean_SLU2015_tTS_ha": 41.611111111111114,
+          "mean_SGD2_tTS_ha": 43.564444647894966,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 1.9533335367838542,
+          "relative_difference_of_means_pct": 4.694259500949182,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 8.722222222222221,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 10.352297771679057,
+          "SGD2_higher_cell_count": 4,
+          "SLU2015_higher_cell_count": 5,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "433642",
+        "metric": {
+          "n": 90,
+          "area_ha": 5.625,
+          "mean_SLU2015_tTS_ha": 61.93611111111111,
+          "mean_SGD2_tTS_ha": 67.25466673109267,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 5.318555619981554,
+          "relative_difference_of_means_pct": 8.587164296512354,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 8.970111083984374,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 11.726101734617568,
+          "SGD2_higher_cell_count": 62,
+          "SLU2015_higher_cell_count": 28,
+          "equal_cell_count": 0
+        }
+      },
+      {
+        "code": "433643",
+        "metric": {
+          "n": 5,
+          "area_ha": 0.3125,
+          "mean_SLU2015_tTS_ha": 100.8,
+          "mean_SGD2_tTS_ha": 113.04800262451172,
+          "mean_SGD2_minus_SLU2015_tTS_ha": 12.248002624511718,
+          "relative_difference_of_means_pct": 12.150796254475912,
+          "mean_absolute_product_difference_tTS_ha_not_field_MAE": 13.632002258300782,
+          "root_mean_square_product_difference_tTS_ha_not_field_RMSE": 16.13305000929919,
+          "SGD2_higher_cell_count": 4,
+          "SLU2015_higher_cell_count": 1,
+          "equal_cell_count": 0
+        }
+      }
+    ]
+  },
+  "labels": {
+    "species": [
+      "tall_ge60pct_volym",
+      "gran_ge60pct_volym",
+      "lov_ge60pct_volym",
+      "blandat_ingen_ge60pct",
+      "saknad_eller_ogiltig_artvolym"
+    ],
+    "height_raw": [
+      "0_69_raw",
+      "70_99_raw",
+      "100_149_raw",
+      "150_199_raw",
+      "200plus_raw",
+      "saknad_raw"
+    ]
+  },
+  "decision": "NO_FIELD_BIAS_NO_SOURCE_CORRECTION_NO_V4_AGE_AND_SPECIES_MODELED"
+}
