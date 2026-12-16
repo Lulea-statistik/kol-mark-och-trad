@@ -1,0 +1,55 @@
+name: SLU Forest Map 2000 original directory source gate 351
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_slu_forest_map_2000_351.py"
+      - "scripts/test_slu_forest_map_2000_351.py"
+      - "docs/biomassa-slu-skogskarta-2000-351.html"
+      - ".github/workflows/verify-slu-forest-2000-351.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test directory parser on synthetic HTML, no synthetic scientific data
+        run: |
+          python -m py_compile scripts/audit_slu_forest_map_2000_351.py scripts/test_slu_forest_map_2000_351.py
+          PYTHONPATH=scripts python scripts/test_slu_forest_map_2000_351.py --preflight
+      - name: Fetch genuine SLU 2000 Rt90 HTML file listing, not gigabyte rasters
+        run: |
+          mkdir -p /tmp/slu2000-351
+          python scripts/audit_slu_forest_map_2000_351.py --output /tmp/slu2000-351/slu_forest_map_2000_351.json
+      - name: Verify genuine file inventory and 2003 landcover hard-stop
+        run: |
+          PYTHONPATH=scripts python scripts/test_slu_forest_map_2000_351.py --report /tmp/slu2000-351/slu_forest_map_2000_351.json
+      - name: Archive directory inventory only
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-live-slu2000-directory-351
+          path: /tmp/slu2000-351/slu_forest_map_2000_351.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish only CI-verified live catalogue inventory to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/slu2000-351/slu_forest_map_2000_351.json docs/data/slu_forest_map_2000_351.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/slu_forest_map_2000_351.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive live SLU2000 original directory catalogue 351 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_351_NO_PUSH"
+          fi
