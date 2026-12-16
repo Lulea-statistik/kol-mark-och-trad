@@ -1,0 +1,1266 @@
+{
+  "status": "VERIFIED_PR346_REAL_AGGREGATE_MATCH_THRESHOLD_LOBO_347_NOT_CAUSAL",
+  "source_file": "docs/data/matched_biomass_species_height_346.json",
+  "source_status": "REAL_MATCHED_SPECIES_HEIGHT_AGE_BLOCK_PRODUCT_DIAGNOSTIC_346_NO_CAUSAL_OR_FIELD_TRUTH",
+  "source_345_status": "REAL_PAIRED_SPECIES_VOLUME_DOMINANCE_RAW_HEIGHT_PRODUCT_DIFFERENCES_345_NO_FIELD_TRUTH",
+  "input_is_verified_real_pixel_aggregate_not_new_raster_run": true,
+  "original_raster_grid_crs": "EPSG:3006",
+  "original_raster_grid_cell_size_m": 25,
+  "original_20km_blocks": 17,
+  "locked_population_cells": 1286044,
+  "source_full_joint_strata": 1284,
+  "thresholds": [
+    10,
+    30,
+    50,
+    100
+  ],
+  "same_matching_covariates_all_thresholds": [
+    "20km_block",
+    "modelled_age2010_class",
+    "SLU2015_raw_HGV_class"
+  ],
+  "all_four_species_required_in_each_stratum": true,
+  "standardization_uses_identical_pooled_stratum_weights": true,
+  "unknown_species_excluded_only_from_matching_not_total": true,
+  "selection_and_standardization_are_descriptive_not_causal": true,
+  "LOBO_range_is_not_confidence_interval": true,
+  "original_2010_age_is_field_age": false,
+  "original_HGV_raw_values_proven_metres": false,
+  "field_error_accuracy_estimated": false,
+  "true_growth_inferred": false,
+  "A0_A1_A2_physical_ranking_authorized": false,
+  "V4_authorized": false,
+  "V2_V3_changed": false,
+  "sensitivity": [
+    {
+      "threshold": 10,
+      "excluded_block": null,
+      "matched_strata": 62,
+      "matched_cells": 769363,
+      "matched_fraction_full": 0.5982400291125343,
+      "matched_20km_blocks": 14,
+      "estimable": true,
+      "species": [
+        {
+          "species_code": 0,
+          "species": "Tall",
+          "full_species_cells": 478469,
+          "common_support_species_cells": 290797,
+          "common_support_fraction_of_species": 0.6077656023692235,
+          "unadjusted_full_tTS_ha": 2.3267433127019577,
+          "unadjusted_common_support_tTS_ha": 1.0938681286264131,
+          "standardized_common_support_tTS_ha": 0.6929125086396292,
+          "selection_contrast_common_minus_full_tTS_ha": -1.2328751840755445,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.400955619986784,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 1,
+          "species": "Gran",
+          "full_species_cells": 20735,
+          "common_support_species_cells": 13502,
+          "common_support_fraction_of_species": 0.6511695201350374,
+          "unadjusted_full_tTS_ha": 9.89696365611249,
+          "unadjusted_common_support_tTS_ha": 9.772784334980035,
+          "standardized_common_support_tTS_ha": 12.756766402064722,
+          "selection_contrast_common_minus_full_tTS_ha": -0.12417932113245556,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": 2.9839820670846873,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 2,
+          "species": "Lov",
+          "full_species_cells": 159317,
+          "common_support_species_cells": 51821,
+          "common_support_fraction_of_species": 0.3252697452249289,
+          "unadjusted_full_tTS_ha": 10.564629792758545,
+          "unadjusted_common_support_tTS_ha": 9.453761925970339,
+          "standardized_common_support_tTS_ha": 8.274747622251253,
+          "selection_contrast_common_minus_full_tTS_ha": -1.1108678667882064,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -1.1790143037190859,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 3,
+          "species": "Blandad",
+          "full_species_cells": 626364,
+          "common_support_species_cells": 413243,
+          "common_support_fraction_of_species": 0.6597489638612691,
+          "unadjusted_full_tTS_ha": 11.576531553935729,
+          "unadjusted_common_support_tTS_ha": 11.327312466672266,
+          "standardized_common_support_tTS_ha": 11.244329741189375,
+          "selection_contrast_common_minus_full_tTS_ha": -0.2492190872634623,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.08298272548289098,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        }
+      ],
+      "contrasts_to_pine": [
+        {
+          "species": "Gran",
+          "standardized_minus_tall_tTS_ha": 12.063853893425092
+        },
+        {
+          "species": "Lov",
+          "standardized_minus_tall_tTS_ha": 7.581835113611624
+        },
+        {
+          "species": "Blandad",
+          "standardized_minus_tall_tTS_ha": 10.551417232549746
+        }
+      ],
+      "leave_one_20km_block_out": {
+        "evaluated_blocks": 17,
+        "estimable_exclusions": 17,
+        "results": [
+          {
+            "excluded_20km_block": "39364",
+            "matched_strata": 55,
+            "matched_cells": 734080,
+            "matched_fraction_full": 0.5708047314088787,
+            "standardized_tTS_ha_by_species": [
+              0.5669755005490249,
+              12.45778802288887,
+              8.065550836288601,
+              11.040631451622257
+            ],
+            "blandad_minus_tall_tTS_ha": 10.473655951073232
+          },
+          {
+            "excluded_20km_block": "39365",
+            "matched_strata": 62,
+            "matched_cells": 769363,
+            "matched_fraction_full": 0.5982400291125343,
+            "standardized_tTS_ha_by_species": [
+              0.6929125086396292,
+              12.756766402064722,
+              8.274747622251253,
+              11.244329741189375
+            ],
+            "blandad_minus_tall_tTS_ha": 10.551417232549746
+          },
+          {
+            "excluded_20km_block": "40363",
+            "matched_strata": 61,
+            "matched_cells": 767308,
+            "matched_fraction_full": 0.5966421055578192,
+            "standardized_tTS_ha_by_species": [
+              0.6920250073578909,
+              12.782272899559809,
+              8.345872478552426,
+              11.26767045821397
+            ],
+            "blandad_minus_tall_tTS_ha": 10.57564545085608
+          },
+          {
+            "excluded_20km_block": "40364",
+            "matched_strata": 55,
+            "matched_cells": 626681,
+            "matched_fraction_full": 0.48729359182111964,
+            "standardized_tTS_ha_by_species": [
+              0.5974137446914226,
+              12.57508430663321,
+              8.781375126865722,
+              11.441382098462336
+            ],
+            "blandad_minus_tall_tTS_ha": 10.843968353770913
+          },
+          {
+            "excluded_20km_block": "40365",
+            "matched_strata": 58,
+            "matched_cells": 742455,
+            "matched_fraction_full": 0.5773169502754183,
+            "standardized_tTS_ha_by_species": [
+              0.9727151577361516,
+              12.822953312424753,
+              8.521654496725047,
+              11.331172653080925
+            ],
+            "blandad_minus_tall_tTS_ha": 10.358457495344773
+          },
+          {
+            "excluded_20km_block": "40366",
+            "matched_strata": 57,
+            "matched_cells": 737977,
+            "matched_fraction_full": 0.5738349543250464,
+            "standardized_tTS_ha_by_species": [
+              0.6998191738937245,
+              12.790729760039339,
+              8.547388149968361,
+              11.30153493629638
+            ],
+            "blandad_minus_tall_tTS_ha": 10.601715762402655
+          },
+          {
+            "excluded_20km_block": "40367",
+            "matched_strata": 61,
+            "matched_cells": 766718,
+            "matched_fraction_full": 0.596183334318266,
+            "standardized_tTS_ha_by_species": [
+              0.6884827722584892,
+              12.75020657560328,
+              8.230873530089788,
+              11.22898310685289
+            ],
+            "blandad_minus_tall_tTS_ha": 10.540500334594402
+          },
+          {
+            "excluded_20km_block": "41363",
+            "matched_strata": 58,
+            "matched_cells": 752919,
+            "matched_fraction_full": 0.5854535303613251,
+            "standardized_tTS_ha_by_species": [
+              0.7970169547454876,
+              12.954455448541124,
+              8.434166204376234,
+              11.417919700150234
+            ],
+            "blandad_minus_tall_tTS_ha": 10.620902745404747
+          },
+          {
+            "excluded_20km_block": "41364",
+            "matched_strata": 52,
+            "matched_cells": 632628,
+            "matched_fraction_full": 0.49191785040014185,
+            "standardized_tTS_ha_by_species": [
+              1.5233264594567457,
+              12.220785969577243,
+              7.349825492365778,
+              11.017434643298524
+            ],
+            "blandad_minus_tall_tTS_ha": 9.494108183841778
+          },
+          {
+            "excluded_20km_block": "41365",
+            "matched_strata": 56,
+            "matched_cells": 628869,
+            "matched_fraction_full": 0.48899493329932725,
+            "standardized_tTS_ha_by_species": [
+              0.6688467874673082,
+              13.23848116081557,
+              8.483831658928468,
+              11.355766140910337
+            ],
+            "blandad_minus_tall_tTS_ha": 10.68691935344303
+          },
+          {
+            "excluded_20km_block": "41366",
+            "matched_strata": 56,
+            "matched_cells": 624928,
+            "matched_fraction_full": 0.48593049693478607,
+            "standardized_tTS_ha_by_species": [
+              -0.014545650881933875,
+              12.390968175610844,
+              8.52518440217788,
+              10.994815841081715
+            ],
+            "blandad_minus_tall_tTS_ha": 11.009361491963649
+          },
+          {
+            "excluded_20km_block": "41367",
+            "matched_strata": 59,
+            "matched_cells": 739591,
+            "matched_fraction_full": 0.5750899658176548,
+            "standardized_tTS_ha_by_species": [
+              0.7212355305003922,
+              12.882694861807932,
+              8.335825439654071,
+              11.313849800276003
+            ],
+            "blandad_minus_tall_tTS_ha": 10.592614269775611
+          },
+          {
+            "excluded_20km_block": "42363",
+            "matched_strata": 62,
+            "matched_cells": 769363,
+            "matched_fraction_full": 0.5982400291125343,
+            "standardized_tTS_ha_by_species": [
+              0.6929125086396292,
+              12.756766402064722,
+              8.274747622251253,
+              11.244329741189375
+            ],
+            "blandad_minus_tall_tTS_ha": 10.551417232549746
+          },
+          {
+            "excluded_20km_block": "42364",
+            "matched_strata": 59,
+            "matched_cells": 741547,
+            "matched_fraction_full": 0.5766109091135295,
+            "standardized_tTS_ha_by_species": [
+              0.5834311056845568,
+              12.927817170414558,
+              7.984368898479612,
+              11.220259503479474
+            ],
+            "blandad_minus_tall_tTS_ha": 10.636828397794917
+          },
+          {
+            "excluded_20km_block": "42365",
+            "matched_strata": 59,
+            "matched_cells": 756135,
+            "matched_fraction_full": 0.5879542224060763,
+            "standardized_tTS_ha_by_species": [
+              0.6355967287771442,
+              12.915444808906255,
+              8.19739859615986,
+              11.253929214502975
+            ],
+            "blandad_minus_tall_tTS_ha": 10.61833248572583
+          },
+          {
+            "excluded_20km_block": "42366",
+            "matched_strata": 60,
+            "matched_cells": 749883,
+            "matched_fraction_full": 0.5830928024235563,
+            "standardized_tTS_ha_by_species": [
+              0.5603991655590163,
+              12.784128553591913,
+              8.056543121172233,
+              11.205751010031262
+            ],
+            "blandad_minus_tall_tTS_ha": 10.645351844472247
+          },
+          {
+            "excluded_20km_block": "43364",
+            "matched_strata": 62,
+            "matched_cells": 769363,
+            "matched_fraction_full": 0.5982400291125343,
+            "standardized_tTS_ha_by_species": [
+              0.6929125086396292,
+              12.756766402064722,
+              8.274747622251253,
+              11.244329741189375
+            ],
+            "blandad_minus_tall_tTS_ha": 10.551417232549746
+          }
+        ],
+        "blandad_minus_tall_min_tTS_ha": 9.494108183841778,
+        "blandad_minus_tall_max_tTS_ha": 11.009361491963649,
+        "range_is_statistical_confidence_interval": false
+      }
+    },
+    {
+      "threshold": 30,
+      "excluded_block": null,
+      "matched_strata": 32,
+      "matched_cells": 541413,
+      "matched_fraction_full": 0.42099103918683967,
+      "matched_20km_blocks": 10,
+      "estimable": true,
+      "species": [
+        {
+          "species_code": 0,
+          "species": "Tall",
+          "full_species_cells": 478469,
+          "common_support_species_cells": 189242,
+          "common_support_fraction_of_species": 0.39551569694170363,
+          "unadjusted_full_tTS_ha": 2.3267433127019577,
+          "unadjusted_common_support_tTS_ha": 0.6672955533178104,
+          "standardized_common_support_tTS_ha": 0.13808542787038436,
+          "selection_contrast_common_minus_full_tTS_ha": -1.6594477593841472,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.5292101254474261,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 1,
+          "species": "Gran",
+          "full_species_cells": 20735,
+          "common_support_species_cells": 11813,
+          "common_support_fraction_of_species": 0.5697130455751146,
+          "unadjusted_full_tTS_ha": 9.89696365611249,
+          "unadjusted_common_support_tTS_ha": 9.524137981131913,
+          "standardized_common_support_tTS_ha": 12.939792186720016,
+          "selection_contrast_common_minus_full_tTS_ha": -0.37282567498057695,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": 3.415654205588103,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 2,
+          "species": "Lov",
+          "full_species_cells": 159317,
+          "common_support_species_cells": 29735,
+          "common_support_fraction_of_species": 0.18664047151277013,
+          "unadjusted_full_tTS_ha": 10.564629792758545,
+          "unadjusted_common_support_tTS_ha": 9.442591623211982,
+          "standardized_common_support_tTS_ha": 7.850138142290162,
+          "selection_contrast_common_minus_full_tTS_ha": -1.1220381695465633,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -1.5924534809218196,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 3,
+          "species": "Blandad",
+          "full_species_cells": 626364,
+          "common_support_species_cells": 310623,
+          "common_support_fraction_of_species": 0.49591451615993254,
+          "unadjusted_full_tTS_ha": 11.576531553935729,
+          "unadjusted_common_support_tTS_ha": 11.429446958400309,
+          "standardized_common_support_tTS_ha": 11.422900457457553,
+          "selection_contrast_common_minus_full_tTS_ha": -0.14708459553541964,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.006546500942755884,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        }
+      ],
+      "contrasts_to_pine": [
+        {
+          "species": "Gran",
+          "standardized_minus_tall_tTS_ha": 12.801706758849631
+        },
+        {
+          "species": "Lov",
+          "standardized_minus_tall_tTS_ha": 7.7120527144197775
+        },
+        {
+          "species": "Blandad",
+          "standardized_minus_tall_tTS_ha": 11.284815029587168
+        }
+      ],
+      "leave_one_20km_block_out": {
+        "evaluated_blocks": 17,
+        "estimable_exclusions": 17,
+        "results": [
+          {
+            "excluded_20km_block": "39364",
+            "matched_strata": 29,
+            "matched_cells": 519977,
+            "matched_fraction_full": 0.40432286920198685,
+            "standardized_tTS_ha_by_species": [
+              -0.045147939550679916,
+              12.662383271931605,
+              7.5720812215311915,
+              11.228658686155716
+            ],
+            "blandad_minus_tall_tTS_ha": 11.273806625706396
+          },
+          {
+            "excluded_20km_block": "39365",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          },
+          {
+            "excluded_20km_block": "40363",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          },
+          {
+            "excluded_20km_block": "40364",
+            "matched_strata": 29,
+            "matched_cells": 482879,
+            "matched_fraction_full": 0.375476266752926,
+            "standardized_tTS_ha_by_species": [
+              0.4541358158427006,
+              12.980839968460058,
+              8.38337208048438,
+              11.753174890651538
+            ],
+            "blandad_minus_tall_tTS_ha": 11.299039074808837
+          },
+          {
+            "excluded_20km_block": "40365",
+            "matched_strata": 30,
+            "matched_cells": 518054,
+            "matched_fraction_full": 0.40282758599239216,
+            "standardized_tTS_ha_by_species": [
+              0.47333014197896806,
+              13.086130108309229,
+              8.194144871221352,
+              11.556989309925639
+            ],
+            "blandad_minus_tall_tTS_ha": 11.08365916794667
+          },
+          {
+            "excluded_20km_block": "40366",
+            "matched_strata": 29,
+            "matched_cells": 524901,
+            "matched_fraction_full": 0.40815166510632606,
+            "standardized_tTS_ha_by_species": [
+              0.172689416439171,
+              13.01525836462215,
+              8.286198775551318,
+              11.53555300633432
+            ],
+            "blandad_minus_tall_tTS_ha": 11.362863589895149
+          },
+          {
+            "excluded_20km_block": "40367",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          },
+          {
+            "excluded_20km_block": "41363",
+            "matched_strata": 31,
+            "matched_cells": 537859,
+            "matched_fraction_full": 0.4182275256523105,
+            "standardized_tTS_ha_by_species": [
+              0.19487802846518465,
+              13.019668746112849,
+              7.905825994010537,
+              11.489750964844143
+            ],
+            "blandad_minus_tall_tTS_ha": 11.294872936378958
+          },
+          {
+            "excluded_20km_block": "41364",
+            "matched_strata": 25,
+            "matched_cells": 418115,
+            "matched_fraction_full": 0.3251171810606791,
+            "standardized_tTS_ha_by_species": [
+              1.1213828656099287,
+              12.378442585522599,
+              6.600166588001959,
+              11.074151722238867
+            ],
+            "blandad_minus_tall_tTS_ha": 9.952768856628937
+          },
+          {
+            "excluded_20km_block": "41365",
+            "matched_strata": 27,
+            "matched_cells": 407199,
+            "matched_fraction_full": 0.31662913555057215,
+            "standardized_tTS_ha_by_species": [
+              -0.13984417159218104,
+              13.792659472646237,
+              7.98931364040786,
+              11.635758010095184
+            ],
+            "blandad_minus_tall_tTS_ha": 11.775602181687365
+          },
+          {
+            "excluded_20km_block": "41366",
+            "matched_strata": 27,
+            "matched_cells": 401819,
+            "matched_fraction_full": 0.31244576390854434,
+            "standardized_tTS_ha_by_species": [
+              -1.0843555260882747,
+              12.531963509252437,
+              8.056007168293352,
+              11.097073058014258
+            ],
+            "blandad_minus_tall_tTS_ha": 12.181428584102534
+          },
+          {
+            "excluded_20km_block": "41367",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          },
+          {
+            "excluded_20km_block": "42363",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          },
+          {
+            "excluded_20km_block": "42364",
+            "matched_strata": 30,
+            "matched_cells": 525391,
+            "matched_fraction_full": 0.40853267850866687,
+            "standardized_tTS_ha_by_species": [
+              0.00532572128047633,
+              12.909255598551587,
+              7.6060442630304115,
+              11.353595843351066
+            ],
+            "blandad_minus_tall_tTS_ha": 11.34827012207059
+          },
+          {
+            "excluded_20km_block": "42365",
+            "matched_strata": 31,
+            "matched_cells": 536523,
+            "matched_fraction_full": 0.41718868094715267,
+            "standardized_tTS_ha_by_species": [
+              0.10690335400351837,
+              13.002004881680271,
+              7.7784229873356985,
+              11.429318023301759
+            ],
+            "blandad_minus_tall_tTS_ha": 11.32241466929824
+          },
+          {
+            "excluded_20km_block": "42366",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          },
+          {
+            "excluded_20km_block": "43364",
+            "matched_strata": 32,
+            "matched_cells": 541413,
+            "matched_fraction_full": 0.42099103918683967,
+            "standardized_tTS_ha_by_species": [
+              0.13808542787038436,
+              12.939792186720016,
+              7.850138142290162,
+              11.422900457457553
+            ],
+            "blandad_minus_tall_tTS_ha": 11.284815029587168
+          }
+        ],
+        "blandad_minus_tall_min_tTS_ha": 9.952768856628937,
+        "blandad_minus_tall_max_tTS_ha": 12.181428584102534,
+        "range_is_statistical_confidence_interval": false
+      }
+    },
+    {
+      "threshold": 50,
+      "excluded_block": null,
+      "matched_strata": 16,
+      "matched_cells": 317960,
+      "matched_fraction_full": 0.24723881920058724,
+      "matched_20km_blocks": 7,
+      "estimable": true,
+      "species": [
+        {
+          "species_code": 0,
+          "species": "Tall",
+          "full_species_cells": 478469,
+          "common_support_species_cells": 96254,
+          "common_support_fraction_of_species": 0.20117081775412826,
+          "unadjusted_full_tTS_ha": 2.3267433127019577,
+          "unadjusted_common_support_tTS_ha": -0.9368289798379879,
+          "standardized_common_support_tTS_ha": -1.5266580483038434,
+          "selection_contrast_common_minus_full_tTS_ha": -3.2635722925399455,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.5898290684658556,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 1,
+          "species": "Gran",
+          "full_species_cells": 20735,
+          "common_support_species_cells": 10398,
+          "common_support_fraction_of_species": 0.5014709428502532,
+          "unadjusted_full_tTS_ha": 9.89696365611249,
+          "unadjusted_common_support_tTS_ha": 9.321572455059314,
+          "standardized_common_support_tTS_ha": 11.95907519931611,
+          "selection_contrast_common_minus_full_tTS_ha": -0.5753912010531756,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": 2.637502744256796,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 2,
+          "species": "Lov",
+          "full_species_cells": 159317,
+          "common_support_species_cells": 18095,
+          "common_support_fraction_of_species": 0.11357858860008661,
+          "unadjusted_full_tTS_ha": 10.564629792758545,
+          "unadjusted_common_support_tTS_ha": 7.564980259617576,
+          "standardized_common_support_tTS_ha": 6.631751782388357,
+          "selection_contrast_common_minus_full_tTS_ha": -2.9996495331409694,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.9332284772292185,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 3,
+          "species": "Blandad",
+          "full_species_cells": 626364,
+          "common_support_species_cells": 193213,
+          "common_support_fraction_of_species": 0.30846760030908543,
+          "unadjusted_full_tTS_ha": 11.576531553935729,
+          "unadjusted_common_support_tTS_ha": 10.784842668936404,
+          "standardized_common_support_tTS_ha": 10.866690512538872,
+          "selection_contrast_common_minus_full_tTS_ha": -0.7916888849993242,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": 0.08184784360246766,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        }
+      ],
+      "contrasts_to_pine": [
+        {
+          "species": "Gran",
+          "standardized_minus_tall_tTS_ha": 13.485733247619955
+        },
+        {
+          "species": "Lov",
+          "standardized_minus_tall_tTS_ha": 8.1584098306922
+        },
+        {
+          "species": "Blandad",
+          "standardized_minus_tall_tTS_ha": 12.393348560842716
+        }
+      ],
+      "leave_one_20km_block_out": {
+        "evaluated_blocks": 17,
+        "estimable_exclusions": 17,
+        "results": [
+          {
+            "excluded_20km_block": "39364",
+            "matched_strata": 14,
+            "matched_cells": 303072,
+            "matched_fraction_full": 0.23566223239640324,
+            "standardized_tTS_ha_by_species": [
+              -1.7989484860412157,
+              11.64373448012919,
+              6.3559389028781474,
+              10.67515374060855
+            ],
+            "blandad_minus_tall_tTS_ha": 12.474102226649766
+          },
+          {
+            "excluded_20km_block": "39365",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "40363",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "40364",
+            "matched_strata": 14,
+            "matched_cells": 260414,
+            "matched_fraction_full": 0.20249229419833226,
+            "standardized_tTS_ha_by_species": [
+              -1.3367896766466392,
+              11.856913006663346,
+              7.3725473488996816,
+              11.380264667808325
+            ],
+            "blandad_minus_tall_tTS_ha": 12.717054344454963
+          },
+          {
+            "excluded_20km_block": "40365",
+            "matched_strata": 14,
+            "matched_cells": 294601,
+            "matched_fraction_full": 0.22907536600613976,
+            "standardized_tTS_ha_by_species": [
+              -1.0691303336563902,
+              12.13864817266722,
+              7.140079231951572,
+              11.058382863458064
+            ],
+            "blandad_minus_tall_tTS_ha": 12.127513197114455
+          },
+          {
+            "excluded_20km_block": "40366",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "40367",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "41363",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "41364",
+            "matched_strata": 12,
+            "matched_cells": 259888,
+            "matched_fraction_full": 0.20208328797459496,
+            "standardized_tTS_ha_by_species": [
+              -0.13236278613421396,
+              12.014479791194356,
+              5.435588837467027,
+              10.717274232263852
+            ],
+            "blandad_minus_tall_tTS_ha": 10.849637018398067
+          },
+          {
+            "excluded_20km_block": "41365",
+            "matched_strata": 13,
+            "matched_cells": 215937,
+            "matched_fraction_full": 0.1679079409413675,
+            "standardized_tTS_ha_by_species": [
+              -2.6013698504032345,
+              12.678803150015764,
+              6.179243912647754,
+              10.938847565212624
+            ],
+            "blandad_minus_tall_tTS_ha": 13.540217415615858
+          },
+          {
+            "excluded_20km_block": "41366",
+            "matched_strata": 14,
+            "matched_cells": 265078,
+            "matched_fraction_full": 0.20611891972591917,
+            "standardized_tTS_ha_by_species": [
+              -2.182424522467397,
+              11.483691152037858,
+              7.545771283561515,
+              10.470374792477049
+            ],
+            "blandad_minus_tall_tTS_ha": 12.652799314944446
+          },
+          {
+            "excluded_20km_block": "41367",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "42363",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "42364",
+            "matched_strata": 15,
+            "matched_cells": 308770,
+            "matched_fraction_full": 0.2400928739607665,
+            "standardized_tTS_ha_by_species": [
+              -1.7150513381316472,
+              12.04157025900723,
+              6.331265904092476,
+              10.854187592586907
+            ],
+            "blandad_minus_tall_tTS_ha": 12.569238930718555
+          },
+          {
+            "excluded_20km_block": "42365",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "42366",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          },
+          {
+            "excluded_20km_block": "43364",
+            "matched_strata": 16,
+            "matched_cells": 317960,
+            "matched_fraction_full": 0.24723881920058724,
+            "standardized_tTS_ha_by_species": [
+              -1.5266580483038434,
+              11.95907519931611,
+              6.631751782388357,
+              10.866690512538872
+            ],
+            "blandad_minus_tall_tTS_ha": 12.393348560842716
+          }
+        ],
+        "blandad_minus_tall_min_tTS_ha": 10.849637018398067,
+        "blandad_minus_tall_max_tTS_ha": 13.540217415615858,
+        "range_is_statistical_confidence_interval": false
+      }
+    },
+    {
+      "threshold": 100,
+      "excluded_block": null,
+      "matched_strata": 8,
+      "matched_cells": 163535,
+      "matched_fraction_full": 0.12716127908531902,
+      "matched_20km_blocks": 6,
+      "estimable": true,
+      "species": [
+        {
+          "species_code": 0,
+          "species": "Tall",
+          "full_species_cells": 478469,
+          "common_support_species_cells": 42463,
+          "common_support_fraction_of_species": 0.08874765136299322,
+          "unadjusted_full_tTS_ha": 2.3267433127019577,
+          "unadjusted_common_support_tTS_ha": -1.7641874730434004,
+          "standardized_common_support_tTS_ha": -2.350633801453716,
+          "selection_contrast_common_minus_full_tTS_ha": -4.090930785745358,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.5864463284103156,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 1,
+          "species": "Gran",
+          "full_species_cells": 20735,
+          "common_support_species_cells": 5017,
+          "common_support_fraction_of_species": 0.24195804195804196,
+          "unadjusted_full_tTS_ha": 9.89696365611249,
+          "unadjusted_common_support_tTS_ha": 8.938344581350046,
+          "standardized_common_support_tTS_ha": 12.561345776726352,
+          "selection_contrast_common_minus_full_tTS_ha": -0.9586190747624439,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": 3.6230011953763057,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 2,
+          "species": "Lov",
+          "full_species_cells": 159317,
+          "common_support_species_cells": 10243,
+          "common_support_fraction_of_species": 0.06429320160434857,
+          "unadjusted_full_tTS_ha": 10.564629792758545,
+          "unadjusted_common_support_tTS_ha": 5.12456071348869,
+          "standardized_common_support_tTS_ha": 6.11910140527749,
+          "selection_contrast_common_minus_full_tTS_ha": -5.440069079269855,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": 0.9945406917888002,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        },
+        {
+          "species_code": 3,
+          "species": "Blandad",
+          "full_species_cells": 626364,
+          "common_support_species_cells": 105812,
+          "common_support_fraction_of_species": 0.16893052602001393,
+          "unadjusted_full_tTS_ha": 11.576531553935729,
+          "unadjusted_common_support_tTS_ha": 9.897633442922142,
+          "standardized_common_support_tTS_ha": 9.807498986965006,
+          "selection_contrast_common_minus_full_tTS_ha": -1.678898111013586,
+          "standardization_contrast_standardized_minus_common_raw_tTS_ha": -0.09013445595713598,
+          "sum_of_two_contrasts_equals_standardized_minus_full": true
+        }
+      ],
+      "contrasts_to_pine": [
+        {
+          "species": "Gran",
+          "standardized_minus_tall_tTS_ha": 14.911979578180068
+        },
+        {
+          "species": "Lov",
+          "standardized_minus_tall_tTS_ha": 8.469735206731206
+        },
+        {
+          "species": "Blandad",
+          "standardized_minus_tall_tTS_ha": 12.158132788418722
+        }
+      ],
+      "leave_one_20km_block_out": {
+        "evaluated_blocks": 17,
+        "estimable_exclusions": 17,
+        "results": [
+          {
+            "excluded_20km_block": "39364",
+            "matched_strata": 7,
+            "matched_cells": 159026,
+            "matched_fraction_full": 0.12365517820541132,
+            "standardized_tTS_ha_by_species": [
+              -2.377405174373717,
+              12.356297291589964,
+              6.037547288792195,
+              9.678269638991331
+            ],
+            "blandad_minus_tall_tTS_ha": 12.055674813365048
+          },
+          {
+            "excluded_20km_block": "39365",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "40363",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "40364",
+            "matched_strata": 6,
+            "matched_cells": 105989,
+            "matched_fraction_full": 0.08241475408306403,
+            "standardized_tTS_ha_by_species": [
+              -2.3315009344016953,
+              12.637332883031458,
+              7.660889308326465,
+              10.494265203644714
+            ],
+            "blandad_minus_tall_tTS_ha": 12.82576613804641
+          },
+          {
+            "excluded_20km_block": "40365",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "40366",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "40367",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "41363",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "41364",
+            "matched_strata": 7,
+            "matched_cells": 145896,
+            "matched_fraction_full": 0.11344557417942154,
+            "standardized_tTS_ha_by_species": [
+              -1.5379389621556894,
+              12.227986689361261,
+              5.22488961984181,
+              9.31028653038841
+            ],
+            "blandad_minus_tall_tTS_ha": 10.848225492544099
+          },
+          {
+            "excluded_20km_block": "41365",
+            "matched_strata": 6,
+            "matched_cells": 105693,
+            "matched_fraction_full": 0.0821845908849153,
+            "standardized_tTS_ha_by_species": [
+              -2.386246010487156,
+              14.507215871895681,
+              6.685023410171893,
+              10.543193960171092
+            ],
+            "blandad_minus_tall_tTS_ha": 12.929439970658247
+          },
+          {
+            "excluded_20km_block": "41366",
+            "matched_strata": 7,
+            "matched_cells": 146726,
+            "matched_fraction_full": 0.11409096422828457,
+            "standardized_tTS_ha_by_species": [
+              -2.669820318426004,
+              11.447148471827326,
+              6.2397131350569515,
+              9.508568723933346
+            ],
+            "blandad_minus_tall_tTS_ha": 12.178389042359349
+          },
+          {
+            "excluded_20km_block": "41367",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "42363",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "42364",
+            "matched_strata": 7,
+            "matched_cells": 154345,
+            "matched_fraction_full": 0.12001533384549828,
+            "standardized_tTS_ha_by_species": [
+              -2.7765791399588715,
+              12.762239010632387,
+              5.487449705468176,
+              9.71942035329633
+            ],
+            "blandad_minus_tall_tTS_ha": 12.495999493255201
+          },
+          {
+            "excluded_20km_block": "42365",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "42366",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          },
+          {
+            "excluded_20km_block": "43364",
+            "matched_strata": 8,
+            "matched_cells": 163535,
+            "matched_fraction_full": 0.12716127908531902,
+            "standardized_tTS_ha_by_species": [
+              -2.350633801453716,
+              12.561345776726352,
+              6.11910140527749,
+              9.807498986965006
+            ],
+            "blandad_minus_tall_tTS_ha": 12.158132788418722
+          }
+        ],
+        "blandad_minus_tall_min_tTS_ha": 10.848225492544099,
+        "blandad_minus_tall_max_tTS_ha": 12.929439970658247,
+        "range_is_statistical_confidence_interval": false
+      }
+    }
+  ],
+  "decision": "NO_FIELD_VALIDATION_NO_CAUSAL_SOURCE_CORRECTION_NO_V4"
+}
