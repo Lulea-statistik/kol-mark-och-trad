@@ -28,7 +28,7 @@ jobs:
           source=json.loads(Path("docs/data/biomass_full_forest_locked_anchor_backcast_275.json").read_text())
           html=Path("docs/biomassa-produktdifferenser-20km.html").read_text()
           index=Path("docs/index.html").read_text()
-          assert source["status"]=="REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275"
+          assert source["status"]=="REAL_FULL_CITY_LOCKED_DUAL_ANCHOR_2015_2018_HARVEST_FREE_SENSITIVITY_275_NOT_PHYSICAL_GROWTH"
           assert source["analysis_crs"]=="EPSG:3006" and source["cell_size_m"]==25
           blocks=source["geographic_20km_blocks"]
           assert len(blocks)==17
