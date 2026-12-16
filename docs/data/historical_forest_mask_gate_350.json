@@ -1,0 +1,332 @@
+{
+  "status": "SOURCE_VERIFIED_2003_2018_FOREST_MASK_IDENTIFIABILITY_HARVEST_EVENT_CONTEXT_350_NOT_FOREST_CHANGE",
+  "analysis_start_year": 2003,
+  "analysis_end_year": 2018,
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_NMD2018_source_res_m": 10,
+  "full_Lulea_target_grid_cells": 7926380,
+  "NMD2018_strict_forest_cells": 1425058,
+  "NMD2018_strict_forest_ha": 89066.125,
+  "NMD2018_forest_is_2003_forest": false,
+  "anchor_2015_and_SGD2_joint_forest_valid_cells": 1298054,
+  "fixed_A0_A2_without_registered_harvest_cells": 1286044,
+  "dated_harvest_spatial_union_cells_whole_municipal_grid": 236775,
+  "dated_harvest_spatial_union_ha_whole_municipal_grid": 14798.4375,
+  "dated_harvest_events_in_multiple_years_cells": 812,
+  "undated_harvest_event_cells_whole_municipal_grid": 659,
+  "annual_event_hectares_sum_with_possible_repeat_events": 14849.1875,
+  "registered_harvest_2003_event_ha": 1134.1875,
+  "registered_harvest_2018_event_ha": 840.875,
+  "annually_observed_forest_loss_or_gain_ha": null,
+  "confirmed_2003_forest_ha": null,
+  "confirmed_2003_to_2018_forest_area_change_ha": null,
+  "forest_reforested_from_2003_ha": null,
+  "forest_converted_to_other_land_use_ha": null,
+  "replanting_regeneration_event_cannot_be_proven_from_harvest_polygon": true,
+  "can_infer_2003_forest_from_2010_kNN_biomass_presence": false,
+  "historical_forest_2003_mask_source_verified": false,
+  "year_2000_2002_harvest_history_in_scope": false,
+  "original_raster_reprojection_claimed_in_this_aggregate_only_audit": false,
+  "original_NMD2018_10m_to_25m_reprojection_verified_in_upstream": true,
+  "dated_event_source_is_census_of_all_legal_and_unreported_cuts": false,
+  "source_modelled_biomass_is_measured_forest_cover": false,
+  "no_original_new_raster_pixels_emitted": true,
+  "physical_V4_authorized": false,
+  "V2_V3_changed": false,
+  "historical_source_inventory": [
+    {
+      "source_id": "2010_biomass_original",
+      "kind": "modelled_biomass",
+      "nominal_year": 2010,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/BIOMASS_XX_P_10.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "2015_total_volume",
+      "kind": "modelled_volume",
+      "nominal_year": 2015,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2015/data/VolTot_leaf.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "2015_pine_volume",
+      "kind": "modelled_pine_volume",
+      "nominal_year": 2015,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2015/data/TallVol_leaf.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "2015_spruce_volume",
+      "kind": "modelled_spruce_volume",
+      "nominal_year": 2015,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2015/data/GranVol_leaf.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "2015_deciduous_volume",
+      "kind": "modelled_deciduous_volume",
+      "nominal_year": 2015,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2015/data/LovVol_leaf.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "2015_diameter",
+      "kind": "modelled_DGV",
+      "nominal_year": 2015,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2015/data/DGV_leaf.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "2015_height",
+      "kind": "modelled_height",
+      "nominal_year": 2015,
+      "original_url": "https://gis.slu.se/data/slu_forest_map/2015/data/HGV_leaf.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "omdrev2_volume",
+      "kind": "modelled_volume",
+      "nominal_year": null,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_VOL.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "omdrev2_diameter",
+      "kind": "modelled_DGV",
+      "nominal_year": null,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_DGV.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "omdrev2_height",
+      "kind": "modelled_height",
+      "nominal_year": null,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/SGD2_HGV.tif",
+      "header_status": "VERIFIED_GEOMETRY_AND_NODATA",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "sgd2_age2025_pine",
+      "kind": "modelled_age",
+      "nominal_year": 2025,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/alder/SGD2_alder_2025_tall.tif",
+      "header_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "sgd2_age2025_spruce",
+      "kind": "modelled_age",
+      "nominal_year": 2025,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/alder/SGD2_alder_2025_gran.tif",
+      "header_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "sgd2_sis_pine",
+      "kind": "site_index",
+      "nominal_year": null,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/SGD2_SIS_tall.tif",
+      "header_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    },
+    {
+      "source_id": "sgd2_sis_spruce",
+      "kind": "site_index",
+      "nominal_year": null,
+      "original_url": "https://gis.slu.se/data/slu_skogliga_grunddata/SGD2/data/sis/SGD2_SIS_gran.tif",
+      "header_status": "REMOTE_ACCESS_OR_METADATA_FAILURE",
+      "is_independently_verified_2003_forest_vegetation_mask": false,
+      "is_historic_2003_land_cover_validation": false
+    }
+  ],
+  "annual_registered_event_areas": [
+    {
+      "year": 2003,
+      "dated_registered_harvest_raster_cells": 18147,
+      "dated_registered_harvest_raster_ha": 1134.1875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2004,
+      "dated_registered_harvest_raster_cells": 14309,
+      "dated_registered_harvest_raster_ha": 894.3125,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2005,
+      "dated_registered_harvest_raster_cells": 10541,
+      "dated_registered_harvest_raster_ha": 658.8125,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2006,
+      "dated_registered_harvest_raster_cells": 16431,
+      "dated_registered_harvest_raster_ha": 1026.9375,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2007,
+      "dated_registered_harvest_raster_cells": 14128,
+      "dated_registered_harvest_raster_ha": 883.0,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2008,
+      "dated_registered_harvest_raster_cells": 15831,
+      "dated_registered_harvest_raster_ha": 989.4375,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2009,
+      "dated_registered_harvest_raster_cells": 13964,
+      "dated_registered_harvest_raster_ha": 872.75,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2010,
+      "dated_registered_harvest_raster_cells": 18186,
+      "dated_registered_harvest_raster_ha": 1136.625,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2011,
+      "dated_registered_harvest_raster_cells": 25326,
+      "dated_registered_harvest_raster_ha": 1582.875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2012,
+      "dated_registered_harvest_raster_cells": 10111,
+      "dated_registered_harvest_raster_ha": 631.9375,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2013,
+      "dated_registered_harvest_raster_cells": 15660,
+      "dated_registered_harvest_raster_ha": 978.75,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2014,
+      "dated_registered_harvest_raster_cells": 12880,
+      "dated_registered_harvest_raster_ha": 805.0,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2015,
+      "dated_registered_harvest_raster_cells": 13086,
+      "dated_registered_harvest_raster_ha": 817.875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2016,
+      "dated_registered_harvest_raster_cells": 12017,
+      "dated_registered_harvest_raster_ha": 751.0625,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2017,
+      "dated_registered_harvest_raster_cells": 13516,
+      "dated_registered_harvest_raster_ha": 844.75,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2018,
+      "dated_registered_harvest_raster_cells": 13454,
+      "dated_registered_harvest_raster_ha": 840.875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    }
+  ],
+  "historical_mask_gate": {
+    "decision": "NOT_IDENTIFIABLE_FROM_CURRENT_NMD2018_AND_HARVEST_DATA_ALONE",
+    "needed_before_area_change": [
+      "Official or independently validated 2003-era forest land-cover raster/polygons with known acquisition dates",
+      "Verified historical land-cover category semantics and classification accuracy for Norrbotten",
+      "Actual CRS of BOTH historic source and NMD2018, full rastergrid reprojection to EPSG:3006/25m",
+      "Same boundary and spatial frame; account for forest regeneration after harvesting, not inferred from event polygons",
+      "Change matrix with spatial block QA, explicit nodata/unknown, and source-era uncertainty"
+    ],
+    "not_a_zero_change_estimate": true,
+    "next_step": "Retrieve and validate original early-2000s land-cover evidence before computing a forest transition matrix."
+  },
+  "sources": {
+    "registered_harvest": "docs/data/avverkning_rutnatsanalys_2003_2018.json",
+    "NMD2018_strict_forest": "docs/data/biomass_full_city_forest_inland_265.json",
+    "historic_raster_catalog": "docs/data/biomass_historical_raster_sources_224.json",
+    "paired_harvest_strata": "docs/data/biomass_full_forest_historical_harvest_270.json",
+    "harvest_biomass_sensitivity": "docs/data/biomass_harvest_2003_2018_349.json",
+    "model_stop": "docs/data/biomass_model_decision_stop_348.json"
+  },
+  "decision": "2003_2018_REGISTERED_HARVEST_CONTEXT_ONLY_HISTORICAL_FOREST_AREA_CHANGE_NOT_ESTIMATED"
+}

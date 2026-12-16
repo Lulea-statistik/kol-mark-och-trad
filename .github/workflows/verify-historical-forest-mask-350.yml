@@ -1,0 +1,68 @@
+name: Verify 2003-2018 forest-cover history gate and actual harvest contexts 350
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_forest_mask_gate_350.py"
+      - "scripts/test_historical_forest_mask_gate_350.py"
+      - "docs/biomassa-historisk-skogsutbredning-350.html"
+      - ".github/workflows/verify-historical-forest-mask-350.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile strict mask-source provenance and event area audit
+        run: |
+          python -m py_compile scripts/audit_historical_forest_mask_gate_350.py scripts/test_historical_forest_mask_gate_350.py
+      - name: Recompute verified 2003-2018 yearly harvest area and check historical source limitations
+        run: |
+          mkdir -p /tmp/forest-mask-350
+          python scripts/audit_historical_forest_mask_gate_350.py \
+            --harvest docs/data/avverkning_rutnatsanalys_2003_2018.json \
+            --nmd2018 docs/data/biomass_full_city_forest_inland_265.json \
+            --historic docs/data/biomass_historical_raster_sources_224.json \
+            --strata docs/data/biomass_full_forest_historical_harvest_270.json \
+            --prior349 docs/data/biomass_harvest_2003_2018_349.json \
+            --stop348 docs/data/biomass_model_decision_stop_348.json \
+            --output /tmp/forest-mask-350/historical_forest_mask_gate_350.json
+      - name: Verify genuine source coverage and no unsupported forest-change estimates
+        run: |
+          PYTHONPATH=scripts python scripts/test_historical_forest_mask_gate_350.py \
+            --harvest docs/data/avverkning_rutnatsanalys_2003_2018.json \
+            --nmd2018 docs/data/biomass_full_city_forest_inland_265.json \
+            --historic docs/data/biomass_historical_raster_sources_224.json \
+            --strata docs/data/biomass_full_forest_historical_harvest_270.json \
+            --prior349 docs/data/biomass_harvest_2003_2018_349.json \
+            --stop348 docs/data/biomass_model_decision_stop_348.json \
+            --report /tmp/forest-mask-350/historical_forest_mask_gate_350.json
+      - name: Archive source-verified aggregate only, no raw pixels
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-historical-forest-mask-evidence-350
+          path: /tmp/forest-mask-350/historical_forest_mask_gate_350.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish only CI-verified evidence on PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/forest-mask-350/historical_forest_mask_gate_350.json docs/data/historical_forest_mask_gate_350.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/historical_forest_mask_gate_350.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive source-verified forest 2003 identifiability gate 350 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_350_NO_PUSH"
+          fi
