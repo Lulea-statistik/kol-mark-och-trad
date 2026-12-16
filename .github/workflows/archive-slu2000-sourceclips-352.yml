@@ -35,13 +35,13 @@ jobs:
           from archive_slu2000_sourceclips_352 import (
               LAYERS,ALREADY,REQUIRED,STATUS,TAG,filename
           )
-          assert len(LAYERS)==8
+          assert len(LAYERS)==7
           assert len(ALREADY)==2
-          assert len({*LAYERS,*(x[0] for x in ALREADY)})==10
+          assert len({*LAYERS,*(x[0] for x in ALREADY)})==9
           assert all(REQUIRED[name]["P"].endswith("_00.tif") for name in LAYERS)
           assert TAG=="slu-forest-map-2000-lulea-v1"
-          assert len({filename(n) for n in LAYERS})==8
-          print("PASS_352_8_MISSING_P_2_ALREADY_ARCHIVED")
+          assert len({filename(n) for n in LAYERS})==7
+          print("PASS_352_7_MISSING_P_2_ALREADY_ARCHIVED_BEECH_ZERO_VALID")
           PY
       - name: Check release immutable gate, no repeat SLU call once published
         id: existing
@@ -62,19 +62,19 @@ jobs:
           gh release download total-wood-volume-lulea-2000-2010-v1 \
             --repo "$GH_REPO" --dir /tmp/slu2000-prior-volume \
             --pattern 'lulea_total_volume_2000_*'
-      - name: One-time original SLU2000 remote crop for eight remaining P layers
+      - name: One-time original SLU2000 remote crop for seven source-valid P layers
         if: steps.existing.outputs.exists != 'true'
         run: |
           python scripts/archive_slu2000_sourceclips_352.py --prepare \
             --prior-age /tmp/slu2000-prior-age \
             --prior-volume /tmp/slu2000-prior-volume \
             --directory /tmp/slu2000-release
-      - name: Create immutable release only after all eight raster SHA256 checks succeed
+      - name: Create immutable release only after all seven raster SHA256 checks succeed
         if: steps.existing.outputs.exists != 'true'
         run: |
           gh release create "$TAG" --repo "$GH_REPO" --target "${{ github.sha }}" \
             --title "Lulea source-CRS SLU Forest Map 2000 P products (v1)" \
-            --notes "Eight additional boundary-masked derivatives from SLU Skogskarta 2000; exact original source CRS EPSG:3021, 25m. Age and total volume P already in forest-age-lulea-2000-2005-v1 and total-wood-volume-lulea-2000-2010-v1, with verified SHA256. Source: SLU Skogskarta, Dept of Forest Resource Management, SLU, https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/slu-skogskarta/. These are derived municipality clips, not original national data, observed 2003 landcover, field truth or historical biomass. P/G variant meaning not independently certified. Redistribution licence not asserted."
+            --notes "Seven additional boundary-masked derivatives from SLU Skogskarta 2000; exact original source CRS EPSG:3021, 25m. Age and total volume P already in forest-age-lulea-2000-2005-v1 and total-wood-volume-lulea-2000-2010-v1, with verified SHA256. Source: SLU Skogskarta, Dept of Forest Resource Management, SLU, https://www.slu.se/miljoanalys/statistik-och-miljodata/miljodatakatalogen/slu-skogskarta/. These are derived municipality clips, not original national data, observed 2003 landcover, field truth or historical biomass. P/G variant meaning not independently certified. Redistribution licence not asserted."
           gh release upload "$TAG" --repo "$GH_REPO" \
             /tmp/slu2000-release/lulea_slu2000_*_P_native_clip.tif \
             /tmp/slu2000-release/slu2000_release_manifest_352.json \
