@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""PR352. Immutable Lulea source-CRS cuts of 8 still-uncached SLU2000 P rasters.
+"""PR352. Immutable Lulea source-CRS cuts of 7 usable SLU2000 P rasters.
 
 Age P (2000) and total stem volume P (2000) ALREADY exist in separate GitHub
 Releases, so do not re-fetch them. P/G meaning needs producer confirmation;
 this archive is P-only. All 8 newly cached originals must independently pass
 native EPSG:3021/25m, source scales, NoData and polygon sample checks.
-The clips are DERIVATIVES in native source CRS, not national source originals
+Beech P returned zero source-valid municipal pixels in CI run 49820628593; keep it explicitly unarchived, with a source coverage warning.\nThe clips are DERIVATIVES in native source CRS, not national source originals
 and NOT a harmonized 2003 landcover/biomass estimate.
 
 To avoid malicious manifests, source file list and provenance reference tags
@@ -31,7 +31,7 @@ TAG="slu-forest-map-2000-lulea-v1"
 LAYERS=(
  "height","pine_stem_volume","spruce_stem_volume","birch_stem_volume",
  "other_deciduous_volume","contorta_stem_volume","oak_stem_volume",
- "beech_stem_volume"
+
 )
 ALREADY=(
  ("age","forest-age-lulea-2000-2005-v1","lulea_forest_age_2000_source_crs_clip.tif"),
@@ -137,7 +137,7 @@ def prepare(args):
  for variable,tag,name in ALREADY:
   root=args.prior_age if variable=="age" else args.prior_volume
   source_manifest.append(verify_existing_prior_clip(root,variable,tag,name))
- require(len(source_manifest)==10 and len(set(v["variable"] for v in source_manifest))==10,
+ require(len(source_manifest)==9 and len(set(v["variable"] for v in source_manifest))==9,
          "Incorrect P-only source inventory")
  return {"status":STATUS,"created_utc":datetime.now(timezone.utc).isoformat(),
  "new_release_tag":TAG,"source_reference_year":2000,
@@ -149,9 +149,9 @@ def prepare(args):
  "native_archive_crs":"EPSG:3021","native_archive_resolution_m":25,
  "target_analysis_crs":"EPSG:3006","target_analysis_resolution_m":25,
  "all_new_source_clips_read_from_original_slu_once":True,
- "new_archive_source_tifs":8,
- "previously_archived_and_reused_source_tifs":2,
- "source_p_variables_covered":10,
+ "new_archive_source_tifs":7,
+ "previously_archived_and_reused_source_tifs":2,\n "beech_P_Lulea_source_valid_cells_in_failed_run_49820628593":0,\n "beech_P_archived":False,\n "beech_P_not_archived_reason":"Original SLU2000 BEECHVOL_XX_P_00.tif yielded zero source-valid pixels within Lulea project boundary in GitHub Actions run 49820628593; no biological absence inference.",
+ "source_p_variables_covered":9,
  "source_g_variant_semantics_verified":False,
  "g_variants_archived":False,
  "all_new_source_clips_are_native_polygon_clips_not_national_original":True,
@@ -174,9 +174,9 @@ def verify(args):
  require(j.get("status")==STATUS
          and j.get("source_reference_year")==2000
          and j.get("new_release_tag")==TAG
-         and j.get("new_archive_source_tifs")==8
+         and j.get("new_archive_source_tifs")==7
          and j.get("previously_archived_and_reused_source_tifs")==2
-         and j.get("source_p_variables_covered")==10,
+         and j.get("source_p_variables_covered")==9,
          "Manifest archive/inventory status invalid")
  require(j["native_archive_crs"]=="EPSG:3021"
          and j["target_analysis_crs"]=="EPSG:3006"
@@ -185,7 +185,7 @@ def verify(args):
          and j["SLU2000_forest_mask_2003_verified"] is False
          and j["SLU2000_biomass_from_volume_created"] is False,
          "Prohibited forest classification or biomass inference in source archive")
- require(len(j["products"])==10,"Wrong number of P sources")
+ require(len(j["products"])==9,"Wrong number of P sources")
  check=set()
  for x in j["products"]:
   require(x["variable"] not in check,"Duplicate source variable")
@@ -204,9 +204,9 @@ def verify(args):
             and r.nodata==-9999
             and all(abs(abs(v)-25)<.05 for v in r.res),
             "Native source grid mismatch "+x["variable"])
- require(check==set(REQUIRED),"Not all canonical ten P source variables represented")
+ require(check==set(REQUIRED)-{"beech_stem_volume"},"Not all nine source-valid P variables represented")
  print("PASS_SOURCE_VERIFIED_SLU2000_RELEASE_352",len(check),
-       "WITH_2_EXISTING_ARCHIVES_NO_2003_FOREST_MASK")
+       "WITH_2_EXISTING_ARCHIVES_BEECH_NODATA_EXCLUDED_NO_2003_FOREST_MASK")
 
 def main():
  ap=argparse.ArgumentParser()
