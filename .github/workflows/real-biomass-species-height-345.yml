@@ -1,0 +1,126 @@
+name: Real original biomass species height source-product strata 345
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_species_height_345.py"
+      - "scripts/test_biomass_species_height_345.py"
+      - "docs/biomassa-tradslag-hojd-kallskillnader-345.html"
+      - ".github/workflows/real-biomass-species-height-345.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original raster dependencies
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Compile and preflight status, locked mask and frontend
+        run: |
+          python -m py_compile scripts/audit_biomass_species_height_345.py scripts/test_biomass_species_height_345.py
+          PYTHONPATH=scripts python scripts/test_biomass_species_height_345.py --preflight
+      - name: Download exact archived 2015 and SGD2 source biomass clips
+        run: |
+          mkdir -p /tmp/model-raster
+          gh release download biomass-source-clips-lulea-v1 --dir /tmp/model-raster --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/model-raster --output /tmp/biomass_archive_345.json
+      - name: Download pinned 2010 modeled age source
+        run: |
+          mkdir -p /tmp/age2010
+          gh release download forest-age-lulea-2010-v1 --dir /tmp/age2010 \
+            --pattern 'lulea_forest_age_2010_source_crs_clip.tif' \
+            --pattern 'lulea_forest_age_2010_SHA256SUMS.txt'
+          (cd /tmp/age2010 && sha256sum --check lulea_forest_age_2010_SHA256SUMS.txt --ignore-missing)
+      - name: Download verified native official NMD2018 raster
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          import shutil,zipfile,rasterio
+          with zipfile.ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith(('.tif','.tiff')) and not x.endswith('/')]
+              print("OFFICIAL_NMD_ARCHIVE_TIFF_MEMBERS",members,flush=True)
+              # Do not silently use colour rasters, change layers or fall back
+              # to another NMD generation: inspect each candidate in its own
+              # native archive and require exactly one named original BAS.
+              candidates=[x for x in members
+                          if 'nmd2018bas' in x.lower().replace('_','')
+                          and 'ogeneraliserad' in x.lower()]
+              if len(candidates)!=1:
+                  raise ValueError(f"Expected one NMD2018 ogeneraliserad BAS TIFF, found {candidates}")
+              selected=candidates[0]
+              print("OFFICIAL_NMD_SELECTED_MEMBER",selected,flush=True)
+              with z.open(selected) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          import sys
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              print("OFFICIAL_NMD_SELECTED_HEADER",str(ds.crs),ds.res,ds.count,ds.nodata,flush=True)
+              # Reuse the repository's audited EPSG matcher for legacy WKT1
+              # whose top-level authority is EPSG:3006.
+              assert matches_expected_crs(ds.crs,3006), "NMD2018 CRS is not verified EPSG:3006"
+              assert ds.res==(10.,10.) and ds.count==1 and ds.nodata is not None, "NMD2018 pixel/band/NoData mismatch"
+          PY
+      - name: Reproduce actual harvested timeline and shared EPSG3006/25m raster grid
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --gpkg /tmp/harvest_private.gpkg \
+            --grid /tmp/lulea_25m_grid.tif \
+            --report /tmp/harvest_source_qa_345.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_private.gpkg --layer Harvest \
+            --grid /tmp/lulea_25m_grid.tif \
+            --output /tmp/harvest_timeline_private.tif \
+            --report /tmp/harvest_raster_345.json
+      - name: Compute source-paired biomass by SLU2015 volume species and raw model HGV
+        run: |
+          mkdir -p /tmp/biomass-345
+          PYTHONPATH=scripts python scripts/audit_biomass_species_height_345.py \
+            --timeline /tmp/harvest_timeline_private.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --biomass2015 /tmp/model-raster/lulea_biomass_2015_source_crs_clip.tif \
+            --biomass2018 /tmp/model-raster/lulea_biomass_2018_source_crs_clip.tif \
+            --age2010 /tmp/age2010/lulea_forest_age_2010_source_crs_clip.tif \
+            --prior275 docs/data/biomass_full_forest_locked_anchor_backcast_275.json \
+            --prior344 docs/data/paired_biomass_product_strata_344.json \
+            --workdir /tmp/biomass-345/work \
+            --output /tmp/biomass-345/paired_species_height_345.json
+      - name: Check real group totals against PR344 and refuse physical field claims
+        run: |
+          PYTHONPATH=scripts python scripts/test_biomass_species_height_345.py \
+            --report /tmp/biomass-345/paired_species_height_345.json
+      - name: Archive only aggregates (no raster pixels or plot coordinates)
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-paired-biomass-species-height-345
+          path: /tmp/biomass-345/paired_species_height_345.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish only CI-verified aggregate to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/biomass-345/paired_species_height_345.json docs/data/paired_biomass_species_height_345.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/paired_biomass_species_height_345.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive source-paired species height aggregate only 345 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_345_NO_PUSH"
+          fi

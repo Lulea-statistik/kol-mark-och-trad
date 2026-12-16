@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biomassaskillnad efter trädslag och höjd | Luleå</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17364a;background:#f4f7f9}body{max-width:1120px;padding:1.5rem;margin:auto}h1{line-height:1.15}a{color:#08669b}section{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:1.2rem;margin:1.3rem 0}label{font-weight:650}select{font:inherit;margin:.3rem 1rem .3rem .4rem;padding:.3rem}table{border-collapse:collapse;width:100%}td,th{padding:.5rem;border-bottom:1px solid #e0e6ea;text-align:right}td:first-child,th:first-child{text-align:left}thead{background:#edf4f8}svg{width:100%;height:auto;overflow:visible}svg text{font:11px system-ui;fill:#17364a}svg .grid{stroke:#dbe4e9}svg .bar{fill:#217aa6}.scroll{overflow:auto}#chart{min-width:630px}.note{color:#4d6574}.error{color:#9e2525}.pending{font-weight:650;padding:.75rem 0}@media(max-width:600px){body{padding:.7rem}section{padding:.8rem}}
+</style></head>
+<body><p><a href="index.html">← Startsidan</a> · <a href="biomassa-stratifierade-kallskillnader-344.html">Tidigare analys: ålder</a></p>
+<h1>Skillnad mellan SLU2015 och SGD2 – trädslag och höjd</h1>
+<p>Parvisa biomassaskillnader på en låst skogspopulation. Trädslag = <strong>SLU2015:s modellerade virkesvolymdominans</strong>, inte ett fältbestämt trädslag. Höjd = <strong>HGV-råvärden</strong>, inte självständigt verifierade meter.</p>
+<section><h2>Källstatus</h2><p id="status" role="status" class="pending">Kontrollerar om originaldatakörning och källverifierad rapport finns …</p><p class="note">Rasterkällorna ligger i EPSG:3006 med 12,5 m (SLU2015) respektive 10 m (SGD2). Båda biomassakällorna och varje tilläggsvariabel reprojiceras till samma verkliga 25 m-analysgrid i EPSG:3006 före celljämförelsen. Saknade art- och höjdvärden redovisas som egna kategorier; de imput eras inte.</p></section>
+<section><h2>Jämför källskillnader</h2><label for="dimension">Indelning</label>
+<select id="dimension"><option value="species2015_volume">Trädslag: 2015 års modellerade volym</option><option value="height2015_raw">HGV 2015: råhöjdsklass</option><option value="height2018_raw">HGV SGD2: råhöjdsklass</option><option value="species2015_x_age2010">Trädslag × modellerad ålder 2010</option><option value="height2018_raw_x_age2010">HGV SGD2 × modellerad ålder</option><option value="species2015_x_block">Trädslag × 20 km-block</option><option value="height2018_raw_x_block">HGV SGD2 × 20 km-block</option></select>
+<label for="measure">Mått</label>
+<select id="measure"><option value="mean_SGD2_minus_SLU2015_tTS_ha">Medeldifferens, ton TS/ha</option><option value="relative_difference_of_means_pct">Differens mellan medel, %</option><option value="mean_absolute_product_difference_tTS_ha_not_field_MAE">Absolut produktdifferens, ton TS/ha</option></select>
+<label for="minimum">Minst antal celler</label><select id="minimum"><option value="1000">1 000</option><option value="100">100</option><option value="10">10</option></select>
+<p id="selection" class="note">Visas efter verifiering.</p><div class="scroll"><svg id="chart" role="img" aria-label="Stapeldiagram för skillnader mellan biomassaprodukter" viewBox="0 0 1000 500"></svg></div>
+<div class="scroll"><table><thead><tr><th>Grupp</th><th>Celler</th><th>SLU2015</th><th>SGD2</th><th>Skillnad TS/ha</th><th>Skillnad %</th></tr></thead><tbody id="rows"><tr><td colspan="6">Inga resultat innan verifiering.</td></tr></tbody></table></div></section>
+<section><h2>Vad kan förklaras – och vad återstår?</h2><p>En skillnad efter trädslag kan bero på metodernas artvisa skattningar, höjdstruktur, geografiska förhållanden eller verkliga tidsförändringar. Artklassificeringen görs med SLU2015:s tall-, gran- och lövvolym och tröskeln minst 60 % av totalvolym efter slutningskontroll. Höjdklassningen är baserad på råvärdesgränserna 0, 70, 100, 150 och 200. Produktenheten för exakt HGV-fil är inte oberoende verifierad, så inga metervärden påstås.</p><p>Jämförelsen mäter <strong>skillnad mellan två modellprodukter</strong>, inte tillväxt, oberoende fältfel eller kvaliteten på A0–A2. V2/V3 ändras inte och ingen V4 introduceras. För fysisk kalibrering krävs fortfarande källunderlaget i <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/issues/340">ärende #340</a>.</p></section>
+<script>
+"use strict";
+const SOURCE="data/paired_biomass_species_height_345.json",EXPECTED="REAL_PAIRED_SPECIES_VOLUME_DOMINANCE_RAW_HEIGHT_PRODUCT_DIFFERENCES_345_NO_FIELD_TRUTH";
+const status=document.getElementById("status"),dimension=document.getElementById("dimension"),measure=document.getElementById("measure"),minimum=document.getElementById("minimum"),svg=document.getElementById("chart"),rows=document.getElementById("rows"),selection=document.getElementById("selection");
+const nf=new Intl.NumberFormat("sv-SE"),df=new Intl.NumberFormat("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2});let report=null;
+function require(v,why){if(!v)throw Error(why)}
+function E(type,attrs,content){const x=document.createElementNS("http://www.w3.org/2000/svg",type);Object.entries(attrs||{}).forEach(([a,b])=>x.setAttribute(a,String(b)));if(content!==undefined)x.textContent=content;return x}
+const species=["Tall ≥60 %","Gran ≥60 %","Löv ≥60 %","Blandat","Okänd artvolym"];
+const heights=["0–69 rå","70–99 rå","100–149 rå","150–199 rå","200+ rå","Okänd HGV"];
+const ages=["0–39 år","40–79 år","80–119 år","120+ år","Okänd ålder"];
+function name(code,dim){const n=Number(code);if(dim==="species2015_volume")return species[n]||code;if(dim.startsWith("height")&&!dim.includes("_x_"))return heights[n]||code;
+ if(dim==="species2015_x_age2010")return species[Math.floor(n/10)]+" / "+ages[n%10];
+ if(dim==="height2018_raw_x_age2010")return heights[Math.floor(n/10)]+" / "+ages[n%10];
+ if(dim.endsWith("_x_block")){const group=n%10,block=Math.floor(n/10);return Math.floor(block/1000)+"/"+(block%1000)+" / "+(dim.startsWith("species")?species[group]:heights[group])}
+ return code}
+function render(){
+ if(!report)return;
+ const dim=dimension.value,key=measure.value,cut=Number(minimum.value);
+ const selected=report.groups[dim].filter(r=>r.metric.n>=cut);
+ rows.replaceChildren();svg.replaceChildren();
+ const h=selected.length>30?Math.max(500,selected.length*26):500;svg.setAttribute("viewBox","0 0 1000 "+h);
+ const L=340,R=970,top=18,row=selected.length?Math.max(23,(h-40)/selected.length):28;
+ const vals=selected.map(r=>r.metric[key]).filter(Number.isFinite),min=Math.min(0,...vals),max=Math.max(0,...vals),range=max-min||1;
+ const xx=v=>L+(v-min)/range*(R-L),base=xx(0);
+ selected.forEach((v,i)=>{const y=top+i*row+4,m=v.metric,val=m[key],desc=name(v.code,dim);
+  svg.append(E("text",{x:L-6,y:y+11,"text-anchor":"end"},desc));
+  const rect=E("rect",{x:Math.min(xx(val),base),y,width:Math.max(1,Math.abs(xx(val)-base)),height:Math.min(16,row-3),class:"bar"});
+  rect.append(E("title",{},desc+"; "+df.format(val)+"; "+nf.format(m.n)+" celler"));svg.append(rect);
+  const tr=document.createElement("tr");[desc,nf.format(m.n),df.format(m.mean_SLU2015_tTS_ha),df.format(m.mean_SGD2_tTS_ha),df.format(m.mean_SGD2_minus_SLU2015_tTS_ha),m.relative_difference_of_means_pct===null?"–":df.format(m.relative_difference_of_means_pct)].forEach(s=>{const td=document.createElement("td");td.textContent=s;tr.append(td)});rows.append(tr);
+ });
+ selection.textContent=selected.length+" redovisade grupper med minst "+nf.format(cut)+" celler; totalt "+nf.format(selected.reduce((n,r)=>n+r.metric.n,0))+" celler. Visa alla kategorier vid mindre gräns; summera inte filtrerade grupper till kommunvärden.";
+}
+for(const el of [dimension,measure,minimum])el.addEventListener("change",render);
+fetch(SOURCE).then(r=>{require(r.ok,"Källverifierad resultatfil är ännu inte publicerad");return r.json()}).then(j=>{
+ require(j.status===EXPECTED,"Fel källstatus");require(j.analysis_crs==="EPSG:3006"&&j.cell_size_m===25&&j.locked_population_cells===1286044,"CRS eller population ändrad");
+ require(!j.field_accuracy_estimated&&!j.V4_authorized&&!j.product_differences_are_biological_growth,"Otillåtet fält- eller tillväxtpåstående");
+ require(!j.HGV_raw_to_metre_scale_independently_verified,"Produktens råskala har ändrat verifieringsstatus");
+ for(const k of ["species2015_volume","height2015_raw","height2018_raw","species2015_x_age2010","height2018_raw_x_age2010","species2015_x_block","height2018_raw_x_block"]){require(Array.isArray(j.groups[k])&&j.groups[k].reduce((n,r)=>n+r.metric.n,0)===1286044,"Strata summerar inte: "+k)}
+ report=j;status.className="";status.textContent="Verifierad originaldatakörning på "+nf.format(j.locked_population_cells)+" parade skogsceller. SGD2–SLU2015 = "+df.format(j.overall.mean_SGD2_minus_SLU2015_tTS_ha)+" ton TS/ha i totalen. Det är ingen uppmätt tillväxt.";render();
+}).catch(e=>{status.className="error";status.textContent="Analys inte tillgänglig: "+e.message;rows.textContent="Inga numeriska resultat kan redovisas utan godkänd originaldatakörning.";svg.replaceChildren()});
+</script></body></html>
