@@ -1,0 +1,59 @@
+name: Recompute verified common-support sensitivity 347
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_biomass_matching_sensitivity_347.py"
+      - "scripts/test_biomass_matching_sensitivity_347.py"
+      - "docs/biomassa-matchningskanslighet-347.html"
+      - ".github/workflows/verify-biomass-matching-347.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preflight numerical sensitivity methods (synthetic tests only)
+        run: |
+          python -m py_compile scripts/audit_biomass_matching_sensitivity_347.py scripts/test_biomass_matching_sensitivity_347.py
+          PYTHONPATH=scripts python scripts/test_biomass_matching_sensitivity_347.py --preflight
+      - name: Recompute original source-verified PR346 real-cell aggregates without downloading rasters
+        run: |
+          mkdir -p /tmp/matching-347
+          python scripts/audit_biomass_matching_sensitivity_347.py \
+            --prior346 docs/data/matched_biomass_species_height_346.json \
+            --prior345 docs/data/paired_biomass_species_height_345.json \
+            --output /tmp/matching-347/verified_matching_sensitivity_347.json
+      - name: Independently re-verify threshold 30 equivalence and each of 17 block exclusions
+        run: |
+          PYTHONPATH=scripts python scripts/test_biomass_matching_sensitivity_347.py \
+            --report /tmp/matching-347/verified_matching_sensitivity_347.json
+      - name: Archive verified real aggregate report, not any raw raster or pixels
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-real-aggregate-matching-sensitivity-347
+          path: /tmp/matching-347/verified_matching_sensitivity_347.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish only numerically verified report on the PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/matching-347/verified_matching_sensitivity_347.json docs/data/biomass_matching_sensitivity_347.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/biomass_matching_sensitivity_347.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive verified PR346 matching sensitivity 347 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_347_NO_PUSH"
+          fi
