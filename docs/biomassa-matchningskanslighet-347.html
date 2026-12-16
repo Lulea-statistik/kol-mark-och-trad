@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matchningskänslighet – biomassaskillnader efter trädslag | Luleå</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17364a;background:#f4f7f9}body{max-width:1120px;padding:1.2rem;margin:auto}h1{line-height:1.2}a{color:#08669b}section{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:1.25rem;margin:1.2rem 0}label{font-weight:650}select{font:inherit;padding:.45rem;margin-left:.4rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.55rem;border-bottom:1px solid #dce5eb;text-align:right}td:first-child,th:first-child{text-align:left}.note{color:#526a77}.error{color:#982626}svg{width:100%;height:auto}svg text{font:12px system-ui;fill:#17364a}.scroll{overflow:auto}#chart{min-width:650px}@media(max-width:600px){body{padding:.7rem}section{padding:.8rem}table{font-size:.87rem}}
+</style></head>
+<body><p><a href="index.html">← Startsidan</a> · <a href="biomassa-matchad-art-hojd-alder-346.html">Matchad analys #346</a></p>
+<h1>Hur känslig är trädslagsjämförelsen för matchningskravet?</h1>
+<p>Deterministisk omräkning av <strong>verifierade verkliga cellaggregat från PR #346</strong>. Inga nya originalraster används. Matchning håller geografiskt 20 km-block, modellerad skogsålder 2010 och SLU2015:s HGV-råhöjdklass lika. Alla fyra trädslagsgrupper måste vara representerade.</p>
+<section><h2>Källstatus</h2><p id="status" role="status">Kontrollerar om originaldataverifierad känslighetsrapport finns …</p><p id="coverage" class="note">Ingen analys visas före verifierad rapport.</p>
+<label for="threshold">Minst antal celler per trädslag och stratum</label><select id="threshold"><option value="10">10</option><option value="30" selected>30 (PR #346)</option><option value="50">50</option><option value="100">100</option></select></section>
+<section><h2>Trädslag: hela populationen, gemensamt urval och standardiserat urval</h2>
+<p class="note">Steg 1: hela populationen. Steg 2: ojusterat medel bland de celler som matchningen behåller. Steg 3: gemensamma poolade stratumvikter för alla fyra trädslagen. Dessa steg är beskrivande och inte kausala.</p>
+<svg id="chart" role="img" aria-label="Skillnad mellan ojusterat och matchat resultat per trädslag" viewBox="0 0 980 310"></svg>
+<div class="scroll"><table><thead><tr><th>Trädslag</th><th>Hela populationen</th><th>Gemensamt urval, ojusterat</th><th>Gemensamt urval, standardiserat</th><th>Urvalseffekt*</th><th>Viktningseffekt*</th></tr></thead><tbody id="results"><tr><td colspan="6">Inga verifierade siffror ännu.</td></tr></tbody></table></div>
+<p class="note">*Här betyder effekt en aritmetisk skillnad mellan två beskrivande medelvärden, inte en orsak. Samtliga värden ton TS/ha, SGD2 minus SLU2015.</p></section>
+<section><h2>Stabilitet när ett geografiskt block utelämnas</h2>
+<p id="loo-summary" class="note">Inga verifierade blockkontroller ännu.</p><div class="scroll"><table><thead><tr><th>Utelämnat 20 km-block</th><th>Matchade celler</th><th>Blandskog minus tall (ton TS/ha)</th></tr></thead><tbody id="blocks"><tr><td colspan="3">Avvaktar verifiering.</td></tr></tbody></table></div>
+<p class="note">Detta är en <strong>känslighetskontroll</strong>, inte ett 95-procentigt konfidensintervall eller ett test av biologiska orsakssamband. Block med få eller inga matchade celler kan ge oförändrat resultat.</p></section>
+<section><h2>Metodspärrar och slutsatser</h2><p>Trädslag är SLU2015:s modellerade virkesvolymdominans (minst 60 %), inte fältbestämd art. Ålder är modellerad 2010-ålder, inte fältålder. HGV är råvärde; källornas exakta omräkning till meter är inte oberoende harmoniserad. Gemensamt stöd kan bli selektivt, särskilt då gran är ovanligt förekommande i ursprungspopulationen.</p><p>Endast källa-verifierade tidigare cellaggregat från full rasterreprojicering i <strong>EPSG:3006/25 m</strong> används. Varje känslighetsnivå återräknas direkt ur de oförändrade 1 284 disjunkta grupperna i PR #346, vilka tillsammans omfattar <strong>1 286 044 skogsceller</strong>. Icke matchade och okända grupper försvinner endast ur den jämförbara delpopulationen, aldrig ur den fullständiga källtäckningskontrollen.</p><p><strong>Inga kvalitetsskattningar mot fältdata, ingen statistiskt verifierad kausal förklaring, ingen ny A0–A2-kvalitetsvikt, ingen V4, oförändrade V2/V3.</strong> Se även <a href="https://github.com/Lulea-statistik/kol-mark-och-trad/issues/340">ärende #340</a>.</p></section>
+<script>
+"use strict";
+const SOURCE="data/biomass_matching_sensitivity_347.json",EXPECT="VERIFIED_PR346_REAL_AGGREGATE_MATCH_THRESHOLD_LOBO_347_NOT_CAUSAL";
+const status=document.getElementById("status"),threshold=document.getElementById("threshold"),coverage=document.getElementById("coverage"),results=document.getElementById("results"),blocks=document.getElementById("blocks"),looSummary=document.getElementById("loo-summary"),svg=document.getElementById("chart");
+const d=new Intl.NumberFormat("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2}),n=new Intl.NumberFormat("sv-SE");let data=null;
+function require(ok,msg){if(!ok)throw Error(msg)}
+function el(tag,attrs,txt){let e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v]of Object.entries(attrs||{}))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;return e}
+function row(parent,items){const tr=document.createElement("tr");for(const item of items){const td=document.createElement("td");td.textContent=item;tr.append(td)}parent.append(tr)}
+function render(){
+ if(!data)return;
+ const item=data.sensitivity.find(v=>v.threshold===Number(threshold.value));require(item,"Saknar tröskel");
+ coverage.textContent=n.format(item.matched_cells)+" matchade celler ("+d.format(item.matched_fraction_full*100)+" % av den låsta populationen) i "+n.format(item.matched_strata)+" jämförbara strata och "+item.matched_20km_blocks+" geografiska block.";
+ results.replaceChildren();svg.replaceChildren();
+ let all=[];
+ for(const x of item.species){
+   row(results,[x.species,d.format(x.unadjusted_full_tTS_ha),d.format(x.unadjusted_common_support_tTS_ha),d.format(x.standardized_common_support_tTS_ha),d.format(x.selection_contrast_common_minus_full_tTS_ha),d.format(x.standardization_contrast_standardized_minus_common_raw_tTS_ha)]);
+   all.push([x.unadjusted_full_tTS_ha,x.unadjusted_common_support_tTS_ha,x.standardized_common_support_tTS_ha]);
+ }
+ const flat=all.flat(),min=Math.min(0,...flat),max=Math.max(0,...flat),span=max-min||1,L=160,R=940;
+ const x=v=>L+(v-min)/span*(R-L),zero=x(0),labels=["Tall","Gran","Löv","Blandad"],fills=["#217aa6","#84a9be","#b65b29"];
+ for(let k=0;k<4;k++){
+   const y=25+k*65;svg.append(el("text",{x:140,y:y+25,"text-anchor":"end"},labels[k]));
+   for(let v=0;v<3;v++){const val=all[k][v],bar=el("rect",{x:Math.min(zero,x(val)),y:y+v*18,width:Math.max(1,Math.abs(x(val)-zero)),height:14,fill:fills[v]});bar.append(el("title",{},["Hela populationen","Gemensamt urval","Standardiserat"][v]+": "+d.format(val)));svg.append(bar)}
+ }
+ svg.append(el("text",{x:170,y:301},"Blå = hela populationen; ljusblå = samma urval utan viktning; orange = standardiserad."));
+ const loo=item.leave_one_20km_block_out;
+ looSummary.textContent="Blandskog minus tall: "+d.format(item.species[3].standardized_common_support_tTS_ha-item.species[0].standardized_common_support_tTS_ha)+" ton TS/ha. När ett av "+loo.evaluated_blocks+" block lämnas utanför varierar kontrasten mellan "+d.format(loo.blandad_minus_tall_min_tTS_ha)+" och "+d.format(loo.blandad_minus_tall_max_tTS_ha)+" ton TS/ha ("+loo.estimable_exclusions+" möjliga jämförelser).";
+ blocks.replaceChildren();for(const b of loo.results)row(blocks,[b.excluded_20km_block,n.format(b.matched_cells),d.format(b.blandad_minus_tall_tTS_ha)]);
+}
+threshold.addEventListener("change",render);
+fetch(SOURCE).then(r=>{require(r.ok,"Verifierad källa är ännu inte publicerad");return r.json()}).then(j=>{
+ require(j.status===EXPECT,"Källstatus ändrad");
+ require(j.original_raster_grid_crs==="EPSG:3006"&&j.original_raster_grid_cell_size_m===25&&j.locked_population_cells===1286044,"CRS eller låst population ändrad");
+ require(j.input_is_verified_real_pixel_aggregate_not_new_raster_run&&j.selection_and_standardization_are_descriptive_not_causal&&j.LOBO_range_is_not_confidence_interval,"Metodspärr saknas");
+ require(!j.field_error_accuracy_estimated&&!j.true_growth_inferred&&!j.V4_authorized&&!j.V2_V3_changed,"Otillåtet fältfel/tillväxtpåstående eller modelländring");
+ require(JSON.stringify(j.thresholds)===JSON.stringify([10,30,50,100]),"Trösklar ändrade");
+ require(j.sensitivity.length===4&&j.sensitivity.every(v=>v.estimable&&v.matched_cells<=1286044&&v.species.length===4),"Ingen verifierad matchningspopulation");
+ data=j;status.textContent="Verifierad källa: "+n.format(j.locked_population_cells)+" verkliga skogsceller, sammanställda till "+n.format(j.source_full_joint_strata)+" kontrollerade grupper i PR #346. Nya jämförelser beräknade utan ny rasterbearbetning.";render();
+}).catch(e=>{status.className="error";status.textContent="Analys inte tillgänglig: "+e.message;coverage.textContent="Inga numeriska resultat utan källverifierad rapport.";svg.replaceChildren();results.replaceChildren();blocks.replaceChildren()});
+</script></body></html>
