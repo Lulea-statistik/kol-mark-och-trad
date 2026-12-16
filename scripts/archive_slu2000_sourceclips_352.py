@@ -97,7 +97,7 @@ def prepare(args):
  geom=shape(boundary_document["features"][0]["geometry"])
  require(geom.is_valid and not geom.is_empty,"Boundary geometry invalid")
  args.directory.mkdir(exist_ok=True,parents=True)
- EXPECTED["2000"]=(3021,25.0)
+ for layer in LAYERS: EXPECTED[layer]=(3021,25.0)
  source_manifest=[]
  for layer in LAYERS:
   original=REQUIRED[layer]["P"]
