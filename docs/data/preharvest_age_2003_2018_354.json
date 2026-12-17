@@ -1,0 +1,1965 @@
+{
+  "status": "REAL_FIRST_REGISTERED_HARVEST_2003_2018_MODEL_AGE_ANCHORED_2000_2005_2010_354_NOT_MEASURED_CUT_AGE",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "first_recorded_event_year": 2003,
+  "last_recorded_event_year": 2018,
+  "forest_age_original_epsg": "EPSG:3021",
+  "all_source_raster_grids_reprojected_to_actual_event_grid": true,
+  "historic_age_source_SHA256": {
+    "2000": {
+      "original_epsg": 3021,
+      "original_cell_m": 25,
+      "model_reference_year": 2000,
+      "sha256": "b393daffd2e9228fd1ec7d2aac2b5cfa8103347ca4a9557c276ff94cfda7a628"
+    },
+    "2005": {
+      "original_epsg": 3021,
+      "original_cell_m": 25,
+      "model_reference_year": 2005,
+      "sha256": "5ba518267ffe76a77022745ef706cdbae07be82bae375388094ea4d2bec7acb0"
+    },
+    "2010": {
+      "original_epsg": 3021,
+      "original_cell_m": 25,
+      "model_reference_year": 2010,
+      "sha256": "9b6fa1fe252f04404fe04219f87350cf7c887f8b47bf2b365b507339864ce910"
+    }
+  },
+  "registered_harvest_source": "Skogsstyrelsen Utford avverkning, Avvdatum, local ephemeral GPKG",
+  "harvest_registrations_are_complete_census": false,
+  "undated_harvest_polygons_excluded": true,
+  "overlapping_dated_years_first_event_only": true,
+  "historic_2000_to_2002_harvest_event_history_known": false,
+  "model_reference_year_equals_actual_imagery_date_verified": false,
+  "model_age_2000_2005_2010_field_accuracy_verified": false,
+  "model_age_unit_and_scale_certified_by_independent_SLUMetadata": false,
+  "height_indirect_age_regression_used": false,
+  "model_age_at_harvest_equals_measured_harvest_age": false,
+  "actual_forestry_felling_decision_or_management_age_known": false,
+  "NMD2018_forest_mask_used_as_2003_truth": false,
+  "all_municipal_first_cuts_known": false,
+  "2003_first_events_can_have_earlier_2000_2002_cut_unseen": true,
+  "annual": [
+    {
+      "year": 2003,
+      "source_age_anchor": 2000,
+      "first_registered_event_cells": 18147,
+      "registered_first_event_area_ha": 1134.1875,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 443,
+      "modelled_pre_event_age_usable_cells": 17704,
+      "modelled_pre_event_age_usable_area_ha": 1106.5,
+      "mean_modelled_age_at_first_registered_cut_years": 97.88996836873024,
+      "sd_modelled_age_years": 20.893744453706343,
+      "modelled_age_buckets": {
+        "under40": 329,
+        "40_64": 923,
+        "65_79": 1567,
+        "80_99": 5266,
+        "100plus": 9619
+      },
+      "alternate_pre_event_source_age_sensitivity": [],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2004,
+      "source_age_anchor": 2000,
+      "first_registered_event_cells": 14308,
+      "registered_first_event_area_ha": 894.25,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 397,
+      "modelled_pre_event_age_usable_cells": 13911,
+      "modelled_pre_event_age_usable_area_ha": 869.4375,
+      "mean_modelled_age_at_first_registered_cut_years": 98.36503486449573,
+      "sd_modelled_age_years": 23.635662700405344,
+      "modelled_age_buckets": {
+        "under40": 426,
+        "40_64": 808,
+        "65_79": 1265,
+        "80_99": 3521,
+        "100plus": 7891
+      },
+      "alternate_pre_event_source_age_sensitivity": [],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2005,
+      "source_age_anchor": 2000,
+      "first_registered_event_cells": 10530,
+      "registered_first_event_area_ha": 658.125,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 186,
+      "modelled_pre_event_age_usable_cells": 10344,
+      "modelled_pre_event_age_usable_area_ha": 646.5,
+      "mean_modelled_age_at_first_registered_cut_years": 100.10885537509668,
+      "sd_modelled_age_years": 21.828998263819184,
+      "modelled_age_buckets": {
+        "under40": 152,
+        "40_64": 525,
+        "65_79": 1034,
+        "80_99": 2770,
+        "100plus": 5863
+      },
+      "alternate_pre_event_source_age_sensitivity": [],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2006,
+      "source_age_anchor": 2005,
+      "first_registered_event_cells": 16428,
+      "registered_first_event_area_ha": 1026.75,
+      "undated_harvest_overlap_excluded": 1,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 268,
+      "modelled_pre_event_age_usable_cells": 16159,
+      "modelled_pre_event_age_usable_area_ha": 1009.9375,
+      "mean_modelled_age_at_first_registered_cut_years": 49.89448604492852,
+      "sd_modelled_age_years": 33.75231227620939,
+      "modelled_age_buckets": {
+        "under40": 7508,
+        "40_64": 3015,
+        "65_79": 2043,
+        "80_99": 2079,
+        "100plus": 1514
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 15842,
+          "mean_age_difference_years": 47.52701679080924,
+          "mean_absolute_age_disagreement_years": 51.62498421916425
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2007,
+      "source_age_anchor": 2005,
+      "first_registered_event_cells": 14124,
+      "registered_first_event_area_ha": 882.75,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 137,
+      "modelled_pre_event_age_usable_cells": 13987,
+      "modelled_pre_event_age_usable_area_ha": 874.1875,
+      "mean_modelled_age_at_first_registered_cut_years": 77.97940945163366,
+      "sd_modelled_age_years": 28.131794724995412,
+      "modelled_age_buckets": {
+        "under40": 1293,
+        "40_64": 3270,
+        "65_79": 2729,
+        "80_99": 3497,
+        "100plus": 3198
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 13866,
+          "mean_age_difference_years": 23.711163998269146,
+          "mean_absolute_age_disagreement_years": 30.31854896870042
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2008,
+      "source_age_anchor": 2005,
+      "first_registered_event_cells": 15793,
+      "registered_first_event_area_ha": 987.0625,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 283,
+      "modelled_pre_event_age_usable_cells": 15510,
+      "modelled_pre_event_age_usable_area_ha": 969.375,
+      "mean_modelled_age_at_first_registered_cut_years": 76.90747904577692,
+      "sd_modelled_age_years": 28.022679210319613,
+      "modelled_age_buckets": {
+        "under40": 1500,
+        "40_64": 3700,
+        "65_79": 3140,
+        "80_99": 3845,
+        "100plus": 3325
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 15266,
+          "mean_age_difference_years": 22.437639198218264,
+          "mean_absolute_age_disagreement_years": 29.80761168609983
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2009,
+      "source_age_anchor": 2005,
+      "first_registered_event_cells": 13883,
+      "registered_first_event_area_ha": 867.6875,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 153,
+      "modelled_pre_event_age_usable_cells": 13730,
+      "modelled_pre_event_age_usable_area_ha": 858.125,
+      "mean_modelled_age_at_first_registered_cut_years": 77.83743627093955,
+      "sd_modelled_age_years": 27.263309902562654,
+      "modelled_age_buckets": {
+        "under40": 1165,
+        "40_64": 3338,
+        "65_79": 2803,
+        "80_99": 3342,
+        "100plus": 3082
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 13511,
+          "mean_age_difference_years": 22.74117385833765,
+          "mean_absolute_age_disagreement_years": 29.7117903930131
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2010,
+      "source_age_anchor": 2005,
+      "first_registered_event_cells": 18088,
+      "registered_first_event_area_ha": 1130.5,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 356,
+      "modelled_pre_event_age_usable_cells": 17732,
+      "modelled_pre_event_age_usable_area_ha": 1108.25,
+      "mean_modelled_age_at_first_registered_cut_years": 76.59874802616739,
+      "sd_modelled_age_years": 28.958601731926528,
+      "modelled_age_buckets": {
+        "under40": 1926,
+        "40_64": 4253,
+        "65_79": 3522,
+        "80_99": 4036,
+        "100plus": 3995
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 17593,
+          "mean_age_difference_years": 21.971124879213324,
+          "mean_absolute_age_disagreement_years": 29.72750525777298
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2011,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 25271,
+      "registered_first_event_area_ha": 1579.4375,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 1103,
+      "modelled_pre_event_age_usable_cells": 24168,
+      "modelled_pre_event_age_usable_area_ha": 1510.5,
+      "mean_modelled_age_at_first_registered_cut_years": 89.38844753392917,
+      "sd_modelled_age_years": 21.729323302121813,
+      "modelled_age_buckets": {
+        "under40": 739,
+        "40_64": 2224,
+        "65_79": 4079,
+        "80_99": 8786,
+        "100plus": 8340
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 23536,
+          "mean_age_difference_years": 13.086080897348742,
+          "mean_absolute_age_disagreement_years": 20.876869476546567
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 23372,
+          "mean_age_difference_years": -10.342418278281704,
+          "mean_absolute_age_disagreement_years": 22.977280506589082
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2012,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 10095,
+      "registered_first_event_area_ha": 630.9375,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 307,
+      "modelled_pre_event_age_usable_cells": 9788,
+      "modelled_pre_event_age_usable_area_ha": 611.75,
+      "mean_modelled_age_at_first_registered_cut_years": 90.60359624029424,
+      "sd_modelled_age_years": 20.978334401071724,
+      "modelled_age_buckets": {
+        "under40": 233,
+        "40_64": 798,
+        "65_79": 1647,
+        "80_99": 3519,
+        "100plus": 3591
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 9650,
+          "mean_age_difference_years": 12.030569948186528,
+          "mean_absolute_age_disagreement_years": 20.233678756476685
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 9788,
+          "mean_age_difference_years": -9.354515733551287,
+          "mean_absolute_age_disagreement_years": 23.491213731099304
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2013,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 15394,
+      "registered_first_event_area_ha": 962.125,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 530,
+      "modelled_pre_event_age_usable_cells": 14864,
+      "modelled_pre_event_age_usable_area_ha": 929.0,
+      "mean_modelled_age_at_first_registered_cut_years": 91.12156889128094,
+      "sd_modelled_age_years": 22.074766115308623,
+      "modelled_age_buckets": {
+        "under40": 279,
+        "40_64": 1453,
+        "65_79": 2500,
+        "80_99": 4925,
+        "100plus": 5707
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 14590,
+          "mean_age_difference_years": 11.407539410555176,
+          "mean_absolute_age_disagreement_years": 20.39657299520219
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 14864,
+          "mean_age_difference_years": -12.652987082884822,
+          "mean_absolute_age_disagreement_years": 23.265339074273413
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2014,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 12824,
+      "registered_first_event_area_ha": 801.5,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 528,
+      "modelled_pre_event_age_usable_cells": 12296,
+      "modelled_pre_event_age_usable_area_ha": 768.5,
+      "mean_modelled_age_at_first_registered_cut_years": 92.41802212101497,
+      "sd_modelled_age_years": 22.96501923610776,
+      "modelled_age_buckets": {
+        "under40": 167,
+        "40_64": 976,
+        "65_79": 2152,
+        "80_99": 4600,
+        "100plus": 4401
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 11934,
+          "mean_age_difference_years": 10.723730517848164,
+          "mean_absolute_age_disagreement_years": 20.405982905982906
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 11960,
+          "mean_age_difference_years": -12.922408026755853,
+          "mean_absolute_age_disagreement_years": 25.027257525083613
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2015,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 13027,
+      "registered_first_event_area_ha": 814.1875,
+      "undated_harvest_overlap_excluded": 7,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 545,
+      "modelled_pre_event_age_usable_cells": 12475,
+      "modelled_pre_event_age_usable_area_ha": 779.6875,
+      "mean_modelled_age_at_first_registered_cut_years": 89.95198396793587,
+      "sd_modelled_age_years": 23.372213841042246,
+      "modelled_age_buckets": {
+        "under40": 278,
+        "40_64": 1463,
+        "65_79": 1987,
+        "80_99": 3973,
+        "100plus": 4774
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 12117,
+          "mean_age_difference_years": 11.838656433110506,
+          "mean_absolute_age_disagreement_years": 20.40727902946274
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 12475,
+          "mean_age_difference_years": -10.28937875751503,
+          "mean_absolute_age_disagreement_years": 22.835911823647294
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2016,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 11982,
+      "registered_first_event_area_ha": 748.875,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 658,
+      "modelled_pre_event_age_usable_cells": 11324,
+      "modelled_pre_event_age_usable_area_ha": 707.75,
+      "mean_modelled_age_at_first_registered_cut_years": 88.15180148357472,
+      "sd_modelled_age_years": 23.590166225220454,
+      "modelled_age_buckets": {
+        "under40": 364,
+        "40_64": 1510,
+        "65_79": 1663,
+        "80_99": 3604,
+        "100plus": 4183
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 11088,
+          "mean_age_difference_years": 11.725018037518037,
+          "mean_absolute_age_disagreement_years": 19.7885101010101
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 11288,
+          "mean_age_difference_years": -9.812632884479093,
+          "mean_absolute_age_disagreement_years": 21.69640326009922
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2017,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 13443,
+      "registered_first_event_area_ha": 840.1875,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 492,
+      "modelled_pre_event_age_usable_cells": 12951,
+      "modelled_pre_event_age_usable_area_ha": 809.4375,
+      "mean_modelled_age_at_first_registered_cut_years": 93.69222453864566,
+      "sd_modelled_age_years": 21.278321921286235,
+      "modelled_age_buckets": {
+        "under40": 157,
+        "40_64": 1100,
+        "65_79": 1752,
+        "80_99": 4110,
+        "100plus": 5832
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 12842,
+          "mean_age_difference_years": 12.46822924778072,
+          "mean_absolute_age_disagreement_years": 20.350646316773087
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 12804,
+          "mean_age_difference_years": -10.806701030927835,
+          "mean_absolute_age_disagreement_years": 22.87636676038738
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    },
+    {
+      "year": 2018,
+      "source_age_anchor": 2010,
+      "first_registered_event_cells": 13438,
+      "registered_first_event_area_ha": 839.875,
+      "undated_harvest_overlap_excluded": 0,
+      "known_intervening_harvest_excluded": 0,
+      "missing_or_invalid_source_age_cells": 976,
+      "modelled_pre_event_age_usable_cells": 12462,
+      "modelled_pre_event_age_usable_area_ha": 778.875,
+      "mean_modelled_age_at_first_registered_cut_years": 92.97103193708875,
+      "sd_modelled_age_years": 21.66183274322928,
+      "modelled_age_buckets": {
+        "under40": 165,
+        "40_64": 1239,
+        "65_79": 1507,
+        "80_99": 3916,
+        "100plus": 5635
+      },
+      "alternate_pre_event_source_age_sensitivity": [
+        {
+          "age_source_year": 2000,
+          "same_cut_cells": 12206,
+          "mean_age_difference_years": 11.858921841717189,
+          "mean_absolute_age_disagreement_years": 19.84007864984434
+        },
+        {
+          "age_source_year": 2005,
+          "same_cut_cells": 12462,
+          "mean_age_difference_years": -9.578478574867598,
+          "mean_absolute_age_disagreement_years": 22.363585299309904
+        }
+      ],
+      "year_is_exact_cutting_time_confirmed": false,
+      "age_is_field_measured_at_cut": false
+    }
+  ],
+  "20km_blocks": [
+    {
+      "event_year": 2003,
+      "block_code": "39364",
+      "usable_cut_cells": 315,
+      "mean_modelled_age_at_cut": 101.05396825396825
+    },
+    {
+      "event_year": 2003,
+      "block_code": "39365",
+      "usable_cut_cells": 13,
+      "mean_modelled_age_at_cut": 94.3076923076923
+    },
+    {
+      "event_year": 2003,
+      "block_code": "40363",
+      "usable_cut_cells": 270,
+      "mean_modelled_age_at_cut": 97.82222222222222
+    },
+    {
+      "event_year": 2003,
+      "block_code": "40364",
+      "usable_cut_cells": 3362,
+      "mean_modelled_age_at_cut": 92.66061867935753
+    },
+    {
+      "event_year": 2003,
+      "block_code": "40365",
+      "usable_cut_cells": 694,
+      "mean_modelled_age_at_cut": 98.78386167146974
+    },
+    {
+      "event_year": 2003,
+      "block_code": "40366",
+      "usable_cut_cells": 346,
+      "mean_modelled_age_at_cut": 102.82947976878613
+    },
+    {
+      "event_year": 2003,
+      "block_code": "40367",
+      "usable_cut_cells": 1549,
+      "mean_modelled_age_at_cut": 100.79664299548095
+    },
+    {
+      "event_year": 2003,
+      "block_code": "41363",
+      "usable_cut_cells": 540,
+      "mean_modelled_age_at_cut": 99.72407407407407
+    },
+    {
+      "event_year": 2003,
+      "block_code": "41364",
+      "usable_cut_cells": 843,
+      "mean_modelled_age_at_cut": 96.33333333333333
+    },
+    {
+      "event_year": 2003,
+      "block_code": "41365",
+      "usable_cut_cells": 1966,
+      "mean_modelled_age_at_cut": 100.05442522889115
+    },
+    {
+      "event_year": 2003,
+      "block_code": "41366",
+      "usable_cut_cells": 3368,
+      "mean_modelled_age_at_cut": 98.79988123515439
+    },
+    {
+      "event_year": 2003,
+      "block_code": "41367",
+      "usable_cut_cells": 3178,
+      "mean_modelled_age_at_cut": 98.96821900566394
+    },
+    {
+      "event_year": 2003,
+      "block_code": "41368",
+      "usable_cut_cells": 423,
+      "mean_modelled_age_at_cut": 95.01182033096927
+    },
+    {
+      "event_year": 2003,
+      "block_code": "42365",
+      "usable_cut_cells": 53,
+      "mean_modelled_age_at_cut": 88.0
+    },
+    {
+      "event_year": 2003,
+      "block_code": "42366",
+      "usable_cut_cells": 784,
+      "mean_modelled_age_at_cut": 99.33673469387755
+    },
+    {
+      "event_year": 2004,
+      "block_code": "39364",
+      "usable_cut_cells": 352,
+      "mean_modelled_age_at_cut": 95.48295454545455
+    },
+    {
+      "event_year": 2004,
+      "block_code": "40364",
+      "usable_cut_cells": 2049,
+      "mean_modelled_age_at_cut": 90.41922889214251
+    },
+    {
+      "event_year": 2004,
+      "block_code": "40365",
+      "usable_cut_cells": 914,
+      "mean_modelled_age_at_cut": 93.01422319474835
+    },
+    {
+      "event_year": 2004,
+      "block_code": "40366",
+      "usable_cut_cells": 174,
+      "mean_modelled_age_at_cut": 99.70689655172414
+    },
+    {
+      "event_year": 2004,
+      "block_code": "40367",
+      "usable_cut_cells": 334,
+      "mean_modelled_age_at_cut": 99.08083832335329
+    },
+    {
+      "event_year": 2004,
+      "block_code": "41364",
+      "usable_cut_cells": 978,
+      "mean_modelled_age_at_cut": 102.39366053169734
+    },
+    {
+      "event_year": 2004,
+      "block_code": "41365",
+      "usable_cut_cells": 1738,
+      "mean_modelled_age_at_cut": 103.22151898734177
+    },
+    {
+      "event_year": 2004,
+      "block_code": "41366",
+      "usable_cut_cells": 3086,
+      "mean_modelled_age_at_cut": 104.49611147116008
+    },
+    {
+      "event_year": 2004,
+      "block_code": "41367",
+      "usable_cut_cells": 2902,
+      "mean_modelled_age_at_cut": 93.99586492074431
+    },
+    {
+      "event_year": 2004,
+      "block_code": "41368",
+      "usable_cut_cells": 541,
+      "mean_modelled_age_at_cut": 89.14787430683919
+    },
+    {
+      "event_year": 2004,
+      "block_code": "42365",
+      "usable_cut_cells": 399,
+      "mean_modelled_age_at_cut": 104.17543859649123
+    },
+    {
+      "event_year": 2004,
+      "block_code": "42366",
+      "usable_cut_cells": 444,
+      "mean_modelled_age_at_cut": 111.33783783783784
+    },
+    {
+      "event_year": 2005,
+      "block_code": "39364",
+      "usable_cut_cells": 286,
+      "mean_modelled_age_at_cut": 92.81118881118881
+    },
+    {
+      "event_year": 2005,
+      "block_code": "40363",
+      "usable_cut_cells": 209,
+      "mean_modelled_age_at_cut": 82.88995215311004
+    },
+    {
+      "event_year": 2005,
+      "block_code": "40364",
+      "usable_cut_cells": 1812,
+      "mean_modelled_age_at_cut": 99.95860927152317
+    },
+    {
+      "event_year": 2005,
+      "block_code": "40365",
+      "usable_cut_cells": 536,
+      "mean_modelled_age_at_cut": 103.76865671641791
+    },
+    {
+      "event_year": 2005,
+      "block_code": "40366",
+      "usable_cut_cells": 471,
+      "mean_modelled_age_at_cut": 107.75371549893843
+    },
+    {
+      "event_year": 2005,
+      "block_code": "40367",
+      "usable_cut_cells": 11,
+      "mean_modelled_age_at_cut": 96.63636363636364
+    },
+    {
+      "event_year": 2005,
+      "block_code": "41364",
+      "usable_cut_cells": 724,
+      "mean_modelled_age_at_cut": 107.77209944751381
+    },
+    {
+      "event_year": 2005,
+      "block_code": "41365",
+      "usable_cut_cells": 2323,
+      "mean_modelled_age_at_cut": 102.21136461472234
+    },
+    {
+      "event_year": 2005,
+      "block_code": "41366",
+      "usable_cut_cells": 2178,
+      "mean_modelled_age_at_cut": 97.48530762167125
+    },
+    {
+      "event_year": 2005,
+      "block_code": "41367",
+      "usable_cut_cells": 557,
+      "mean_modelled_age_at_cut": 87.57630161579893
+    },
+    {
+      "event_year": 2005,
+      "block_code": "42365",
+      "usable_cut_cells": 144,
+      "mean_modelled_age_at_cut": 96.47916666666667
+    },
+    {
+      "event_year": 2005,
+      "block_code": "42366",
+      "usable_cut_cells": 1093,
+      "mean_modelled_age_at_cut": 103.05397987191216
+    },
+    {
+      "event_year": 2006,
+      "block_code": "39364",
+      "usable_cut_cells": 679,
+      "mean_modelled_age_at_cut": 17.876288659793815
+    },
+    {
+      "event_year": 2006,
+      "block_code": "40363",
+      "usable_cut_cells": 447,
+      "mean_modelled_age_at_cut": 18.89709172259508
+    },
+    {
+      "event_year": 2006,
+      "block_code": "40364",
+      "usable_cut_cells": 2461,
+      "mean_modelled_age_at_cut": 30.517675741568468
+    },
+    {
+      "event_year": 2006,
+      "block_code": "40365",
+      "usable_cut_cells": 487,
+      "mean_modelled_age_at_cut": 22.215605749486652
+    },
+    {
+      "event_year": 2006,
+      "block_code": "40366",
+      "usable_cut_cells": 853,
+      "mean_modelled_age_at_cut": 73.23212192262602
+    },
+    {
+      "event_year": 2006,
+      "block_code": "40367",
+      "usable_cut_cells": 445,
+      "mean_modelled_age_at_cut": 75.98202247191011
+    },
+    {
+      "event_year": 2006,
+      "block_code": "41363",
+      "usable_cut_cells": 20,
+      "mean_modelled_age_at_cut": 20.0
+    },
+    {
+      "event_year": 2006,
+      "block_code": "41364",
+      "usable_cut_cells": 1109,
+      "mean_modelled_age_at_cut": 32.92425608656447
+    },
+    {
+      "event_year": 2006,
+      "block_code": "41365",
+      "usable_cut_cells": 2090,
+      "mean_modelled_age_at_cut": 30.13684210526316
+    },
+    {
+      "event_year": 2006,
+      "block_code": "41366",
+      "usable_cut_cells": 3535,
+      "mean_modelled_age_at_cut": 72.83309759547383
+    },
+    {
+      "event_year": 2006,
+      "block_code": "41367",
+      "usable_cut_cells": 2761,
+      "mean_modelled_age_at_cut": 70.4027526258602
+    },
+    {
+      "event_year": 2006,
+      "block_code": "42364",
+      "usable_cut_cells": 634,
+      "mean_modelled_age_at_cut": 38.26656151419559
+    },
+    {
+      "event_year": 2006,
+      "block_code": "42365",
+      "usable_cut_cells": 24,
+      "mean_modelled_age_at_cut": 52.625
+    },
+    {
+      "event_year": 2006,
+      "block_code": "42366",
+      "usable_cut_cells": 614,
+      "mean_modelled_age_at_cut": 42.6514657980456
+    },
+    {
+      "event_year": 2007,
+      "block_code": "39364",
+      "usable_cut_cells": 351,
+      "mean_modelled_age_at_cut": 78.67521367521367
+    },
+    {
+      "event_year": 2007,
+      "block_code": "40363",
+      "usable_cut_cells": 306,
+      "mean_modelled_age_at_cut": 58.07843137254902
+    },
+    {
+      "event_year": 2007,
+      "block_code": "40364",
+      "usable_cut_cells": 2495,
+      "mean_modelled_age_at_cut": 78.07414829659318
+    },
+    {
+      "event_year": 2007,
+      "block_code": "40365",
+      "usable_cut_cells": 561,
+      "mean_modelled_age_at_cut": 78.04812834224599
+    },
+    {
+      "event_year": 2007,
+      "block_code": "40366",
+      "usable_cut_cells": 939,
+      "mean_modelled_age_at_cut": 80.43876464323749
+    },
+    {
+      "event_year": 2007,
+      "block_code": "40367",
+      "usable_cut_cells": 36,
+      "mean_modelled_age_at_cut": 93.16666666666667
+    },
+    {
+      "event_year": 2007,
+      "block_code": "40368",
+      "usable_cut_cells": 132,
+      "mean_modelled_age_at_cut": 50.40151515151515
+    },
+    {
+      "event_year": 2007,
+      "block_code": "41364",
+      "usable_cut_cells": 2018,
+      "mean_modelled_age_at_cut": 85.1625371655104
+    },
+    {
+      "event_year": 2007,
+      "block_code": "41365",
+      "usable_cut_cells": 2562,
+      "mean_modelled_age_at_cut": 76.93247462919594
+    },
+    {
+      "event_year": 2007,
+      "block_code": "41366",
+      "usable_cut_cells": 2860,
+      "mean_modelled_age_at_cut": 78.97587412587413
+    },
+    {
+      "event_year": 2007,
+      "block_code": "41367",
+      "usable_cut_cells": 569,
+      "mean_modelled_age_at_cut": 77.49912126537785
+    },
+    {
+      "event_year": 2007,
+      "block_code": "41368",
+      "usable_cut_cells": 504,
+      "mean_modelled_age_at_cut": 56.27579365079365
+    },
+    {
+      "event_year": 2007,
+      "block_code": "42364",
+      "usable_cut_cells": 212,
+      "mean_modelled_age_at_cut": 74.70283018867924
+    },
+    {
+      "event_year": 2007,
+      "block_code": "42365",
+      "usable_cut_cells": 125,
+      "mean_modelled_age_at_cut": 85.36
+    },
+    {
+      "event_year": 2007,
+      "block_code": "42366",
+      "usable_cut_cells": 317,
+      "mean_modelled_age_at_cut": 86.41955835962145
+    },
+    {
+      "event_year": 2008,
+      "block_code": "39364",
+      "usable_cut_cells": 414,
+      "mean_modelled_age_at_cut": 81.92270531400966
+    },
+    {
+      "event_year": 2008,
+      "block_code": "40363",
+      "usable_cut_cells": 618,
+      "mean_modelled_age_at_cut": 69.42880258899676
+    },
+    {
+      "event_year": 2008,
+      "block_code": "40364",
+      "usable_cut_cells": 3201,
+      "mean_modelled_age_at_cut": 72.71665104654795
+    },
+    {
+      "event_year": 2008,
+      "block_code": "40365",
+      "usable_cut_cells": 1073,
+      "mean_modelled_age_at_cut": 78.76887232059646
+    },
+    {
+      "event_year": 2008,
+      "block_code": "40366",
+      "usable_cut_cells": 1144,
+      "mean_modelled_age_at_cut": 79.26923076923077
+    },
+    {
+      "event_year": 2008,
+      "block_code": "40367",
+      "usable_cut_cells": 320,
+      "mean_modelled_age_at_cut": 82.2375
+    },
+    {
+      "event_year": 2008,
+      "block_code": "40368",
+      "usable_cut_cells": 36,
+      "mean_modelled_age_at_cut": 61.19444444444444
+    },
+    {
+      "event_year": 2008,
+      "block_code": "41363",
+      "usable_cut_cells": 184,
+      "mean_modelled_age_at_cut": 69.39673913043478
+    },
+    {
+      "event_year": 2008,
+      "block_code": "41364",
+      "usable_cut_cells": 620,
+      "mean_modelled_age_at_cut": 82.14032258064516
+    },
+    {
+      "event_year": 2008,
+      "block_code": "41365",
+      "usable_cut_cells": 1917,
+      "mean_modelled_age_at_cut": 77.44444444444444
+    },
+    {
+      "event_year": 2008,
+      "block_code": "41366",
+      "usable_cut_cells": 3013,
+      "mean_modelled_age_at_cut": 77.57683372054431
+    },
+    {
+      "event_year": 2008,
+      "block_code": "41367",
+      "usable_cut_cells": 1538,
+      "mean_modelled_age_at_cut": 77.17555266579974
+    },
+    {
+      "event_year": 2008,
+      "block_code": "41368",
+      "usable_cut_cells": 83,
+      "mean_modelled_age_at_cut": 82.33734939759036
+    },
+    {
+      "event_year": 2008,
+      "block_code": "42364",
+      "usable_cut_cells": 412,
+      "mean_modelled_age_at_cut": 77.04368932038835
+    },
+    {
+      "event_year": 2008,
+      "block_code": "42365",
+      "usable_cut_cells": 289,
+      "mean_modelled_age_at_cut": 85.53287197231833
+    },
+    {
+      "event_year": 2008,
+      "block_code": "42366",
+      "usable_cut_cells": 648,
+      "mean_modelled_age_at_cut": 79.68672839506173
+    },
+    {
+      "event_year": 2009,
+      "block_code": "39364",
+      "usable_cut_cells": 38,
+      "mean_modelled_age_at_cut": 97.26315789473684
+    },
+    {
+      "event_year": 2009,
+      "block_code": "39365",
+      "usable_cut_cells": 409,
+      "mean_modelled_age_at_cut": 78.50366748166259
+    },
+    {
+      "event_year": 2009,
+      "block_code": "40363",
+      "usable_cut_cells": 403,
+      "mean_modelled_age_at_cut": 69.93548387096774
+    },
+    {
+      "event_year": 2009,
+      "block_code": "40364",
+      "usable_cut_cells": 1530,
+      "mean_modelled_age_at_cut": 78.66993464052288
+    },
+    {
+      "event_year": 2009,
+      "block_code": "40365",
+      "usable_cut_cells": 643,
+      "mean_modelled_age_at_cut": 78.5940902021773
+    },
+    {
+      "event_year": 2009,
+      "block_code": "40366",
+      "usable_cut_cells": 857,
+      "mean_modelled_age_at_cut": 81.3710618436406
+    },
+    {
+      "event_year": 2009,
+      "block_code": "40367",
+      "usable_cut_cells": 1032,
+      "mean_modelled_age_at_cut": 80.27713178294573
+    },
+    {
+      "event_year": 2009,
+      "block_code": "40368",
+      "usable_cut_cells": 199,
+      "mean_modelled_age_at_cut": 61.84924623115578
+    },
+    {
+      "event_year": 2009,
+      "block_code": "41364",
+      "usable_cut_cells": 538,
+      "mean_modelled_age_at_cut": 75.33828996282529
+    },
+    {
+      "event_year": 2009,
+      "block_code": "41365",
+      "usable_cut_cells": 1043,
+      "mean_modelled_age_at_cut": 67.59923298178332
+    },
+    {
+      "event_year": 2009,
+      "block_code": "41366",
+      "usable_cut_cells": 2507,
+      "mean_modelled_age_at_cut": 78.79457518946948
+    },
+    {
+      "event_year": 2009,
+      "block_code": "41367",
+      "usable_cut_cells": 4165,
+      "mean_modelled_age_at_cut": 79.8141656662665
+    },
+    {
+      "event_year": 2009,
+      "block_code": "42365",
+      "usable_cut_cells": 98,
+      "mean_modelled_age_at_cut": 87.24489795918367
+    },
+    {
+      "event_year": 2009,
+      "block_code": "42366",
+      "usable_cut_cells": 268,
+      "mean_modelled_age_at_cut": 72.30597014925372
+    },
+    {
+      "event_year": 2010,
+      "block_code": "39364",
+      "usable_cut_cells": 482,
+      "mean_modelled_age_at_cut": 83.16804979253112
+    },
+    {
+      "event_year": 2010,
+      "block_code": "40363",
+      "usable_cut_cells": 501,
+      "mean_modelled_age_at_cut": 73.02395209580838
+    },
+    {
+      "event_year": 2010,
+      "block_code": "40364",
+      "usable_cut_cells": 1909,
+      "mean_modelled_age_at_cut": 73.91723415400733
+    },
+    {
+      "event_year": 2010,
+      "block_code": "40365",
+      "usable_cut_cells": 1081,
+      "mean_modelled_age_at_cut": 70.28307123034227
+    },
+    {
+      "event_year": 2010,
+      "block_code": "40366",
+      "usable_cut_cells": 769,
+      "mean_modelled_age_at_cut": 83.81014304291287
+    },
+    {
+      "event_year": 2010,
+      "block_code": "40367",
+      "usable_cut_cells": 863,
+      "mean_modelled_age_at_cut": 79.94438006952491
+    },
+    {
+      "event_year": 2010,
+      "block_code": "40368",
+      "usable_cut_cells": 169,
+      "mean_modelled_age_at_cut": 65.90532544378698
+    },
+    {
+      "event_year": 2010,
+      "block_code": "41363",
+      "usable_cut_cells": 232,
+      "mean_modelled_age_at_cut": 90.49568965517241
+    },
+    {
+      "event_year": 2010,
+      "block_code": "41364",
+      "usable_cut_cells": 1670,
+      "mean_modelled_age_at_cut": 81.85928143712574
+    },
+    {
+      "event_year": 2010,
+      "block_code": "41365",
+      "usable_cut_cells": 2226,
+      "mean_modelled_age_at_cut": 74.42228212039532
+    },
+    {
+      "event_year": 2010,
+      "block_code": "41366",
+      "usable_cut_cells": 2797,
+      "mean_modelled_age_at_cut": 76.93171254915981
+    },
+    {
+      "event_year": 2010,
+      "block_code": "41367",
+      "usable_cut_cells": 4167,
+      "mean_modelled_age_at_cut": 73.82049436045116
+    },
+    {
+      "event_year": 2010,
+      "block_code": "41368",
+      "usable_cut_cells": 50,
+      "mean_modelled_age_at_cut": 64.44
+    },
+    {
+      "event_year": 2010,
+      "block_code": "42364",
+      "usable_cut_cells": 318,
+      "mean_modelled_age_at_cut": 83.86163522012579
+    },
+    {
+      "event_year": 2010,
+      "block_code": "42365",
+      "usable_cut_cells": 180,
+      "mean_modelled_age_at_cut": 96.05555555555556
+    },
+    {
+      "event_year": 2010,
+      "block_code": "42366",
+      "usable_cut_cells": 318,
+      "mean_modelled_age_at_cut": 83.5880503144654
+    },
+    {
+      "event_year": 2011,
+      "block_code": "39364",
+      "usable_cut_cells": 218,
+      "mean_modelled_age_at_cut": 77.3302752293578
+    },
+    {
+      "event_year": 2011,
+      "block_code": "40363",
+      "usable_cut_cells": 572,
+      "mean_modelled_age_at_cut": 91.34615384615384
+    },
+    {
+      "event_year": 2011,
+      "block_code": "40364",
+      "usable_cut_cells": 2955,
+      "mean_modelled_age_at_cut": 78.35769881556683
+    },
+    {
+      "event_year": 2011,
+      "block_code": "40365",
+      "usable_cut_cells": 677,
+      "mean_modelled_age_at_cut": 84.87001477104874
+    },
+    {
+      "event_year": 2011,
+      "block_code": "40366",
+      "usable_cut_cells": 2726,
+      "mean_modelled_age_at_cut": 90.33639031548056
+    },
+    {
+      "event_year": 2011,
+      "block_code": "40367",
+      "usable_cut_cells": 1788,
+      "mean_modelled_age_at_cut": 91.62024608501119
+    },
+    {
+      "event_year": 2011,
+      "block_code": "40368",
+      "usable_cut_cells": 26,
+      "mean_modelled_age_at_cut": 96.1923076923077
+    },
+    {
+      "event_year": 2011,
+      "block_code": "41363",
+      "usable_cut_cells": 130,
+      "mean_modelled_age_at_cut": 87.17692307692307
+    },
+    {
+      "event_year": 2011,
+      "block_code": "41364",
+      "usable_cut_cells": 972,
+      "mean_modelled_age_at_cut": 94.940329218107
+    },
+    {
+      "event_year": 2011,
+      "block_code": "41365",
+      "usable_cut_cells": 4061,
+      "mean_modelled_age_at_cut": 87.83058360009849
+    },
+    {
+      "event_year": 2011,
+      "block_code": "41366",
+      "usable_cut_cells": 4962,
+      "mean_modelled_age_at_cut": 91.0814187827489
+    },
+    {
+      "event_year": 2011,
+      "block_code": "41367",
+      "usable_cut_cells": 2171,
+      "mean_modelled_age_at_cut": 93.67618608935975
+    },
+    {
+      "event_year": 2011,
+      "block_code": "41368",
+      "usable_cut_cells": 120,
+      "mean_modelled_age_at_cut": 77.63333333333334
+    },
+    {
+      "event_year": 2011,
+      "block_code": "42363",
+      "usable_cut_cells": 796,
+      "mean_modelled_age_at_cut": 95.08417085427136
+    },
+    {
+      "event_year": 2011,
+      "block_code": "42364",
+      "usable_cut_cells": 613,
+      "mean_modelled_age_at_cut": 91.73246329526917
+    },
+    {
+      "event_year": 2011,
+      "block_code": "42365",
+      "usable_cut_cells": 758,
+      "mean_modelled_age_at_cut": 94.54353562005277
+    },
+    {
+      "event_year": 2011,
+      "block_code": "42366",
+      "usable_cut_cells": 623,
+      "mean_modelled_age_at_cut": 98.14125200642054
+    },
+    {
+      "event_year": 2012,
+      "block_code": "39364",
+      "usable_cut_cells": 467,
+      "mean_modelled_age_at_cut": 81.38972162740899
+    },
+    {
+      "event_year": 2012,
+      "block_code": "40363",
+      "usable_cut_cells": 344,
+      "mean_modelled_age_at_cut": 97.26744186046511
+    },
+    {
+      "event_year": 2012,
+      "block_code": "40364",
+      "usable_cut_cells": 2538,
+      "mean_modelled_age_at_cut": 87.77226162332545
+    },
+    {
+      "event_year": 2012,
+      "block_code": "40365",
+      "usable_cut_cells": 668,
+      "mean_modelled_age_at_cut": 87.53443113772455
+    },
+    {
+      "event_year": 2012,
+      "block_code": "40366",
+      "usable_cut_cells": 522,
+      "mean_modelled_age_at_cut": 97.47318007662835
+    },
+    {
+      "event_year": 2012,
+      "block_code": "40367",
+      "usable_cut_cells": 838,
+      "mean_modelled_age_at_cut": 94.73031026252983
+    },
+    {
+      "event_year": 2012,
+      "block_code": "40368",
+      "usable_cut_cells": 80,
+      "mean_modelled_age_at_cut": 83.1375
+    },
+    {
+      "event_year": 2012,
+      "block_code": "41364",
+      "usable_cut_cells": 583,
+      "mean_modelled_age_at_cut": 95.42710120068611
+    },
+    {
+      "event_year": 2012,
+      "block_code": "41365",
+      "usable_cut_cells": 835,
+      "mean_modelled_age_at_cut": 90.92814371257485
+    },
+    {
+      "event_year": 2012,
+      "block_code": "41366",
+      "usable_cut_cells": 965,
+      "mean_modelled_age_at_cut": 89.79170984455959
+    },
+    {
+      "event_year": 2012,
+      "block_code": "41367",
+      "usable_cut_cells": 606,
+      "mean_modelled_age_at_cut": 86.56930693069307
+    },
+    {
+      "event_year": 2012,
+      "block_code": "42364",
+      "usable_cut_cells": 882,
+      "mean_modelled_age_at_cut": 91.36848072562358
+    },
+    {
+      "event_year": 2012,
+      "block_code": "42365",
+      "usable_cut_cells": 197,
+      "mean_modelled_age_at_cut": 100.16243654822335
+    },
+    {
+      "event_year": 2012,
+      "block_code": "42366",
+      "usable_cut_cells": 263,
+      "mean_modelled_age_at_cut": 99.68060836501901
+    },
+    {
+      "event_year": 2013,
+      "block_code": "39364",
+      "usable_cut_cells": 116,
+      "mean_modelled_age_at_cut": 88.15517241379311
+    },
+    {
+      "event_year": 2013,
+      "block_code": "39365",
+      "usable_cut_cells": 10,
+      "mean_modelled_age_at_cut": 84.1
+    },
+    {
+      "event_year": 2013,
+      "block_code": "40363",
+      "usable_cut_cells": 689,
+      "mean_modelled_age_at_cut": 98.92162554426706
+    },
+    {
+      "event_year": 2013,
+      "block_code": "40364",
+      "usable_cut_cells": 2370,
+      "mean_modelled_age_at_cut": 84.03628691983123
+    },
+    {
+      "event_year": 2013,
+      "block_code": "40365",
+      "usable_cut_cells": 240,
+      "mean_modelled_age_at_cut": 91.65833333333333
+    },
+    {
+      "event_year": 2013,
+      "block_code": "40366",
+      "usable_cut_cells": 84,
+      "mean_modelled_age_at_cut": 101.51190476190476
+    },
+    {
+      "event_year": 2013,
+      "block_code": "40367",
+      "usable_cut_cells": 1006,
+      "mean_modelled_age_at_cut": 97.52286282306163
+    },
+    {
+      "event_year": 2013,
+      "block_code": "40368",
+      "usable_cut_cells": 111,
+      "mean_modelled_age_at_cut": 87.25225225225225
+    },
+    {
+      "event_year": 2013,
+      "block_code": "41363",
+      "usable_cut_cells": 126,
+      "mean_modelled_age_at_cut": 80.4047619047619
+    },
+    {
+      "event_year": 2013,
+      "block_code": "41364",
+      "usable_cut_cells": 1039,
+      "mean_modelled_age_at_cut": 94.96053897978825
+    },
+    {
+      "event_year": 2013,
+      "block_code": "41365",
+      "usable_cut_cells": 2217,
+      "mean_modelled_age_at_cut": 90.8998646820027
+    },
+    {
+      "event_year": 2013,
+      "block_code": "41366",
+      "usable_cut_cells": 1993,
+      "mean_modelled_age_at_cut": 93.5373808329152
+    },
+    {
+      "event_year": 2013,
+      "block_code": "41367",
+      "usable_cut_cells": 1250,
+      "mean_modelled_age_at_cut": 86.8072
+    },
+    {
+      "event_year": 2013,
+      "block_code": "41368",
+      "usable_cut_cells": 396,
+      "mean_modelled_age_at_cut": 77.83585858585859
+    },
+    {
+      "event_year": 2013,
+      "block_code": "42364",
+      "usable_cut_cells": 2301,
+      "mean_modelled_age_at_cut": 89.73359408952629
+    },
+    {
+      "event_year": 2013,
+      "block_code": "42365",
+      "usable_cut_cells": 175,
+      "mean_modelled_age_at_cut": 91.06285714285714
+    },
+    {
+      "event_year": 2013,
+      "block_code": "42366",
+      "usable_cut_cells": 741,
+      "mean_modelled_age_at_cut": 106.93387314439946
+    },
+    {
+      "event_year": 2014,
+      "block_code": "39364",
+      "usable_cut_cells": 234,
+      "mean_modelled_age_at_cut": 93.73504273504274
+    },
+    {
+      "event_year": 2014,
+      "block_code": "39365",
+      "usable_cut_cells": 81,
+      "mean_modelled_age_at_cut": 92.27160493827161
+    },
+    {
+      "event_year": 2014,
+      "block_code": "40363",
+      "usable_cut_cells": 118,
+      "mean_modelled_age_at_cut": 77.05084745762711
+    },
+    {
+      "event_year": 2014,
+      "block_code": "40364",
+      "usable_cut_cells": 1008,
+      "mean_modelled_age_at_cut": 89.67460317460318
+    },
+    {
+      "event_year": 2014,
+      "block_code": "40365",
+      "usable_cut_cells": 674,
+      "mean_modelled_age_at_cut": 93.99703264094956
+    },
+    {
+      "event_year": 2014,
+      "block_code": "40366",
+      "usable_cut_cells": 1245,
+      "mean_modelled_age_at_cut": 92.24497991967871
+    },
+    {
+      "event_year": 2014,
+      "block_code": "40367",
+      "usable_cut_cells": 230,
+      "mean_modelled_age_at_cut": 96.6086956521739
+    },
+    {
+      "event_year": 2014,
+      "block_code": "41363",
+      "usable_cut_cells": 4196,
+      "mean_modelled_age_at_cut": 88.70662535748332
+    },
+    {
+      "event_year": 2014,
+      "block_code": "41364",
+      "usable_cut_cells": 537,
+      "mean_modelled_age_at_cut": 93.98324022346368
+    },
+    {
+      "event_year": 2014,
+      "block_code": "41365",
+      "usable_cut_cells": 1264,
+      "mean_modelled_age_at_cut": 90.2246835443038
+    },
+    {
+      "event_year": 2014,
+      "block_code": "41366",
+      "usable_cut_cells": 1649,
+      "mean_modelled_age_at_cut": 94.37355973317162
+    },
+    {
+      "event_year": 2014,
+      "block_code": "41367",
+      "usable_cut_cells": 532,
+      "mean_modelled_age_at_cut": 94.90789473684211
+    },
+    {
+      "event_year": 2014,
+      "block_code": "42363",
+      "usable_cut_cells": 225,
+      "mean_modelled_age_at_cut": 133.73333333333332
+    },
+    {
+      "event_year": 2014,
+      "block_code": "42364",
+      "usable_cut_cells": 130,
+      "mean_modelled_age_at_cut": 126.50769230769231
+    },
+    {
+      "event_year": 2014,
+      "block_code": "42365",
+      "usable_cut_cells": 173,
+      "mean_modelled_age_at_cut": 102.23121387283237
+    },
+    {
+      "event_year": 2015,
+      "block_code": "39364",
+      "usable_cut_cells": 701,
+      "mean_modelled_age_at_cut": 86.99144079885878
+    },
+    {
+      "event_year": 2015,
+      "block_code": "40363",
+      "usable_cut_cells": 205,
+      "mean_modelled_age_at_cut": 75.66341463414633
+    },
+    {
+      "event_year": 2015,
+      "block_code": "40364",
+      "usable_cut_cells": 2782,
+      "mean_modelled_age_at_cut": 84.11610352264557
+    },
+    {
+      "event_year": 2015,
+      "block_code": "40365",
+      "usable_cut_cells": 169,
+      "mean_modelled_age_at_cut": 81.63313609467455
+    },
+    {
+      "event_year": 2015,
+      "block_code": "40366",
+      "usable_cut_cells": 156,
+      "mean_modelled_age_at_cut": 102.76282051282051
+    },
+    {
+      "event_year": 2015,
+      "block_code": "40367",
+      "usable_cut_cells": 718,
+      "mean_modelled_age_at_cut": 95.48050139275766
+    },
+    {
+      "event_year": 2015,
+      "block_code": "41364",
+      "usable_cut_cells": 1607,
+      "mean_modelled_age_at_cut": 97.3329184816428
+    },
+    {
+      "event_year": 2015,
+      "block_code": "41365",
+      "usable_cut_cells": 3054,
+      "mean_modelled_age_at_cut": 89.5199738048461
+    },
+    {
+      "event_year": 2015,
+      "block_code": "41366",
+      "usable_cut_cells": 769,
+      "mean_modelled_age_at_cut": 92.05331599479844
+    },
+    {
+      "event_year": 2015,
+      "block_code": "41367",
+      "usable_cut_cells": 1426,
+      "mean_modelled_age_at_cut": 88.13464235624123
+    },
+    {
+      "event_year": 2015,
+      "block_code": "41368",
+      "usable_cut_cells": 19,
+      "mean_modelled_age_at_cut": 67.42105263157895
+    },
+    {
+      "event_year": 2015,
+      "block_code": "42364",
+      "usable_cut_cells": 678,
+      "mean_modelled_age_at_cut": 99.48230088495575
+    },
+    {
+      "event_year": 2015,
+      "block_code": "42365",
+      "usable_cut_cells": 56,
+      "mean_modelled_age_at_cut": 102.78571428571429
+    },
+    {
+      "event_year": 2015,
+      "block_code": "42366",
+      "usable_cut_cells": 135,
+      "mean_modelled_age_at_cut": 92.61481481481482
+    },
+    {
+      "event_year": 2016,
+      "block_code": "39364",
+      "usable_cut_cells": 224,
+      "mean_modelled_age_at_cut": 75.5
+    },
+    {
+      "event_year": 2016,
+      "block_code": "40363",
+      "usable_cut_cells": 92,
+      "mean_modelled_age_at_cut": 94.84782608695652
+    },
+    {
+      "event_year": 2016,
+      "block_code": "40364",
+      "usable_cut_cells": 2247,
+      "mean_modelled_age_at_cut": 88.45126835781042
+    },
+    {
+      "event_year": 2016,
+      "block_code": "40365",
+      "usable_cut_cells": 244,
+      "mean_modelled_age_at_cut": 84.60655737704919
+    },
+    {
+      "event_year": 2016,
+      "block_code": "40366",
+      "usable_cut_cells": 549,
+      "mean_modelled_age_at_cut": 90.15482695810564
+    },
+    {
+      "event_year": 2016,
+      "block_code": "40367",
+      "usable_cut_cells": 103,
+      "mean_modelled_age_at_cut": 108.01941747572816
+    },
+    {
+      "event_year": 2016,
+      "block_code": "40368",
+      "usable_cut_cells": 45,
+      "mean_modelled_age_at_cut": 98.22222222222223
+    },
+    {
+      "event_year": 2016,
+      "block_code": "41363",
+      "usable_cut_cells": 105,
+      "mean_modelled_age_at_cut": 85.16190476190476
+    },
+    {
+      "event_year": 2016,
+      "block_code": "41364",
+      "usable_cut_cells": 1351,
+      "mean_modelled_age_at_cut": 93.09104367135456
+    },
+    {
+      "event_year": 2016,
+      "block_code": "41365",
+      "usable_cut_cells": 2058,
+      "mean_modelled_age_at_cut": 86.74927113702624
+    },
+    {
+      "event_year": 2016,
+      "block_code": "41366",
+      "usable_cut_cells": 2125,
+      "mean_modelled_age_at_cut": 81.05270588235294
+    },
+    {
+      "event_year": 2016,
+      "block_code": "41367",
+      "usable_cut_cells": 1616,
+      "mean_modelled_age_at_cut": 90.44740099009901
+    },
+    {
+      "event_year": 2016,
+      "block_code": "42364",
+      "usable_cut_cells": 447,
+      "mean_modelled_age_at_cut": 99.7337807606264
+    },
+    {
+      "event_year": 2016,
+      "block_code": "42365",
+      "usable_cut_cells": 76,
+      "mean_modelled_age_at_cut": 96.94736842105263
+    },
+    {
+      "event_year": 2016,
+      "block_code": "42366",
+      "usable_cut_cells": 42,
+      "mean_modelled_age_at_cut": 108.83333333333333
+    },
+    {
+      "event_year": 2017,
+      "block_code": "39364",
+      "usable_cut_cells": 721,
+      "mean_modelled_age_at_cut": 85.54785020804438
+    },
+    {
+      "event_year": 2017,
+      "block_code": "40363",
+      "usable_cut_cells": 145,
+      "mean_modelled_age_at_cut": 97.15172413793104
+    },
+    {
+      "event_year": 2017,
+      "block_code": "40364",
+      "usable_cut_cells": 2727,
+      "mean_modelled_age_at_cut": 92.26365969930326
+    },
+    {
+      "event_year": 2017,
+      "block_code": "40365",
+      "usable_cut_cells": 644,
+      "mean_modelled_age_at_cut": 92.95652173913044
+    },
+    {
+      "event_year": 2017,
+      "block_code": "40366",
+      "usable_cut_cells": 29,
+      "mean_modelled_age_at_cut": 95.03448275862068
+    },
+    {
+      "event_year": 2017,
+      "block_code": "40367",
+      "usable_cut_cells": 266,
+      "mean_modelled_age_at_cut": 109.52631578947368
+    },
+    {
+      "event_year": 2017,
+      "block_code": "40368",
+      "usable_cut_cells": 429,
+      "mean_modelled_age_at_cut": 90.7062937062937
+    },
+    {
+      "event_year": 2017,
+      "block_code": "41363",
+      "usable_cut_cells": 65,
+      "mean_modelled_age_at_cut": 105.27692307692308
+    },
+    {
+      "event_year": 2017,
+      "block_code": "41364",
+      "usable_cut_cells": 945,
+      "mean_modelled_age_at_cut": 95.62751322751323
+    },
+    {
+      "event_year": 2017,
+      "block_code": "41365",
+      "usable_cut_cells": 2508,
+      "mean_modelled_age_at_cut": 94.78149920255183
+    },
+    {
+      "event_year": 2017,
+      "block_code": "41366",
+      "usable_cut_cells": 2144,
+      "mean_modelled_age_at_cut": 92.63106343283582
+    },
+    {
+      "event_year": 2017,
+      "block_code": "41367",
+      "usable_cut_cells": 1082,
+      "mean_modelled_age_at_cut": 95.24768946395564
+    },
+    {
+      "event_year": 2017,
+      "block_code": "41368",
+      "usable_cut_cells": 46,
+      "mean_modelled_age_at_cut": 94.32608695652173
+    },
+    {
+      "event_year": 2017,
+      "block_code": "42364",
+      "usable_cut_cells": 817,
+      "mean_modelled_age_at_cut": 92.42350061199511
+    },
+    {
+      "event_year": 2017,
+      "block_code": "42365",
+      "usable_cut_cells": 108,
+      "mean_modelled_age_at_cut": 100.60185185185185
+    },
+    {
+      "event_year": 2017,
+      "block_code": "42366",
+      "usable_cut_cells": 275,
+      "mean_modelled_age_at_cut": 102.0909090909091
+    },
+    {
+      "event_year": 2018,
+      "block_code": "39364",
+      "usable_cut_cells": 537,
+      "mean_modelled_age_at_cut": 97.58100558659218
+    },
+    {
+      "event_year": 2018,
+      "block_code": "40364",
+      "usable_cut_cells": 2931,
+      "mean_modelled_age_at_cut": 92.2777209143637
+    },
+    {
+      "event_year": 2018,
+      "block_code": "40365",
+      "usable_cut_cells": 1111,
+      "mean_modelled_age_at_cut": 83.20972097209722
+    },
+    {
+      "event_year": 2018,
+      "block_code": "40366",
+      "usable_cut_cells": 343,
+      "mean_modelled_age_at_cut": 96.20116618075802
+    },
+    {
+      "event_year": 2018,
+      "block_code": "40367",
+      "usable_cut_cells": 498,
+      "mean_modelled_age_at_cut": 89.53413654618474
+    },
+    {
+      "event_year": 2018,
+      "block_code": "41364",
+      "usable_cut_cells": 1213,
+      "mean_modelled_age_at_cut": 92.55976916735366
+    },
+    {
+      "event_year": 2018,
+      "block_code": "41365",
+      "usable_cut_cells": 2242,
+      "mean_modelled_age_at_cut": 97.37288135593221
+    },
+    {
+      "event_year": 2018,
+      "block_code": "41366",
+      "usable_cut_cells": 1940,
+      "mean_modelled_age_at_cut": 95.8917525773196
+    },
+    {
+      "event_year": 2018,
+      "block_code": "41367",
+      "usable_cut_cells": 1511,
+      "mean_modelled_age_at_cut": 91.98014559894109
+    },
+    {
+      "event_year": 2018,
+      "block_code": "41368",
+      "usable_cut_cells": 28,
+      "mean_modelled_age_at_cut": 92.42857142857143
+    },
+    {
+      "event_year": 2018,
+      "block_code": "42365",
+      "usable_cut_cells": 10,
+      "mean_modelled_age_at_cut": 97.1
+    },
+    {
+      "event_year": 2018,
+      "block_code": "42366",
+      "usable_cut_cells": 98,
+      "mean_modelled_age_at_cut": 66.84693877551021
+    }
+  ],
+  "total_first_event_cells": 236775,
+  "total_usable_modelled_age_at_first_cut_cells": 229405,
+  "total_usable_modelled_age_at_first_cut_area_ha": 14337.8125,
+  "2025_model_age_used": false,
+  "physical_V4_authorized": false,
+  "V2_V3_changed": false,
+  "decision": "PROVISIONAL_FIRST_REGISTERED_FELLING_AGE_FROM_HISTORIC_SLU_MODEL_AND_YEARS_ELAPSED_NOT_GROUND_TRUTH"
+}
