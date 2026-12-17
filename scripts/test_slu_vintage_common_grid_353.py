@@ -49,6 +49,11 @@ def main():
  ):
   assert j[label] is False,label
  assert j["species2000_class_not_field_truth"] is True
+ assert j["height_2000_to_2015_mean_raw_ratio"]>5
+ assert j["height_2000_2015_SGD2_source_unit_scale_mismatch_suspected"] is True
+ assert j["height_cross_generation_physical_difference_authorized"] is False
+ assert j["age_2000_2010_model_difference_is_verified_10_year_ageing"] is False
+ assert j["age_comparison_needs_rejuvenation_harvest_and_generation_method_audit"] is True
  assert j["decision"]=="REPRODUCIBLE_DIAGNOSTIC_ONLY_NEED_FIELD_PLOTS_SOURCE_EPOCH_AND_HARVEST_PIXEL_OVERLAY_BEFORE_WEIGHTING"
  print("PASS_REAL_GEOREFERENCE_AND_UNWEIGHTED_2000_TO_SGD2_DIAGNOSTICS_353",n)
 if __name__=="__main__":main()
