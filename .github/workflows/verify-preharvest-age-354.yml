@@ -1,0 +1,91 @@
+name: Real preharvest age from archived SLU2000/2005/2010 and registered 2003-2018 cuts 354
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_preharvest_age_2003_2018_354.py"
+      - "scripts/test_preharvest_age_2003_2018_354.py"
+      - ".github/workflows/verify-preharvest-age-354.yml"
+      - "docs/biomassa-avverkningsalder-2003-354.html"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: real-preharvest-age-354
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original raster and SKS polygon toolkit
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Syntax and synthetic event-age policy tests
+        run: |
+          python -m py_compile scripts/audit_preharvest_age_2003_2018_354.py scripts/test_preharvest_age_2003_2018_354.py
+          PYTHONPATH=scripts python scripts/test_preharvest_age_2003_2018_354.py --synthetic
+      - name: Get archived SLU forest ages from Github Releases, never SLU server
+        run: |
+          mkdir -p /tmp/a354-age /tmp/a354-age2010
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a354-age \
+            --pattern 'lulea_forest_age_*'
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/a354-age2010 \
+            --pattern 'lulea_forest_age_*'
+          (cd /tmp/a354-age && sha256sum -c lulea_forest_age_2000_SHA256SUMS.txt && sha256sum -c lulea_forest_age_2005_SHA256SUMS.txt)
+          (cd /tmp/a354-age2010 && sha256sum -c lulea_forest_age_2010_SHA256SUMS.txt)
+      - name: Fetch current real SKS registered harvest polygons, temporary local-only
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --boundary docs/data/lulea_boundary.geojson \
+            --gpkg /tmp/harvest_354_private.gpkg \
+            --grid /tmp/grid_354.tif \
+            --report /tmp/harvest_354_source.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_354_private.gpkg \
+            --layer Harvest \
+            --grid /tmp/grid_354.tif \
+            --boundary docs/data/lulea_boundary.geojson \
+            --output /tmp/harvest_354_timeline.tif \
+            --report /tmp/harvest_354_timeline.json
+      - name: Compute age at first registered cut from PRE-cut historical age model
+        run: |
+          mkdir -p /tmp/age354
+          PYTHONPATH=scripts python scripts/audit_preharvest_age_2003_2018_354.py \
+            --timeline /tmp/harvest_354_timeline.tif \
+            --age-history /tmp/a354-age \
+            --age2010 /tmp/a354-age2010 \
+            --source353 docs/data/slu_vintage_common_grid_353.json \
+            --original-harvest-qa docs/data/avverkning_rutnatsanalys_2003_2018.json \
+            --output /tmp/age354/preharvest_age_2003_2018_354.json
+          PYTHONPATH=scripts python scripts/test_preharvest_age_2003_2018_354.py \
+            --report /tmp/age354/preharvest_age_2003_2018_354.json
+      - name: Archive aggregates only; never original harvest GPKG or pixel masks
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-modelled-preharvest-age-2003-2018-354
+          path: /tmp/age354/preharvest_age_2003_2018_354.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish CI-verified aggregate to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/age354/preharvest_age_2003_2018_354.json docs/data/preharvest_age_2003_2018_354.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/preharvest_age_2003_2018_354.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive first-event age diagnostics 2003-2018 354 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_354_NO_PUSH"
+          fi
