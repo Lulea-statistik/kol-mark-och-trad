@@ -145,9 +145,8 @@ def report(a):
     # including valid alternate BEFORE-event ages only.
     for alternative in AGES:
      if alternative==anchor or alternative>=year:continue
-     if np.any(prior_event_mask(bits,alternative,year)&good):continue
      alt=agevals[alternative]
-     overlap=good&np.isfinite(alt)&(alt>0)&(alt<300)
+     overlap=good&~prior_event_mask(bits,alternative,year)&np.isfinite(alt)&(alt>0)&(alt<300)
      k=int(overlap.sum())
      if k:
       diff=(alt[overlap]+year-alternative)-yrs[overlap]
@@ -248,5 +247,4 @@ if __name__=="__main__":
  for name in ("timeline","age-history","age2010","source353","original-harvest-qa","output"):
   ap.add_argument("--"+name,required=True,type=Path)
  opts=ap.parse_args()
- opts.age_history=getattr(opts,"age_history")
  report(opts)
