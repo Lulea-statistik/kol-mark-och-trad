@@ -1,0 +1,84 @@
+name: Real same-grid multi-vintage forest product audit 353
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_slu_vintage_common_grid_353.py"
+      - "scripts/test_slu_vintage_common_grid_353.py"
+      - "docs/biomassa-skogskartor-produktjämförelse-353.html"
+      - ".github/workflows/verify-slu-vintage-common-grid-353.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: verify-slu-vintage-common-grid-353
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original raster source analysis libraries
+        run: python -m pip install numpy rasterio pyproj shapely
+      - name: Check compilation
+        run: |
+          python -m py_compile scripts/audit_slu_vintage_common_grid_353.py scripts/test_slu_vintage_common_grid_353.py
+      - name: Download all 15 existing source-CRS clipped rasters from immutable Github Releases only
+        run: |
+          mkdir -p /tmp/a353-slu2000 /tmp/a353-vol /tmp/a353-age /tmp/a353-age10 /tmp/a353-structure
+          gh release download slu-forest-map-2000-lulea-v1 --repo "$GH_REPO" --dir /tmp/a353-slu2000 --pattern '*.tif' --pattern '*manifest*' --pattern '*SHA256SUMS*'
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" --dir /tmp/a353-vol --pattern '*.tif' --pattern '*provenance*' --pattern '*SHA256SUMS*'
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a353-age --pattern '*.tif' --pattern '*provenance*' --pattern '*SHA256SUMS*'
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/a353-age10 --pattern '*.tif' --pattern '*provenance*' --pattern '*SHA256SUMS*'
+          gh release download lulea-forest-structure-2015-sgd2-v1 --repo "$GH_REPO" --dir /tmp/a353-structure --pattern '*.tif' --pattern '*manifest*'
+      - name: Verify source archive hashes in independent GitHub caches
+        run: |
+          (cd /tmp/a353-slu2000 && sha256sum -c slu2000_SHA256SUMS_352.txt)
+          python scripts/verify_structure_release_282.py --directory /tmp/a353-structure --verify
+      - name: Full-grid warp to 25m EPSG3006 and same-cell product diagnostics
+        run: |
+          mkdir -p /tmp/forest353
+          python scripts/audit_slu_vintage_common_grid_353.py \
+            --slu2000 /tmp/a353-slu2000 \
+            --vol /tmp/a353-vol \
+            --age /tmp/a353-age \
+            --age10 /tmp/a353-age10 \
+            --structure /tmp/a353-structure \
+            --archive352 /tmp/a353-slu2000/slu2000_release_manifest_352.json \
+            --source350 docs/data/historical_forest_mask_gate_350.json \
+            --source348 docs/data/biomass_model_decision_stop_348.json \
+            --boundary docs/data/lulea_boundary.geojson \
+            --output /tmp/forest353/slu_vintage_common_grid_353.json
+      - name: Verify numerical source controls, same population and no field accuracy claims
+        run: |
+          PYTHONPATH=scripts python scripts/test_slu_vintage_common_grid_353.py --report /tmp/forest353/slu_vintage_common_grid_353.json
+      - name: Archive source-verified numerics only
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-verified-slu2000-2018-common-grid-353
+          path: /tmp/forest353/slu_vintage_common_grid_353.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish CI-verified aggregate to same PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/forest353/slu_vintage_common_grid_353.json docs/data/slu_vintage_common_grid_353.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/slu_vintage_common_grid_353.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive source-verified same-cell cross-generation diagnostics 353 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_353_NO_PUSH"
+          fi

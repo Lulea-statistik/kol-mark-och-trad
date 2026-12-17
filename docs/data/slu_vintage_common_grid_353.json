@@ -1,0 +1,783 @@
+{
+  "status": "REAL_SAME_GRID_MULTI_VINTAGE_SOURCE_PRODUCTS_353_NOT_FIELD_ACCURACY_OR_GROWTH",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "original_source_crs_2000_2010": "EPSG:3021",
+  "original_source_crs_2015_SGD2": "EPSG:3006",
+  "full_source_raster_grids_reprojected_to_actual_working_grid": true,
+  "municipal_target_25m_cells_inside_boundary": 7926380,
+  "all_15_products_same_cell_support": 2316804,
+  "same_cell_area_ha": 144800.25,
+  "strict_positive_volume_2000_2005_2010_subset_count": 2249671,
+  "positive_volume_subset_is_validated_2003_forest_mask": false,
+  "source_product_count": 15,
+  "modelled_P_2000_products_available": 9,
+  "modelled_beech_P_no_valid_Lulea_cells": true,
+  "native_source_product_crs_resolution_sha256": {
+    "height2000": {
+      "sha256": "23efd74bb7a159c26606da4123a99563eeba86684da26bbd52a07a920981fde7",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_height_P_native_clip.tif"
+    },
+    "pine2000": {
+      "sha256": "3d43706b5850ab5de1a12cc68f708453d9c97ddce3a3e31a3f208d9ff26f7db7",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_pine_stem_volume_P_native_clip.tif"
+    },
+    "spruce2000": {
+      "sha256": "29082351d6f0f56f02ad6da99d008ed06b2038f0960c22c860cbb59ec76a8df4",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_spruce_stem_volume_P_native_clip.tif"
+    },
+    "birch2000": {
+      "sha256": "e180396520d881332cf31d8cc0e24e4a2e08bfab8a8bd8f1bc1fa1714f5e20af",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_birch_stem_volume_P_native_clip.tif"
+    },
+    "otherdeciduous2000": {
+      "sha256": "aefcbce65f0c0f1da2e833bb576d1c6517657f968109842b27c6b9696e4e3972",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_other_deciduous_volume_P_native_clip.tif"
+    },
+    "contorta2000": {
+      "sha256": "474dc6bad2b203ce6deccf9a79f3306e9e7d2084b27a9d1c9572c71b4317351b",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_contorta_stem_volume_P_native_clip.tif"
+    },
+    "oak2000": {
+      "sha256": "a14a62b54799337e9cc4d20d68a71ca030512efbf4ab30384eedc287c99dbf4b",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_slu2000_oak_stem_volume_P_native_clip.tif"
+    },
+    "age2000": {
+      "sha256": "b393daffd2e9228fd1ec7d2aac2b5cfa8103347ca4a9557c276ff94cfda7a628",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_forest_age_2000_source_crs_clip.tif"
+    },
+    "age2005": {
+      "sha256": "5ba518267ffe76a77022745ef706cdbae07be82bae375388094ea4d2bec7acb0",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_forest_age_2005_source_crs_clip.tif"
+    },
+    "age2010": {
+      "sha256": "9b6fa1fe252f04404fe04219f87350cf7c887f8b47bf2b365b507339864ce910",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_forest_age_2010_source_crs_clip.tif"
+    },
+    "vol2000": {
+      "sha256": "6c89ff81adfc4ec3a96eae16d84282ae2034671506c6074ea0247fe01fd68a23",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_total_volume_2000_source_crs_clip.tif"
+    },
+    "vol2005": {
+      "sha256": "1ff6c045aebaa3996c95e027be6bc401d4f69d008483de227501e4b41a72f48a",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_total_volume_2005_source_crs_clip.tif"
+    },
+    "vol2010": {
+      "sha256": "69b6432b6a77fca4b2f22856d12ee92549aee593df00255d4881e07b2d44fd0a",
+      "native_EPSG_verified": 3021,
+      "native_cell_size_m": 25,
+      "native_nodata": -9999.0,
+      "original_source_name": "lulea_total_volume_2010_source_crs_clip.tif"
+    },
+    "height2015": {
+      "sha256": "e1141ffed18aff729feb6c935b13851f6b5640c53bbd61ea9e6bf36f57f0e0d7",
+      "native_EPSG_verified": 3006,
+      "native_cell_size_m": 12.5,
+      "native_nodata": -9999.0,
+      "original_source_name": "height2015.tif"
+    },
+    "heightSGD2": {
+      "sha256": "6941079cdd2536b9627b7d3f90e5eabd175384cc1cd599f7670a3fd4a08aa011",
+      "native_EPSG_verified": 3006,
+      "native_cell_size_m": 10,
+      "native_nodata": -9999.0,
+      "original_source_name": "height2018.tif"
+    }
+  },
+  "height_2000_to_2015_mean_raw_ratio": 10.66951820049403,
+  "height_2000_2015_SGD2_source_unit_scale_mismatch_suspected": true,
+  "height_cross_generation_physical_difference_authorized": false,
+  "age_2000_2010_model_difference_is_verified_10_year_ageing": false,
+  "age_comparison_needs_rejuvenation_harvest_and_generation_method_audit": true,
+  "original_source_height_scale_to_metres_not_independently_verified": true,
+  "all_product_valid_on_target_area": {
+    "age2000": {
+      "count": 2586057,
+      "mean_raw": 57.70206947728459,
+      "sd_raw": 33.75360668979616,
+      "zero_fraction": 0.00015312887534961526,
+      "min_raw": 0.0,
+      "max_raw": 180.0
+    },
+    "age2005": {
+      "count": 2700285,
+      "mean_raw": 49.49031255923793,
+      "sd_raw": 26.95180628620938,
+      "zero_fraction": 1.4813251193855464e-06,
+      "min_raw": 0.0,
+      "max_raw": 197.4327850341797
+    },
+    "age2010": {
+      "count": 2720894,
+      "mean_raw": 61.15786569093771,
+      "sd_raw": 29.74611997677852,
+      "zero_fraction": 0.013415076074260887,
+      "min_raw": 0.0,
+      "max_raw": 210.0
+    },
+    "vol2000": {
+      "count": 2586057,
+      "mean_raw": 91.55334760204013,
+      "sd_raw": 67.5268976448507,
+      "zero_fraction": 0.0005436848453069673,
+      "min_raw": 0.0,
+      "max_raw": 520.0
+    },
+    "vol2005": {
+      "count": 2700285,
+      "mean_raw": 85.94907880122332,
+      "sd_raw": 65.11801508507348,
+      "zero_fraction": 0.013541533578862971,
+      "min_raw": 0.0,
+      "max_raw": 408.94805908203125
+    },
+    "vol2010": {
+      "count": 2720894,
+      "mean_raw": 107.8573221990203,
+      "sd_raw": 69.56574525570956,
+      "zero_fraction": 0.016392773845655143,
+      "min_raw": 0.0,
+      "max_raw": 480.0
+    },
+    "height2015": {
+      "count": 4684649,
+      "mean_raw": 72.29528500080117,
+      "sd_raw": 63.87835010942778,
+      "zero_fraction": 0.24509029385125758,
+      "min_raw": 0.0,
+      "max_raw": 468.5
+    },
+    "heightSGD2": {
+      "count": 5391169,
+      "mean_raw": 60.454682516884056,
+      "sd_raw": 62.136933797517734,
+      "zero_fraction": 0.4068088015790267,
+      "min_raw": 0.0,
+      "max_raw": 451.44000244140625
+    },
+    "height2000": {
+      "count": 2586057,
+      "mean_raw": 9.695820622843119,
+      "sd_raw": 5.175552632228819,
+      "zero_fraction": 0.008544281893245199,
+      "min_raw": 0.0,
+      "max_raw": 22.160953521728516
+    },
+    "pine2000": {
+      "count": 2586057,
+      "mean_raw": 44.15562775363714,
+      "sd_raw": 38.531362195846576,
+      "zero_fraction": 0.004815439102850401,
+      "min_raw": 0.0,
+      "max_raw": 377.0
+    },
+    "spruce2000": {
+      "count": 2586057,
+      "mean_raw": 26.997246912655765,
+      "sd_raw": 33.81611424219184,
+      "zero_fraction": 0.09353196777951917,
+      "min_raw": 0.0,
+      "max_raw": 467.1282958984375
+    },
+    "birch2000": {
+      "count": 2586057,
+      "mean_raw": 17.725998798976175,
+      "sd_raw": 16.168746295438098,
+      "zero_fraction": 0.03430086807831382,
+      "min_raw": 0.0,
+      "max_raw": 230.0
+    },
+    "otherdeciduous2000": {
+      "count": 2586057,
+      "mean_raw": 2.46685717715486,
+      "sd_raw": 3.5120576405665656,
+      "zero_fraction": 0.2127400904156405,
+      "min_raw": 0.0,
+      "max_raw": 119.45365142822266
+    },
+    "contorta2000": {
+      "count": 2586057,
+      "mean_raw": 0.1288259004135334,
+      "sd_raw": 0.5818012809587905,
+      "zero_fraction": 0.8605231825903296,
+      "min_raw": 0.0,
+      "max_raw": 41.0
+    },
+    "oak2000": {
+      "count": 2586057,
+      "mean_raw": 0.0,
+      "sd_raw": 0.0,
+      "zero_fraction": 1.0,
+      "min_raw": 0.0,
+      "max_raw": 0.0
+    }
+  },
+  "all_product_on_15_product_common_cells": {
+    "age2000": {
+      "count": 2316804,
+      "mean_raw": 58.398585492739,
+      "sd_raw": 33.60767055370554,
+      "zero_fraction": 0.00014761714845105584,
+      "min_raw": 0.0,
+      "max_raw": 174.0
+    },
+    "age2005": {
+      "count": 2316804,
+      "mean_raw": 49.417448592246686,
+      "sd_raw": 26.956148277949346,
+      "zero_fraction": 1.294887267114525e-06,
+      "min_raw": 0.0,
+      "max_raw": 197.4327850341797
+    },
+    "age2010": {
+      "count": 2316804,
+      "mean_raw": 60.476018836730645,
+      "sd_raw": 29.52694967498334,
+      "zero_fraction": 0.014340013225115288,
+      "min_raw": 0.0,
+      "max_raw": 208.52166748046875
+    },
+    "vol2000": {
+      "count": 2316804,
+      "mean_raw": 93.88312732817933,
+      "sd_raw": 67.93502158512663,
+      "zero_fraction": 0.00022185735176562195,
+      "min_raw": 0.0,
+      "max_raw": 520.0
+    },
+    "vol2005": {
+      "count": 2316804,
+      "mean_raw": 87.3756044319939,
+      "sd_raw": 65.10595858654679,
+      "zero_fraction": 0.012241000965122643,
+      "min_raw": 0.0,
+      "max_raw": 401.3199768066406
+    },
+    "vol2010": {
+      "count": 2316804,
+      "mean_raw": 108.26009615042966,
+      "sd_raw": 69.88753587278046,
+      "zero_fraction": 0.01741191745179998,
+      "min_raw": 0.0,
+      "max_raw": 480.0
+    },
+    "height2015": {
+      "count": 2316804,
+      "mean_raw": 104.97834355006871,
+      "sd_raw": 50.629534642562696,
+      "zero_fraction": 0.04146488006754132,
+      "min_raw": 0.0,
+      "max_raw": 431.0
+    },
+    "heightSGD2": {
+      "count": 2316804,
+      "mean_raw": 109.2470082191253,
+      "sd_raw": 46.70851862095753,
+      "zero_fraction": 0.014837681564776304,
+      "min_raw": 0.0,
+      "max_raw": 404.1199951171875
+    },
+    "height2000": {
+      "count": 2316804,
+      "mean_raw": 9.839089411292058,
+      "sd_raw": 5.157960427048331,
+      "zero_fraction": 0.008387848087278854,
+      "min_raw": 0.0,
+      "max_raw": 22.160953521728516
+    },
+    "pine2000": {
+      "count": 2316804,
+      "mean_raw": 44.5544887874892,
+      "sd_raw": 38.32063683262116,
+      "zero_fraction": 0.004292551290484651,
+      "min_raw": 0.0,
+      "max_raw": 377.0
+    },
+    "spruce2000": {
+      "count": 2316804,
+      "mean_raw": 28.255022880882983,
+      "sd_raw": 34.721210059717166,
+      "zero_fraction": 0.09035680187016251,
+      "min_raw": 0.0,
+      "max_raw": 467.1282958984375
+    },
+    "birch2000": {
+      "count": 2316804,
+      "mean_raw": 18.282270587249805,
+      "sd_raw": 16.447581163088508,
+      "zero_fraction": 0.03318580251070009,
+      "min_raw": 0.0,
+      "max_raw": 230.0
+    },
+    "otherdeciduous2000": {
+      "count": 2316804,
+      "mean_raw": 2.584189151227361,
+      "sd_raw": 3.5956537395867896,
+      "zero_fraction": 0.20252900115849248,
+      "min_raw": 0.0,
+      "max_raw": 119.45365142822266
+    },
+    "contorta2000": {
+      "count": 2316804,
+      "mean_raw": 0.1310572441982792,
+      "sd_raw": 0.5864756784793861,
+      "zero_fraction": 0.8592599978245894,
+      "min_raw": 0.0,
+      "max_raw": 41.0
+    },
+    "oak2000": {
+      "count": 2316804,
+      "mean_raw": 0.0,
+      "sd_raw": 0.0,
+      "zero_fraction": 1.0,
+      "min_raw": 0.0,
+      "max_raw": 0.0
+    }
+  },
+  "source_pair_diagnostics": {
+    "vol2000_vs_vol2005": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 93.88312732817933,
+      "mean_second_raw": 87.3756044319939,
+      "mean_second_minus_first_raw_not_measured_growth": -6.5075228961854545,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 34.99875324775599,
+      "fraction_second_raw_greater": 0.4576015062128691,
+      "pearson_model_products_not_accuracy": 0.717493338398584
+    },
+    "vol2005_vs_vol2010": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 87.3756044319939,
+      "mean_second_raw": 108.26009615042966,
+      "mean_second_minus_first_raw_not_measured_growth": 20.88449171843578,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 40.392595342394486,
+      "fraction_second_raw_greater": 0.746912988755199,
+      "pearson_model_products_not_accuracy": 0.7438571080706096
+    },
+    "vol2000_vs_vol2010": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 93.88312732817933,
+      "mean_second_raw": 108.26009615042966,
+      "mean_second_minus_first_raw_not_measured_growth": 14.37696882225032,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 49.30800349410306,
+      "fraction_second_raw_greater": 0.6990064761628519,
+      "pearson_model_products_not_accuracy": 0.5705019597145099
+    },
+    "age2000_vs_age2005": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 58.398585492739,
+      "mean_second_raw": 49.417448592246686,
+      "mean_second_minus_first_raw_not_measured_growth": -8.981136900492329,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 20.437620806093523,
+      "fraction_second_raw_greater": 0.3862005590459961,
+      "pearson_model_products_not_accuracy": 0.6326943443978816
+    },
+    "age2005_vs_age2010": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 49.417448592246686,
+      "mean_second_raw": 60.476018836730645,
+      "mean_second_minus_first_raw_not_measured_growth": 11.058570244483956,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 20.14763398712424,
+      "fraction_second_raw_greater": 0.7583023855276493,
+      "pearson_model_products_not_accuracy": 0.651371512892794
+    },
+    "age2000_vs_age2010": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 58.398585492739,
+      "mean_second_raw": 60.476018836730645,
+      "mean_second_minus_first_raw_not_measured_growth": 2.0774333439916277,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 22.299496159173504,
+      "fraction_second_raw_greater": 0.6221963532521525,
+      "pearson_model_products_not_accuracy": 0.5170053347701349
+    },
+    "height2000_vs_height2015": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 9.839089411292058,
+      "mean_second_raw": 104.97834355006871,
+      "mean_second_minus_first_raw_not_measured_growth": 95.13925413877664,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 96.56212464738289,
+      "fraction_second_raw_greater": 0.9354080017127042,
+      "pearson_model_products_not_accuracy": 0.3764789555466635
+    },
+    "height2015_vs_heightSGD2": {
+      "n_same_cells": 2316804,
+      "mean_first_raw": 104.97834355006871,
+      "mean_second_raw": 109.2470082191253,
+      "mean_second_minus_first_raw_not_measured_growth": 4.268664669056617,
+      "mean_absolute_model_product_difference_raw_not_field_MAE": 12.134955393545521,
+      "fraction_second_raw_greater": 0.6752267347604718,
+      "pearson_model_products_not_accuracy": 0.8841175715969325
+    }
+  },
+  "species2000_class_on_same_cells_counts": {
+    "pine": 768880,
+    "spruce": 60095,
+    "deciduous": 316928,
+    "mixed": 1163389,
+    "no_matching_species_volume": 7512
+  },
+  "species2000_class_on_same_cells_volumes": {
+    "pine": {
+      "n": 768880,
+      "vol2000_sum": 62072433.83740599,
+      "vol2010_sum": 70255062.42628384
+    },
+    "spruce": {
+      "n": 60095,
+      "vol2000_sum": 13375300.295468323,
+      "vol2010_sum": 10337411.092392359
+    },
+    "deciduous": {
+      "n": 316928,
+      "vol2000_sum": 14869940.532394102,
+      "vol2010_sum": 24967530.586324476
+    },
+    "mixed": {
+      "n": 1163389,
+      "vol2000_sum": 127118269.37025866,
+      "vol2010_sum": 144884829.16810194
+    },
+    "no_matching_species_volume": {
+      "n": 7512,
+      "vol2000_sum": 72860.89090812206,
+      "vol2010_sum": 372590.528597386
+    }
+  },
+  "species2000_class_not_field_truth": true,
+  "species_classification_sensitivity_not_independent_confusion_matrix": true,
+  "tree_species_2005_2010_2015_SGD2_same_source_products_archived": false,
+  "raw_height_or_age_values_physical_units_independently_validated": false,
+  "volume_units_and_components_equivalence_independently_verified": false,
+  "observed_stand_growth_from_model_differences": false,
+  "registered_harvest_overlaid_per_pixel": false,
+  "harvest_context_original": "docs/data/historical_forest_mask_gate_350.json",
+  "registered_annual_harvest_ha_whole_city_from_PR350": [
+    {
+      "year": 2003,
+      "dated_registered_harvest_raster_cells": 18147,
+      "dated_registered_harvest_raster_ha": 1134.1875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2004,
+      "dated_registered_harvest_raster_cells": 14309,
+      "dated_registered_harvest_raster_ha": 894.3125,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2005,
+      "dated_registered_harvest_raster_cells": 10541,
+      "dated_registered_harvest_raster_ha": 658.8125,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2006,
+      "dated_registered_harvest_raster_cells": 16431,
+      "dated_registered_harvest_raster_ha": 1026.9375,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2007,
+      "dated_registered_harvest_raster_cells": 14128,
+      "dated_registered_harvest_raster_ha": 883.0,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2008,
+      "dated_registered_harvest_raster_cells": 15831,
+      "dated_registered_harvest_raster_ha": 989.4375,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2009,
+      "dated_registered_harvest_raster_cells": 13964,
+      "dated_registered_harvest_raster_ha": 872.75,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2010,
+      "dated_registered_harvest_raster_cells": 18186,
+      "dated_registered_harvest_raster_ha": 1136.625,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2011,
+      "dated_registered_harvest_raster_cells": 25326,
+      "dated_registered_harvest_raster_ha": 1582.875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2012,
+      "dated_registered_harvest_raster_cells": 10111,
+      "dated_registered_harvest_raster_ha": 631.9375,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2013,
+      "dated_registered_harvest_raster_cells": 15660,
+      "dated_registered_harvest_raster_ha": 978.75,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2014,
+      "dated_registered_harvest_raster_cells": 12880,
+      "dated_registered_harvest_raster_ha": 805.0,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2015,
+      "dated_registered_harvest_raster_cells": 13086,
+      "dated_registered_harvest_raster_ha": 817.875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2016,
+      "dated_registered_harvest_raster_cells": 12017,
+      "dated_registered_harvest_raster_ha": 751.0625,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2017,
+      "dated_registered_harvest_raster_cells": 13516,
+      "dated_registered_harvest_raster_ha": 844.75,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    },
+    {
+      "year": 2018,
+      "dated_registered_harvest_raster_cells": 13454,
+      "dated_registered_harvest_raster_ha": 840.875,
+      "event_source": "Skogsstyrelsen Utförd avverkning; Avvdatum",
+      "year_is_exact_cut_date_verified": false,
+      "event_area_equals_annual_forest_loss_ha": false,
+      "event_area_equals_lulea_2003_forest_area_ha": false
+    }
+  ],
+  "20km_common_support_blocks": [
+    {
+      "block_code": "39364",
+      "n": 76025,
+      "mean_volume_2000_raw": 84.44714001741104,
+      "mean_volume_2010_raw": 102.52761179171051,
+      "mean_age_2000_raw": 53.49131969074961,
+      "mean_age_2010_raw": 53.883435964092655
+    },
+    {
+      "block_code": "39365",
+      "n": 102,
+      "mean_volume_2000_raw": 87.90184876498054,
+      "mean_volume_2010_raw": 114.8662374159869,
+      "mean_age_2000_raw": 59.517787989448095,
+      "mean_age_2010_raw": 63.068987790276026
+    },
+    {
+      "block_code": "40363",
+      "n": 51249,
+      "mean_volume_2000_raw": 98.19397512697833,
+      "mean_volume_2010_raw": 108.76147059328832,
+      "mean_age_2000_raw": 60.290020307762596,
+      "mean_age_2010_raw": 63.3785708774103
+    },
+    {
+      "block_code": "40364",
+      "n": 397747,
+      "mean_volume_2000_raw": 90.77549578211996,
+      "mean_volume_2010_raw": 106.55788095184127,
+      "mean_age_2000_raw": 56.351974854620714,
+      "mean_age_2010_raw": 56.5730905634021
+    },
+    {
+      "block_code": "40365",
+      "n": 123723,
+      "mean_volume_2000_raw": 102.13491960785328,
+      "mean_volume_2010_raw": 118.86168005120906,
+      "mean_age_2000_raw": 60.85485668795882,
+      "mean_age_2010_raw": 59.658541435555186
+    },
+    {
+      "block_code": "40366",
+      "n": 98245,
+      "mean_volume_2000_raw": 94.70341748731364,
+      "mean_volume_2010_raw": 98.54115877489814,
+      "mean_age_2000_raw": 60.445218602886044,
+      "mean_age_2010_raw": 57.91749480050241
+    },
+    {
+      "block_code": "40367",
+      "n": 38910,
+      "mean_volume_2000_raw": 77.26749697885805,
+      "mean_volume_2010_raw": 67.29196780179863,
+      "mean_age_2000_raw": 53.07620809978095,
+      "mean_age_2010_raw": 48.525699491262124
+    },
+    {
+      "block_code": "41363",
+      "n": 69442,
+      "mean_volume_2000_raw": 93.90233680875257,
+      "mean_volume_2010_raw": 133.34418837099514,
+      "mean_age_2000_raw": 58.933390600427245,
+      "mean_age_2010_raw": 68.28208983413953
+    },
+    {
+      "block_code": "41364",
+      "n": 267581,
+      "mean_volume_2000_raw": 114.5574120718098,
+      "mean_volume_2010_raw": 131.5245413515666,
+      "mean_age_2000_raw": 68.06195165674791,
+      "mean_age_2010_raw": 71.58336085524101
+    },
+    {
+      "block_code": "41365",
+      "n": 357193,
+      "mean_volume_2000_raw": 101.41229659727188,
+      "mean_volume_2010_raw": 116.25739120207504,
+      "mean_age_2000_raw": 59.8449693625048,
+      "mean_age_2010_raw": 59.8566881128133
+    },
+    {
+      "block_code": "41366",
+      "n": 420866,
+      "mean_volume_2000_raw": 85.95910951194467,
+      "mean_volume_2010_raw": 95.85251751932603,
+      "mean_age_2000_raw": 54.66779280891743,
+      "mean_age_2010_raw": 56.56817757944655
+    },
+    {
+      "block_code": "41367",
+      "n": 207220,
+      "mean_volume_2000_raw": 70.82499063271003,
+      "mean_volume_2010_raw": 79.04726070614402,
+      "mean_age_2000_raw": 50.86208062377169,
+      "mean_age_2010_raw": 56.45768500426412
+    },
+    {
+      "block_code": "42363",
+      "n": 46,
+      "mean_volume_2000_raw": 80.23293250540029,
+      "mean_volume_2010_raw": 135.7584238467009,
+      "mean_age_2000_raw": 56.10604800348697,
+      "mean_age_2010_raw": 63.78422111013661
+    },
+    {
+      "block_code": "42364",
+      "n": 85397,
+      "mean_volume_2000_raw": 114.97099246764951,
+      "mean_volume_2010_raw": 150.6390474181287,
+      "mean_age_2000_raw": 69.5261373226143,
+      "mean_age_2010_raw": 77.49447803734513
+    },
+    {
+      "block_code": "42365",
+      "n": 35762,
+      "mean_volume_2000_raw": 104.91080768810566,
+      "mean_volume_2010_raw": 129.7162073003761,
+      "mean_age_2000_raw": 65.40824895169408,
+      "mean_age_2010_raw": 75.8316699297376
+    },
+    {
+      "block_code": "42366",
+      "n": 87025,
+      "mean_volume_2000_raw": 82.24697237903852,
+      "mean_volume_2010_raw": 89.7793704912561,
+      "mean_age_2000_raw": 53.67630950943032,
+      "mean_age_2010_raw": 59.320209002755014
+    },
+    {
+      "block_code": "43364",
+      "n": 271,
+      "mean_volume_2000_raw": 43.90612839948647,
+      "mean_volume_2010_raw": 94.36279555880276,
+      "mean_age_2000_raw": 38.75368916103101,
+      "mean_age_2010_raw": 76.72707105826628
+    }
+  ],
+  "20km_blocks_leave_one_out_gives_calibrated_CI": false,
+  "SLU2000_P_G_semantics_verified": false,
+  "SLU2000_exact_local_imagery_date_verified": false,
+  "2015_SGD2_exact_same_year_acquisition_verified": false,
+  "independent_NFI_field_plot_accuracy_test": false,
+  "can_rank_generation_accuracy_or_assign_weights": false,
+  "historic_2003_forest_mask_verified": false,
+  "physical_V4_authorized": false,
+  "V2_V3_changed": false,
+  "decision": "REPRODUCIBLE_DIAGNOSTIC_ONLY_NEED_FIELD_PLOTS_SOURCE_EPOCH_AND_HARVEST_PIXEL_OVERLAY_BEFORE_WEIGHTING"
+}
