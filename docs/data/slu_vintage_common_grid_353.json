@@ -120,6 +120,12 @@
       "original_source_name": "height2018.tif"
     }
   },
+  "height_2000_to_2015_mean_raw_ratio": 10.66951820049403,
+  "height_2000_2015_SGD2_source_unit_scale_mismatch_suspected": true,
+  "height_cross_generation_physical_difference_authorized": false,
+  "age_2000_2010_model_difference_is_verified_10_year_ageing": false,
+  "age_comparison_needs_rejuvenation_harvest_and_generation_method_audit": true,
+  "original_source_height_scale_to_metres_not_independently_verified": true,
   "all_product_valid_on_target_area": {
     "age2000": {
       "count": 2586057,
