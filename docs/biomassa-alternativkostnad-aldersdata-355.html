@@ -7,9 +7,9 @@
 <p class="warn"><strong>Ingen kvalitetsvikt är kalibrerad mot fältdata.</strong> Skillnader i medelvärde, geografisk variation och täckning är inte ett uppmätt prediktionsfel. Jämförelsen visar informationskostnaden av att välja bort celler, men kan inte ensam identifiera den mest träffsäkra modellen.</p></section>
 <section><h2>Resultat och jämförbarhet</h2><p id="status" role="status">Kontrollerar källverifierad rapport …</p><p id="summary" class="note"></p>
 <div class="scroll"><table><thead><tr><th>Strategi</th><th>Giltiga avverkningsceller</th><th>Täckning</th><th>Medelålder på eget urval</th><th>Medelålder på strikt gemensamt urval</th></tr></thead><tbody id="overall"><tr><td colspan="5">Avvaktar verifiering …</td></tr></tbody></table></div>
-<p class="note">Skillnaderna i sista två kolumnerna separerar metodens effekt från urvalets sammansättning. A:s strikt matchade cellpopulation är gemensam för alla fyra strategier i sista kolumnen.</p></section>
+<p class="note">Skillnaderna i sista två kolumnerna separerar metodens effekt från urvalets sammansättning. Sista kolumnen omfattar de celler i A:s strikta urval där även D har ett giltigt värde. Celler utan D-värde behålls i de övriga metodernas egna urval.</p></section>
 <section><h2>Jämför ett avverkningsår</h2><label for="yearSelect">Avverkningsår</label> <select id="yearSelect"></select><p id="yearMeta" class="note"></p>
-<div class="scroll"><table><thead><tr><th>Strategi</th><th>Celler</th><th>Medelålder</th><th>På A:s gemensamma celler</th></tr></thead><tbody id="yearRows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Strategi</th><th>Celler</th><th>Medelålder</th><th>På gemensamma celler i A</th></tr></thead><tbody id="yearRows"></tbody></table></div>
 <p class="note">För 2003–2005 finns endast åldersraster 2000 som föregår avverkningen; den strikta strategin kan då sakna underlag. Det innebär inte att informationen från 2000 saknar värde.</p></section>
 <section><h2>Vad betyder resultaten för beslut?</h2><p>Om den strikta metoden ger betydligt sämre täckning eller förskjuter beståndssammansättningen kan bortval vara kostsamt. Om inkluderande metoder däremot påverkas kraftigt av motstridiga modellprodukter kan även inkludering ge problem. För att avgöra vilken som minimerar faktisk felmarginal krävs oberoende provytor eller andra validerade observationer.</p><p>Resultaten använder registrerad första avverkning (Avvdatum); andra avverkningar kan saknas. Ingen skogsmask för 2003 har verifierats. Ingen fysisk biomassamodell V4 introduceras.</p></section>
 <script>
@@ -26,8 +26,9 @@ select.addEventListener("change",render);
 fetch(SOURCE).then(r=>{require(r.ok,"Verifierad resultatfil är ännu inte publicerad");return r.json()}).then(j=>{
  require(j.status===STATUS&&j.analysis_crs==="EPSG:3006"&&j.cell_size_m===25&&j.all_original_age_raster_grids_fully_reprojected_to_harvest_grid,"Ogiltig käll-/CRS-status");
  require(!j.empirical_accuracy_ranking_available&&!j.actual_field_truth_used&&!j.physical_V4_authorized&&j.no_source_scenario_is_selected_as_objectively_best,"Otillåtet påstående om faktisk noggrannhet");
+ require(j.identical_strict_support_definition==="intersection_of_all_four_finite_estimates_within_A_strict","Felaktig gemensam jämförelsepopulation");
  data=j;status.textContent="Resultatet är verifierat på verkliga avverkningsceller med identiska käll- och datumkontroller.";
- document.getElementById("summary").textContent=nf.format(j.registered_first_cut_cells)+" celler med registrerad första avverkning från 2003 till 2018.";
+ document.getElementById("summary").textContent=nf.format(j.registered_first_cut_cells)+" celler med registrerad första avverkning från 2003 till 2018. "+nf.format(j.aggregate_on_identical_strict_support.A_strict.cells)+" celler ingår i den gemensamma jämförelsen för alla fyra strategier.";
  overall.replaceChildren();keys.forEach((k,i)=>{const a=j.aggregate_on_each_strategy_support[k],b=j.aggregate_on_identical_strict_support[k];tr(overall,[labels[i],nf.format(a.cells),pf.format(a.cells/j.registered_first_cut_cells),mean(a),mean(b)])});
  select.replaceChildren();j.annual.forEach(x=>{const o=document.createElement("option");o.value=x.year;o.textContent=x.year;select.append(o)});select.value="2006";render();
 }).catch(e=>{status.className="err";status.textContent="Kan inte visa jämförelsen: "+e.message;overall.replaceChildren();yearRows.replaceChildren()});
