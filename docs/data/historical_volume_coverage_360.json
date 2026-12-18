@@ -1,7 +1,7 @@
 {
   "status": "VERIFIED_HISTORICAL_VOLUME_COVERAGE_AND_COMMON_SUPPORT_SENSITIVITY_360",
   "source": "historic_forest_population_358.json",
-  "source_canonical_json_sha256": "50caf7c341e0f3a489412053005c5f981f4883e1432f1f3f72ea346c22874238",
+  "source_canonical_json_sha256": "0ca35ed11645d12f26f7227a756903d6ed173d27436f372885351be5176297b2",
   "analysis_crs": "EPSG:3006",
   "cell_size_m": 25,
   "full_grid_warp_in_source": true,
