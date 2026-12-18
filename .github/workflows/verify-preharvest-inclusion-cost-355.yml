@@ -1,0 +1,89 @@
+name: Real alternative-cost assessment for historic cut-age data 355
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_preharvest_age_inclusion_cost_355.py"
+      - "scripts/test_preharvest_age_inclusion_cost_355.py"
+      - "docs/biomassa-alternativkostnad-aldersdata-355.html"
+      - ".github/workflows/verify-preharvest-inclusion-cost-355.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: real-age-data-inclusion-cost-355
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original local geodata toolkit
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Compile and validate synthetic selection-cost examples
+        run: |
+          python -m py_compile scripts/audit_preharvest_age_inclusion_cost_355.py scripts/test_preharvest_age_inclusion_cost_355.py
+          PYTHONPATH=scripts python scripts/test_preharvest_age_inclusion_cost_355.py --synthetic
+      - name: Load cached historic SLU age sources from Github Releases, no SLU requests
+        run: |
+          mkdir -p /tmp/a355-age /tmp/a355-age2010
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a355-age --pattern 'lulea_forest_age_*'
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/a355-age2010 --pattern 'lulea_forest_age_*'
+          (cd /tmp/a355-age && sha256sum -c lulea_forest_age_2000_SHA256SUMS.txt && sha256sum -c lulea_forest_age_2005_SHA256SUMS.txt)
+          (cd /tmp/a355-age2010 && sha256sum -c lulea_forest_age_2010_SHA256SUMS.txt)
+      - name: Regenerate genuine 2003-2018 SKS event mask in temporary storage
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --boundary docs/data/lulea_boundary.geojson \
+            --gpkg /tmp/harvest_355_private.gpkg \
+            --grid /tmp/grid_355.tif \
+            --report /tmp/harvest_355_source.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_355_private.gpkg \
+            --layer Harvest \
+            --grid /tmp/grid_355.tif \
+            --boundary docs/data/lulea_boundary.geojson \
+            --output /tmp/harvest_355_timeline.tif \
+            --report /tmp/harvest_355_timeline.json
+      - name: Compute A strict, B balanced, C inclusive and D previous nearest-source baseline
+        run: |
+          mkdir -p /tmp/age355
+          PYTHONPATH=scripts python scripts/audit_preharvest_age_inclusion_cost_355.py \
+            --timeline /tmp/harvest_355_timeline.tif \
+            --age-history /tmp/a355-age \
+            --age2010 /tmp/a355-age2010 \
+            --source354 docs/data/preharvest_age_2003_2018_354.json \
+            --harvest-qa docs/data/avverkning_rutnatsanalys_2003_2018.json \
+            --output /tmp/age355/inclusion_cost_355.json
+          PYTHONPATH=scripts python scripts/test_preharvest_age_inclusion_cost_355.py \
+            --report /tmp/age355/inclusion_cost_355.json
+      - name: Archive aggregate statistical report only
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-historical-age-data-inclusion-cost-355
+          path: /tmp/age355/inclusion_cost_355.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish CI-verified aggregate to same PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/age355/inclusion_cost_355.json docs/data/preharvest_age_inclusion_cost_355.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/preharvest_age_inclusion_cost_355.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive real original-source age inclusion scenarios 355 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_355_NO_PUSH"
+          fi
