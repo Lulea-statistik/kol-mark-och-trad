@@ -1,0 +1,748 @@
+{
+  "status": "VERIFIED_HISTORICAL_VOLUME_COVERAGE_AND_COMMON_SUPPORT_SENSITIVITY_360",
+  "source": "historic_forest_population_358.json",
+  "source_canonical_json_sha256": "50caf7c341e0f3a489412053005c5f981f4883e1432f1f3f72ea346c22874238",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "full_grid_warp_in_source": true,
+  "volume_unit": "source convention m3sk, conditional on vintage encoding",
+  "missing_fill_fractions": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "rows": [
+    {
+      "year": 2000,
+      "scenario": "S0",
+      "area_ha": 89066.125,
+      "valid_area_ha": 76305.25,
+      "zero_area_ha": 24.0625,
+      "missing_area_ha": 12760.875,
+      "common_area_ha": 75608.9375,
+      "common_zero_area_ha": 23.9375,
+      "volume_available": 8602190.8125,
+      "volume_common": 8509419.0,
+      "volume_noncommon": 92771.8125,
+      "volume_coverage_fraction": 0.8567258315100157,
+      "common_coverage_fraction": 0.8489079040993419,
+      "volume_sensitivity": {
+        "0.0": 8602190.8125,
+        "0.5": 9321482.615386833,
+        "1.0": 10040774.418273665
+      }
+    },
+    {
+      "year": 2000,
+      "scenario": "S1",
+      "area_ha": 163322.0625,
+      "valid_area_ha": 136647.0,
+      "zero_area_ha": 151.875,
+      "missing_area_ha": 26675.0625,
+      "common_area_ha": 135643.4375,
+      "common_zero_area_ha": 149.375,
+      "volume_available": 13307759.25,
+      "volume_common": 13185452.0,
+      "volume_noncommon": 122307.25,
+      "volume_coverage_fraction": 0.8366720203524248,
+      "common_coverage_fraction": 0.8305273361337817,
+      "volume_sensitivity": {
+        "0.0": 13307759.25,
+        "0.5": 14508719.83587724,
+        "1.0": 15709680.421754481
+      }
+    },
+    {
+      "year": 2005,
+      "scenario": "S0",
+      "area_ha": 89066.125,
+      "valid_area_ha": 78664.375,
+      "zero_area_ha": 128.4375,
+      "missing_area_ha": 10401.75,
+      "common_area_ha": 75608.9375,
+      "common_zero_area_ha": 123.75,
+      "volume_available": 8785442.8125,
+      "volume_common": 8419333.1875,
+      "volume_noncommon": 366109.625,
+      "volume_coverage_fraction": 0.8832131744813193,
+      "common_coverage_fraction": 0.8489079040993419,
+      "volume_sensitivity": {
+        "0.0": 8785442.8125,
+        "0.5": 9366290.113294812,
+        "1.0": 9947137.414089626
+      }
+    },
+    {
+      "year": 2005,
+      "scenario": "S1",
+      "area_ha": 163322.0625,
+      "valid_area_ha": 141209.25,
+      "zero_area_ha": 5778.0,
+      "missing_area_ha": 22112.8125,
+      "common_area_ha": 135643.4375,
+      "common_zero_area_ha": 5711.0,
+      "volume_available": 12798725.5625,
+      "volume_common": 12192462.875,
+      "volume_noncommon": 606262.6875,
+      "volume_coverage_fraction": 0.8646060908029496,
+      "common_coverage_fraction": 0.8305273361337817,
+      "volume_sensitivity": {
+        "0.0": 12798725.5625,
+        "0.5": 13764760.835258422,
+        "1.0": 14730796.108016847
+      }
+    },
+    {
+      "year": 2010,
+      "scenario": "S0",
+      "area_ha": 89066.125,
+      "valid_area_ha": 79405.625,
+      "zero_area_ha": 24.375,
+      "missing_area_ha": 9660.5,
+      "common_area_ha": 75608.9375,
+      "common_zero_area_ha": 22.3125,
+      "volume_available": 11340065.0625,
+      "volume_common": 10744019.875,
+      "volume_noncommon": 596045.1875,
+      "volume_coverage_fraction": 0.8915356427598035,
+      "common_coverage_fraction": 0.8489079040993419,
+      "volume_sensitivity": {
+        "0.0": 11340065.0625,
+        "0.5": 12029882.053023538,
+        "1.0": 12719699.043547077
+      }
+    },
+    {
+      "year": 2010,
+      "scenario": "S1",
+      "area_ha": 163322.0625,
+      "valid_area_ha": 142296.0625,
+      "zero_area_ha": 5160.625,
+      "missing_area_ha": 21026.0,
+      "common_area_ha": 135643.4375,
+      "common_zero_area_ha": 5112.8125,
+      "volume_available": 16002720.5,
+      "volume_common": 15056362.375,
+      "volume_noncommon": 946358.125,
+      "volume_coverage_fraction": 0.8712605040730489,
+      "common_coverage_fraction": 0.8305273361337817,
+      "volume_sensitivity": {
+        "0.0": 16002720.5,
+        "0.5": 17167099.26400043,
+        "1.0": 18331478.02800087
+      }
+    }
+  ],
+  "classes": [
+    {
+      "year": 2000,
+      "land_class": "strict_forest",
+      "area_ha": 89066.125,
+      "valid_area_ha": 76305.25,
+      "zero_area_ha": 24.0625,
+      "missing_area_ha": 12760.875,
+      "common_area_ha": 75608.9375,
+      "common_zero_area_ha": 23.9375,
+      "volume_available": 8602190.8125,
+      "volume_common": 8509419.0,
+      "volume_noncommon": 92771.8125,
+      "mean_valid_m3sk_ha": 112.733931315342,
+      "volume_sensitivity": {
+        "0.0": 8602190.8125,
+        "0.5": 9321482.615386833,
+        "1.0": 10040774.418273665
+      }
+    },
+    {
+      "year": 2000,
+      "land_class": "other_tree_cover",
+      "area_ha": 40701.4375,
+      "valid_area_ha": 28471.5625,
+      "zero_area_ha": 87.1875,
+      "missing_area_ha": 12229.875,
+      "common_area_ha": 28272.4375,
+      "common_zero_area_ha": 85.5,
+      "volume_available": 1897149.6875,
+      "volume_common": 1882005.5,
+      "volume_noncommon": 15144.1875,
+      "mean_valid_m3sk_ha": 66.63314271916056,
+      "volume_sensitivity": {
+        "0.0": 1897149.6875,
+        "0.5": 2304607.1906562466,
+        "1.0": 2712064.6938124937
+      }
+    },
+    {
+      "year": 2000,
+      "land_class": "temporary_treeless",
+      "area_ha": 33554.5,
+      "valid_area_ha": 31870.1875,
+      "zero_area_ha": 40.625,
+      "missing_area_ha": 1684.3125,
+      "common_area_ha": 31762.0625,
+      "common_zero_area_ha": 39.9375,
+      "volume_available": 2808418.75,
+      "volume_common": 2794027.5,
+      "volume_noncommon": 14391.25,
+      "mean_valid_m3sk_ha": 88.12055937857285,
+      "volume_sensitivity": {
+        "0.0": 2808418.75,
+        "0.5": 2882630.029834161,
+        "1.0": 2956841.3096683226
+      }
+    },
+    {
+      "year": 2000,
+      "land_class": "other_land",
+      "area_ha": 45623.9375,
+      "valid_area_ha": 9564.9375,
+      "zero_area_ha": 125.125,
+      "missing_area_ha": 36059.0,
+      "common_area_ha": 9508.0,
+      "common_zero_area_ha": 123.0625,
+      "volume_available": 367522.1875,
+      "volume_common": 365337.25,
+      "volume_noncommon": 2184.9375,
+      "mean_valid_m3sk_ha": 38.423898483393124,
+      "volume_sensitivity": {
+        "0.0": 367522.1875,
+        "0.5": 1060285.8652063364,
+        "1.0": 1753049.5429126727
+      }
+    },
+    {
+      "year": 2000,
+      "land_class": "mixed",
+      "area_ha": 1712.5,
+      "valid_area_ha": 1274.8125,
+      "zero_area_ha": 3.3125,
+      "missing_area_ha": 437.6875,
+      "common_area_ha": 1268.9375,
+      "common_zero_area_ha": 3.3125,
+      "volume_available": 69626.375,
+      "volume_common": 69411.375,
+      "volume_noncommon": 215.0,
+      "mean_valid_m3sk_ha": 54.61695347355003,
+      "volume_sensitivity": {
+        "0.0": 69626.375,
+        "0.5": 81578.9539117272,
+        "1.0": 93531.53282345443
+      }
+    },
+    {
+      "year": 2005,
+      "land_class": "strict_forest",
+      "area_ha": 89066.125,
+      "valid_area_ha": 78664.375,
+      "zero_area_ha": 128.4375,
+      "missing_area_ha": 10401.75,
+      "common_area_ha": 75608.9375,
+      "common_zero_area_ha": 123.75,
+      "volume_available": 8785442.8125,
+      "volume_common": 8419333.1875,
+      "volume_noncommon": 366109.625,
+      "mean_valid_m3sk_ha": 111.68261125191677,
+      "volume_sensitivity": {
+        "0.0": 8785442.8125,
+        "0.5": 9366290.113294812,
+        "1.0": 9947137.414089626
+      }
+    },
+    {
+      "year": 2005,
+      "land_class": "other_tree_cover",
+      "area_ha": 40701.4375,
+      "valid_area_ha": 30331.9375,
+      "zero_area_ha": 905.4375,
+      "missing_area_ha": 10369.5,
+      "common_area_ha": 28272.4375,
+      "common_zero_area_ha": 874.5,
+      "volume_available": 2009308.5,
+      "volume_common": 1810044.8125,
+      "volume_noncommon": 199263.6875,
+      "mean_valid_m3sk_ha": 66.24398787581572,
+      "volume_sensitivity": {
+        "0.0": 2009308.5,
+        "0.5": 2352767.0161391357,
+        "1.0": 2696225.532278271
+      }
+    },
+    {
+      "year": 2005,
+      "land_class": "temporary_treeless",
+      "area_ha": 33554.5,
+      "valid_area_ha": 32212.9375,
+      "zero_area_ha": 4744.125,
+      "missing_area_ha": 1341.5625,
+      "common_area_ha": 31762.0625,
+      "common_zero_area_ha": 4712.75,
+      "volume_available": 2003974.25,
+      "volume_common": 1963084.875,
+      "volume_noncommon": 40889.375,
+      "mean_valid_m3sk_ha": 62.210229973593684,
+      "volume_sensitivity": {
+        "0.0": 2003974.25,
+        "0.5": 2045703.7058244746,
+        "1.0": 2087433.1616489494
+      }
+    },
+    {
+      "year": 2005,
+      "land_class": "other_land",
+      "area_ha": 45623.9375,
+      "valid_area_ha": 10779.125,
+      "zero_area_ha": 809.5,
+      "missing_area_ha": 34844.8125,
+      "common_area_ha": 9508.0,
+      "common_zero_area_ha": 753.875,
+      "volume_available": 471971.0,
+      "volume_common": 380546.75,
+      "volume_noncommon": 91424.25,
+      "mean_valid_m3sk_ha": 43.78565050502708,
+      "volume_sensitivity": {
+        "0.0": 471971.0,
+        "0.5": 1234822.3910190994,
+        "1.0": 1997673.7820381988
+      }
+    },
+    {
+      "year": 2005,
+      "land_class": "mixed",
+      "area_ha": 1712.5,
+      "valid_area_ha": 1337.625,
+      "zero_area_ha": 130.375,
+      "missing_area_ha": 374.875,
+      "common_area_ha": 1268.9375,
+      "common_zero_area_ha": 128.25,
+      "volume_available": 62826.375,
+      "volume_common": 55952.4375,
+      "volume_noncommon": 6873.9375,
+      "mean_valid_m3sk_ha": 46.968601065320996,
+      "volume_sensitivity": {
+        "0.0": 62826.375,
+        "0.5": 71630.0521621811,
+        "1.0": 80433.72932436221
+      }
+    },
+    {
+      "year": 2010,
+      "land_class": "strict_forest",
+      "area_ha": 89066.125,
+      "valid_area_ha": 79405.625,
+      "zero_area_ha": 24.375,
+      "missing_area_ha": 9660.5,
+      "common_area_ha": 75608.9375,
+      "common_zero_area_ha": 22.3125,
+      "volume_available": 11340065.0625,
+      "volume_common": 10744019.875,
+      "volume_noncommon": 596045.1875,
+      "mean_valid_m3sk_ha": 142.81186077812498,
+      "volume_sensitivity": {
+        "0.0": 11340065.0625,
+        "0.5": 12029882.053023538,
+        "1.0": 12719699.043547077
+      }
+    },
+    {
+      "year": 2010,
+      "land_class": "other_tree_cover",
+      "area_ha": 40701.4375,
+      "valid_area_ha": 30564.125,
+      "zero_area_ha": 421.875,
+      "missing_area_ha": 10137.3125,
+      "common_area_ha": 28272.4375,
+      "common_zero_area_ha": 406.3125,
+      "volume_available": 2628619.25,
+      "volume_common": 2344352.75,
+      "volume_noncommon": 284266.5,
+      "mean_valid_m3sk_ha": 86.00341904111438,
+      "volume_sensitivity": {
+        "0.0": 2628619.25,
+        "0.5": 3064541.0174441133,
+        "1.0": 3500462.784888227
+      }
+    },
+    {
+      "year": 2010,
+      "land_class": "temporary_treeless",
+      "area_ha": 33554.5,
+      "valid_area_ha": 32326.3125,
+      "zero_area_ha": 4714.375,
+      "missing_area_ha": 1228.1875,
+      "common_area_ha": 31762.0625,
+      "common_zero_area_ha": 4684.1875,
+      "volume_available": 2034036.1875,
+      "volume_common": 1967989.75,
+      "volume_noncommon": 66046.4375,
+      "mean_valid_m3sk_ha": 62.92199852674195,
+      "volume_sensitivity": {
+        "0.0": 2034036.1875,
+        "0.5": 2072676.1935327814,
+        "1.0": 2111316.199565563
+      }
+    },
+    {
+      "year": 2010,
+      "land_class": "other_land",
+      "area_ha": 45623.9375,
+      "valid_area_ha": 10870.9375,
+      "zero_area_ha": 770.0625,
+      "missing_area_ha": 34753.0,
+      "common_area_ha": 9508.0,
+      "common_zero_area_ha": 699.375,
+      "volume_available": 680529.375,
+      "volume_common": 556428.8125,
+      "volume_noncommon": 124100.5625,
+      "mean_valid_m3sk_ha": 62.600799149107424,
+      "volume_sensitivity": {
+        "0.0": 680529.375,
+        "0.5": 1768312.1614144652,
+        "1.0": 2856094.9478289303
+      }
+    },
+    {
+      "year": 2010,
+      "land_class": "mixed",
+      "area_ha": 1712.5,
+      "valid_area_ha": 1344.375,
+      "zero_area_ha": 45.1875,
+      "missing_area_ha": 368.125,
+      "common_area_ha": 1268.9375,
+      "common_zero_area_ha": 44.0,
+      "volume_available": 81717.875,
+      "volume_common": 72905.6875,
+      "volume_noncommon": 8812.1875,
+      "mean_valid_m3sk_ha": 60.785030218503024,
+      "volume_sensitivity": {
+        "0.0": 81717.875,
+        "0.5": 92906.11962459321,
+        "1.0": 104094.36424918643
+      }
+    }
+  ],
+  "changes": [
+    {
+      "scenario": "S0",
+      "from_year": 2000,
+      "to_year": 2005,
+      "available_change": 183252.0,
+      "common_change": -90085.8125,
+      "noncommon_change": 273337.8125,
+      "available_change_pct": 2.1302945260608865,
+      "common_change_pct": -1.0586599684420288,
+      "zero_area_change_ha": 104.375,
+      "common_zero_area_change_ha": 99.8125,
+      "sensitivity_change_pct": {
+        "0.0": 2.130294526060883,
+        "0.5": 0.48069067718923275,
+        "1.0": -0.9325675518974452
+      },
+      "by_class": [
+        {
+          "land_class": "strict_forest",
+          "available_change": 183252.0,
+          "common_change": -90085.8125,
+          "noncommon_change": 273337.8125,
+          "available_change_pct": 2.1302945260608865,
+          "common_change_pct": -1.0586599684420288,
+          "zero_area_change_ha": 104.375,
+          "common_zero_area_change_ha": 99.8125,
+          "sensitivity_change_pct": {
+            "0.0": 2.130294526060883,
+            "0.5": 0.48069067718923275,
+            "1.0": -0.9325675518974452
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S0",
+      "from_year": 2005,
+      "to_year": 2010,
+      "available_change": 2554622.25,
+      "common_change": 2324686.6875,
+      "noncommon_change": 229935.5625,
+      "available_change_pct": 29.07789970888277,
+      "common_change_pct": 27.611292197717173,
+      "zero_area_change_ha": -104.0625,
+      "common_zero_area_change_ha": -101.4375,
+      "sensitivity_change_pct": {
+        "0.0": 29.07789970888277,
+        "0.5": 28.438067874365093,
+        "1.0": 27.87295996866652
+      },
+      "by_class": [
+        {
+          "land_class": "strict_forest",
+          "available_change": 2554622.25,
+          "common_change": 2324686.6875,
+          "noncommon_change": 229935.5625,
+          "available_change_pct": 29.07789970888277,
+          "common_change_pct": 27.611292197717173,
+          "zero_area_change_ha": -104.0625,
+          "common_zero_area_change_ha": -101.4375,
+          "sensitivity_change_pct": {
+            "0.0": 29.07789970888277,
+            "0.5": 28.438067874365093,
+            "1.0": 27.87295996866652
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S0",
+      "from_year": 2000,
+      "to_year": 2010,
+      "available_change": 2737874.25,
+      "common_change": 2234600.875,
+      "noncommon_change": 503273.375,
+      "available_change_pct": 31.827639140735464,
+      "common_change_pct": 26.260322532008356,
+      "zero_area_change_ha": 0.3125,
+      "common_zero_area_change_ha": -1.625,
+      "sensitivity_change_pct": {
+        "0.0": 31.827639140735453,
+        "0.5": 29.05545769259914,
+        "1.0": 26.680458236347924
+      },
+      "by_class": [
+        {
+          "land_class": "strict_forest",
+          "available_change": 2737874.25,
+          "common_change": 2234600.875,
+          "noncommon_change": 503273.375,
+          "available_change_pct": 31.827639140735464,
+          "common_change_pct": 26.260322532008356,
+          "zero_area_change_ha": 0.3125,
+          "common_zero_area_change_ha": -1.625,
+          "sensitivity_change_pct": {
+            "0.0": 31.827639140735453,
+            "0.5": 29.05545769259914,
+            "1.0": 26.680458236347924
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S1",
+      "from_year": 2000,
+      "to_year": 2005,
+      "available_change": -509033.6875,
+      "common_change": -992989.125,
+      "noncommon_change": 483955.4375,
+      "available_change_pct": -3.825089392866797,
+      "common_change_pct": -7.530944900485778,
+      "zero_area_change_ha": 5626.125,
+      "common_zero_area_change_ha": 5561.625,
+      "sensitivity_change_pct": {
+        "0.0": -3.8250893928667984,
+        "0.5": -5.127668112931316,
+        "1.0": -6.23108992326854
+      },
+      "by_class": [
+        {
+          "land_class": "strict_forest",
+          "available_change": 183252.0,
+          "common_change": -90085.8125,
+          "noncommon_change": 273337.8125,
+          "available_change_pct": 2.1302945260608865,
+          "common_change_pct": -1.0586599684420288,
+          "zero_area_change_ha": 104.375,
+          "common_zero_area_change_ha": 99.8125,
+          "sensitivity_change_pct": {
+            "0.0": 2.130294526060883,
+            "0.5": 0.48069067718923275,
+            "1.0": -0.9325675518974452
+          }
+        },
+        {
+          "land_class": "other_tree_cover",
+          "available_change": 112158.8125,
+          "common_change": -71960.6875,
+          "noncommon_change": 184119.5,
+          "available_change_pct": 5.911964313569748,
+          "common_change_pct": -3.823617279545676,
+          "zero_area_change_ha": 818.25,
+          "common_zero_area_change_ha": 789.0,
+          "sensitivity_change_pct": {
+            "0.0": 5.911964313569751,
+            "0.5": 2.0897194835695743,
+            "1.0": -0.5840259478455456
+          }
+        },
+        {
+          "land_class": "temporary_treeless",
+          "available_change": -804444.5,
+          "common_change": -830942.625,
+          "noncommon_change": 26498.125,
+          "available_change_pct": -28.644036791165846,
+          "common_change_pct": -29.739958715510138,
+          "zero_area_change_ha": 4703.5,
+          "common_zero_area_change_ha": 4672.8125,
+          "sensitivity_change_pct": {
+            "0.0": -28.64403679116585,
+            "0.5": -29.03342833966922,
+            "1.0": -29.403273864463742
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S1",
+      "from_year": 2005,
+      "to_year": 2010,
+      "available_change": 3203994.9375,
+      "common_change": 2863899.5,
+      "noncommon_change": 340095.4375,
+      "available_change_pct": 25.033702940608702,
+      "common_change_pct": 23.48909756266123,
+      "zero_area_change_ha": -617.375,
+      "common_zero_area_change_ha": -598.1875,
+      "sensitivity_change_pct": {
+        "0.0": 25.03370294060869,
+        "0.5": 24.717744604954706,
+        "1.0": 24.443226921214702
+      },
+      "by_class": [
+        {
+          "land_class": "strict_forest",
+          "available_change": 2554622.25,
+          "common_change": 2324686.6875,
+          "noncommon_change": 229935.5625,
+          "available_change_pct": 29.07789970888277,
+          "common_change_pct": 27.611292197717173,
+          "zero_area_change_ha": -104.0625,
+          "common_zero_area_change_ha": -101.4375,
+          "sensitivity_change_pct": {
+            "0.0": 29.07789970888277,
+            "0.5": 28.438067874365093,
+            "1.0": 27.87295996866652
+          }
+        },
+        {
+          "land_class": "other_tree_cover",
+          "available_change": 619310.75,
+          "common_change": 534307.9375,
+          "noncommon_change": 85002.8125,
+          "available_change_pct": 30.82208381639753,
+          "common_change_pct": 29.519044711496612,
+          "zero_area_change_ha": -483.5625,
+          "common_zero_area_change_ha": -468.1875,
+          "sensitivity_change_pct": {
+            "0.0": 30.822083816397527,
+            "0.5": 30.2526342992087,
+            "1.0": 29.82826336231552
+          }
+        },
+        {
+          "land_class": "temporary_treeless",
+          "available_change": 30061.9375,
+          "common_change": 4904.875,
+          "noncommon_change": 25157.0625,
+          "available_change_pct": 1.5001159570787899,
+          "common_change_pct": 0.24985547300903127,
+          "zero_area_change_ha": -29.75,
+          "common_zero_area_change_ha": -28.5625,
+          "sensitivity_change_pct": {
+            "0.0": 1.5001159570787959,
+            "0.5": 1.3184943465425425,
+            "1.0": 1.1441342580639668
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S1",
+      "from_year": 2000,
+      "to_year": 2010,
+      "available_change": 2694961.25,
+      "common_change": 1870910.375,
+      "noncommon_change": 824050.875,
+      "available_change_pct": 20.251052031918896,
+      "common_change_pct": 14.189201667110085,
+      "zero_area_change_ha": 5008.75,
+      "common_zero_area_change_ha": 4963.4375,
+      "sensitivity_change_pct": {
+        "0.0": 20.251052031918903,
+        "0.5": 18.322632583679344,
+        "1.0": 16.689057548336695
+      },
+      "by_class": [
+        {
+          "land_class": "strict_forest",
+          "available_change": 2737874.25,
+          "common_change": 2234600.875,
+          "noncommon_change": 503273.375,
+          "available_change_pct": 31.827639140735464,
+          "common_change_pct": 26.260322532008356,
+          "zero_area_change_ha": 0.3125,
+          "common_zero_area_change_ha": -1.625,
+          "sensitivity_change_pct": {
+            "0.0": 31.827639140735453,
+            "0.5": 29.05545769259914,
+            "1.0": 26.680458236347924
+          }
+        },
+        {
+          "land_class": "other_tree_cover",
+          "available_change": 731469.5625,
+          "common_change": 462347.25,
+          "noncommon_change": 269122.3125,
+          "available_change_pct": 38.55623872589126,
+          "common_change_pct": 24.566732137605335,
+          "zero_area_change_ha": 334.6875,
+          "common_zero_area_change_ha": 320.8125,
+          "sensitivity_change_pct": {
+            "0.0": 38.55623872589127,
+            "0.5": 32.9745489760219,
+            "1.0": 29.070032616642337
+          }
+        },
+        {
+          "land_class": "temporary_treeless",
+          "available_change": -774382.5625,
+          "common_change": -826037.75,
+          "noncommon_change": 51655.1875,
+          "available_change_pct": -27.573614600742857,
+          "common_change_pct": -29.564410157022433,
+          "zero_area_change_ha": 4673.75,
+          "common_zero_area_change_ha": 4644.25,
+          "sensitivity_change_pct": {
+            "0.0": -27.573614600742857,
+            "0.5": -28.0977381043927,
+            "1.0": -28.595552535675463
+          }
+        }
+      ]
+    }
+  ],
+  "dynamic_S2": [
+    {
+      "year": 2000,
+      "additional_evidence_area_ha": 10633.1875,
+      "additional_evidence_volume": 436867.0625,
+      "S2_available_volume": 13744626.3125,
+      "additional_vs_S1_pct": 3.2827995629692506
+    },
+    {
+      "year": 2005,
+      "additional_evidence_area_ha": 11176.75,
+      "additional_evidence_volume": 534796.125,
+      "S2_available_volume": 13333521.6875,
+      "additional_vs_S1_pct": 4.178510761781951
+    },
+    {
+      "year": 2010,
+      "additional_evidence_area_ha": 11400.0625,
+      "additional_evidence_volume": 762247.25,
+      "S2_available_volume": 16764967.75,
+      "additional_vs_S1_pct": 4.763235413628577
+    }
+  ],
+  "missing_filled_in_primary": false,
+  "class_mean_scenarios_are_not_estimates_or_confidence_intervals": true,
+  "noncommon_change_is_not_causal_coverage_effect": true,
+  "common_cells_are_not_representative_by_default": true,
+  "physical_V4_authorized": false,
+  "V2_V3_changed": false
+}
