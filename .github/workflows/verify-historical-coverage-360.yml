@@ -1,0 +1,37 @@
+name: Historical volume coverage and common-cell trends 360
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_coverage_360.py"
+      - "docs/data/historical_volume_coverage_360.json"
+      - "docs/data/historic_forest_population_358.json"
+      - "docs/biomassa-historisk-volym-tackning-360.html"
+      - ".github/workflows/verify-historical-coverage-360.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute verified PR358 aggregate and compare published report
+        run: |
+          python -m py_compile scripts/audit_historical_coverage_360.py
+          python scripts/audit_historical_coverage_360.py --source docs/data/historic_forest_population_358.json --output /tmp/coverage360.json
+          cmp /tmp/coverage360.json docs/data/historical_volume_coverage_360.json
+          python - <<'PY'
+          import json,math
+          j=json.load(open("/tmp/coverage360.json"))
+          a=[x for x in j["rows"] if x["scenario"]=="S1"]
+          assert len(a)==3 and all(x["common_area_ha"]==135643.4375 for x in a)
+          assert [x["volume_common"] for x in a]==[13185452,12192462.875,15056362.375]
+          assert all(x["volume_available"]<=x["volume_sensitivity"]["0.5"]<=x["volume_sensitivity"]["1.0"] for x in a)
+          d=next(x for x in j["changes"] if x["scenario"]=="S1" and x["from_year"]==2000 and x["to_year"]==2005)
+          assert math.isclose(d["common_change_pct"],-7.530944900485778)
+          assert not j["V2_V3_changed"] and not j["physical_V4_authorized"]
+          print("PASS_COVERAGE_AND_CHANGE_CLOSURE_360")
+          PY
