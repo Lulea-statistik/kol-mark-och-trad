@@ -4,7 +4,7 @@ import argparse,json,math
 from pathlib import Path
 import numpy as np
 from audit_preharvest_age_inclusion_cost_355 import (
- calculate_scenarios,STATUS,SCENARIOS,MAX_DISAGREEMENT)
+ calculate_scenarios,common_support,add_stats,summarise,empty,STATUS,SCENARIOS,MAX_DISAGREEMENT)
 
 def synthetic():
  a=np.array([[80.,80.,np.nan,20.],
@@ -17,6 +17,17 @@ def synthetic():
  assert np.isnan(s["A_strict"][3])
  assert s["B_balanced"][1]==140. and s["C_inclusive"][1]==140.
  assert s["B_balanced"][3]==20.
+ # Regression: two older sources agree but nearest-source D is absent.
+ a=np.array([[80.,80.,np.nan],[85.,85.,np.nan],[np.nan,90.,np.nan]])
+ s,_,_=calculate_scenarios(a)
+ s["D_nearest_pre_event_354"]=a[2]
+ common=common_support(s)
+ assert common.tolist()==[False,True,False]
+ assert np.isfinite(s["A_strict"]).sum()==2
+ for v in s.values():
+  acc=empty();add_stats(acc,v[common]);stats=summarise(acc)
+  assert stats["cells"]==1 and sum(stats["age_class_counts"].values())==1
+  json.dumps(stats,allow_nan=False)
  assert MAX_DISAGREEMENT==15
  print("PASS_SYNTHETIC_355_INCLUSION_VS_OMISSION")
 
@@ -34,7 +45,18 @@ def verify(report):
  assert 0<j["aggregate_on_each_strategy_support"]["D_nearest_pre_event_354"]["cells"]<=j["aggregate_on_each_strategy_support"]["B_balanced"]["cells"]
  assert 0<j["aggregate_on_each_strategy_support"]["A_strict"]["cells"]<=j["aggregate_on_each_strategy_support"]["B_balanced"]["cells"]
  assert all(x["by_strategy"]["A_strict"]["cells"]<=x["by_strategy"]["B_balanced"]["cells"] for x in j["annual"])
- assert all(x["on_identical_strict_support"][s]["cells"]==x["by_strategy"]["A_strict"]["cells"] for x in j["annual"] for s in SCENARIOS)
+ assert j["identical_strict_support_definition"]=="intersection_of_all_four_finite_estimates_within_A_strict"
+ for x in j["annual"]:
+  n=x["on_identical_strict_support"]["A_strict"]["cells"]
+  assert n==x["by_strategy"]["A_strict"]["cells"]-x["strict_cells_missing_nearest_reference"]
+  assert all(x["on_identical_strict_support"][s]["cells"]==n<=x["by_strategy"][s]["cells"] for s in SCENARIOS)
+ for s in SCENARIOS:
+  assert sum(x["on_identical_strict_support"][s]["cells"] for x in j["annual"])==j["aggregate_on_identical_strict_support"][s]["cells"]
+ for group in [j["aggregate_on_each_strategy_support"],j["aggregate_on_identical_strict_support"]]+[x[k] for x in j["annual"] for k in ("by_strategy","on_identical_strict_support")]+[x["by_strategy"] for x in j["20km_age_by_strategy"]]:
+  for v in group.values():
+   assert sum(v["age_class_counts"].values())==v["cells"]
+   for k in ("mean_modelled_age_years","sd_modelled_age_years"):
+    assert (v[k] is None if v["cells"]==0 else math.isfinite(v[k]))
  for s in SCENARIOS:
   assert sum(x["by_strategy"][s]["cells"] for x in j["annual"])==j["aggregate_on_each_strategy_support"][s]["cells"]
   assert sum(b["by_strategy"][s]["cells"] for b in j["20km_age_by_strategy"])==j["aggregate_on_each_strategy_support"][s]["cells"]
