@@ -1,0 +1,101 @@
+name: Nested historical forest support and conditional biomass 359
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_nested_historical_forest_359.py"
+      - "docs/biomassa-historiska-scenarier-359.html"
+      - ".github/workflows/verify-nested-historical-forest-359.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: verify-nested-historical-forest-359
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original local geodata toolkit
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Check compilation and verified aggregate calculation
+        run: |
+          python -m py_compile scripts/audit_nested_historical_forest_359.py
+          PYTHONPATH=scripts python - <<'PY'
+          import json,math
+          from audit_nested_historical_forest_359 import scenarios, FACTORS
+          j=json.load(open("docs/data/historic_forest_population_358.json"))
+          expected={2000:(8602190.8125,13307759.25,13744626.3125),2005:(8785442.8125,12798725.5625,13333521.6875),2010:(11340065.0625,16002720.5,16764967.75)}
+          for y,vals in expected.items():
+              result=scenarios([r for r in j["vintage_by_class"] if r["year"]==y])
+              assert tuple(x["volume_m3sk_source_convention"] for x in result)==vals
+              assert result[0]["area_ha"]==89066.125 and result[1]["area_ha"]==163322.0625
+              assert all(x["missing_volume_area_ha"]>=0 for x in result)
+          assert FACTORS["stem_bark"]<FACTORS["above_stump"]<FACTORS["all_tree"]
+          print("PASS_AGGREGATE_359")
+          PY
+      - name: Reuse the archived age, total volume and six SLU2000 species P rasters
+        run: |
+          mkdir -p /tmp/a359
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a359 --pattern '*.tif'
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" --dir /tmp/a359 --pattern '*.tif'
+          gh release download slu-forest-map-2000-lulea-v1 --repo "$GH_REPO" --dir /tmp/a359 --pattern '*.tif'
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Verify same-grid species and nested scenarios against PR358
+        run: |
+          PYTHONPATH=scripts python scripts/audit_nested_historical_forest_359.py \
+            --source358 docs/data/historic_forest_population_358.json \
+            --source353 docs/data/slu_vintage_common_grid_353.json \
+            --boundary docs/data/lulea_boundary.geojson \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif --sources /tmp/a359 \
+            --workdir /tmp/forest359 --output /tmp/result359/historical_forest_scenarios_359.json
+      - name: Archive verified aggregate only
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-nested-historical-forest-359
+          path: /tmp/result359/historical_forest_scenarios_359.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish verified aggregate to PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/result359/historical_forest_scenarios_359.json docs/data/historical_forest_scenarios_359.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/historical_forest_scenarios_359.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive verified nested forest scenarios 359 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_359_NO_PUSH"
+          fi
