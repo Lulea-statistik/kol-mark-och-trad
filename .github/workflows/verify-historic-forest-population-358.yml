@@ -1,0 +1,108 @@
+name: Historic forest support and volume biomass proxy 358
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historic_forest_population_358.py"
+      - "docs/biomassa-historisk-skogsareal-volym-358.html"
+      - ".github/workflows/verify-historic-forest-population-358.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: real-age-data-inclusion-cost-358
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NMD_ZIP_URL: https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2018/bas_lan_ogen/BD_lan_nmd2018bas_ogeneraliserad_v1_1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original local geodata toolkit
+        run: python -m pip install numpy rasterio fiona shapely pyproj
+      - name: Compile and run synthetic regression
+        run: |
+          python -m py_compile scripts/audit_historic_forest_population_358.py
+          PYTHONPATH=scripts python scripts/audit_historic_forest_population_358.py --synthetic
+      - name: Reuse original age, volume and biomass clips from GitHub Releases
+        run: |
+          mkdir -p /tmp/a358
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a358 --pattern '*.tif'
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/a358 --pattern '*.tif'
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" --dir /tmp/a358 --pattern '*.tif'
+          mkdir -p /tmp/b358
+          gh release download biomass-source-clips-lulea-v1 --repo "$GH_REPO" --dir /tmp/b358 --pattern 'lulea_biomass_*'
+          python scripts/verify_biomass_release.py --directory /tmp/b358 --output /tmp/b358/qa.json
+      - name: Download original official NMD2018 Norrbotten raster with native 10m classes
+        run: |
+          mkdir -p /tmp/nmd
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --output /tmp/nmd/nmd2018_bd.zip "$NMD_ZIP_URL"
+          python - <<'PY'
+          from zipfile import ZipFile
+          import shutil,sys,rasterio
+          sys.path.insert(0,"scripts")
+          from fetch_and_compare_biomass_native import matches_expected_crs
+          with ZipFile('/tmp/nmd/nmd2018_bd.zip') as z:
+              members=[x for x in z.namelist() if x.lower().endswith((".tif",".tiff"))]
+              if len(members)!=1: raise RuntimeError("Expected one official native NMD raster")
+              with z.open(members[0]) as src,open('/tmp/nmd/nmd2018_bd_source.tif','wb') as dst:
+                  shutil.copyfileobj(src,dst,1024*1024)
+          with rasterio.open('/tmp/nmd/nmd2018_bd_source.tif') as ds:
+              assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
+          print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
+          PY
+      - name: Regenerate genuine 2003-2018 SKS event mask in temporary storage
+        run: |
+          python scripts/fetch_real_harvest_grid_2003_2018.py \
+            --boundary docs/data/lulea_boundary.geojson \
+            --gpkg /tmp/harvest_358_private.gpkg \
+            --grid /tmp/grid_358.tif \
+            --report /tmp/harvest_358_source.json
+          python scripts/build_harvest_timeline_2003_2018.py \
+            --harvest /tmp/harvest_358_private.gpkg \
+            --layer Harvest \
+            --grid /tmp/grid_358.tif \
+            --boundary docs/data/lulea_boundary.geojson \
+            --output /tmp/harvest_358_timeline.tif \
+            --report /tmp/harvest_358_timeline.json
+      - name: Compare full municipality historical support and archived volume/biomass
+        run: |
+          PYTHONPATH=scripts python scripts/audit_historic_forest_population_358.py \
+            --timeline /tmp/harvest_358_timeline.tif \
+            --nmd /tmp/nmd/nmd2018_bd_source.tif \
+            --sources /tmp/a358 --biomass /tmp/b358 --biomassqa /tmp/b358/qa.json \
+            --source353 docs/data/slu_vintage_common_grid_353.json \
+            --source357 docs/data/preharvest_age_weight_357.json \
+            --prior265 docs/data/biomass_full_city_forest_inland_265.json \
+            --workdir /tmp/forest358 --output /tmp/age358/forest_population_358.json
+      - name: Archive aggregate statistical report only
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-historical-age-data-inclusion-cost-358
+          path: /tmp/age358/forest_population_358.json
+          if-no-files-found: error
+          retention-days: 50
+      - name: Publish CI-verified aggregate to same PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/age358/forest_population_358.json docs/data/historic_forest_population_358.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/historic_forest_population_358.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive verified historical forest support diagnostics 358 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo "PASS_IDENTICAL_358_NO_PUSH"
+          fi
