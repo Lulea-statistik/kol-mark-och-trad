@@ -1,0 +1,46 @@
+name: Historical model decision and opportunity cost 363
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_historical_model_decision_363.py"
+      - "docs/data/historical_model_decision_363.json"
+      - "docs/data/historical_age_volume_signatures_362.json"
+      - "docs/data/harvest_volume_change_361.json"
+      - "docs/data/historical_volume_coverage_360.json"
+      - "docs/data/preharvest_age_weight_357.json"
+      - "docs/data/biomass_model_decision_stop_348.json"
+      - "docs/biomassa-historiskt-modellbeslut-363.html"
+      - ".github/workflows/verify-historical-model-decision-363.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute published decision from verified aggregates
+        run: |
+          python -m py_compile scripts/audit_historical_model_decision_363.py
+          python scripts/audit_historical_model_decision_363.py \
+            --source357 docs/data/preharvest_age_weight_357.json \
+            --source360 docs/data/historical_volume_coverage_360.json \
+            --source361 docs/data/harvest_volume_change_361.json \
+            --source362 docs/data/historical_age_volume_signatures_362.json \
+            --source348 docs/data/biomass_model_decision_stop_348.json \
+            --output /tmp/decision363.json
+          python - <<'PY'
+          import json,math
+          j=json.load(open("/tmp/decision363.json"))
+          published=json.load(open("docs/data/historical_model_decision_363.json"))
+          assert j==published
+          assert math.isclose(j["max_total_fraction_vs_V3_80"],0.0001404028001594944)
+          assert math.isclose(j["max_cut_fraction_vs_V3_80"],0.01658673580839165)
+          r=next(x for x in j["hypothetical_rebound_sensitivity"] if x["scope"]=="no_registered" and x["fraction"]==1)
+          assert r["hypothetical_restored_volume"]==823217.9375
+          assert j["decision"]["keep_V3_unchanged"] and not j["physical_V4_authorized"]
+          print("PASS_REPRODUCED_363")
+          PY
