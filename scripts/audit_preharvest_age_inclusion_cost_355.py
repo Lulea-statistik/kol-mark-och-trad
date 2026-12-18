@@ -10,7 +10,7 @@ B BALANCED: per-cell median of all valid pre-cut model-age projections;
 C INCLUSIVE: per-cell arithmetic mean of ALL valid pre-cut projections.
 15 years is a declared diagnostic scenario, not an empirical accuracy limit.
 A and B/C must be compared both on each strategy's available cells and on
-A's common support: changes driven by selection cannot be misread as accuracy.
+the intersection of A and D support: changes driven by selection cannot be misread as accuracy.
 Primary PR354 (most recent pre-event model epoch) is also reported as D baseline.
 Never claim field MAE, calibrated weights, optimal method, or true cut age.
 """
@@ -50,11 +50,16 @@ def calculate_scenarios(age_candidates):
          "B_balanced":np.where(n>0,median,np.nan),
          "C_inclusive":np.where(n>0,average,np.nan)},n,hi-lo
 
+def common_support(estimates):
+ """All four strategies must have a finite estimate on every matched cell."""
+ return np.logical_and.reduce([np.isfinite(estimates[s]) for s in SCENARIOS])
+
 def empty():
  return Counter()
 def add_stats(s,values):
  if not len(values):return
  x=np.asarray(values,dtype="float64")
+ require(np.isfinite(x).all(),"Non-finite age in selected cohort")
  s["n"]+=int(len(x));s["sum"]+=float(x.sum())
  s["sumsq"]+=float(np.dot(x,x))
  for lo,hi,label in YEAR_BUCKETS:
@@ -104,6 +109,8 @@ def run(args):
    require(matches_expected_crs(src.crs,3021) and src.nodata==-9999 and src.count==1
            and all(abs(abs(x)-25)<.05 for x in src.res),"Native EPSG3021/25m source changed")
    source_qa[str(y)]={"original_epsg":3021,"resolution_m":25,"sha256":sha(f)}
+   require(source_qa[str(y)]["sha256"]==original["historic_age_source_SHA256"][str(y)]["sha256"],
+           "Age raster differs from PR354: "+str(y))
    views[y]=st.enter_context(WarpedVRT(src,crs=event.crs,transform=event.transform,
             width=event.width,height=event.height,resampling=Resampling.nearest,
             src_nodata=src.nodata,nodata=-9999,dtype="float32"))
@@ -152,9 +159,11 @@ def run(args):
     ev["strict_eligible"]+=int(np.isfinite(estimates["A_strict"]).sum())
     ev["nearest_anchor_missing_with_an_alternate_valid"]+=int(np.sum(
         ~np.isfinite(primary)&(n_sources>0)))
-    # Difference on matched STRICT subset measures alternative METHOD,
-    # difference from full-population results measures SELECTION.
-    common=np.isfinite(estimates["A_strict"])
+    # A can be valid using two older sources even when the nearest is absent.
+    # Compare methods only on cells valid for ALL four, within the strict subset.
+    # Keep every other eligible cell in its own strategy population.
+    common=common_support(estimates)
+    ev["strict_missing_nearest"]+=int(np.sum(np.isfinite(estimates["A_strict"])&~common))
     for s,x in estimates.items():
      sel=np.isfinite(x)
      add_stats(byyear[year][s],x[sel])
@@ -165,6 +174,7 @@ def run(args):
       current=(blocks25[base]==block)&sel
       add_stats(blocks[(year,int(block))][s],x[current])
  year_output=[]
+ original_by_year={x["year"]:x for x in original["annual"]}
  for year in range(YEAR0,YEAR1+1):
   d=annual_extra[year]
   by=byyear[year]
@@ -173,6 +183,16 @@ def run(args):
   assert d["registered_first_cut_cells"]==d["undated_overlap_excluded"]+(
       d["no_valid_pre_event_model"]+by["B_balanced"]["n"])
   assert d["strict_eligible"]==strict
+  prior=original_by_year[year]
+  d_stats=summarise(by["D_nearest_pre_event_354"])
+  require(d["registered_first_cut_cells"]==prior["first_registered_event_cells"]
+          and d_stats["cells"]==prior["modelled_pre_event_age_usable_cells"]
+          and (d_stats["cells"]==0 or math.isclose(d_stats["mean_modelled_age_years"],
+            prior["mean_modelled_age_at_first_registered_cut_years"],rel_tol=1e-8,abs_tol=1e-6)),
+          "PR354 annual baseline count or mean changed: "+str(year))
+  common_n=year_common[year]["A_strict"]["n"]
+  assert all(year_common[year][s]["n"]==common_n for s in SCENARIOS)
+  assert common_n==strict-d["strict_missing_nearest"]
   year_output.append({
    "year":year,
    "age_model_reference_for_primary":anchor_for(year),
@@ -183,6 +203,7 @@ def run(args):
    "no_valid_pre_event_model_cells":int(d["no_valid_pre_event_model"]),
    "alternate_recovered_when_primary_missing_cells":int(d["nearest_anchor_missing_with_an_alternate_valid"]),
    "multisource_disagreement_gt_15_years_cells":int(d["two_or_more_eligible_but_disagree_over_15y"]),
+   "strict_cells_missing_nearest_reference":int(d["strict_missing_nearest"]),
    "by_strategy":{s:summarise(v) for s,v in by.items()},
    "on_identical_strict_support":{s:summarise(v) for s,v in year_common[year].items()},
    "strategy_accuracy_identified":False
@@ -220,6 +241,7 @@ def run(args):
   "exclusion_cost_measured_as_coverage_and_selection_difference_not_prediction_error":True,
   "annual":year_output,
   "aggregate_on_each_strategy_support":{s:summarise(v) for s,v in total.items()},
+  "identical_strict_support_definition":"intersection_of_all_four_finite_estimates_within_A_strict",
   "aggregate_on_identical_strict_support":{s:summarise(v) for s,v in total_common.items()},
   "registered_first_cut_cells":all_events["total_first_cut_cells"],
   "20km_age_by_strategy":[
