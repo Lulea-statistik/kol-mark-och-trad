@@ -54,3 +54,7 @@
 - **Beslut:** A0 referens, A1/A2 prövade alternativ, befintliga V2/V3 oförändrade, ingen V4. Ärende #340 hålls öppet tills de nödvändiga evidensgrindarna kan prövas med nytt underlag.
 
 Detta dokument är avsett att kunna granskas och revideras när skriftlig källevidens anländer. Frågor i listan är **inte skickade** och innebär inga mottagna producentbesked.
+
+## Kompletterande källinventering 2026-12-18
+
+Se [källinventering #364](biomassa-oberoende-kallinventering-364.md) för kommunala originalinventeringar, historisk ÖSI och andra möjliga fältunderlag samt anskaffningsspecifikation. Inventeringen ändrar inte G1–G5 eller modellbeslutet; inga nya lokala fältdata har verifierats.
