@@ -1,0 +1,321 @@
+{
+  "status": "REAL_NESTED_HISTORICAL_FOREST_SUPPORT_CONDITIONAL_MASS_REFERENCE_359_NOT_FIELD_STOCK",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "source_crs": "EPSG:3021",
+  "full_grid_warp": true,
+  "volume_source_convention": "m3sk/ha; official SLU source description 2000 and kNN 2005/2010, exact vintage encoding not independently proven",
+  "reference_factors_tTS_per_m3sk": {
+    "stem_bark": 0.42531630020881955,
+    "above_stump": 0.5751750399213855,
+    "all_tree": 0.7680260410269009
+  },
+  "reference_scope": "Sweden, living trees, all land except mountain and built land, protected included, 2006-2010; Skogsdata 2011 Tables 2.1 and 2.7",
+  "neutral_wood_density_index_kg_m3": 420.60046865846516,
+  "wood_density_kg_m3": {
+    "pine2000": 415.0,
+    "spruce2000": 385.0,
+    "birch2000": 480.0
+  },
+  "scenarios": [
+    {
+      "year": 2000,
+      "scenario": "S0",
+      "cells": 1425058,
+      "valid_volume_cells": 1220884,
+      "zero_volume_cells": 385,
+      "raw_volume_density_sum": 137635053.0,
+      "area_ha": 89066.125,
+      "valid_volume_area_ha": 76305.25,
+      "missing_volume_area_ha": 12760.875,
+      "volume_m3sk_source_convention": 8602190.8125,
+      "volume_coverage_fraction": 0.8567258315100157,
+      "mean_m3sk_ha_valid": 112.733931315342,
+      "conditional_reference_tTS": {
+        "stem_bark": 3658651.9700627993,
+        "above_stump": 4947765.443991063,
+        "all_tree": 6606706.553882355
+      },
+      "change_vs_S0_volume_pct": 0.0
+    },
+    {
+      "year": 2000,
+      "scenario": "S1",
+      "cells": 2613153,
+      "valid_volume_cells": 2186352,
+      "zero_volume_cells": 2430,
+      "raw_volume_density_sum": 212924148.0,
+      "area_ha": 163322.0625,
+      "valid_volume_area_ha": 136647.0,
+      "missing_volume_area_ha": 26675.0625,
+      "volume_m3sk_source_convention": 13307759.25,
+      "volume_coverage_fraction": 0.8366720203524248,
+      "mean_m3sk_ha_valid": 97.38786252167995,
+      "conditional_reference_tTS": {
+        "stem_bark": 5660006.928279695,
+        "above_stump": 7654290.957882937,
+        "all_tree": 10220705.65171662
+      },
+      "change_vs_S0_volume_pct": 54.70197697384547
+    },
+    {
+      "year": 2000,
+      "scenario": "S2",
+      "cells": 2783284,
+      "valid_volume_cells": 2356483,
+      "zero_volume_cells": 2430,
+      "raw_volume_density_sum": 219914021.0,
+      "area_ha": 173955.25,
+      "valid_volume_area_ha": 147280.1875,
+      "missing_volume_area_ha": 26675.0625,
+      "volume_m3sk_source_convention": 13744626.3125,
+      "volume_coverage_fraction": 0.8466556053927663,
+      "mean_m3sk_ha_valid": 93.32298217300952,
+      "conditional_reference_tTS": {
+        "stem_bark": 5845813.61098529,
+        "above_stump": 7905565.987996713,
+        "all_tree": 10556230.932183547
+      },
+      "change_vs_S0_volume_pct": 59.780532797847656
+    },
+    {
+      "year": 2005,
+      "scenario": "S0",
+      "cells": 1425058,
+      "valid_volume_cells": 1258630,
+      "zero_volume_cells": 2055,
+      "raw_volume_density_sum": 140567085.0,
+      "area_ha": 89066.125,
+      "valid_volume_area_ha": 78664.375,
+      "missing_volume_area_ha": 10401.75,
+      "volume_m3sk_source_convention": 8785442.8125,
+      "volume_coverage_fraction": 0.8832131744813193,
+      "mean_m3sk_ha_valid": 111.68261125191677,
+      "conditional_reference_tTS": {
+        "stem_bark": 3736592.032708666,
+        "above_stump": 5053167.420406737,
+        "all_tree": 6747448.861952616
+      },
+      "change_vs_S0_volume_pct": 0.0
+    },
+    {
+      "year": 2005,
+      "scenario": "S1",
+      "cells": 2613153,
+      "valid_volume_cells": 2259348,
+      "zero_volume_cells": 92448,
+      "raw_volume_density_sum": 204779609.0,
+      "area_ha": 163322.0625,
+      "valid_volume_area_ha": 141209.25,
+      "missing_volume_area_ha": 22112.8125,
+      "volume_m3sk_source_convention": 12798725.5625,
+      "volume_coverage_fraction": 0.8646060908029496,
+      "mean_m3sk_ha_valid": 90.63659471670589,
+      "conditional_reference_tTS": {
+        "stem_bark": 5443506.603630543,
+        "above_stump": 7361507.486353795,
+        "all_tree": 9829754.52395667
+      },
+      "change_vs_S0_volume_pct": 45.68105257358079
+    },
+    {
+      "year": 2005,
+      "scenario": "S2",
+      "cells": 2791981,
+      "valid_volume_cells": 2438176,
+      "zero_volume_cells": 92448,
+      "raw_volume_density_sum": 213336347.0,
+      "area_ha": 174498.8125,
+      "valid_volume_area_ha": 152386.0,
+      "missing_volume_area_ha": 22112.8125,
+      "volume_m3sk_source_convention": 13333521.6875,
+      "volume_coverage_fraction": 0.8732781490991521,
+      "mean_m3sk_ha_valid": 87.49833769178271,
+      "conditional_reference_tTS": {
+        "stem_bark": 5670964.112881556,
+        "above_stump": 7669108.868900472,
+        "all_tree": 10240491.874596948
+      },
+      "change_vs_S0_volume_pct": 51.76835103324508
+    },
+    {
+      "year": 2010,
+      "scenario": "S0",
+      "cells": 1425058,
+      "valid_volume_cells": 1270490,
+      "zero_volume_cells": 390,
+      "raw_volume_density_sum": 181441041.0,
+      "area_ha": 89066.125,
+      "valid_volume_area_ha": 79405.625,
+      "missing_volume_area_ha": 9660.5,
+      "volume_m3sk_source_convention": 11340065.0625,
+      "volume_coverage_fraction": 0.8915356427598035,
+      "mean_m3sk_ha_valid": 142.81186077812498,
+      "conditional_reference_tTS": {
+        "stem_bark": 4823114.5165097965,
+        "above_stump": 6522522.3750345465,
+        "all_tree": 8709465.27493935
+      },
+      "change_vs_S0_volume_pct": 0.0
+    },
+    {
+      "year": 2010,
+      "scenario": "S1",
+      "cells": 2613153,
+      "valid_volume_cells": 2276737,
+      "zero_volume_cells": 82570,
+      "raw_volume_density_sum": 256043528.0,
+      "area_ha": 163322.0625,
+      "valid_volume_area_ha": 142296.0625,
+      "missing_volume_area_ha": 21026.0,
+      "volume_m3sk_source_convention": 16002720.5,
+      "volume_coverage_fraction": 0.8712605040730489,
+      "mean_m3sk_ha_valid": 112.46074008548199,
+      "conditional_reference_tTS": {
+        "stem_bark": 6806217.876335831,
+        "above_stump": 9204365.402438274,
+        "all_tree": 12290506.071275027
+      },
+      "change_vs_S0_volume_pct": 41.11665507915598
+    },
+    {
+      "year": 2010,
+      "scenario": "S2",
+      "cells": 2795554,
+      "valid_volume_cells": 2459138,
+      "zero_volume_cells": 82570,
+      "raw_volume_density_sum": 268239484.0,
+      "area_ha": 174722.125,
+      "valid_volume_area_ha": 153696.125,
+      "missing_volume_area_ha": 21026.0,
+      "volume_m3sk_source_convention": 16764967.75,
+      "volume_coverage_fraction": 0.8796603463928796,
+      "mean_m3sk_ha_valid": 109.07866252320935,
+      "conditional_reference_tTS": {
+        "stem_bark": 7130414.056550178,
+        "above_stump": 9642790.99488699,
+        "all_tree": 12875931.80897617
+      },
+      "change_vs_S0_volume_pct": 47.838373568414426
+    }
+  ],
+  "water_unknown_exclusion_opportunity_cost": [
+    {
+      "year": 2000,
+      "class": "unknown",
+      "evidence_area_ha": 0.0,
+      "evidence_volume_m3sk": 0.0
+    },
+    {
+      "year": 2000,
+      "class": "water_majority",
+      "evidence_area_ha": 41.375,
+      "evidence_volume_m3sk": 6830.8125
+    },
+    {
+      "year": 2005,
+      "class": "unknown",
+      "evidence_area_ha": 0.0,
+      "evidence_volume_m3sk": 0.0
+    },
+    {
+      "year": 2005,
+      "class": "water_majority",
+      "evidence_area_ha": 495.875,
+      "evidence_volume_m3sk": 88931.4375
+    },
+    {
+      "year": 2010,
+      "class": "unknown",
+      "evidence_area_ha": 0.0,
+      "evidence_volume_m3sk": 0.0
+    },
+    {
+      "year": 2010,
+      "class": "water_majority",
+      "evidence_area_ha": 500.625,
+      "evidence_volume_m3sk": 102654.4375
+    }
+  ],
+  "species_2000": [
+    {
+      "scenario": "S0",
+      "valid_volume_cells": 1220884,
+      "total_volume": 8602190.8125,
+      "closure_cells": 1218756,
+      "closure_volume": 8599913.375,
+      "pine2000_volume": 3942766.230204869,
+      "spruce2000_volume": 2612845.8612493426,
+      "birch2000_volume": 1792442.707783658,
+      "otherdeciduous2000_volume": 240233.89311304584,
+      "contorta2000_volume": 11624.682649084374,
+      "oak2000_volume": 0.0,
+      "species_closure_volume_fraction": 0.9997352491301762,
+      "known_three_species_volume_fraction": 0.9704568267780296,
+      "relative_wood_density_index": 0.9976148658940511,
+      "conditional_density_adjusted_reference_tTS": {
+        "stem_bark": 3649925.5944672055,
+        "above_stump": 4935964.359882365,
+        "all_tree": 6590948.672752694
+      }
+    },
+    {
+      "scenario": "S1",
+      "valid_volume_cells": 2186352,
+      "total_volume": 13307759.25,
+      "closure_cells": 2176398,
+      "closure_volume": 13303214.625,
+      "pine2000_volume": 6410977.40712001,
+      "spruce2000_volume": 3995876.794651237,
+      "birch2000_volume": 2527897.877401546,
+      "otherdeciduous2000_volume": 351439.7707715025,
+      "contorta2000_volume": 17022.775055700877,
+      "oak2000_volume": 0.0,
+      "species_closure_volume_fraction": 0.9996584981051562,
+      "known_three_species_volume_fraction": 0.9719707004147068,
+      "relative_wood_density_index": 0.9949968973072791,
+      "conditional_density_adjusted_reference_tTS": {
+        "stem_bark": 5631689.3323760005,
+        "above_stump": 7615995.754180684,
+        "all_tree": 10169570.411749009
+      }
+    },
+    {
+      "scenario": "S2",
+      "valid_volume_cells": 2356483,
+      "total_volume": 13744626.3125,
+      "closure_cells": 2344956,
+      "closure_volume": 13739530.875,
+      "pine2000_volume": 6670372.580788087,
+      "spruce2000_volume": 4080983.1363195805,
+      "birch2000_volume": 2606784.217103501,
+      "otherdeciduous2000_volume": 363107.44261262886,
+      "contorta2000_volume": 18283.49817620417,
+      "oak2000_volume": 0.0,
+      "species_closure_volume_fraction": 0.9996292778439989,
+      "known_three_species_volume_fraction": 0.971880910437169,
+      "relative_wood_density_index": 0.9951910773293642,
+      "conditional_density_adjusted_reference_tTS": {
+        "stem_bark": 5817701.545383112,
+        "above_stump": 7867548.732492829,
+        "all_tree": 10505466.833937302
+      }
+    }
+  ],
+  "source_hashes": {
+    "age2000": "b393daffd2e9228fd1ec7d2aac2b5cfa8103347ca4a9557c276ff94cfda7a628",
+    "vol2000": "6c89ff81adfc4ec3a96eae16d84282ae2034671506c6074ea0247fe01fd68a23",
+    "pine2000": "3d43706b5850ab5de1a12cc68f708453d9c97ddce3a3e31a3f208d9ff26f7db7",
+    "spruce2000": "29082351d6f0f56f02ad6da99d008ed06b2038f0960c22c860cbb59ec76a8df4",
+    "birch2000": "e180396520d881332cf31d8cc0e24e4a2e08bfab8a8bd8f1bc1fa1714f5e20af",
+    "otherdeciduous2000": "aefcbce65f0c0f1da2e833bb576d1c6517657f968109842b27c6b9696e4e3972",
+    "contorta2000": "474dc6bad2b203ce6deccf9a79f3306e9e7d2084b27a9d1c9572c71b4317351b",
+    "oak2000": "a14a62b54799337e9cc4d20d68a71ca030512efbf4ab30384eedc287c99dbf4b"
+  },
+  "missing_volume_imputed": false,
+  "historical_cover_verified": false,
+  "physical_field_stock_verified": false,
+  "density_adjustment_is_sensitivity_not_bark_or_crown_calibration": true,
+  "physical_V4_authorized": false,
+  "V2_V3_changed": false
+}
