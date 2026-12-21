@@ -1,0 +1,23 @@
+name: Verify historical decision summary 369
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_historical_decision_369.mjs'
+      - 'docs/biomassa-historiskt-slutbeslut-369.html'
+      - 'docs/data/preharvest_age_weight_357.json'
+      - 'docs/data/historical_model_decision_363.json'
+      - 'docs/data/osi_historical_age_367.json'
+      - 'docs/data/osi_gap_support_368.json'
+      - '.github/workflows/verify-historical-decision-369.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/build_historical_decision_369.mjs --check
