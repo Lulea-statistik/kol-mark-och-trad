@@ -1,0 +1,1498 @@
+{
+  "status": "REAL_OSI_INCREMENTAL_HISTORICAL_SLU_AGE_367_NOT_FIELD_VALIDATION",
+  "osi_zip_sha256": "90cf9e709b7304690a5ce286a9b0436bc9f6c0736b961b3bae827e641217d7ac",
+  "boundary_sha256": "384a5f95526d5fb96bfbc61efc1883ba6d8abf17b7fdea90259a685d56b68f3b",
+  "raster_hashes": {
+    "age2000": "b393daffd2e9228fd1ec7d2aac2b5cfa8103347ca4a9557c276ff94cfda7a628",
+    "vol2000": "6c89ff81adfc4ec3a96eae16d84282ae2034671506c6074ea0247fe01fd68a23",
+    "age2005": "5ba518267ffe76a77022745ef706cdbae07be82bae375388094ea4d2bec7acb0",
+    "vol2005": "1ff6c045aebaa3996c95e027be6bc401d4f69d008483de227501e4b41a72f48a",
+    "age2010": "9b6fa1fe252f04404fe04219f87350cf7c887f8b47bf2b365b507339864ce910",
+    "vol2010": "69b6432b6a77fca4b2f22856d12ee92549aee593df00255d4881e07b2d44fd0a"
+  },
+  "native_epsg": 3021,
+  "point_epsg": 3006,
+  "boundary_epsg": 4326,
+  "eligible_productive_code_inside_rows": 27178,
+  "source_productive_rows": 27190,
+  "support_note": "Paired age and volume valid within each nominal year; center (1x1) or at least 5/9 native cells (3x3); different years may have different support. No field or biomass validation.",
+  "cv_note": "OOF leave-one-20km-block-out; point weight 1/m; calibrated earlier SLU vs calibrated earlier SLU plus OSI vs equal blend. Same target rows per comparison; no harvest/target data in features. Physical progression is conditional no-disturbance benchmark.",
+  "supports": {
+    "1": {
+      "valid_rows_by_year": {
+        "2000": 24048,
+        "2005": 24599,
+        "2010": 24685
+      },
+      "common_all_years_rows": 23966,
+      "comparisons": {
+        "2005_from_2000": {
+          "eligible_rows": 23966,
+          "evaluated_rows": 23966,
+          "evaluated_point_weight": 22421.0,
+          "blocks": 18,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 50.950939,
+              "comparison_mean": 67.086749,
+              "bias_comparison_minus_reference": 16.13581,
+              "mae": 25.452611,
+              "rmse": 34.306225,
+              "r": 0.574267,
+              "r2_vs_reference_mean": -0.230353
+            },
+            "slu_prior_calibrated": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 50.950939,
+              "comparison_mean": 51.060411,
+              "bias_comparison_minus_reference": 0.109473,
+              "mae": 19.174327,
+              "rmse": 25.317082,
+              "r": 0.574434,
+              "r2_vs_reference_mean": 0.329944
+            },
+            "slu_prior_plus_osi": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 50.950939,
+              "comparison_mean": 50.96955,
+              "bias_comparison_minus_reference": 0.018611,
+              "mae": 18.854522,
+              "rmse": 24.96617,
+              "r": 0.590262,
+              "r2_vs_reference_mean": 0.34839
+            },
+            "osi_only": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 50.950939,
+              "comparison_mean": 50.992316,
+              "bias_comparison_minus_reference": 0.041377,
+              "mae": 24.336568,
+              "rmse": 29.986053,
+              "r": 0.246012,
+              "r2_vs_reference_mean": 0.060012
+            },
+            "equal_blend": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 50.950939,
+              "comparison_mean": 51.014981,
+              "bias_comparison_minus_reference": 0.064042,
+              "mae": 18.916981,
+              "rmse": 25.051656,
+              "r": 0.586464,
+              "r2_vs_reference_mean": 0.34392
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 18,
+            "blocks_improved": 12,
+            "median_block_mae_reduction": 0.199038,
+            "min_block_mae_reduction": -2.794442,
+            "max_block_mae_reduction": 0.629387
+          },
+          "volume_secondary": {
+            "eligible_rows": 23966,
+            "evaluated_rows": 23966,
+            "evaluated_point_weight": 22421.0,
+            "blocks": 18,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 95.841666,
+                "comparison_mean": 96.698905,
+                "bias_comparison_minus_reference": 0.857239,
+                "mae": 40.826772,
+                "rmse": 53.386964,
+                "r": 0.673209,
+                "r2_vs_reference_mean": 0.453013
+              },
+              "slu_prior_plus_osi": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 95.841666,
+                "comparison_mean": 96.595061,
+                "bias_comparison_minus_reference": 0.753395,
+                "mae": 39.864264,
+                "rmse": 52.515994,
+                "r": 0.686197,
+                "r2_vs_reference_mean": 0.470715
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 23966,
+            "evaluated_rows": 23966,
+            "evaluated_point_weight": 22421.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 50.950939,
+                "comparison_mean": 67.086749,
+                "bias_comparison_minus_reference": 16.13581,
+                "mae": 25.452611,
+                "rmse": 34.306225,
+                "r": 0.574267,
+                "r2_vs_reference_mean": -0.230353
+              },
+              "slu_prior_calibrated": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 50.950939,
+                "comparison_mean": 51.060411,
+                "bias_comparison_minus_reference": 0.109473,
+                "mae": 19.174327,
+                "rmse": 25.317082,
+                "r": 0.574434,
+                "r2_vs_reference_mean": 0.329944
+              },
+              "slu_prior_plus_osi": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 50.950939,
+                "comparison_mean": 50.96955,
+                "bias_comparison_minus_reference": 0.018611,
+                "mae": 18.854522,
+                "rmse": 24.96617,
+                "r": 0.590262,
+                "r2_vs_reference_mean": 0.34839
+              },
+              "osi_only": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 50.950939,
+                "comparison_mean": 50.992316,
+                "bias_comparison_minus_reference": 0.041377,
+                "mae": 24.336568,
+                "rmse": 29.986053,
+                "r": 0.246012,
+                "r2_vs_reference_mean": 0.060012
+              },
+              "equal_blend": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 50.950939,
+                "comparison_mean": 51.014981,
+                "bias_comparison_minus_reference": 0.064042,
+                "mae": 18.916981,
+                "rmse": 25.051656,
+                "r": 0.586464,
+                "r2_vs_reference_mean": 0.34392
+              }
+            }
+          }
+        },
+        "2005_missing_2000": {
+          "eligible_rows": 633,
+          "evaluated_rows": 633,
+          "evaluated_point_weight": 616.0,
+          "blocks": 16,
+          "metrics": {
+            "geography_year_only": {
+              "n": 633,
+              "weight_sum": 616.0,
+              "reference_mean": 52.50487,
+              "comparison_mean": 52.300686,
+              "bias_comparison_minus_reference": -0.204184,
+              "mae": 26.005612,
+              "rmse": 30.198359,
+              "r": -0.035294,
+              "r2_vs_reference_mean": -0.015344
+            },
+            "geography_year_plus_osi": {
+              "n": 633,
+              "weight_sum": 616.0,
+              "reference_mean": 52.50487,
+              "comparison_mean": 52.211208,
+              "bias_comparison_minus_reference": -0.293662,
+              "mae": 22.916844,
+              "rmse": 28.332227,
+              "r": 0.331394,
+              "r2_vs_reference_mean": 0.106266
+            }
+          },
+          "reported_area_ha_row_sum_not_unique": 2179.5,
+          "block_comparison": {
+            "blocks": 16,
+            "blocks_improved": 13,
+            "median_block_mae_reduction": 2.524574,
+            "min_block_mae_reduction": -10.723073,
+            "max_block_mae_reduction": 9.761656
+          }
+        },
+        "2010_from_2000": {
+          "eligible_rows": 24048,
+          "evaluated_rows": 24048,
+          "evaluated_point_weight": 22503.0,
+          "blocks": 19,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 24048,
+              "weight_sum": 22503.0,
+              "reference_mean": 62.587877,
+              "comparison_mean": 72.134649,
+              "bias_comparison_minus_reference": 9.546772,
+              "mae": 23.699818,
+              "rmse": 34.912651,
+              "r": 0.483594,
+              "r2_vs_reference_mean": -0.22413
+            },
+            "slu_prior_calibrated": {
+              "n": 24048,
+              "weight_sum": 22503.0,
+              "reference_mean": 62.587877,
+              "comparison_mean": 62.899194,
+              "bias_comparison_minus_reference": 0.311317,
+              "mae": 20.76133,
+              "rmse": 27.514268,
+              "r": 0.489733,
+              "r2_vs_reference_mean": 0.239712
+            },
+            "slu_prior_plus_osi": {
+              "n": 24048,
+              "weight_sum": 22503.0,
+              "reference_mean": 62.587877,
+              "comparison_mean": 62.81575,
+              "bias_comparison_minus_reference": 0.227873,
+              "mae": 20.376024,
+              "rmse": 26.923093,
+              "r": 0.521661,
+              "r2_vs_reference_mean": 0.272033
+            },
+            "osi_only": {
+              "n": 24048,
+              "weight_sum": 22503.0,
+              "reference_mean": 62.587877,
+              "comparison_mean": 62.84761,
+              "bias_comparison_minus_reference": 0.259732,
+              "mae": 25.715643,
+              "rmse": 30.889253,
+              "r": 0.206743,
+              "r2_vs_reference_mean": 0.041754
+            },
+            "equal_blend": {
+              "n": 24048,
+              "weight_sum": 22503.0,
+              "reference_mean": 62.587877,
+              "comparison_mean": 62.857472,
+              "bias_comparison_minus_reference": 0.269595,
+              "mae": 20.429283,
+              "rmse": 27.062197,
+              "r": 0.514473,
+              "r2_vs_reference_mean": 0.264491
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 19,
+            "blocks_improved": 14,
+            "median_block_mae_reduction": 0.350047,
+            "min_block_mae_reduction": -1.275896,
+            "max_block_mae_reduction": 4.769303
+          },
+          "volume_secondary": {
+            "eligible_rows": 24048,
+            "evaluated_rows": 24048,
+            "evaluated_point_weight": 22503.0,
+            "blocks": 19,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 24048,
+                "weight_sum": 22503.0,
+                "reference_mean": 119.132427,
+                "comparison_mean": 119.379,
+                "bias_comparison_minus_reference": 0.246574,
+                "mae": 50.194861,
+                "rmse": 65.684106,
+                "r": 0.540712,
+                "r2_vs_reference_mean": 0.292358
+              },
+              "slu_prior_plus_osi": {
+                "n": 24048,
+                "weight_sum": 22503.0,
+                "reference_mean": 119.132427,
+                "comparison_mean": 119.344157,
+                "bias_comparison_minus_reference": 0.211731,
+                "mae": 49.036857,
+                "rmse": 64.158488,
+                "r": 0.569965,
+                "r2_vs_reference_mean": 0.324849
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 23966,
+            "evaluated_rows": 23966,
+            "evaluated_point_weight": 22421.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 72.086749,
+                "bias_comparison_minus_reference": 9.593551,
+                "mae": 23.702556,
+                "rmse": 34.926904,
+                "r": 0.48294,
+                "r2_vs_reference_mean": -0.228129
+              },
+              "slu_prior_calibrated": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.855058,
+                "bias_comparison_minus_reference": 0.36186,
+                "mae": 20.759969,
+                "rmse": 27.505414,
+                "r": 0.488386,
+                "r2_vs_reference_mean": 0.238342
+              },
+              "slu_prior_plus_osi": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.782559,
+                "bias_comparison_minus_reference": 0.28936,
+                "mae": 20.368555,
+                "rmse": 26.905337,
+                "r": 0.520927,
+                "r2_vs_reference_mean": 0.271213
+              },
+              "osi_only": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.825546,
+                "bias_comparison_minus_reference": 0.332347,
+                "mae": 25.715651,
+                "rmse": 30.872948,
+                "r": 0.204057,
+                "r2_vs_reference_mean": 0.040423
+              },
+              "equal_blend": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.818808,
+                "bias_comparison_minus_reference": 0.32561,
+                "mae": 20.425284,
+                "rmse": 27.048776,
+                "r": 0.513437,
+                "r2_vs_reference_mean": 0.263421
+              }
+            }
+          }
+        },
+        "2010_from_2005": {
+          "eligible_rows": 24599,
+          "evaluated_rows": 24599,
+          "evaluated_point_weight": 23037.0,
+          "blocks": 18,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 24599,
+              "weight_sum": 23037.0,
+              "reference_mean": 62.625385,
+              "comparison_mean": 55.99249,
+              "bias_comparison_minus_reference": -6.632895,
+              "mae": 21.525372,
+              "rmse": 29.21076,
+              "r": 0.584405,
+              "r2_vs_reference_mean": 0.139597
+            },
+            "slu_prior_calibrated": {
+              "n": 24599,
+              "weight_sum": 23037.0,
+              "reference_mean": 62.625385,
+              "comparison_mean": 62.768486,
+              "bias_comparison_minus_reference": 0.143101,
+              "mae": 17.222928,
+              "rmse": 23.648443,
+              "r": 0.660407,
+              "r2_vs_reference_mean": 0.436075
+            },
+            "slu_prior_plus_osi": {
+              "n": 24599,
+              "weight_sum": 23037.0,
+              "reference_mean": 62.625385,
+              "comparison_mean": 62.724524,
+              "bias_comparison_minus_reference": 0.099139,
+              "mae": 17.177417,
+              "rmse": 23.436648,
+              "r": 0.667982,
+              "r2_vs_reference_mean": 0.446131
+            },
+            "osi_only": {
+              "n": 24599,
+              "weight_sum": 23037.0,
+              "reference_mean": 62.625385,
+              "comparison_mean": 62.879417,
+              "bias_comparison_minus_reference": 0.254031,
+              "mae": 25.66919,
+              "rmse": 30.824984,
+              "r": 0.206977,
+              "r2_vs_reference_mean": 0.041876
+            },
+            "equal_blend": {
+              "n": 24599,
+              "weight_sum": 23037.0,
+              "reference_mean": 62.625385,
+              "comparison_mean": 62.746505,
+              "bias_comparison_minus_reference": 0.12112,
+              "mae": 17.138251,
+              "rmse": 23.477762,
+              "r": 0.666488,
+              "r2_vs_reference_mean": 0.444186
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 18,
+            "blocks_improved": 10,
+            "median_block_mae_reduction": 0.122784,
+            "min_block_mae_reduction": -0.399403,
+            "max_block_mae_reduction": 3.866756
+          },
+          "volume_secondary": {
+            "eligible_rows": 24599,
+            "evaluated_rows": 24599,
+            "evaluated_point_weight": 23037.0,
+            "blocks": 18,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 24599,
+                "weight_sum": 23037.0,
+                "reference_mean": 119.2137,
+                "comparison_mean": 118.879796,
+                "bias_comparison_minus_reference": -0.333904,
+                "mae": 42.118782,
+                "rmse": 56.554415,
+                "r": 0.688105,
+                "r2_vs_reference_mean": 0.473414
+              },
+              "slu_prior_plus_osi": {
+                "n": 24599,
+                "weight_sum": 23037.0,
+                "reference_mean": 119.2137,
+                "comparison_mean": 118.954231,
+                "bias_comparison_minus_reference": -0.259469,
+                "mae": 41.396703,
+                "rmse": 55.785047,
+                "r": 0.698358,
+                "r2_vs_reference_mean": 0.487644
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 23966,
+            "evaluated_rows": 23966,
+            "evaluated_point_weight": 22421.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 55.950939,
+                "bias_comparison_minus_reference": -6.542259,
+                "mae": 21.532224,
+                "rmse": 29.237772,
+                "r": 0.58364,
+                "r2_vs_reference_mean": 0.139378
+              },
+              "slu_prior_calibrated": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.697288,
+                "bias_comparison_minus_reference": 0.20409,
+                "mae": 17.260218,
+                "rmse": 23.702169,
+                "r": 0.659161,
+                "r2_vs_reference_mean": 0.434412
+              },
+              "slu_prior_plus_osi": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.666877,
+                "bias_comparison_minus_reference": 0.173679,
+                "mae": 17.208025,
+                "rmse": 23.483612,
+                "r": 0.666998,
+                "r2_vs_reference_mean": 0.444795
+              },
+              "osi_only": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.877286,
+                "bias_comparison_minus_reference": 0.384088,
+                "mae": 25.710103,
+                "rmse": 30.876615,
+                "r": 0.203446,
+                "r2_vs_reference_mean": 0.040195
+              },
+              "equal_blend": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.682083,
+                "bias_comparison_minus_reference": 0.188884,
+                "mae": 17.172169,
+                "rmse": 23.528104,
+                "r": 0.66538,
+                "r2_vs_reference_mean": 0.442689
+              }
+            }
+          }
+        },
+        "2010_from_2000_2005": {
+          "eligible_rows": 23966,
+          "evaluated_rows": 23966,
+          "evaluated_point_weight": 22421.0,
+          "blocks": 18,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 62.493198,
+              "comparison_mean": 55.950939,
+              "bias_comparison_minus_reference": -6.542259,
+              "mae": 21.532224,
+              "rmse": 29.237772,
+              "r": 0.58364,
+              "r2_vs_reference_mean": 0.139378
+            },
+            "slu_prior_calibrated": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 62.493198,
+              "comparison_mean": 62.608044,
+              "bias_comparison_minus_reference": 0.114846,
+              "mae": 17.063098,
+              "rmse": 23.580333,
+              "r": 0.663518,
+              "r2_vs_reference_mean": 0.440212
+            },
+            "slu_prior_plus_osi": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 62.493198,
+              "comparison_mean": 62.569525,
+              "bias_comparison_minus_reference": 0.076327,
+              "mae": 16.932014,
+              "rmse": 23.272689,
+              "r": 0.674368,
+              "r2_vs_reference_mean": 0.454723
+            },
+            "osi_only": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 62.493198,
+              "comparison_mean": 62.717716,
+              "bias_comparison_minus_reference": 0.224518,
+              "mae": 25.726322,
+              "rmse": 30.877713,
+              "r": 0.202808,
+              "r2_vs_reference_mean": 0.040126
+            },
+            "equal_blend": {
+              "n": 23966,
+              "weight_sum": 22421.0,
+              "reference_mean": 62.493198,
+              "comparison_mean": 62.588784,
+              "bias_comparison_minus_reference": 0.095586,
+              "mae": 16.911723,
+              "rmse": 23.338483,
+              "r": 0.672045,
+              "r2_vs_reference_mean": 0.451636
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 18,
+            "blocks_improved": 14,
+            "median_block_mae_reduction": 0.140814,
+            "min_block_mae_reduction": -0.304336,
+            "max_block_mae_reduction": 2.749894
+          },
+          "volume_secondary": {
+            "eligible_rows": 23966,
+            "evaluated_rows": 23966,
+            "evaluated_point_weight": 22421.0,
+            "blocks": 18,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 118.867,
+                "comparison_mean": 118.489252,
+                "bias_comparison_minus_reference": -0.377748,
+                "mae": 41.541222,
+                "rmse": 56.131141,
+                "r": 0.694532,
+                "r2_vs_reference_mean": 0.482308
+              },
+              "slu_prior_plus_osi": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 118.867,
+                "comparison_mean": 118.557504,
+                "bias_comparison_minus_reference": -0.309496,
+                "mae": 40.611691,
+                "rmse": 55.102592,
+                "r": 0.707922,
+                "r2_vs_reference_mean": 0.501107
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 23966,
+            "evaluated_rows": 23966,
+            "evaluated_point_weight": 22421.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 55.950939,
+                "bias_comparison_minus_reference": -6.542259,
+                "mae": 21.532224,
+                "rmse": 29.237772,
+                "r": 0.58364,
+                "r2_vs_reference_mean": 0.139378
+              },
+              "slu_prior_calibrated": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.608044,
+                "bias_comparison_minus_reference": 0.114846,
+                "mae": 17.063098,
+                "rmse": 23.580333,
+                "r": 0.663518,
+                "r2_vs_reference_mean": 0.440212
+              },
+              "slu_prior_plus_osi": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.569525,
+                "bias_comparison_minus_reference": 0.076327,
+                "mae": 16.932014,
+                "rmse": 23.272689,
+                "r": 0.674368,
+                "r2_vs_reference_mean": 0.454723
+              },
+              "osi_only": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.717716,
+                "bias_comparison_minus_reference": 0.224518,
+                "mae": 25.726322,
+                "rmse": 30.877713,
+                "r": 0.202808,
+                "r2_vs_reference_mean": 0.040126
+              },
+              "equal_blend": {
+                "n": 23966,
+                "weight_sum": 22421.0,
+                "reference_mean": 62.493198,
+                "comparison_mean": 62.588784,
+                "bias_comparison_minus_reference": 0.095586,
+                "mae": 16.911723,
+                "rmse": 23.338483,
+                "r": 0.672045,
+                "r2_vs_reference_mean": 0.451636
+              }
+            }
+          }
+        },
+        "2010_missing_2000": {
+          "eligible_rows": 637,
+          "evaluated_rows": 637,
+          "evaluated_point_weight": 620.0,
+          "blocks": 17,
+          "metrics": {
+            "geography_year_only": {
+              "n": 637,
+              "weight_sum": 620.0,
+              "reference_mean": 67.745161,
+              "comparison_mean": 67.763005,
+              "bias_comparison_minus_reference": 0.017843,
+              "mae": 25.748693,
+              "rmse": 30.326213,
+              "r": 0.165323,
+              "r2_vs_reference_mean": 0.013568
+            },
+            "geography_year_plus_osi": {
+              "n": 637,
+              "weight_sum": 620.0,
+              "reference_mean": 67.745161,
+              "comparison_mean": 67.625473,
+              "bias_comparison_minus_reference": -0.119688,
+              "mae": 23.839133,
+              "rmse": 28.969861,
+              "r": 0.327389,
+              "r2_vs_reference_mean": 0.099832
+            }
+          },
+          "reported_area_ha_row_sum_not_unique": 2188.0,
+          "block_comparison": {
+            "blocks": 17,
+            "blocks_improved": 14,
+            "median_block_mae_reduction": 2.068437,
+            "min_block_mae_reduction": -7.016228,
+            "max_block_mae_reduction": 6.596855
+          }
+        }
+      }
+    },
+    "3": {
+      "valid_rows_by_year": {
+        "2000": 24145,
+        "2005": 24730,
+        "2010": 24815
+      },
+      "common_all_years_rows": 24064,
+      "comparisons": {
+        "2005_from_2000": {
+          "eligible_rows": 24064,
+          "evaluated_rows": 24064,
+          "evaluated_point_weight": 22516.0,
+          "blocks": 18,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 50.928851,
+              "comparison_mean": 66.880172,
+              "bias_comparison_minus_reference": 15.951321,
+              "mae": 19.554865,
+              "rmse": 26.414551,
+              "r": 0.726817,
+              "r2_vs_reference_mean": -0.343946
+            },
+            "slu_prior_calibrated": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 50.928851,
+              "comparison_mean": 50.999884,
+              "bias_comparison_minus_reference": 0.071033,
+              "mae": 11.215509,
+              "rmse": 15.761131,
+              "r": 0.722188,
+              "r2_vs_reference_mean": 0.521513
+            },
+            "slu_prior_plus_osi": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 50.928851,
+              "comparison_mean": 50.913103,
+              "bias_comparison_minus_reference": -0.015748,
+              "mae": 10.793899,
+              "rmse": 15.252607,
+              "r": 0.742912,
+              "r2_vs_reference_mean": 0.551891
+            },
+            "osi_only": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 50.928851,
+              "comparison_mean": 50.920081,
+              "bias_comparison_minus_reference": -0.00877,
+              "mae": 17.471028,
+              "rmse": 21.670631,
+              "r": 0.31036,
+              "r2_vs_reference_mean": 0.095438
+            },
+            "equal_blend": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 50.928851,
+              "comparison_mean": 50.956493,
+              "bias_comparison_minus_reference": 0.027642,
+              "mae": 10.859285,
+              "rmse": 15.38158,
+              "r": 0.737771,
+              "r2_vs_reference_mean": 0.544281
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 18,
+            "blocks_improved": 16,
+            "median_block_mae_reduction": 0.447139,
+            "min_block_mae_reduction": -1.67243,
+            "max_block_mae_reduction": 1.912707
+          },
+          "volume_secondary": {
+            "eligible_rows": 24064,
+            "evaluated_rows": 24064,
+            "evaluated_point_weight": 22516.0,
+            "blocks": 18,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 95.178709,
+                "comparison_mean": 95.971016,
+                "bias_comparison_minus_reference": 0.792306,
+                "mae": 27.624416,
+                "rmse": 37.683402,
+                "r": 0.768473,
+                "r2_vs_reference_mean": 0.590301
+              },
+              "slu_prior_plus_osi": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 95.178709,
+                "comparison_mean": 95.875262,
+                "bias_comparison_minus_reference": 0.696553,
+                "mae": 26.652834,
+                "rmse": 36.5923,
+                "r": 0.7835,
+                "r2_vs_reference_mean": 0.613683
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 24064,
+            "evaluated_rows": 24064,
+            "evaluated_point_weight": 22516.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 50.928851,
+                "comparison_mean": 66.880172,
+                "bias_comparison_minus_reference": 15.951321,
+                "mae": 19.554865,
+                "rmse": 26.414551,
+                "r": 0.726817,
+                "r2_vs_reference_mean": -0.343946
+              },
+              "slu_prior_calibrated": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 50.928851,
+                "comparison_mean": 50.999884,
+                "bias_comparison_minus_reference": 0.071033,
+                "mae": 11.215509,
+                "rmse": 15.761131,
+                "r": 0.722188,
+                "r2_vs_reference_mean": 0.521513
+              },
+              "slu_prior_plus_osi": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 50.928851,
+                "comparison_mean": 50.913103,
+                "bias_comparison_minus_reference": -0.015748,
+                "mae": 10.793899,
+                "rmse": 15.252607,
+                "r": 0.742912,
+                "r2_vs_reference_mean": 0.551891
+              },
+              "osi_only": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 50.928851,
+                "comparison_mean": 50.920081,
+                "bias_comparison_minus_reference": -0.00877,
+                "mae": 17.471028,
+                "rmse": 21.670631,
+                "r": 0.31036,
+                "r2_vs_reference_mean": 0.095438
+              },
+              "equal_blend": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 50.928851,
+                "comparison_mean": 50.956493,
+                "bias_comparison_minus_reference": 0.027642,
+                "mae": 10.859285,
+                "rmse": 15.38158,
+                "r": 0.737771,
+                "r2_vs_reference_mean": 0.544281
+              }
+            }
+          }
+        },
+        "2005_missing_2000": {
+          "eligible_rows": 666,
+          "evaluated_rows": 666,
+          "evaluated_point_weight": 649.0,
+          "blocks": 16,
+          "metrics": {
+            "geography_year_only": {
+              "n": 666,
+              "weight_sum": 649.0,
+              "reference_mean": 53.567359,
+              "comparison_mean": 53.54008,
+              "bias_comparison_minus_reference": -0.027279,
+              "mae": 17.816179,
+              "rmse": 21.337145,
+              "r": -0.095326,
+              "r2_vs_reference_mean": -0.042379
+            },
+            "geography_year_plus_osi": {
+              "n": 666,
+              "weight_sum": 649.0,
+              "reference_mean": 53.567359,
+              "comparison_mean": 53.506546,
+              "bias_comparison_minus_reference": -0.060813,
+              "mae": 15.249447,
+              "rmse": 19.235434,
+              "r": 0.397909,
+              "r2_vs_reference_mean": 0.152856
+            }
+          },
+          "reported_area_ha_row_sum_not_unique": 2290.6,
+          "block_comparison": {
+            "blocks": 16,
+            "blocks_improved": 14,
+            "median_block_mae_reduction": 2.67683,
+            "min_block_mae_reduction": -7.058754,
+            "max_block_mae_reduction": 5.970518
+          }
+        },
+        "2010_from_2000": {
+          "eligible_rows": 24145,
+          "evaluated_rows": 24145,
+          "evaluated_point_weight": 22597.0,
+          "blocks": 19,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 24145,
+              "weight_sum": 22597.0,
+              "reference_mean": 62.414973,
+              "comparison_mean": 71.927214,
+              "bias_comparison_minus_reference": 9.512241,
+              "mae": 18.577608,
+              "rmse": 29.092775,
+              "r": 0.542611,
+              "r2_vs_reference_mean": -0.226639
+            },
+            "slu_prior_calibrated": {
+              "n": 24145,
+              "weight_sum": 22597.0,
+              "reference_mean": 62.414973,
+              "comparison_mean": 62.716385,
+              "bias_comparison_minus_reference": 0.301412,
+              "mae": 15.574323,
+              "rmse": 21.963378,
+              "r": 0.548696,
+              "r2_vs_reference_mean": 0.300891
+            },
+            "slu_prior_plus_osi": {
+              "n": 24145,
+              "weight_sum": 22597.0,
+              "reference_mean": 62.414973,
+              "comparison_mean": 62.634466,
+              "bias_comparison_minus_reference": 0.219493,
+              "mae": 15.100016,
+              "rmse": 21.243905,
+              "r": 0.588275,
+              "r2_vs_reference_mean": 0.345944
+            },
+            "osi_only": {
+              "n": 24145,
+              "weight_sum": 22597.0,
+              "reference_mean": 62.414973,
+              "comparison_mean": 62.655462,
+              "bias_comparison_minus_reference": 0.240489,
+              "mae": 20.763637,
+              "rmse": 25.480001,
+              "r": 0.245552,
+              "r2_vs_reference_mean": 0.059096
+            },
+            "equal_blend": {
+              "n": 24145,
+              "weight_sum": 22597.0,
+              "reference_mean": 62.414973,
+              "comparison_mean": 62.675425,
+              "bias_comparison_minus_reference": 0.260453,
+              "mae": 15.154082,
+              "rmse": 21.418436,
+              "r": 0.579169,
+              "r2_vs_reference_mean": 0.335153
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 19,
+            "blocks_improved": 15,
+            "median_block_mae_reduction": 0.446063,
+            "min_block_mae_reduction": -2.377056,
+            "max_block_mae_reduction": 4.885931
+          },
+          "volume_secondary": {
+            "eligible_rows": 24145,
+            "evaluated_rows": 24145,
+            "evaluated_point_weight": 22597.0,
+            "blocks": 19,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 24145,
+                "weight_sum": 22597.0,
+                "reference_mean": 117.937115,
+                "comparison_mean": 118.21914,
+                "bias_comparison_minus_reference": 0.282025,
+                "mae": 38.523226,
+                "rmse": 52.80661,
+                "r": 0.597109,
+                "r2_vs_reference_mean": 0.356515
+              },
+              "slu_prior_plus_osi": {
+                "n": 24145,
+                "weight_sum": 22597.0,
+                "reference_mean": 117.937115,
+                "comparison_mean": 118.177169,
+                "bias_comparison_minus_reference": 0.240055,
+                "mae": 37.226362,
+                "rmse": 51.084711,
+                "r": 0.630727,
+                "r2_vs_reference_mean": 0.397795
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 24064,
+            "evaluated_rows": 24064,
+            "evaluated_point_weight": 22516.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 71.880172,
+                "bias_comparison_minus_reference": 9.570896,
+                "mae": 18.58104,
+                "rmse": 29.10352,
+                "r": 0.541951,
+                "r2_vs_reference_mean": -0.233363
+              },
+              "slu_prior_calibrated": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.671502,
+                "bias_comparison_minus_reference": 0.362226,
+                "mae": 15.558737,
+                "rmse": 21.943793,
+                "r": 0.546904,
+                "r2_vs_reference_mean": 0.29883
+              },
+              "slu_prior_plus_osi": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.599905,
+                "bias_comparison_minus_reference": 0.290629,
+                "mae": 15.074499,
+                "rmse": 21.209852,
+                "r": 0.587504,
+                "r2_vs_reference_mean": 0.344949
+              },
+              "osi_only": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.632626,
+                "bias_comparison_minus_reference": 0.32335,
+                "mae": 20.739658,
+                "rmse": 25.446061,
+                "r": 0.242264,
+                "r2_vs_reference_mean": 0.057153
+              },
+              "equal_blend": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.635703,
+                "bias_comparison_minus_reference": 0.326427,
+                "mae": 15.133273,
+                "rmse": 21.391404,
+                "r": 0.577903,
+                "r2_vs_reference_mean": 0.333687
+              }
+            }
+          }
+        },
+        "2010_from_2005": {
+          "eligible_rows": 24730,
+          "evaluated_rows": 24730,
+          "evaluated_point_weight": 23165.0,
+          "blocks": 18,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 24730,
+              "weight_sum": 23165.0,
+              "reference_mean": 62.480433,
+              "comparison_mean": 56.002773,
+              "bias_comparison_minus_reference": -6.47766,
+              "mae": 14.380901,
+              "rmse": 19.696743,
+              "r": 0.718755,
+              "r2_vs_reference_mean": 0.432433
+            },
+            "slu_prior_calibrated": {
+              "n": 24730,
+              "weight_sum": 23165.0,
+              "reference_mean": 62.480433,
+              "comparison_mean": 62.600857,
+              "bias_comparison_minus_reference": 0.120424,
+              "mae": 11.462932,
+              "rmse": 17.414939,
+              "r": 0.745897,
+              "r2_vs_reference_mean": 0.556317
+            },
+            "slu_prior_plus_osi": {
+              "n": 24730,
+              "weight_sum": 23165.0,
+              "reference_mean": 62.480433,
+              "comparison_mean": 62.581939,
+              "bias_comparison_minus_reference": 0.101506,
+              "mae": 11.404878,
+              "rmse": 17.085309,
+              "r": 0.756973,
+              "r2_vs_reference_mean": 0.572955
+            },
+            "osi_only": {
+              "n": 24730,
+              "weight_sum": 23165.0,
+              "reference_mean": 62.480433,
+              "comparison_mean": 62.714792,
+              "bias_comparison_minus_reference": 0.234359,
+              "mae": 20.670591,
+              "rmse": 25.374264,
+              "r": 0.243488,
+              "r2_vs_reference_mean": 0.058077
+            },
+            "equal_blend": {
+              "n": 24730,
+              "weight_sum": 23165.0,
+              "reference_mean": 62.480433,
+              "comparison_mean": 62.591398,
+              "bias_comparison_minus_reference": 0.110965,
+              "mae": 11.329143,
+              "rmse": 17.15614,
+              "r": 0.754602,
+              "r2_vs_reference_mean": 0.569406
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 18,
+            "blocks_improved": 10,
+            "median_block_mae_reduction": 0.074733,
+            "min_block_mae_reduction": -4.026063,
+            "max_block_mae_reduction": 1.078508
+          },
+          "volume_secondary": {
+            "eligible_rows": 24730,
+            "evaluated_rows": 24730,
+            "evaluated_point_weight": 23165.0,
+            "blocks": 18,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 24730,
+                "weight_sum": 23165.0,
+                "reference_mean": 118.084605,
+                "comparison_mean": 117.412696,
+                "bias_comparison_minus_reference": -0.67191,
+                "mae": 30.077294,
+                "rmse": 42.684914,
+                "r": 0.758732,
+                "r2_vs_reference_mean": 0.575218
+              },
+              "slu_prior_plus_osi": {
+                "n": 24730,
+                "weight_sum": 23165.0,
+                "reference_mean": 118.084605,
+                "comparison_mean": 117.564755,
+                "bias_comparison_minus_reference": -0.51985,
+                "mae": 28.98789,
+                "rmse": 41.45779,
+                "r": 0.77433,
+                "r2_vs_reference_mean": 0.599291
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 24064,
+            "evaluated_rows": 24064,
+            "evaluated_point_weight": 22516.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 55.928851,
+                "bias_comparison_minus_reference": -6.380425,
+                "mae": 14.380573,
+                "rmse": 19.725991,
+                "r": 0.718055,
+                "r2_vs_reference_mean": 0.433399
+              },
+              "slu_prior_calibrated": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.503828,
+                "bias_comparison_minus_reference": 0.194552,
+                "mae": 11.509593,
+                "rmse": 17.504769,
+                "r": 0.744247,
+                "r2_vs_reference_mean": 0.553817
+              },
+              "slu_prior_plus_osi": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.495714,
+                "bias_comparison_minus_reference": 0.186438,
+                "mae": 11.438427,
+                "rmse": 17.16487,
+                "r": 0.755699,
+                "r2_vs_reference_mean": 0.570977
+              },
+              "osi_only": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.711972,
+                "bias_comparison_minus_reference": 0.402696,
+                "mae": 20.734421,
+                "rmse": 25.453679,
+                "r": 0.240838,
+                "r2_vs_reference_mean": 0.056589
+              },
+              "equal_blend": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.499771,
+                "bias_comparison_minus_reference": 0.190495,
+                "mae": 11.36946,
+                "rmse": 17.241318,
+                "r": 0.753126,
+                "r2_vs_reference_mean": 0.567147
+              }
+            }
+          }
+        },
+        "2010_from_2000_2005": {
+          "eligible_rows": 24064,
+          "evaluated_rows": 24064,
+          "evaluated_point_weight": 22516.0,
+          "blocks": 18,
+          "metrics": {
+            "physical_age_progression": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 62.309276,
+              "comparison_mean": 55.928851,
+              "bias_comparison_minus_reference": -6.380425,
+              "mae": 14.380573,
+              "rmse": 19.725991,
+              "r": 0.718055,
+              "r2_vs_reference_mean": 0.433399
+            },
+            "slu_prior_calibrated": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 62.309276,
+              "comparison_mean": 62.368347,
+              "bias_comparison_minus_reference": 0.059071,
+              "mae": 11.542307,
+              "rmse": 17.381281,
+              "r": 0.748421,
+              "r2_vs_reference_mean": 0.56009
+            },
+            "slu_prior_plus_osi": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 62.309276,
+              "comparison_mean": 62.364899,
+              "bias_comparison_minus_reference": 0.055623,
+              "mae": 11.402051,
+              "rmse": 17.089916,
+              "r": 0.758132,
+              "r2_vs_reference_mean": 0.574715
+            },
+            "osi_only": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 62.309276,
+              "comparison_mean": 62.511082,
+              "bias_comparison_minus_reference": 0.201805,
+              "mae": 20.751002,
+              "rmse": 25.450241,
+              "r": 0.240916,
+              "r2_vs_reference_mean": 0.056844
+            },
+            "equal_blend": {
+              "n": 24064,
+              "weight_sum": 22516.0,
+              "reference_mean": 62.309276,
+              "comparison_mean": 62.366623,
+              "bias_comparison_minus_reference": 0.057347,
+              "mae": 11.373615,
+              "rmse": 17.153055,
+              "r": 0.756024,
+              "r2_vs_reference_mean": 0.571567
+            }
+          },
+          "block_comparison_plus_vs_without_osi": {
+            "blocks": 18,
+            "blocks_improved": 12,
+            "median_block_mae_reduction": 0.076857,
+            "min_block_mae_reduction": -2.235562,
+            "max_block_mae_reduction": 1.037575
+          },
+          "volume_secondary": {
+            "eligible_rows": 24064,
+            "evaluated_rows": 24064,
+            "evaluated_point_weight": 22516.0,
+            "blocks": 18,
+            "metrics": {
+              "slu_prior_calibrated": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 117.65677,
+                "comparison_mean": 116.902673,
+                "bias_comparison_minus_reference": -0.754098,
+                "mae": 29.8883,
+                "rmse": 42.633684,
+                "r": 0.761128,
+                "r2_vs_reference_mean": 0.578846
+              },
+              "slu_prior_plus_osi": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 117.65677,
+                "comparison_mean": 117.03551,
+                "bias_comparison_minus_reference": -0.62126,
+                "mae": 28.921524,
+                "rmse": 41.513682,
+                "r": 0.775235,
+                "r2_vs_reference_mean": 0.600683
+              }
+            }
+          },
+          "all_years_common": {
+            "eligible_rows": 24064,
+            "evaluated_rows": 24064,
+            "evaluated_point_weight": 22516.0,
+            "blocks": 18,
+            "metrics": {
+              "physical_age_progression": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 55.928851,
+                "bias_comparison_minus_reference": -6.380425,
+                "mae": 14.380573,
+                "rmse": 19.725991,
+                "r": 0.718055,
+                "r2_vs_reference_mean": 0.433399
+              },
+              "slu_prior_calibrated": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.368347,
+                "bias_comparison_minus_reference": 0.059071,
+                "mae": 11.542307,
+                "rmse": 17.381281,
+                "r": 0.748421,
+                "r2_vs_reference_mean": 0.56009
+              },
+              "slu_prior_plus_osi": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.364899,
+                "bias_comparison_minus_reference": 0.055623,
+                "mae": 11.402051,
+                "rmse": 17.089916,
+                "r": 0.758132,
+                "r2_vs_reference_mean": 0.574715
+              },
+              "osi_only": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.511082,
+                "bias_comparison_minus_reference": 0.201805,
+                "mae": 20.751002,
+                "rmse": 25.450241,
+                "r": 0.240916,
+                "r2_vs_reference_mean": 0.056844
+              },
+              "equal_blend": {
+                "n": 24064,
+                "weight_sum": 22516.0,
+                "reference_mean": 62.309276,
+                "comparison_mean": 62.366623,
+                "bias_comparison_minus_reference": 0.057347,
+                "mae": 11.373615,
+                "rmse": 17.153055,
+                "r": 0.756024,
+                "r2_vs_reference_mean": 0.571567
+              }
+            }
+          }
+        },
+        "2010_missing_2000": {
+          "eligible_rows": 670,
+          "evaluated_rows": 670,
+          "evaluated_point_weight": 653.0,
+          "blocks": 17,
+          "metrics": {
+            "geography_year_only": {
+              "n": 670,
+              "weight_sum": 653.0,
+              "reference_mean": 68.65001,
+              "comparison_mean": 68.719493,
+              "bias_comparison_minus_reference": 0.069482,
+              "mae": 19.128497,
+              "rmse": 23.167443,
+              "r": 0.181599,
+              "r2_vs_reference_mean": 0.016778
+            },
+            "geography_year_plus_osi": {
+              "n": 670,
+              "weight_sum": 653.0,
+              "reference_mean": 68.65001,
+              "comparison_mean": 68.634964,
+              "bias_comparison_minus_reference": -0.015047,
+              "mae": 17.452593,
+              "rmse": 21.834958,
+              "r": 0.365652,
+              "r2_vs_reference_mean": 0.126626
+            }
+          },
+          "reported_area_ha_row_sum_not_unique": 2299.1,
+          "block_comparison": {
+            "blocks": 17,
+            "blocks_improved": 14,
+            "median_block_mae_reduction": 1.832126,
+            "min_block_mae_reduction": -7.062108,
+            "max_block_mae_reduction": 6.079474
+          }
+        }
+      }
+    }
+  }
+}
