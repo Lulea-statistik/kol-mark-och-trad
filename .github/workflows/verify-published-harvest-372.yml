@@ -1,0 +1,19 @@
+name: Published harvest lineage 372
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/audit_published_harvest_372.mjs'
+      - '.github/workflows/verify-published-harvest-372.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/audit_published_harvest_372.mjs --check
