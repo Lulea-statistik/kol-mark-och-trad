@@ -1,0 +1,87 @@
+name: OSI incremental historical age and registered harvest 367
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_osi_historical_age_367.py"
+      - "scripts/fetch_harvest_timeline_367.py"
+      - "docs/data/osi_historical_age_367.json"
+      - ".github/workflows/verify-osi-historical-age-367.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: verify-osi-historical-age-367
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5 shapely==2.2.0 pyproj==3.8.0 rasterio==1.5.2
+      - name: Reuse archival original files
+        run: |
+          mkdir -p /tmp/a367
+          gh release download osi-points-sweden-2024-v1 --repo "$GH_REPO" --dir /tmp/a367 --pattern sksOSIpunkt_gpkg.zip
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a367 --pattern '*.tif'
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/a367 --pattern '*.tif'
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" --dir /tmp/a367 --pattern '*.tif'
+      - name: Reproduce anchor comparisons independently of live SKS
+        run: |
+          python -m py_compile scripts/audit_osi_historical_age_367.py scripts/fetch_harvest_timeline_367.py
+          PYTHONPATH=scripts python scripts/audit_osi_historical_age_367.py --zip /tmp/a367/sksOSIpunkt_gpkg.zip --boundary docs/data/lulea_boundary.geojson --source353 docs/data/slu_vintage_common_grid_353.json --rasters /tmp/a367 --output /tmp/a367/verified.json
+          python - <<'PY'
+          import math,json
+          a=json.load(open('/tmp/a367/verified.json'));b=json.load(open('docs/data/osi_historical_age_367.json'))
+          def eq(x,y,p='root'):
+              if isinstance(x,dict):
+                  assert isinstance(y,dict) and x.keys()==y.keys(),p
+                  for k in x: eq(x[k],y[k],p+'.'+k)
+              elif isinstance(x,list):
+                  assert isinstance(y,list) and len(x)==len(y),p
+                  for i,(u,v) in enumerate(zip(x,y)):eq(u,v,p+str(i))
+              elif isinstance(x,float):
+                  assert isinstance(y,(int,float)) and math.isclose(x,y,abs_tol=0.00005,rel_tol=1e-8),(p,x,y)
+              else: assert x==y,(p,x,y)
+          eq(a,b)
+          assert a['supports']['1']['common_all_years_rows']==23966
+          print('PASS_REAL_HISTORICAL_AGE_367')
+          PY
+      - name: Fetch real SKS registered harvests with every returned ID verified
+        run: |
+          PYTHONPATH=scripts python scripts/fetch_harvest_timeline_367.py --boundary docs/data/lulea_boundary.geojson --output /tmp/a367/timeline.tif --report /tmp/a367/timeline.json
+      - name: Calculate registered event strata and first-event proxy ages
+        run: |
+          PYTHONPATH=scripts python scripts/audit_osi_historical_age_367.py --zip /tmp/a367/sksOSIpunkt_gpkg.zip --boundary docs/data/lulea_boundary.geojson --source353 docs/data/slu_vintage_common_grid_353.json --rasters /tmp/a367 --output /tmp/a367/verified_again.json --timeline /tmp/a367/timeline.tif --timeline-report /tmp/a367/timeline.json --harvest-output /tmp/a367/harvest_strata.json
+          cmp /tmp/a367/verified.json /tmp/a367/verified_again.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-osi-historical-age-367
+          path: |
+            /tmp/a367/verified.json
+            /tmp/a367/harvest_strata.json
+          if-no-files-found: error
+      - name: Publish only actual aggregate from current dated event source
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          cp /tmp/a367/harvest_strata.json docs/data/osi_historical_harvest_367.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/osi_historical_harvest_367.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive verified registered harvest strata 367 [skip ci]"
+            bash scripts/push_pr_result_with_rebase_216.sh "$HEAD_REF"
+          else
+            echo PASS_IDENTICAL_367_NO_PUSH
+          fi
