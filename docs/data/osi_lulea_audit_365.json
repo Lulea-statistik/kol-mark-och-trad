@@ -1,0 +1,1389 @@
+{
+  "status": "REAL_OSI_POINT_AUDIT_HISTORICAL_STAND_SUPPORT_NOT_BIOMASS_VALIDATION",
+  "source_url": "https://geodpags.skogsstyrelsen.se/geodataport/data/sksOSIpunkt_gpkg.zip",
+  "source_zip_sha256": "90cf9e709b7304690a5ce286a9b0436bc9f6c0736b961b3bae827e641217d7ac",
+  "source_zip_bytes": 299119346,
+  "source_gpkg_sha256": "a9a4f580295b5fe0ad79b28e53a58581d49bb04dc52481a1b820fe4b154f31ab",
+  "source_layer": "OSIPunkt",
+  "source_epsg": 3006,
+  "boundary_sha256": "384a5f95526d5fb96bfbc61efc1883ba6d8abf17b7fdea90259a685d56b68f3b",
+  "boundary_epsg": 4326,
+  "boundary_note": "Existing repository generalized boundary; spatial cross-check not legal cadastral inclusion",
+  "national_records": 3509426,
+  "field_schema": [
+    {
+      "cid": 0,
+      "name": "fid",
+      "type": "INTEGER",
+      "notnull": 1,
+      "dflt_value": null,
+      "pk": 1
+    },
+    {
+      "cid": 1,
+      "name": "geom",
+      "type": "POINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 2,
+      "name": "Id",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 3,
+      "name": "LanKod",
+      "type": "TEXT(2)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 4,
+      "name": "LanNamn",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 5,
+      "name": "KommunKod",
+      "type": "TEXT(2)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 6,
+      "name": "KommunNamn",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 7,
+      "name": "Omrade",
+      "type": "TEXT(50)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 8,
+      "name": "Faos",
+      "type": "TEXT(50)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 9,
+      "name": "Skifte",
+      "type": "TEXT(50)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 10,
+      "name": "AvdNr",
+      "type": "TEXT(50)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 11,
+      "name": "Del",
+      "type": "TEXT(50)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 12,
+      "name": "ArealHektar",
+      "type": "REAL",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 13,
+      "name": "Agoslag",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 14,
+      "name": "Inventeringar",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 15,
+      "name": "Alder",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 16,
+      "name": "AlderIdag",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 17,
+      "name": "Standortsindex",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 18,
+      "name": "VirkesforradHektar",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 19,
+      "name": "Huggningsklass",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 20,
+      "name": "Tall",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 21,
+      "name": "Gran",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 22,
+      "name": "Lov",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 23,
+      "name": "Bok",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 24,
+      "name": "Adellov",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 25,
+      "name": "Diameter",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 26,
+      "name": "Beskrivning1",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 27,
+      "name": "Beskrivning2",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 28,
+      "name": "Beskrivning3",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 29,
+      "name": "ArealavdragAgoslag",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 30,
+      "name": "ArealavdragAreal",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 31,
+      "name": "OBJECTID",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 32,
+      "name": "Kartid1",
+      "type": "TEXT(50)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 33,
+      "name": "Upprattaddatum",
+      "type": "DATETIME",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 34,
+      "name": "SWEREF99Nord",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 35,
+      "name": "SWEREF99Ost",
+      "type": "MEDIUMINT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 36,
+      "name": "Latitude",
+      "type": "REAL",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 37,
+      "name": "Longitude",
+      "type": "REAL",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 38,
+      "name": "VegetationTyp",
+      "type": "TEXT(200)",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    }
+  ],
+  "municipality_code": "25+80",
+  "code_names": {
+    "Luleå": 27191
+  },
+  "code_missing_geometry": 0,
+  "by_code": {
+    "records": 27191,
+    "land_class": {
+      "Myr": 1,
+      "Produktiv skogsmark": 27190
+    },
+    "productive_records": 27190,
+    "reported_productive_area_ha": 130461.2,
+    "inventory_year_records": {
+      "1981": 2,
+      "1982": 5607,
+      "1983": 2240,
+      "1984": 3433,
+      "1985": 145,
+      "1987": 1686,
+      "1988": 7173,
+      "1989": 2623,
+      "1990": 2441,
+      "1991": 724,
+      "1992": 580,
+      "1993": 536
+    },
+    "site_index_raw": {
+      "B14": 661,
+      "B16": 1189,
+      "B18": 504,
+      "B20": 38,
+      "C14": 4,
+      "C16": 7,
+      "C18": 25,
+      "C20": 6,
+      "F20": 2,
+      "G12": 26,
+      "G14": 176,
+      "G16": 1052,
+      "G18": 2351,
+      "G20": 1361,
+      "G22": 156,
+      "G24": 17,
+      "G26": 2,
+      "NULL": 1591,
+      "T10": 29,
+      "T12": 283,
+      "T14": 1023,
+      "T16": 4388,
+      "T18": 9361,
+      "T20": 2767,
+      "T22": 147,
+      "T24": 22,
+      "T26": 2
+    },
+    "harvest_class_raw": {
+      "E1  Restskog": 106,
+      "E2  Gles skog": 453,
+      "E3  Skog av hagmarkskaraktär": 14,
+      "G1  Yngre gallringsskog": 10341,
+      "G2  Äldre gallringsskog": 919,
+      "K1   Återväxtåtgärder återstår": 1890,
+      "K2   Återväxtåtgärder utförda": 1040,
+      "R1  Plantskog (under 1,3 m höjd)": 1667,
+      "R2  Ungskog": 4592,
+      "S1  Slutavverkningsbar skog": 1192,
+      "S2  Slutavverkningsmogen skog": 2954,
+      "S3  Skog som ej bör slutavverkas": 431,
+      "ÖF (överståndare/fröträd)": 1591
+    },
+    "numeric": {
+      "ArealHektar": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 0,
+        "negative": 0,
+        "distribution": {
+          "min": 0.1,
+          "p10": 1.1,
+          "median": 3.3,
+          "p90": 10.0,
+          "max": 132.9,
+          "mean": 4.798132
+        }
+      },
+      "Alder": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 2911,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 55.0,
+          "p90": 125.0,
+          "max": 405.0,
+          "mean": 63.759287
+        }
+      },
+      "AlderIdag": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 0,
+        "negative": 0,
+        "distribution": {
+          "min": 31.0,
+          "p10": 41.0,
+          "median": 97.0,
+          "p90": 165.0,
+          "max": 446.0,
+          "mean": 101.452262
+        }
+      },
+      "VirkesforradHektar": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 4262,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 60.0,
+          "p90": 140.0,
+          "max": 350.0,
+          "mean": 64.839463
+        }
+      },
+      "Tall": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 6291,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 5.0,
+          "p90": 10.0,
+          "max": 10.0,
+          "mean": 4.681648
+        }
+      },
+      "Gran": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 9819,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 1.0,
+          "p90": 6.0,
+          "max": 10.0,
+          "mean": 2.167194
+        }
+      },
+      "Lov": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 11124,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 1.0,
+          "p90": 6.0,
+          "max": 10.0,
+          "mean": 2.08231
+        }
+      },
+      "Bok": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 27189,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 2.0,
+          "mean": 7.4e-05
+        }
+      },
+      "Adellov": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 27190,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        }
+      },
+      "Diameter": {
+        "n": 27190,
+        "missing": 0,
+        "zero": 6536,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 14.0,
+          "p90": 22.0,
+          "max": 60.0,
+          "mean": 12.063663
+        }
+      }
+    },
+    "duplicate_source_id": {
+      "groups": 0,
+      "extra_rows": 0
+    },
+    "duplicate_objectid": {
+      "groups": 0,
+      "extra_rows": 0
+    },
+    "duplicate_incomplete_stand_key": {
+      "groups": 107,
+      "extra_rows": 27077
+    },
+    "stand_key_missing_counts": {
+      "Omrade": 0,
+      "Faos": 27191,
+      "Skifte": 27191,
+      "AvdNr": 27191,
+      "Del": 27191
+    },
+    "duplicate_kartid1": {
+      "groups": 1599,
+      "extra_rows": 1599
+    },
+    "duplicate_coordinates": {
+      "groups": 1599,
+      "extra_rows": 1599
+    },
+    "repeated_point_sensitivity": {
+      "repeated_groups": 1598,
+      "group_sizes": {
+        "2": 1598
+      },
+      "same_inventory_year": 1595,
+      "same_area": 1585,
+      "same_age": 0,
+      "same_volume": 57,
+      "min_age_per_location": {
+        "records": 25592,
+        "reported_area_ha": 122230.2,
+        "age": {
+          "records": 25592,
+          "reported_area_ha": 122230.2,
+          "area_weighted_raw_mean": 64.500129
+        },
+        "volume": {
+          "records": 25592,
+          "reported_area_ha": 122230.2,
+          "area_weighted_raw_mean": 73.778123
+        }
+      },
+      "max_age_per_location": {
+        "records": 25592,
+        "reported_area_ha": 122229.0,
+        "age": {
+          "records": 25592,
+          "reported_area_ha": 122229.0,
+          "area_weighted_raw_mean": 72.39226
+        },
+        "volume": {
+          "records": 25592,
+          "reported_area_ha": 122229.0,
+          "area_weighted_raw_mean": 74.542212
+        }
+      },
+      "min_volume_per_location": {
+        "records": 25592,
+        "reported_area_ha": 122231.0,
+        "age": {
+          "records": 25592,
+          "reported_area_ha": 122231.0,
+          "area_weighted_raw_mean": 65.166408
+        },
+        "volume": {
+          "records": 25592,
+          "reported_area_ha": 122231.0,
+          "area_weighted_raw_mean": 73.753045
+        }
+      },
+      "max_volume_per_location": {
+        "records": 25592,
+        "reported_area_ha": 122228.2,
+        "age": {
+          "records": 25592,
+          "reported_area_ha": 122228.2,
+          "area_weighted_raw_mean": 71.726017
+        },
+        "volume": {
+          "records": 25592,
+          "reported_area_ha": 122228.2,
+          "area_weighted_raw_mean": 74.567295
+        }
+      },
+      "note": "Sensitivity only: identical point positions need not be identical stands; never use any scenario as verified unique hectares."
+    },
+    "age_today_implied_year": {
+      "2024": 27190
+    },
+    "age_volume_zero_crosstab": {
+      "age_other__volume_other": 22927,
+      "age_zero__volume_zero": 2910,
+      "age_other__volume_zero": 1352,
+      "age_zero__volume_other": 1
+    },
+    "age_over_250": 6,
+    "age_over_300": 1,
+    "age_weighted_raw": {
+      "records": 27190,
+      "reported_area_ha": 130461.2,
+      "area_weighted_raw_mean": 68.145899
+    },
+    "age_weighted_0_250": {
+      "records": 27184,
+      "reported_area_ha": 130334.4,
+      "area_weighted_raw_mean": 67.941922
+    },
+    "age_weighted_1_250": {
+      "records": 24273,
+      "reported_area_ha": 116608.9,
+      "area_weighted_raw_mean": 75.939055
+    },
+    "volume_weighted_nonnegative": {
+      "records": 27190,
+      "reported_area_ha": 130461.2,
+      "area_weighted_raw_mean": 69.983943
+    },
+    "volume_weighted_positive": {
+      "records": 22928,
+      "reported_area_ha": 110138.2,
+      "area_weighted_raw_mean": 82.897571
+    },
+    "species_sum_10_records": 24284,
+    "species_sum_10_area_ha": 116709.8,
+    "species_sum_10_dominance_raw": {
+      "Tall": 13935,
+      "tie": 1332,
+      "Lov": 4209,
+      "Gran": 4808
+    },
+    "age_positive_and_volume_positive": 22927
+  },
+  "spatial": {
+    "records": 27190,
+    "land_class": {
+      "Myr": 1,
+      "Produktiv skogsmark": 27189
+    },
+    "productive_records": 27189,
+    "reported_productive_area_ha": 130437.9,
+    "inventory_year_records": {
+      "1981": 2,
+      "1982": 5610,
+      "1983": 2240,
+      "1984": 3433,
+      "1985": 145,
+      "1987": 1686,
+      "1988": 7176,
+      "1989": 2624,
+      "1990": 2441,
+      "1991": 717,
+      "1992": 579,
+      "1993": 536
+    },
+    "site_index_raw": {
+      "B14": 659,
+      "B16": 1189,
+      "B18": 504,
+      "B20": 37,
+      "C14": 4,
+      "C16": 7,
+      "C18": 25,
+      "C20": 6,
+      "F20": 2,
+      "G12": 26,
+      "G14": 176,
+      "G16": 1053,
+      "G18": 2351,
+      "G20": 1363,
+      "G22": 156,
+      "G24": 17,
+      "G26": 2,
+      "NULL": 1592,
+      "T10": 29,
+      "T12": 283,
+      "T14": 1022,
+      "T16": 4386,
+      "T18": 9361,
+      "T20": 2768,
+      "T22": 147,
+      "T24": 22,
+      "T26": 2
+    },
+    "harvest_class_raw": {
+      "E1  Restskog": 104,
+      "E2  Gles skog": 454,
+      "E3  Skog av hagmarkskaraktär": 14,
+      "G1  Yngre gallringsskog": 10340,
+      "G2  Äldre gallringsskog": 919,
+      "K1   Återväxtåtgärder återstår": 1890,
+      "K2   Återväxtåtgärder utförda": 1040,
+      "R1  Plantskog (under 1,3 m höjd)": 1666,
+      "R2  Ungskog": 4592,
+      "S1  Slutavverkningsbar skog": 1193,
+      "S2  Slutavverkningsmogen skog": 2955,
+      "S3  Skog som ej bör slutavverkas": 430,
+      "ÖF (överståndare/fröträd)": 1592
+    },
+    "numeric": {
+      "ArealHektar": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 0,
+        "negative": 0,
+        "distribution": {
+          "min": 0.1,
+          "p10": 1.1,
+          "median": 3.3,
+          "p90": 10.0,
+          "max": 132.9,
+          "mean": 4.797451
+        }
+      },
+      "Alder": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 2911,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 55.0,
+          "p90": 125.0,
+          "max": 405.0,
+          "mean": 63.771378
+        }
+      },
+      "AlderIdag": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 0,
+        "negative": 0,
+        "distribution": {
+          "min": 31.0,
+          "p10": 41.0,
+          "median": 97.0,
+          "p90": 165.0,
+          "max": 446.0,
+          "mean": 101.46596
+        }
+      },
+      "VirkesforradHektar": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 4261,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 60.0,
+          "p90": 140.0,
+          "max": 350.0,
+          "mean": 64.858141
+        }
+      },
+      "Tall": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 6289,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 5.0,
+          "p90": 10.0,
+          "max": 10.0,
+          "mean": 4.682813
+        }
+      },
+      "Gran": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 9814,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 1.0,
+          "p90": 6.0,
+          "max": 10.0,
+          "mean": 2.168009
+        }
+      },
+      "Lov": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 11127,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 1.0,
+          "p90": 6.0,
+          "max": 10.0,
+          "mean": 2.08029
+        }
+      },
+      "Bok": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 27188,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 2.0,
+          "mean": 7.4e-05
+        }
+      },
+      "Adellov": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 27189,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        }
+      },
+      "Diameter": {
+        "n": 27189,
+        "missing": 0,
+        "zero": 6536,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 14.0,
+          "p90": 22.0,
+          "max": 60.0,
+          "mean": 12.064659
+        }
+      }
+    },
+    "duplicate_source_id": {
+      "groups": 0,
+      "extra_rows": 0
+    },
+    "duplicate_objectid": {
+      "groups": 0,
+      "extra_rows": 0
+    },
+    "duplicate_incomplete_stand_key": {
+      "groups": 110,
+      "extra_rows": 27068
+    },
+    "stand_key_missing_counts": {
+      "Omrade": 0,
+      "Faos": 27190,
+      "Skifte": 27190,
+      "AvdNr": 27190,
+      "Del": 27190
+    },
+    "duplicate_kartid1": {
+      "groups": 1600,
+      "extra_rows": 1600
+    },
+    "duplicate_coordinates": {
+      "groups": 1600,
+      "extra_rows": 1600
+    },
+    "repeated_point_sensitivity": {
+      "repeated_groups": 1599,
+      "group_sizes": {
+        "2": 1599
+      },
+      "same_inventory_year": 1596,
+      "same_area": 1586,
+      "same_age": 0,
+      "same_volume": 57,
+      "min_age_per_location": {
+        "records": 25590,
+        "reported_area_ha": 122206.5,
+        "age": {
+          "records": 25590,
+          "reported_area_ha": 122206.5,
+          "area_weighted_raw_mean": 64.507168
+        },
+        "volume": {
+          "records": 25590,
+          "reported_area_ha": 122206.5,
+          "area_weighted_raw_mean": 73.79803
+        }
+      },
+      "max_age_per_location": {
+        "records": 25590,
+        "reported_area_ha": 122205.3,
+        "age": {
+          "records": 25590,
+          "reported_area_ha": 122205.3,
+          "area_weighted_raw_mean": 72.401189
+        },
+        "volume": {
+          "records": 25590,
+          "reported_area_ha": 122205.3,
+          "area_weighted_raw_mean": 74.56229
+        }
+      },
+      "min_volume_per_location": {
+        "records": 25590,
+        "reported_area_ha": 122207.3,
+        "age": {
+          "records": 25590,
+          "reported_area_ha": 122207.3,
+          "area_weighted_raw_mean": 65.173576
+        },
+        "volume": {
+          "records": 25590,
+          "reported_area_ha": 122207.3,
+          "area_weighted_raw_mean": 73.772947
+        }
+      },
+      "max_volume_per_location": {
+        "records": 25590,
+        "reported_area_ha": 122204.5,
+        "age": {
+          "records": 25590,
+          "reported_area_ha": 122204.5,
+          "area_weighted_raw_mean": 71.734817
+        },
+        "volume": {
+          "records": 25590,
+          "reported_area_ha": 122204.5,
+          "area_weighted_raw_mean": 74.587378
+        }
+      },
+      "note": "Sensitivity only: identical point positions need not be identical stands; never use any scenario as verified unique hectares."
+    },
+    "age_today_implied_year": {
+      "2024": 27189
+    },
+    "age_volume_zero_crosstab": {
+      "age_other__volume_other": 22927,
+      "age_zero__volume_zero": 2910,
+      "age_other__volume_zero": 1351,
+      "age_zero__volume_other": 1
+    },
+    "age_over_250": 6,
+    "age_over_300": 1,
+    "age_weighted_raw": {
+      "records": 27189,
+      "reported_area_ha": 130437.9,
+      "area_weighted_raw_mean": 68.15333
+    },
+    "age_weighted_0_250": {
+      "records": 27183,
+      "reported_area_ha": 130311.1,
+      "area_weighted_raw_mean": 67.949324
+    },
+    "age_weighted_1_250": {
+      "records": 24272,
+      "reported_area_ha": 116585.6,
+      "area_weighted_raw_mean": 75.948927
+    },
+    "volume_weighted_nonnegative": {
+      "records": 27189,
+      "reported_area_ha": 130437.9,
+      "area_weighted_raw_mean": 70.00172
+    },
+    "volume_weighted_positive": {
+      "records": 22928,
+      "reported_area_ha": 110120.2,
+      "area_weighted_raw_mean": 82.91737
+    },
+    "species_sum_10_records": 24283,
+    "species_sum_10_area_ha": 116686.5,
+    "species_sum_10_dominance_raw": {
+      "Tall": 13940,
+      "tie": 1330,
+      "Lov": 4203,
+      "Gran": 4810
+    },
+    "age_positive_and_volume_positive": 22927
+  },
+  "both": {
+    "records": 27179,
+    "land_class": {
+      "Myr": 1,
+      "Produktiv skogsmark": 27178
+    },
+    "productive_records": 27178,
+    "reported_productive_area_ha": 130417.3,
+    "inventory_year_records": {
+      "1981": 2,
+      "1982": 5607,
+      "1983": 2240,
+      "1984": 3433,
+      "1985": 145,
+      "1987": 1686,
+      "1988": 7173,
+      "1989": 2621,
+      "1990": 2441,
+      "1991": 715,
+      "1992": 579,
+      "1993": 536
+    },
+    "site_index_raw": {
+      "B14": 659,
+      "B16": 1189,
+      "B18": 504,
+      "B20": 37,
+      "C14": 4,
+      "C16": 7,
+      "C18": 25,
+      "C20": 6,
+      "F20": 2,
+      "G12": 26,
+      "G14": 176,
+      "G16": 1052,
+      "G18": 2350,
+      "G20": 1361,
+      "G22": 156,
+      "G24": 17,
+      "G26": 2,
+      "NULL": 1591,
+      "T10": 29,
+      "T12": 283,
+      "T14": 1022,
+      "T16": 4385,
+      "T18": 9360,
+      "T20": 2764,
+      "T22": 147,
+      "T24": 22,
+      "T26": 2
+    },
+    "harvest_class_raw": {
+      "E1  Restskog": 104,
+      "E2  Gles skog": 453,
+      "E3  Skog av hagmarkskaraktär": 14,
+      "G1  Yngre gallringsskog": 10336,
+      "G2  Äldre gallringsskog": 919,
+      "K1   Återväxtåtgärder återstår": 1890,
+      "K2   Återväxtåtgärder utförda": 1040,
+      "R1  Plantskog (under 1,3 m höjd)": 1666,
+      "R2  Ungskog": 4591,
+      "S1  Slutavverkningsbar skog": 1192,
+      "S2  Slutavverkningsmogen skog": 2952,
+      "S3  Skog som ej bör slutavverkas": 430,
+      "ÖF (överståndare/fröträd)": 1591
+    },
+    "numeric": {
+      "ArealHektar": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 0,
+        "negative": 0,
+        "distribution": {
+          "min": 0.1,
+          "p10": 1.1,
+          "median": 3.3,
+          "p90": 10.0,
+          "max": 132.9,
+          "mean": 4.798635
+        }
+      },
+      "Alder": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 2911,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 55.0,
+          "p90": 125.0,
+          "max": 405.0,
+          "mean": 63.759475
+        }
+      },
+      "AlderIdag": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 0,
+        "negative": 0,
+        "distribution": {
+          "min": 31.0,
+          "p10": 41.0,
+          "median": 97.0,
+          "p90": 165.0,
+          "max": 446.0,
+          "mean": 101.454412
+        }
+      },
+      "VirkesforradHektar": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 4261,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 60.0,
+          "p90": 140.0,
+          "max": 350.0,
+          "mean": 64.841232
+        }
+      },
+      "Tall": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 6288,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 5.0,
+          "p90": 10.0,
+          "max": 10.0,
+          "mean": 4.682427
+        }
+      },
+      "Gran": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 9812,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 1.0,
+          "p90": 6.0,
+          "max": 10.0,
+          "mean": 2.167672
+        }
+      },
+      "Lov": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 11123,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 1.0,
+          "p90": 6.0,
+          "max": 10.0,
+          "mean": 2.08058
+        }
+      },
+      "Bok": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 27177,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 2.0,
+          "mean": 7.4e-05
+        }
+      },
+      "Adellov": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 27178,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        }
+      },
+      "Diameter": {
+        "n": 27178,
+        "missing": 0,
+        "zero": 6535,
+        "negative": 0,
+        "distribution": {
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 14.0,
+          "p90": 22.0,
+          "max": 60.0,
+          "mean": 12.06233
+        }
+      }
+    },
+    "duplicate_source_id": {
+      "groups": 0,
+      "extra_rows": 0
+    },
+    "duplicate_objectid": {
+      "groups": 0,
+      "extra_rows": 0
+    },
+    "duplicate_incomplete_stand_key": {
+      "groups": 107,
+      "extra_rows": 27065
+    },
+    "stand_key_missing_counts": {
+      "Omrade": 0,
+      "Faos": 27179,
+      "Skifte": 27179,
+      "AvdNr": 27179,
+      "Del": 27179
+    },
+    "duplicate_kartid1": {
+      "groups": 1599,
+      "extra_rows": 1599
+    },
+    "duplicate_coordinates": {
+      "groups": 1599,
+      "extra_rows": 1599
+    },
+    "repeated_point_sensitivity": {
+      "repeated_groups": 1598,
+      "group_sizes": {
+        "2": 1598
+      },
+      "same_inventory_year": 1595,
+      "same_area": 1585,
+      "same_age": 0,
+      "same_volume": 57,
+      "min_age_per_location": {
+        "records": 25580,
+        "reported_area_ha": 122186.3,
+        "age": {
+          "records": 25580,
+          "reported_area_ha": 122186.3,
+          "area_weighted_raw_mean": 64.502299
+        },
+        "volume": {
+          "records": 25580,
+          "reported_area_ha": 122186.3,
+          "area_weighted_raw_mean": 73.789972
+        }
+      },
+      "max_age_per_location": {
+        "records": 25580,
+        "reported_area_ha": 122185.1,
+        "age": {
+          "records": 25580,
+          "reported_area_ha": 122185.1,
+          "area_weighted_raw_mean": 72.397264
+        },
+        "volume": {
+          "records": 25580,
+          "reported_area_ha": 122185.1,
+          "area_weighted_raw_mean": 74.554336
+        }
+      },
+      "min_volume_per_location": {
+        "records": 25580,
+        "reported_area_ha": 122187.1,
+        "age": {
+          "records": 25580,
+          "reported_area_ha": 122187.1,
+          "area_weighted_raw_mean": 65.168817
+        },
+        "volume": {
+          "records": 25580,
+          "reported_area_ha": 122187.1,
+          "area_weighted_raw_mean": 73.764886
+        }
+      },
+      "max_volume_per_location": {
+        "records": 25580,
+        "reported_area_ha": 122184.3,
+        "age": {
+          "records": 25580,
+          "reported_area_ha": 122184.3,
+          "area_weighted_raw_mean": 71.730783
+        },
+        "volume": {
+          "records": 25580,
+          "reported_area_ha": 122184.3,
+          "area_weighted_raw_mean": 74.579428
+        }
+      },
+      "note": "Sensitivity only: identical point positions need not be identical stands; never use any scenario as verified unique hectares."
+    },
+    "age_today_implied_year": {
+      "2024": 27178
+    },
+    "age_volume_zero_crosstab": {
+      "age_other__volume_other": 22916,
+      "age_zero__volume_zero": 2910,
+      "age_other__volume_zero": 1351,
+      "age_zero__volume_other": 1
+    },
+    "age_over_250": 6,
+    "age_over_300": 1,
+    "age_weighted_raw": {
+      "records": 27178,
+      "reported_area_ha": 130417.3,
+      "area_weighted_raw_mean": 68.149158
+    },
+    "age_weighted_0_250": {
+      "records": 27172,
+      "reported_area_ha": 130290.5,
+      "area_weighted_raw_mean": 67.945116
+    },
+    "age_weighted_1_250": {
+      "records": 24261,
+      "reported_area_ha": 116565.0,
+      "area_weighted_raw_mean": 75.945637
+    },
+    "volume_weighted_nonnegative": {
+      "records": 27178,
+      "reported_area_ha": 130417.3,
+      "area_weighted_raw_mean": 69.993768
+    },
+    "volume_weighted_positive": {
+      "records": 22917,
+      "reported_area_ha": 110099.6,
+      "area_weighted_raw_mean": 82.910367
+    },
+    "species_sum_10_records": 24272,
+    "species_sum_10_area_ha": 116665.9,
+    "species_sum_10_dominance_raw": {
+      "Tall": 13933,
+      "tie": 1330,
+      "Lov": 4202,
+      "Gran": 4807
+    },
+    "age_positive_and_volume_positive": 22916
+  },
+  "only_code": {
+    "records": 12,
+    "reported_area_ha": 43.9
+  },
+  "only_spatial": {
+    "records": 11,
+    "reported_area_ha": 20.6,
+    "source_municipality_names": {
+      "Boden": 9,
+      "Piteå": 2
+    }
+  },
+  "units_note": "ArealHektar documented by field name; age, volume and species raw conventions not fully described; closure 10 diagnostic only. No present-day AlderIdag used for historical extrapolation."
+}
