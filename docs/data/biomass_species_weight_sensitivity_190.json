@@ -603,13 +603,5 @@
         "rmse_of_model_product_difference_density_raw": 101.40999984741211
       }
     }
-  },
-  "website_publication_provenance": {
-    "source_workflow_run_id": 46876440500,
-    "source_workflow_url": "https://github.com/Lulea-statistik/kol-mark-och-trad/actions/runs/46876440500",
-    "source_artifact_name": "real-same-cell-historical-species-sensitivity-190",
-    "source_was_real_not_synthetic": true,
-    "is_same_population_as_versioned_v1": false,
-    "is_field_calibrated_reconstruction": false
   }
 }
