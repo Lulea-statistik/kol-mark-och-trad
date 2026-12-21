@@ -1,0 +1,20 @@
+name: Historical quality inventory 371
+on:
+  pull_request:
+    paths:
+      - 'docs/data/**'
+      - 'docs/biomassa-historisk-kvalitetsinventering-371.md'
+      - 'scripts/build_historical_quality_inventory_371.mjs'
+      - '.github/workflows/verify-historical-quality-371.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/build_historical_quality_inventory_371.mjs --check
