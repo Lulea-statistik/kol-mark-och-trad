@@ -18,6 +18,10 @@
   "support_note": "Paired age and volume valid within each nominal year; center (1x1) or at least 5/9 native cells (3x3); different years may have different support. No field or biomass validation.",
   "cv_note": "OOF leave-one-20km-block-out; point weight 1/m; calibrated earlier SLU vs calibrated earlier SLU plus OSI vs equal blend. Same target rows per comparison; no harvest/target data in features. Physical progression is conditional no-disturbance benchmark.",
   "timeline_sha256": "6ff5f8d8c3567c6f665431116d1e661637558407b93257331380eac1e1b9c121",
+  "timeline_source": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogsbruk/MapServer/6/query",
+  "timeline_filter": "(Avvdatum >= DATE '2003-01-01' AND Avvdatum < DATE '2019-01-01') OR Avvdatum IS NULL",
+  "timeline_candidate_ids": 12516,
+  "timeline_verified_ids": 12516,
   "timeline_source_counts": {
     "2015": 185,
     "outside": 8831,
@@ -3319,9 +3323,5 @@
         }
       }
     }
-  },
-  "timeline_source": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogsbruk/MapServer/6/query",
-  "timeline_filter": "(Avvdatum >= DATE '2003-01-01' AND Avvdatum < DATE '2019-01-01') OR Avvdatum IS NULL",
-  "timeline_candidate_ids": 12516,
-  "timeline_verified_ids": 12516
+  }
 }
