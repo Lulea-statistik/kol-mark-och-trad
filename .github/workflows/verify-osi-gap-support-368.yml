@@ -1,0 +1,64 @@
+name: Verify targeted OSI gap support 368
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_osi_gap_support_368.py"
+      - "docs/data/osi_gap_support_368.json"
+      - ".github/workflows/verify-osi-gap-support-368.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5 shapely==2.2.0 pyproj==3.8.0 rasterio==1.5.2 scipy==1.17.0
+      - name: Reuse archival original files
+        run: |
+          mkdir -p /tmp/a368
+          gh release download osi-points-sweden-2024-v1 --repo "$GH_REPO" --dir /tmp/a368 --pattern sksOSIpunkt_gpkg.zip
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/a368 --pattern '*.tif'
+          gh release download forest-age-lulea-2010-v1 --repo "$GH_REPO" --dir /tmp/a368 --pattern '*.tif'
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" --dir /tmp/a368 --pattern '*.tif'
+      - name: Reproduce actual unique-cell support and comparisons
+        run: |
+          python -m py_compile scripts/audit_osi_gap_support_368.py
+          PYTHONPATH=scripts python scripts/audit_osi_gap_support_368.py --zip /tmp/a368/sksOSIpunkt_gpkg.zip --boundary docs/data/lulea_boundary.geojson --source353 docs/data/slu_vintage_common_grid_353.json --rasters /tmp/a368 --output /tmp/a368/verified.json
+          python - <<'PY'
+          import json,math
+          a=json.load(open('/tmp/a368/verified.json'))
+          b=json.load(open('docs/data/osi_gap_support_368.json'))
+          def eq(x,y,p='root'):
+              if isinstance(x,dict):
+                  assert isinstance(y,dict) and x.keys()==y.keys(),p
+                  for k in x: eq(x[k],y[k],p+'.'+k)
+              elif isinstance(x,list):
+                  assert isinstance(y,list) and len(x)==len(y),p
+                  for i,(u,v) in enumerate(zip(x,y)):eq(u,v,p+str(i))
+              elif isinstance(x,float):
+                  assert isinstance(y,(int,float)) and math.isclose(x,y,abs_tol=0.00005,rel_tol=1e-8),(p,x,y)
+              else: assert x==y,(p,x,y)
+          eq(a,b)
+          assert a['gap_with_positive_later_volume']==119580
+          s=a['scenarios']
+          assert s['direct_cell']['cells']==620
+          assert s['strict_gap_anchor_25m']['cells']==2017
+          assert s['strict_gap_anchor_50m']['cells']==5160
+          assert s['strict_gap_anchor_100m']['cells']==13987
+          assert s['any_osi_anchor_100m']['cells']==26924
+          print('PASS_REAL_TARGETED_OSI_GAP_SUPPORT_368')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-osi-gap-support-368
+          path: /tmp/a368/verified.json
+          if-no-files-found: error
