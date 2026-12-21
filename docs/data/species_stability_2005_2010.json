@@ -1,0 +1,1118 @@
+{
+  "status": "VERIFIED_SOURCE_PAIRED_SPECIES_VOLUMES_NOT_A_BIOMASS_CHANGE",
+  "generated_utc": "2026-11-24T08:06:11.003719+00:00",
+  "raster_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "baseline_cells": 2316804,
+  "baseline_area_ha": 144800.25,
+  "species_results": {
+    "pine": {
+      "paired_cells": 2316804,
+      "paired_ha": 144800.25,
+      "share_of_baseline_cells": 1.0,
+      "mean_species_volume_2005": 48.28058301797679,
+      "mean_species_volume_2010": 56.346663560137344,
+      "raw_mean_difference": 8.066080542160556,
+      "relative_change_percent": 16.706675930481673,
+      "total_volume_raw_change_on_same_species_support": 20.884491718435758,
+      "share_cells_species_volume_increased": 0.6959272342416536,
+      "cohorts_by_age_2005": [
+        {
+          "min_age": 0,
+          "max_age": 20,
+          "cells": 330892,
+          "mean_volume_2005": 4.727840453154672,
+          "mean_volume_2010": 17.019799026615683,
+          "area_ha": 20680.75
+        },
+        {
+          "min_age": 20,
+          "max_age": 40,
+          "cells": 658480,
+          "mean_volume_2005": 17.827097112777942,
+          "mean_volume_2010": 33.41123574284605,
+          "area_ha": 41155.0
+        },
+        {
+          "min_age": 40,
+          "max_age": 60,
+          "cells": 523653,
+          "mean_volume_2005": 51.24478358387852,
+          "mean_volume_2010": 62.92837628025726,
+          "area_ha": 32728.3125
+        },
+        {
+          "min_age": 60,
+          "max_age": 80,
+          "cells": 459094,
+          "mean_volume_2005": 79.88791479737684,
+          "mean_volume_2010": 80.7905178541094,
+          "area_ha": 28693.375
+        },
+        {
+          "min_age": 80,
+          "max_age": 100,
+          "cells": 255974,
+          "mean_volume_2005": 96.80943071319797,
+          "mean_volume_2010": 91.80731412535513,
+          "area_ha": 15998.375
+        },
+        {
+          "min_age": 100,
+          "max_age": 120,
+          "cells": 71193,
+          "mean_volume_2005": 110.78136590223842,
+          "mean_volume_2010": 102.67001077494962,
+          "area_ha": 4449.5625
+        },
+        {
+          "min_age": 120,
+          "max_age": 150,
+          "cells": 17277,
+          "mean_volume_2005": 136.32092459084885,
+          "mean_volume_2010": 117.93974739629935,
+          "area_ha": 1079.8125
+        },
+        {
+          "min_age": 150,
+          "max_age": 200,
+          "cells": 241,
+          "mean_volume_2005": 83.55908748322008,
+          "mean_volume_2010": 88.9548735504823,
+          "area_ha": 15.0625
+        },
+        {
+          "min_age": 200,
+          "max_age": 500,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        },
+        {
+          "min_age": 500,
+          "max_age": null,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        }
+      ]
+    },
+    "spruce": {
+      "paired_cells": 2316804,
+      "paired_ha": 144800.25,
+      "share_of_baseline_cells": 1.0,
+      "mean_species_volume_2005": 22.308156847575304,
+      "mean_species_volume_2010": 28.592142563246497,
+      "raw_mean_difference": 6.283985715671191,
+      "relative_change_percent": 28.169004542184762,
+      "total_volume_raw_change_on_same_species_support": 20.884491718435758,
+      "share_cells_species_volume_increased": 0.6422157420308321,
+      "cohorts_by_age_2005": [
+        {
+          "min_age": 0,
+          "max_age": 20,
+          "cells": 330892,
+          "mean_volume_2005": 2.6982576365526345,
+          "mean_volume_2010": 6.326833550457919,
+          "area_ha": 20680.75
+        },
+        {
+          "min_age": 20,
+          "max_age": 40,
+          "cells": 658480,
+          "mean_volume_2005": 8.905307832327283,
+          "mean_volume_2010": 15.43153228746953,
+          "area_ha": 41155.0
+        },
+        {
+          "min_age": 40,
+          "max_age": 60,
+          "cells": 523653,
+          "mean_volume_2005": 23.377004580700365,
+          "mean_volume_2010": 30.325242010466095,
+          "area_ha": 32728.3125
+        },
+        {
+          "min_age": 60,
+          "max_age": 80,
+          "cells": 459094,
+          "mean_volume_2005": 34.551386508292104,
+          "mean_volume_2010": 43.1864010018947,
+          "area_ha": 28693.375
+        },
+        {
+          "min_age": 80,
+          "max_age": 100,
+          "cells": 255974,
+          "mean_volume_2005": 46.81880606640792,
+          "mean_volume_2010": 52.919894193161376,
+          "area_ha": 15998.375
+        },
+        {
+          "min_age": 100,
+          "max_age": 120,
+          "cells": 71193,
+          "mean_volume_2005": 52.85348535063253,
+          "mean_volume_2010": 51.84065445992765,
+          "area_ha": 4449.5625
+        },
+        {
+          "min_age": 120,
+          "max_age": 150,
+          "cells": 17277,
+          "mean_volume_2005": 61.57312955557175,
+          "mean_volume_2010": 59.95708073502674,
+          "area_ha": 1079.8125
+        },
+        {
+          "min_age": 150,
+          "max_age": 200,
+          "cells": 241,
+          "mean_volume_2005": 50.045753143449545,
+          "mean_volume_2010": 34.55411690144309,
+          "area_ha": 15.0625
+        },
+        {
+          "min_age": 200,
+          "max_age": 500,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        },
+        {
+          "min_age": 500,
+          "max_age": null,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        }
+      ]
+    },
+    "birch": {
+      "paired_cells": 2316804,
+      "paired_ha": 144800.25,
+      "share_of_baseline_cells": 1.0,
+      "mean_species_volume_2005": 14.948440795286764,
+      "mean_species_volume_2010": 19.935932504285923,
+      "raw_mean_difference": 4.987491708999158,
+      "relative_change_percent": 33.36462830673091,
+      "total_volume_raw_change_on_same_species_support": 20.884491718435758,
+      "share_cells_species_volume_increased": 0.6418669857268893,
+      "cohorts_by_age_2005": [
+        {
+          "min_age": 0,
+          "max_age": 20,
+          "cells": 330892,
+          "mean_volume_2005": 3.129551356174886,
+          "mean_volume_2010": 9.097117863321497,
+          "area_ha": 20680.75
+        },
+        {
+          "min_age": 20,
+          "max_age": 40,
+          "cells": 658480,
+          "mean_volume_2005": 15.883039487877372,
+          "mean_volume_2010": 25.651055171850935,
+          "area_ha": 41155.0
+        },
+        {
+          "min_age": 40,
+          "max_age": 60,
+          "cells": 523653,
+          "mean_volume_2005": 21.06509685312654,
+          "mean_volume_2010": 23.779855565217645,
+          "area_ha": 32728.3125
+        },
+        {
+          "min_age": 60,
+          "max_age": 80,
+          "cells": 459094,
+          "mean_volume_2005": 16.548195266992373,
+          "mean_volume_2010": 19.160322649980188,
+          "area_ha": 28693.375
+        },
+        {
+          "min_age": 80,
+          "max_age": 100,
+          "cells": 255974,
+          "mean_volume_2005": 13.3803577133295,
+          "mean_volume_2010": 15.131025619106826,
+          "area_ha": 15998.375
+        },
+        {
+          "min_age": 100,
+          "max_age": 120,
+          "cells": 71193,
+          "mean_volume_2005": 12.239369776956154,
+          "mean_volume_2010": 13.146898870326009,
+          "area_ha": 4449.5625
+        },
+        {
+          "min_age": 120,
+          "max_age": 150,
+          "cells": 17277,
+          "mean_volume_2005": 12.22573123295687,
+          "mean_volume_2010": 13.043260019276286,
+          "area_ha": 1079.8125
+        },
+        {
+          "min_age": 150,
+          "max_age": 200,
+          "cells": 241,
+          "mean_volume_2005": 11.68739530847203,
+          "mean_volume_2010": 14.652434243731726,
+          "area_ha": 15.0625
+        },
+        {
+          "min_age": 200,
+          "max_age": 500,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        },
+        {
+          "min_age": 500,
+          "max_age": null,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        }
+      ]
+    },
+    "deciduous": {
+      "paired_cells": 2316804,
+      "paired_ha": 144800.25,
+      "share_of_baseline_cells": 1.0,
+      "mean_species_volume_2005": 0.8739995945065818,
+      "mean_species_volume_2010": 2.366284784553182,
+      "raw_mean_difference": 1.4922851900466,
+      "relative_change_percent": 170.7420918071561,
+      "total_volume_raw_change_on_same_species_support": 20.884491718435758,
+      "share_cells_species_volume_increased": 0.4720977691682162,
+      "cohorts_by_age_2005": [
+        {
+          "min_age": 0,
+          "max_age": 20,
+          "cells": 330892,
+          "mean_volume_2005": 0.019565389159863125,
+          "mean_volume_2010": 0.5366008712757231,
+          "area_ha": 20680.75
+        },
+        {
+          "min_age": 20,
+          "max_age": 40,
+          "cells": 658480,
+          "mean_volume_2005": 0.33596263317437663,
+          "mean_volume_2010": 2.592084167471794,
+          "area_ha": 41155.0
+        },
+        {
+          "min_age": 40,
+          "max_age": 60,
+          "cells": 523653,
+          "mean_volume_2005": 1.1635932836375646,
+          "mean_volume_2010": 2.5824562425611406,
+          "area_ha": 32728.3125
+        },
+        {
+          "min_age": 60,
+          "max_age": 80,
+          "cells": 459094,
+          "mean_volume_2005": 1.514341043208946,
+          "mean_volume_2010": 2.6363822380679784,
+          "area_ha": 28693.375
+        },
+        {
+          "min_age": 80,
+          "max_age": 100,
+          "cells": 255974,
+          "mean_volume_2005": 1.6571708716141575,
+          "mean_volume_2010": 2.774644235792332,
+          "area_ha": 15998.375
+        },
+        {
+          "min_age": 100,
+          "max_age": 120,
+          "cells": 71193,
+          "mean_volume_2005": 0.9014517664734728,
+          "mean_volume_2010": 3.4057423180088104,
+          "area_ha": 4449.5625
+        },
+        {
+          "min_age": 120,
+          "max_age": 150,
+          "cells": 17277,
+          "mean_volume_2005": 0.24373401669593722,
+          "mean_volume_2010": 4.727150468907792,
+          "area_ha": 1079.8125
+        },
+        {
+          "min_age": 150,
+          "max_age": 200,
+          "cells": 241,
+          "mean_volume_2005": 0.2586952426762579,
+          "mean_volume_2010": 3.2968248858027684,
+          "area_ha": 15.0625
+        },
+        {
+          "min_age": 200,
+          "max_age": 500,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        },
+        {
+          "min_age": 500,
+          "max_age": null,
+          "cells": 0,
+          "sum_2005": 0.0,
+          "sum_2010": 0.0,
+          "mean_volume_2005": null,
+          "mean_volume_2010": null,
+          "area_ha": 0.0
+        }
+      ]
+    }
+  },
+  "all_species_overlap_cells": 2316804,
+  "all_species_overlap_area_ha": 144800.25,
+  "mean_on_full_species_overlap": {
+    "total05": 87.3756044319939,
+    "total10": 108.26009615042966,
+    "pine05": 48.28058301797679,
+    "pine10": 56.346663560137344,
+    "spruce05": 22.308156847575304,
+    "spruce10": 28.592142563246497,
+    "birch05": 14.948440795286764,
+    "birch10": 19.935932504285923,
+    "decid05": 0.8739995945065818,
+    "decid10": 2.366284784553182
+  },
+  "share_cells_birch_2005_le_deciduous_2005": 0.024579550104367912,
+  "dominance_stability_method": {
+    "criterion": "max of pine, spruce, birch, other_deciduous >= 60 pct of four-component volume sum",
+    "minimum_total_and_four_species_sum_raw": 20.0,
+    "maximum_abs_difference_four_species_sum_and_total_share": 0.2,
+    "basis": "2005 vs 2010 estimated volume composition on identical 25m cells, not observed stem proportions",
+    "unknown_class_included_in_matrix": true,
+    "age_consistency_tolerance": "2010 age estimate between 2005 age minus 2 and plus 12",
+    "age_reset_exclusion": "2010 age must not be >10 years below 2005 estimate (not a verified harvest mask)"
+  },
+  "dominance_stability": {
+    "all_2005_ages": {
+      "population": "all_2005_ages",
+      "cells": 2316804,
+      "area_ha": 144800.25,
+      "eligible_cells": 1717672,
+      "eligible_area_ha": 107354.5,
+      "eligible_share": 0.7413972006263801,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          466198,
+          4104,
+          967,
+          0,
+          259762,
+          43632
+        ],
+        [
+          2812,
+          865,
+          169,
+          0,
+          5459,
+          12342
+        ],
+        [
+          6720,
+          252,
+          13341,
+          0,
+          78617,
+          2177
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          190111,
+          16525,
+          10638,
+          0,
+          661130,
+          48696
+        ],
+        [
+          86479,
+          1565,
+          42767,
+          0,
+          205596,
+          155878
+        ]
+      ],
+      "same_dominant_class_fraction": 0.6645820622330689,
+      "dominant_pine_stays_pine_fraction": 0.6377267174716257,
+      "dominant_spruce_stays_spruce_fraction": 0.09296077377753896,
+      "mean_conifer_volume_share_2005": 0.7785177800686119,
+      "mean_conifer_volume_share_2010": 0.7875485634218375,
+      "mean_pine_volume_share_2005": 0.5443381447966058,
+      "mean_pine_volume_share_2010": 0.5533138220235329
+    },
+    "age_2005_0_20": {
+      "population": "age_2005_0_20",
+      "cells": 330892,
+      "area_ha": 20680.75,
+      "eligible_cells": 37185,
+      "eligible_area_ha": 2324.0625,
+      "eligible_share": 0.11237805688865249,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          6877,
+          30,
+          124,
+          0,
+          3898,
+          973
+        ],
+        [
+          471,
+          10,
+          79,
+          0,
+          1023,
+          4101
+        ],
+        [
+          433,
+          32,
+          541,
+          0,
+          3391,
+          148
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6639,
+          112,
+          930,
+          0,
+          12595,
+          14074
+        ],
+        [
+          53897,
+          1089,
+          8775,
+          0,
+          87175,
+          123475
+        ]
+      ],
+      "same_dominant_class_fraction": 0.5384698130966787,
+      "dominant_pine_stays_pine_fraction": 0.6292432976484582,
+      "dominant_spruce_stays_spruce_fraction": 0.006317119393556538,
+      "mean_conifer_volume_share_2005": 0.7145794076032475,
+      "mean_conifer_volume_share_2010": 0.7049096171242979,
+      "mean_pine_volume_share_2005": 0.4840445596416593,
+      "mean_pine_volume_share_2010": 0.5232832552053837
+    },
+    "age_2005_20_40": {
+      "population": "age_2005_20_40",
+      "cells": 658480,
+      "area_ha": 41155.0,
+      "eligible_cells": 422706,
+      "eligible_area_ha": 26419.125,
+      "eligible_share": 0.6419420483537844,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          59291,
+          166,
+          412,
+          0,
+          35364,
+          5725
+        ],
+        [
+          1220,
+          11,
+          68,
+          0,
+          1281,
+          6933
+        ],
+        [
+          5315,
+          209,
+          12221,
+          0,
+          65934,
+          1714
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          39178,
+          638,
+          7856,
+          0,
+          193542,
+          10454
+        ],
+        [
+          30423,
+          464,
+          33897,
+          0,
+          114550,
+          31614
+        ]
+      ],
+      "same_dominant_class_fraction": 0.627067039502633,
+      "dominant_pine_stays_pine_fraction": 0.6225888085012549,
+      "dominant_spruce_stays_spruce_fraction": 0.004263565891472868,
+      "mean_conifer_volume_share_2005": 0.6098869752636601,
+      "mean_conifer_volume_share_2010": 0.6585114808915622,
+      "mean_pine_volume_share_2005": 0.4234717082782234,
+      "mean_pine_volume_share_2010": 0.46773266253360307
+    },
+    "age_2005_40_60": {
+      "population": "age_2005_40_60",
+      "cells": 523653,
+      "area_ha": 32728.3125,
+      "eligible_cells": 497940,
+      "eligible_area_ha": 31121.25,
+      "eligible_share": 0.9508968725472784,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          125941,
+          434,
+          261,
+          0,
+          67766,
+          9534
+        ],
+        [
+          335,
+          15,
+          8,
+          0,
+          433,
+          963
+        ],
+        [
+          947,
+          10,
+          574,
+          0,
+          9005,
+          306
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60621,
+          988,
+          1503,
+          0,
+          229098,
+          8560
+        ],
+        [
+          2034,
+          11,
+          87,
+          0,
+          3474,
+          744
+        ]
+      ],
+      "same_dominant_class_fraction": 0.7141984978109812,
+      "dominant_pine_stays_pine_fraction": 0.6478379852059135,
+      "dominant_spruce_stays_spruce_fraction": 0.018963337547408345,
+      "mean_conifer_volume_share_2005": 0.7674575504330868,
+      "mean_conifer_volume_share_2010": 0.7768329590189716,
+      "mean_pine_volume_share_2005": 0.5360014190240204,
+      "mean_pine_volume_share_2010": 0.5560441135690062
+    },
+    "age_2005_60_plus": {
+      "population": "age_2005_60_plus",
+      "cells": 803779,
+      "area_ha": 50236.1875,
+      "eligible_cells": 759841,
+      "eligible_area_ha": 47490.0625,
+      "eligible_share": 0.9453357203908039,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          274089,
+          3474,
+          170,
+          0,
+          152734,
+          27400
+        ],
+        [
+          786,
+          829,
+          14,
+          0,
+          2722,
+          345
+        ],
+        [
+          25,
+          1,
+          5,
+          0,
+          287,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          83673,
+          14787,
+          349,
+          0,
+          225895,
+          15608
+        ],
+        [
+          125,
+          1,
+          8,
+          0,
+          397,
+          45
+        ]
+      ],
+      "same_dominant_class_fraction": 0.6591089451608955,
+      "dominant_pine_stays_pine_fraction": 0.6367247663583968,
+      "dominant_spruce_stays_spruce_fraction": 0.19053091243392323,
+      "mean_conifer_volume_share_2005": 0.882705540535235,
+      "mean_conifer_volume_share_2010": 0.8703993259925327,
+      "mean_pine_volume_share_2005": 0.6199910433768707,
+      "mean_pine_volume_share_2010": 0.6006037614428725
+    },
+    "age_2005_20_plus": {
+      "population": "age_2005_20_plus",
+      "cells": 1985912,
+      "area_ha": 124119.5,
+      "eligible_cells": 1680487,
+      "eligible_area_ha": 105030.4375,
+      "eligible_share": 0.8462041621179589,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          459321,
+          4074,
+          843,
+          0,
+          255864,
+          42659
+        ],
+        [
+          2341,
+          855,
+          90,
+          0,
+          4436,
+          8241
+        ],
+        [
+          6287,
+          220,
+          12800,
+          0,
+          75226,
+          2029
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          183472,
+          16413,
+          9708,
+          0,
+          648535,
+          34622
+        ],
+        [
+          32582,
+          476,
+          33992,
+          0,
+          118421,
+          32403
+        ]
+      ],
+      "same_dominant_class_fraction": 0.6673726128199742,
+      "dominant_pine_stays_pine_fraction": 0.637855470475016,
+      "dominant_spruce_stays_spruce_fraction": 0.11072261072261072,
+      "mean_conifer_volume_share_2005": 0.7799325773149605,
+      "mean_conifer_volume_share_2010": 0.7893771578817018,
+      "mean_pine_volume_share_2005": 0.5456722919598908,
+      "mean_pine_volume_share_2010": 0.5539783238180321
+    },
+    "age_2005_20_plus_no_large_age_reset": {
+      "population": "age_2005_20_plus_no_large_age_reset",
+      "cells": 1711811,
+      "area_ha": 106988.1875,
+      "eligible_cells": 1496929,
+      "eligible_area_ha": 93558.0625,
+      "eligible_share": 0.874470955029498,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          373133,
+          3914,
+          508,
+          0,
+          229496,
+          2350
+        ],
+        [
+          1541,
+          779,
+          61,
+          0,
+          3275,
+          1499
+        ],
+        [
+          6200,
+          219,
+          12679,
+          0,
+          74584,
+          1243
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          154373,
+          16212,
+          8859,
+          0,
+          611094,
+          7676
+        ],
+        [
+          31150,
+          465,
+          33822,
+          0,
+          117645,
+          19032
+        ]
+      ],
+      "same_dominant_class_fraction": 0.6664878561374654,
+      "dominant_pine_stays_pine_fraction": 0.614664995198097,
+      "dominant_spruce_stays_spruce_fraction": 0.13772984441301273,
+      "mean_conifer_volume_share_2005": 0.7686228383264518,
+      "mean_conifer_volume_share_2010": 0.7824534349810967,
+      "mean_pine_volume_share_2005": 0.5349808258270494,
+      "mean_pine_volume_share_2010": 0.5388859202273476
+    },
+    "age_2005_20_plus_age_consistent": {
+      "population": "age_2005_20_plus_age_consistent",
+      "cells": 542555,
+      "area_ha": 33909.6875,
+      "eligible_cells": 444829,
+      "eligible_area_ha": 27801.8125,
+      "eligible_share": 0.8198781690335541,
+      "species_labels": [
+        "pine",
+        "spruce",
+        "birch",
+        "other_deciduous",
+        "mixed",
+        "unclassified"
+      ],
+      "transition_counts": [
+        [
+          103957,
+          544,
+          228,
+          0,
+          62408,
+          808
+        ],
+        [
+          395,
+          138,
+          34,
+          0,
+          1164,
+          396
+        ],
+        [
+          850,
+          17,
+          8035,
+          0,
+          30048,
+          607
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          44409,
+          1523,
+          5257,
+          0,
+          185821,
+          3043
+        ],
+        [
+          7260,
+          96,
+          22279,
+          0,
+          59034,
+          4203
+        ]
+      ],
+      "same_dominant_class_fraction": 0.6698101967272817,
+      "dominant_pine_stays_pine_fraction": 0.6219867533819561,
+      "dominant_spruce_stays_spruce_fraction": 0.07972270363951472,
+      "mean_conifer_volume_share_2005": 0.7449528634812478,
+      "mean_conifer_volume_share_2010": 0.7448207769931297,
+      "mean_pine_volume_share_2005": 0.5132718040371969,
+      "mean_pine_volume_share_2010": 0.5219286053480806
+    }
+  },
+  "source_clips": {
+    "pine_2005": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/PINEVOL_XX_P_05.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 32768.0,
+      "valid_native_pixels": 2462693,
+      "sha256_clip": "bfd4e61268cd0260c0ecd977280f64d90ef7826d46e9cf6c4edd58ef8917f64b",
+      "clip_filename": "pine_2005_lulea_source_crs_clip.tif"
+    },
+    "pine_2010": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/PINEVOL_XX_P_10.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 65535.0,
+      "valid_native_pixels": 2481738,
+      "sha256_clip": "6d4d72ec7de0684a27dca5328cdef8efc405952e78f79921af9664b0251b4300",
+      "clip_filename": "pine_2010_lulea_source_crs_clip.tif"
+    },
+    "spruce_2005": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/SPRUCEVOL_XX_P_05.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 32768.0,
+      "valid_native_pixels": 2462693,
+      "sha256_clip": "25d631961fdb103b8d386753e9230da20ca8ee6c38cfe5d7ed5b35d75d5c98c5",
+      "clip_filename": "spruce_2005_lulea_source_crs_clip.tif"
+    },
+    "spruce_2010": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/SPRUCEVOL_XX_P_10.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 65535.0,
+      "valid_native_pixels": 2481738,
+      "sha256_clip": "57143ae88aad2f6770adb0cbfab1a794d438a97fd5bc519f610f72d367df7848",
+      "clip_filename": "spruce_2010_lulea_source_crs_clip.tif"
+    },
+    "birch_2005": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/BIRCHVOL_XX_P_05.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 32768.0,
+      "valid_native_pixels": 2462693,
+      "sha256_clip": "ab81a04e9c83a75e481786a2a8cd1d8b16353403d0f09c1ecef910bd4cca15d2",
+      "clip_filename": "birch_2005_lulea_source_crs_clip.tif"
+    },
+    "birch_2010": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/BIRCHVOL_XX_P_10.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 65535.0,
+      "valid_native_pixels": 2481738,
+      "sha256_clip": "61f8490b257bd06c558b31f64dd9c2b67351b36797b10a20db063b3f39a3896e",
+      "clip_filename": "birch_2010_lulea_source_crs_clip.tif"
+    },
+    "deciduous_2005": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2005/Data/Raster/Rt90/DECIDUOUSVOL_XX_P_05.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 32768.0,
+      "valid_native_pixels": 2462693,
+      "sha256_clip": "05329aebeaaf914624e30ab399215b2fe33845ae0e5da9f17a396d9559208dd4",
+      "clip_filename": "deciduous_2005_lulea_source_crs_clip.tif"
+    },
+    "deciduous_2010": {
+      "url": "https://gis.slu.se/data/slu_forest_map/2010/Data/Raster/Rt90/DECIDUOUSVOL_XX_P_10.tif",
+      "source_crs": "EPSG:3021",
+      "native_m": [
+        25.0,
+        25.0
+      ],
+      "source_nodata": 65535.0,
+      "valid_native_pixels": 2481738,
+      "sha256_clip": "30f62d52d4efa2f91088cdacc8cf1ca7a4c75db634f029c41bb06cdfa1aa97bc",
+      "clip_filename": "deciduous_2010_lulea_source_crs_clip.tif"
+    }
+  },
+  "cautions": [
+    "All species raster products are kNN estimates, not independent forest inventory measurements",
+    "Source filenames and values do not verify physical volume unit or whether DECIDUOUS includes BIRCH",
+    "Do not sum birch and deciduous as physical volume without confirming component definition",
+    "The four-component sum is used solely for relative species composition and rejected where its gap against total exceeds 20pct",
+    "For older stands, the age-consistency filter is only a sensitivity test and NOT proof of no logging",
+    "Volume-dominant class is a raster estimate, NOT fixed stand identity: logging, thinning, succession and source model differences can all shift it",
+    "Stratum age is as estimated in 2005; annual age, harvest and species composition can change",
+    "Individual species pair masks may have fewer cells than baseline 144800.25 hectares",
+    "No source raster or public biomass timeseries was modified",
+    "No inference about actual growth, emissions or carbon sequestration authorized"
+  ]
+}
