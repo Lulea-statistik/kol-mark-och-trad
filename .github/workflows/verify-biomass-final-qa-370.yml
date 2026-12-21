@@ -1,0 +1,36 @@
+name: Final biomass web quality assurance 370
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/verify_biomass_final_qa_370.py'
+      - '.github/workflows/verify-biomass-final-qa-370.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/biomass-trend.html'
+      - 'docs/biomassa-historiskt-slutbeslut-369.html'
+      - 'docs/data/species_stability_2005_2010.json'
+      - 'scripts/verify_biomass_final_qa_370.py'
+      - '.github/workflows/verify-biomass-final-qa-370.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python scripts/verify_biomass_final_qa_370.py
+      - run: node --check docs/species-stability-2005-2010.js
+      - name: Verify published historical decision if present
+        run: |
+          if [ -f scripts/build_historical_decision_369.mjs ]; then
+            node scripts/build_historical_decision_369.mjs --check
+          fi
