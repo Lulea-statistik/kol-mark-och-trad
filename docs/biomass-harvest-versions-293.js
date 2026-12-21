@@ -66,8 +66,9 @@ Promise.all([
      const blockMean=local?block.raw_anchor_density_sum_no_registered_intervening_cut/controls:rawUncut/s.no_registered_intervening_cut;
      cutBlocks+=n*blockMean*factor;
    }
-   // V3: first future registered harvest year derived from successive cumulative
-   // event masks, never from 2015 post-harvest age.
+   // V3: last future registered harvest year in the anchor window is identified
+   // by successive cumulative event-mask differences. For repeated events this
+   // is not the first event; no multi-event regrowth model is implemented.
    let priorCut=0;
    const assumedAge=Number(ageSelect.value);
    for(const block of blocks){

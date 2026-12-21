@@ -14,6 +14,12 @@
 <div class="scroll"><svg id="chart" role="img" aria-label="Registrerade senare avverkningar per historiskt målår" viewBox="0 0 980 310"></svg></div>
 <div class="scroll"><table><thead><tr><th>Målår</th><th>Senare avverkade celler</th><th>Registrerad yta, ha</th><th>Utan senare registrerad avverkning, celler</th><th>Illustrativ biomassa utan avverkade celler, ton TS</th><th>Modellerad biomassa på senare avverkade celler, ton TS</th></tr></thead><tbody id="results"><tr><td colspan="6">Kontrollerar källrapport …</td></tr></tbody></table></div>
 <p class="note">Begreppet <em>senare avverkade celler</em> avser registrerad Avvdatum-händelse efter målåret och fram till respektive ankare. Det är inte ett årsvis nyavverkat flöde; samma senare avverkade cell kan ingå i flera äldre målår.</p></section>
+<section id="harvest-coverage-372"><h2>Hur mycket av kommunens registrerade avverkning ingår i modellen?</h2>
+<p><strong>13 679,9 ha</strong> registrerad senare avverkning 2004–2018 i hela kommunen, jämfört med <strong>734,5 ha (5,4 %)</strong> som ingår i den strikta NMD2018-/SGD2-populationens avverkningsklass. Det är därför inte ett verifierat kommunalt biomassaförråd.</p>
+<p class="note">Tabellen använder valt biomassaankare ovan och visar central tillväxt (V3: 80 års antagen ålder). Arealerna avser unika rasterceller med daterad händelse efter målåret till ankaret, med odaterad flagga utesluten. Målår=ankare har inget senare intervall. Utanför modell betyder inte automatiskt skog för hela historiska perioden eller en säker förlust; vi har inte mätt biomassan på dessa ytor. Gallring, återväxt, oregistrerade händelser och 2000–2002 kvarstår som osäkra.</p>
+<p id="harvest372Status" role="status">Laddar granskad avverkningstäckning …</p>
+<div class="scroll"><table><thead><tr><th>Målår</th><th>Hela kommunen (ha)</th><th>I modell (ha)</th><th>Utanför modell (ha)</th><th>Andel i modell</th><th>V0 (ton TS)</th><th>V2 (ton TS)</th><th>V3 80 år (ton TS)</th><th>V2 − V0 (ton TS)</th></tr></thead><tbody id="harvest372Rows"></tbody></table></div>
+<p class="note">V0 utesluter senare registrerade avverkningsceller; V2 och V3 tilldelar en antagen biomassa före senare avverkning på samma målpopulation. Skillnaden är ett modellberäknat tillägg, inte avverkad massa. Vid upprepade händelser använder V3:s kumulativa maskdifferens sista registrerade avverkningsår inom intervallet, inte det första. <a href="data/published_harvest_audit_372.json">Maskinläsbart underlag</a> · <a href="biomassa-avverkningslinje-372.md">Granskningsmetod och beslut</a>.</p></section>
 <section><h2>Vad kan jämföras?</h2><p>De äldre årens modellerade tillägg för senare avverkade celler kommer från tidigare V2-känslighetsanalys (#293) och gäller en <strong>annan, varierande cellpopulation</strong> än A0–A2:s fasta 1 286 044 skogsceller. Serierna får därför inte adderas eller användas som ett färdigt totalt kommunförråd.</p>
 <p>Originalmasken bygger på <strong>NMD2018-skog</strong> och är inte en oberoende karta över all skog år 2003. 2000–2002 års avverkningshistorik omfattas inte. Årsserier från respektive ankare har olika täckning. Ingen biomassaförlust mättes från avverkningspolygonerna.</p>
 <p><strong>Ingen ny V4, oförändrade V2/V3, ingen fysisk modellranking.</strong> Avverkningar är observerade händelser, medan biomassan före avverkning är ett scenario med antaganden.</p></section>
@@ -49,4 +55,16 @@ fetch(SOURCE).then(r=>{require(r.ok,"Verifierad resultatfil är ännu inte publi
  population.textContent=number.format(j.full_NMD2018_strict_forest_cells)+" celler i NMD2018:s strikta skogsmask, "+number.format(j.joint_2015_2018_valid_cells)+" celler med båda biomassaprodukterna och "+number.format(j.fixed_unharvested_2003_2018_A0_A2_cells)+" celler utan registrerad avverkning under 2003–2018.";
  render();
 }).catch(e=>{status.className="error";status.textContent="Resultat saknas eller ej verifierade: "+e.message;results.replaceChildren();svg.replaceChildren()});
+</script>
+<script>
+(()=>{'use strict';
+const status=document.getElementById('harvest372Status'),rows=document.getElementById('harvest372Rows'),anchor=document.getElementById('anchor');
+const fmt=(x,d=0)=>x==null?'–':Number(x).toLocaleString('sv-SE',{maximumFractionDigits:d});
+let audit;
+function render(){if(!audit)return;rows.replaceChildren();for(const r of audit.annual.filter(r=>r.anchor===Number(anchor.value))){
+const tr=document.createElement('tr');for(const v of [r.year,fmt(r.whole_dated_ha,1),fmt(r.in_model_dated_ha,1),fmt(r.outside_model_dated_ha,1),r.represented_pct==null?'–':fmt(r.represented_pct,1)+' %',fmt(r.V0_tTS_assumed),fmt(r.V2_tTS_assumed),fmt(r.V3_80_chart_tTS_assumed),fmt(r.V2_increment_tTS_assumed)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}rows.append(tr)}
+}
+anchor.addEventListener('change',render);
+fetch('data/published_harvest_audit_372.json').then(r=>{if(!r.ok)throw Error('Källfil saknas');return r.json()}).then(j=>{if(j.status!=='PUBLISHED_CHART_CODE_RECONCILED_HARVEST_COVERAGE_372_NOT_FIELD_STOCK'||j.analysis_crs!=='EPSG:3006'||j.cell_size_m!==25||j.annual.length!==29||j.comparisons_V0_V2!==87)throw Error('Fel källstatus');audit=j;status.textContent='Verifierad beräkning: V0–V2 överensstämmer med tidigare källaggregat för alla 87 kombinationer av år, ankare och tillväxtscenario.';render()}).catch(e=>{status.className='error';status.textContent='Täckningskontroll kan inte visas: '+e.message;rows.replaceChildren()});
+})();
 </script></body></html>

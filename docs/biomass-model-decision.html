@@ -45,7 +45,7 @@ automatiskt med noll biomassa.</p>
 <select id="harvest293Scenario"><option value="low">Låg</option><option value="central" selected>Central</option><option value="high">Hög</option></select>
 <label for="harvest294Age">V3 – antagen ålder vid föryngringsavverkning</label>
 <select id="harvest294Age"><option value="65">65 år</option><option value="80" selected>80 år (centralt antagande)</option><option value="100">100 år</option></select>
-<div style="height:380px;max-width:1100px"><canvas id="harvest293Chart" role="img" aria-label="Tre versioner av bakåträkning 2003 till respektive ankare: utan avverkade celler, med kommunbaserat avverkningsantagande och med blockbaserat avverkningsantagande"></canvas></div>
+<div style="height:380px;max-width:1100px"><canvas id="harvest293Chart" role="img" aria-label="Fyra versioner av bakåträkning 2003 till respektive ankare: utan senare avverkade celler, med kommun- och blockbaserade avverkningsantaganden samt ålderskänslighet"></canvas></div>
 <p><strong>Tolkning:</strong> V1 och V2 är <em>uttryckliga känslighetshypoteser</em> som tillför ett
 före-avverkningsvärde baserat på andra, ej senare avverkade skogsceller. De är <strong>inte
 verifierade historiska kommuntotaler</strong>. Avverkade bestånd kan ha annan biomassa
@@ -64,6 +64,7 @@ data och oberoende före-avverkningsreferenser finns.</p>
 <thead><tr><th>År</th><th>Avverkad senare, ha</th><th>V0</th><th>V1</th><th>V2</th><th>V3, valt åldersantagande</th><th>V2–V1, hela scenariot</th><th>V2–V1, avverkningsdelen</th></tr></thead>
 <tbody id="harvest293Table"></tbody></table>
 <p id="harvest293Status" role="status">Läser verifierade avverknings- och biomassakällor …</p>
+<p><strong>Täckningskontroll #372:</strong> av de registrerade avverkningarna efter 2003 fram till 2018 omfattar denna modell 734,5 av 13 679,9 ha (5,4 %). Ett litet V2/V3-tillägg betyder därför inte liten påverkan på kommunens totala förråd. <a href="biomassa-avverkningar-fran-2003-349.html#harvest-coverage-372">Årsvis täckning och jämförelse V0–V3.</a> V3:s differens av kumulativa händelsemasker identifierar sista registrerade händelsen i intervallet för en cell med flera händelser, inte första; multipla avverkningar och återväxt är inte fullständigt modellerade.</p>
 <p><strong>Åldersantagande:</strong> Enligt SLU innehåller Skogskarta 2015 inget separat åldersraster. Åldrar finns i de historiska produkterna för 2000, 2005 och 2010. Ålder efter en avverkning beskriver inte det avverkade beståndet. Åldersvalen 65/80/100 år är därför känslighetsantaganden, inte observerade medelåldrar. En minsta laglig slutavverkningsålder på 80 år för viss ståndortsindexklass betyder inte att slutavverkning i Luleå generellt sker vid 80 år. V3:s linjära ålder–biomassa-relation är inte empiriskt kalibrerad.</p><p><strong>Stoppgrind:</strong> ingen av versionerna är en
 fältvaliderad biologisk tillväxt- eller avverkningsmodell.
 Inget värde får benämnas observerad avverkad biomassa eller
