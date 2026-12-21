@@ -1,0 +1,66 @@
+name: Verify matched OSI and SLU 2000 historical support 366
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_osi_slu2000_366.py"
+      - "docs/data/osi_slu2000_matched_366.json"
+      - ".github/workflows/verify-osi-slu2000-366.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5 shapely==2.2.0 pyproj==3.8.0 rasterio==1.5.2
+      - name: Reuse archival original files
+        run: |
+          mkdir -p /tmp/osi366
+          gh release download osi-points-sweden-2024-v1 --repo "$GH_REPO" --dir /tmp/osi366 --pattern sksOSIpunkt_gpkg.zip
+          gh release download forest-age-lulea-2000-2005-v1 --repo "$GH_REPO" --dir /tmp/osi366 --pattern lulea_forest_age_2000_source_crs_clip.tif
+          gh release download total-wood-volume-lulea-2000-2010-v1 --repo "$GH_REPO" --dir /tmp/osi366 --pattern lulea_total_volume_2000_source_crs_clip.tif
+          gh release download slu-forest-map-2000-lulea-v1 --repo "$GH_REPO" --dir /tmp/osi366 --pattern '*.tif'
+      - name: Recompute and verify all historical comparisons
+        run: |
+          python -m py_compile scripts/audit_osi_slu2000_366.py
+          PYTHONPATH=scripts python scripts/audit_osi_slu2000_366.py \
+            --zip /tmp/osi366/sksOSIpunkt_gpkg.zip \
+            --boundary docs/data/lulea_boundary.geojson \
+            --source353 docs/data/slu_vintage_common_grid_353.json \
+            --rasters /tmp/osi366 --output /tmp/osi366/verified.json
+          python - <<'PY'
+          import json,math
+          actual=json.load(open('/tmp/osi366/verified.json'))
+          expected=json.load(open('docs/data/osi_slu2000_matched_366.json'))
+          def compare(a,b,p='root'):
+              if isinstance(a,dict):
+                  assert isinstance(b,dict) and a.keys()==b.keys(),p
+                  for k in a: compare(a[k],b[k],p+'.'+k)
+              elif isinstance(a,list):
+                  assert isinstance(b,list) and len(a)==len(b),p
+                  for i,(x,y) in enumerate(zip(a,b)):compare(x,y,p+str(i))
+              elif isinstance(a,float):
+                  assert isinstance(b,(float,int)) and math.isclose(a,b,abs_tol=0.00005,rel_tol=1e-8),(p,a,b)
+              else:
+                  assert a==b,(p,a,b)
+          compare(actual,expected)
+          assert actual['eligible_code_and_inside_rows']==27178
+          assert actual['supports']['1']['matched_rows']==24048
+          assert actual['supports']['3']['matched_rows']==24145
+          assert actual['supports']['7']['matched_rows']==24362
+          print('PASS_REAL_OSI_SLU2000_MATCHED_366')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-osi-slu2000-366
+          path: /tmp/osi366/verified.json
+          if-no-files-found: error
