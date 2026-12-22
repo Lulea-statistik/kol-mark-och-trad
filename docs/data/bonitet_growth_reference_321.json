@@ -3135,6 +3135,6 @@
       }
     ]
   },
-  "data_generated_utc": "2026-12-22T12:24:44.113641+00:00",
+  "data_generated_utc": "2026-12-22T14:35:27.360672+00:00",
   "decision": "Regional map illustrates orders of magnitude, not local raster. For actual Lulea spatial analysis use separate verified 20km blocks of SIS-modelled conditional rotation yield, with coverage of only ~82% on the locked biomass cell cohort. County volume growth and its sampling RSE are not dry-mass change. No V4."
 }
