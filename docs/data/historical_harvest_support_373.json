@@ -1,0 +1,151 @@
+{
+  "status": "VERIFIED_PRIOR_FIRST_EVENT_SUPPORT_373_NOT_TARGET_YEAR_STOCK",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "event_period": [
+    2003,
+    2018
+  ],
+  "event_unit": "unique cells, first registered event, undated overlap excluded",
+  "whole_dated_unique_cells": 236767,
+  "whole_dated_unique_ha": 14797.9375,
+  "classes": [
+    {
+      "class": "strict_forest",
+      "dated_unique_cells": 12112,
+      "dated_unique_ha": 757.0,
+      "undated_overlap_cells": 0,
+      "pre_event_evidence_cells": 11382,
+      "pre_event_evidence_ha": 711.375,
+      "pre_event_raw_volume_area_sum": 119600.25,
+      "source_counts": {
+        "2000": 1199,
+        "2005": 2436,
+        "2010": 7747
+      }
+    },
+    {
+      "class": "other_tree_cover",
+      "dated_unique_cells": 26295,
+      "dated_unique_ha": 1643.4375,
+      "undated_overlap_cells": 0,
+      "pre_event_evidence_cells": 25116,
+      "pre_event_evidence_ha": 1569.75,
+      "pre_event_raw_volume_area_sum": 219418.5625,
+      "source_counts": {
+        "2000": 10107,
+        "2005": 12716,
+        "2010": 2293
+      }
+    },
+    {
+      "class": "temporary_treeless",
+      "dated_unique_cells": 193485,
+      "dated_unique_ha": 12092.8125,
+      "undated_overlap_cells": 8,
+      "pre_event_evidence_cells": 188403,
+      "pre_event_evidence_ha": 11775.1875,
+      "pre_event_raw_volume_area_sum": 1905167.1875,
+      "source_counts": {
+        "2000": 30143,
+        "2005": 59522,
+        "2010": 98738
+      }
+    },
+    {
+      "class": "other_land",
+      "dated_unique_cells": 2839,
+      "dated_unique_ha": 177.4375,
+      "undated_overlap_cells": 0,
+      "pre_event_evidence_cells": 2674,
+      "pre_event_evidence_ha": 167.125,
+      "pre_event_raw_volume_area_sum": 19373.1875,
+      "source_counts": {
+        "2000": 452,
+        "2005": 1070,
+        "2010": 1152
+      }
+    },
+    {
+      "class": "mixed",
+      "dated_unique_cells": 2025,
+      "dated_unique_ha": 126.5625,
+      "undated_overlap_cells": 0,
+      "pre_event_evidence_cells": 1856,
+      "pre_event_evidence_ha": 116.0,
+      "pre_event_raw_volume_area_sum": 13072.9375,
+      "source_counts": {
+        "2000": 583,
+        "2005": 907,
+        "2010": 366
+      }
+    },
+    {
+      "class": "water_majority",
+      "dated_unique_cells": 11,
+      "dated_unique_ha": 0.6875,
+      "undated_overlap_cells": 0,
+      "pre_event_evidence_cells": 7,
+      "pre_event_evidence_ha": 0.4375,
+      "pre_event_raw_volume_area_sum": 89.125,
+      "source_counts": {
+        "2000": 0,
+        "2005": 1,
+        "2010": 6
+      }
+    },
+    {
+      "class": "unknown",
+      "dated_unique_cells": 0,
+      "dated_unique_ha": 0.0,
+      "undated_overlap_cells": 0,
+      "pre_event_evidence_cells": 0,
+      "pre_event_evidence_ha": 0.0,
+      "pre_event_raw_volume_area_sum": 0.0,
+      "source_counts": {
+        "2000": 0,
+        "2005": 0,
+        "2010": 0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "S0",
+      "covered_cells": 12112,
+      "covered_ha": 757.0,
+      "covered_pct": 5.115577762103672,
+      "pre_event_evidence_cells": 11382,
+      "pre_event_evidence_ha": 711.375,
+      "pre_event_evidence_pct_of_all_events": 4.8072577681856,
+      "included_without_pre_event_evidence_ha": 45.625,
+      "outside_scenario_ha": 14040.9375
+    },
+    {
+      "scenario": "S1",
+      "covered_cells": 231892,
+      "covered_ha": 14493.25,
+      "covered_pct": 97.94101373924576,
+      "pre_event_evidence_cells": 224901,
+      "pre_event_evidence_ha": 14056.3125,
+      "pre_event_evidence_pct_of_all_events": 94.98832185228515,
+      "included_without_pre_event_evidence_ha": 436.9375,
+      "outside_scenario_ha": 304.6875
+    },
+    {
+      "scenario": "S2",
+      "covered_cells": 236422,
+      "covered_ha": 14776.375,
+      "covered_pct": 99.854287126162,
+      "pre_event_evidence_cells": 229431,
+      "pre_event_evidence_ha": 14339.4375,
+      "pre_event_evidence_pct_of_all_events": 96.90159523920141,
+      "included_without_pre_event_evidence_ha": 436.9375,
+      "outside_scenario_ha": 21.5625
+    }
+  ],
+  "pre_event_evidence_is_not_pre_target_evidence": true,
+  "same_exact_interval_as_PR372": false,
+  "physical_stock_verified": false,
+  "V2_V3_changed": false
+}

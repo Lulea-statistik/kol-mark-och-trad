@@ -1,0 +1,3001 @@
+{
+  "status": "REAL_SAME_WINDOW_HISTORICAL_HARVEST_SUPPORT_373_NOT_STOCK",
+  "analysis_crs": "EPSG:3006",
+  "cell_size_m": 25,
+  "full_grid_warp": true,
+  "PR358_class_and_first_event_closure": true,
+  "PR372_window_closure": true,
+  "source_epoch_rule": "strictly earlier nominal vintage; positive modeled age and volume, no registered event from vintage through target; 2000-2002 unknown",
+  "same_year_vintage_excluded": true,
+  "physical_stock_verified": false,
+  "V2_V3_changed": false,
+  "annual": [
+    {
+      "anchor": 2015,
+      "target_year": 2003,
+      "whole_dated_cells": 180009,
+      "whole_dated_ha": 11250.5625,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 3565,
+          "anchor_valid_cells": 3498,
+          "pre_target_evidence_cells": 3416,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 222.8125,
+          "covered_pct": 1.9804565327289192,
+          "outside_ha": 11027.75
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 176177,
+          "anchor_valid_cells": 163703,
+          "pre_target_evidence_cells": 168628,
+          "prior_registered_event_cells": 252,
+          "covered_ha": 11011.0625,
+          "covered_pct": 97.8712175502336,
+          "outside_ha": 239.5
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 179698,
+          "anchor_valid_cells": 166884,
+          "pre_target_evidence_cells": 172149,
+          "prior_registered_event_cells": 252,
+          "covered_ha": 11231.125,
+          "covered_pct": 99.8272308606792,
+          "outside_ha": 19.4375
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 3565,
+          "anchor_valid_cells": 3498,
+          "strictly_pre_target_evidence_cells": 3416,
+          "source_2000": 3416,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 21065,
+          "anchor_valid_cells": 20025,
+          "strictly_pre_target_evidence_cells": 20069,
+          "source_2000": 20069,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 151547,
+          "anchor_valid_cells": 140180,
+          "strictly_pre_target_evidence_cells": 145143,
+          "source_2000": 145143,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 2192,
+          "anchor_valid_cells": 1978,
+          "strictly_pre_target_evidence_cells": 2037,
+          "source_2000": 2037,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1631,
+          "anchor_valid_cells": 1478,
+          "strictly_pre_target_evidence_cells": 1484,
+          "source_2000": 1484,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 9,
+          "anchor_valid_cells": 4,
+          "strictly_pre_target_evidence_cells": 4,
+          "source_2000": 4,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2004,
+      "whole_dated_cells": 165796,
+      "whole_dated_ha": 10362.25,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 3005,
+          "anchor_valid_cells": 2954,
+          "pre_target_evidence_cells": 2867,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 187.8125,
+          "covered_pct": 1.8124683345798451,
+          "outside_ha": 10174.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 162257,
+          "anchor_valid_cells": 150884,
+          "pre_target_evidence_cells": 154994,
+          "prior_registered_event_cells": 346,
+          "covered_ha": 10141.0625,
+          "covered_pct": 97.86544910613043,
+          "outside_ha": 221.1875
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 165501,
+          "anchor_valid_cells": 153815,
+          "pre_target_evidence_cells": 158238,
+          "prior_registered_event_cells": 346,
+          "covered_ha": 10343.8125,
+          "covered_pct": 99.82207049627253,
+          "outside_ha": 18.4375
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 3005,
+          "anchor_valid_cells": 2954,
+          "strictly_pre_target_evidence_cells": 2867,
+          "source_2000": 2867,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 17333,
+          "anchor_valid_cells": 16524,
+          "strictly_pre_target_evidence_cells": 16492,
+          "source_2000": 16492,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 141919,
+          "anchor_valid_cells": 131406,
+          "strictly_pre_target_evidence_cells": 135635,
+          "source_2000": 135635,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 2080,
+          "anchor_valid_cells": 1879,
+          "strictly_pre_target_evidence_cells": 1931,
+          "source_2000": 1931,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1450,
+          "anchor_valid_cells": 1313,
+          "strictly_pre_target_evidence_cells": 1313,
+          "source_2000": 1313,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 9,
+          "anchor_valid_cells": 4,
+          "strictly_pre_target_evidence_cells": 4,
+          "source_2000": 4,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2005,
+      "whole_dated_cells": 155299,
+      "whole_dated_ha": 9706.1875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 2700,
+          "anchor_valid_cells": 2649,
+          "pre_target_evidence_cells": 2568,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 168.75,
+          "covered_pct": 1.7385817036812858,
+          "outside_ha": 9537.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 152017,
+          "anchor_valid_cells": 140644,
+          "pre_target_evidence_cells": 144897,
+          "prior_registered_event_cells": 377,
+          "covered_ha": 9501.0625,
+          "covered_pct": 97.88665735130297,
+          "outside_ha": 205.125
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 155014,
+          "anchor_valid_cells": 143328,
+          "pre_target_evidence_cells": 147894,
+          "prior_registered_event_cells": 377,
+          "covered_ha": 9688.375,
+          "covered_pct": 99.8164830423892,
+          "outside_ha": 17.8125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 2700,
+          "anchor_valid_cells": 2649,
+          "strictly_pre_target_evidence_cells": 2568,
+          "source_2000": 2568,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 14251,
+          "anchor_valid_cells": 13442,
+          "strictly_pre_target_evidence_cells": 13467,
+          "source_2000": 13467,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 135066,
+          "anchor_valid_cells": 124553,
+          "strictly_pre_target_evidence_cells": 128862,
+          "source_2000": 128862,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1992,
+          "anchor_valid_cells": 1791,
+          "strictly_pre_target_evidence_cells": 1844,
+          "source_2000": 1844,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1281,
+          "anchor_valid_cells": 1144,
+          "strictly_pre_target_evidence_cells": 1153,
+          "source_2000": 1153,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 9,
+          "anchor_valid_cells": 4,
+          "strictly_pre_target_evidence_cells": 4,
+          "source_2000": 4,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2006,
+      "whole_dated_cells": 138945,
+      "whole_dated_ha": 8684.0625,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 1952,
+          "anchor_valid_cells": 1907,
+          "pre_target_evidence_cells": 1883,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 122.0,
+          "covered_pct": 1.4048724315376588,
+          "outside_ha": 8562.0625
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 136207,
+          "anchor_valid_cells": 126081,
+          "pre_target_evidence_cells": 132265,
+          "prior_registered_event_cells": 448,
+          "covered_ha": 8512.9375,
+          "covered_pct": 98.02943610781244,
+          "outside_ha": 171.125
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 138755,
+          "anchor_valid_cells": 128362,
+          "pre_target_evidence_cells": 134813,
+          "prior_registered_event_cells": 449,
+          "covered_ha": 8672.1875,
+          "covered_pct": 99.86325524488107,
+          "outside_ha": 11.875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 1952,
+          "anchor_valid_cells": 1907,
+          "strictly_pre_target_evidence_cells": 1883,
+          "source_2000": 0,
+          "source_2005": 1883,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 10217,
+          "anchor_valid_cells": 9699,
+          "strictly_pre_target_evidence_cells": 9853,
+          "source_2000": 34,
+          "source_2005": 9819,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 124038,
+          "anchor_valid_cells": 114475,
+          "strictly_pre_target_evidence_cells": 120529,
+          "source_2000": 1279,
+          "source_2005": 119250,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1706,
+          "anchor_valid_cells": 1534,
+          "strictly_pre_target_evidence_cells": 1603,
+          "source_2000": 49,
+          "source_2005": 1554,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1024,
+          "anchor_valid_cells": 918,
+          "strictly_pre_target_evidence_cells": 945,
+          "source_2000": 18,
+          "source_2005": 927,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 8,
+          "anchor_valid_cells": 3,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2007,
+      "whole_dated_cells": 124861,
+      "whole_dated_ha": 7803.8125,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 1356,
+          "anchor_valid_cells": 1312,
+          "pre_target_evidence_cells": 1294,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 84.75,
+          "covered_pct": 1.0860076404962318,
+          "outside_ha": 7719.0625
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 122428,
+          "anchor_valid_cells": 112938,
+          "pre_target_evidence_cells": 118570,
+          "prior_registered_event_cells": 487,
+          "covered_ha": 7651.75,
+          "covered_pct": 98.0514331937114,
+          "outside_ha": 152.0625
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 124682,
+          "anchor_valid_cells": 114943,
+          "pre_target_evidence_cells": 120824,
+          "prior_registered_event_cells": 488,
+          "covered_ha": 7792.625,
+          "covered_pct": 99.85664058432978,
+          "outside_ha": 11.1875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 1356,
+          "anchor_valid_cells": 1312,
+          "strictly_pre_target_evidence_cells": 1294,
+          "source_2000": 0,
+          "source_2005": 1294,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 6899,
+          "anchor_valid_cells": 6438,
+          "strictly_pre_target_evidence_cells": 6557,
+          "source_2000": 30,
+          "source_2005": 6527,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 114173,
+          "anchor_valid_cells": 105188,
+          "strictly_pre_target_evidence_cells": 110719,
+          "source_2000": 1260,
+          "source_2005": 109459,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1582,
+          "anchor_valid_cells": 1419,
+          "strictly_pre_target_evidence_cells": 1483,
+          "source_2000": 49,
+          "source_2005": 1434,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 843,
+          "anchor_valid_cells": 747,
+          "strictly_pre_target_evidence_cells": 771,
+          "source_2000": 15,
+          "source_2005": 756,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 8,
+          "anchor_valid_cells": 3,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2008,
+      "whole_dated_cells": 109094,
+      "whole_dated_ha": 6818.375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 901,
+          "anchor_valid_cells": 882,
+          "pre_target_evidence_cells": 864,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 56.3125,
+          "covered_pct": 0.8258932663574532,
+          "outside_ha": 6762.0625
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 107086,
+          "anchor_valid_cells": 98503,
+          "pre_target_evidence_cells": 103444,
+          "prior_registered_event_cells": 513,
+          "covered_ha": 6692.875,
+          "covered_pct": 98.15938548407794,
+          "outside_ha": 125.5
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 108936,
+          "anchor_valid_cells": 100141,
+          "pre_target_evidence_cells": 105294,
+          "prior_registered_event_cells": 514,
+          "covered_ha": 6808.5,
+          "covered_pct": 99.85517077016151,
+          "outside_ha": 9.875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 901,
+          "anchor_valid_cells": 882,
+          "strictly_pre_target_evidence_cells": 864,
+          "source_2000": 0,
+          "source_2005": 864,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 3589,
+          "anchor_valid_cells": 3245,
+          "strictly_pre_target_evidence_cells": 3339,
+          "source_2000": 26,
+          "source_2005": 3313,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 102596,
+          "anchor_valid_cells": 94376,
+          "strictly_pre_target_evidence_cells": 99241,
+          "source_2000": 1240,
+          "source_2005": 98001,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1403,
+          "anchor_valid_cells": 1258,
+          "strictly_pre_target_evidence_cells": 1315,
+          "source_2000": 40,
+          "source_2005": 1275,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 597,
+          "anchor_valid_cells": 522,
+          "strictly_pre_target_evidence_cells": 535,
+          "source_2000": 13,
+          "source_2005": 522,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 8,
+          "anchor_valid_cells": 3,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2009,
+      "whole_dated_cells": 95162,
+      "whole_dated_ha": 5947.625,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 275,
+          "anchor_valid_cells": 270,
+          "pre_target_evidence_cells": 243,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 17.1875,
+          "covered_pct": 0.2889808957356928,
+          "outside_ha": 5930.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 93475,
+          "anchor_valid_cells": 86449,
+          "pre_target_evidence_cells": 90005,
+          "prior_registered_event_cells": 465,
+          "covered_ha": 5842.1875,
+          "covered_pct": 98.22723355961413,
+          "outside_ha": 105.4375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 95019,
+          "anchor_valid_cells": 87820,
+          "pre_target_evidence_cells": 91549,
+          "prior_registered_event_cells": 465,
+          "covered_ha": 5938.6875,
+          "covered_pct": 99.84972993421744,
+          "outside_ha": 8.9375
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 275,
+          "anchor_valid_cells": 270,
+          "strictly_pre_target_evidence_cells": 243,
+          "source_2000": 0,
+          "source_2005": 243,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 1711,
+          "anchor_valid_cells": 1531,
+          "strictly_pre_target_evidence_cells": 1500,
+          "source_2000": 21,
+          "source_2005": 1479,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 91489,
+          "anchor_valid_cells": 84648,
+          "strictly_pre_target_evidence_cells": 88262,
+          "source_2000": 1233,
+          "source_2005": 87029,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1250,
+          "anchor_valid_cells": 1123,
+          "strictly_pre_target_evidence_cells": 1167,
+          "source_2000": 36,
+          "source_2005": 1131,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 429,
+          "anchor_valid_cells": 377,
+          "strictly_pre_target_evidence_cells": 377,
+          "source_2000": 12,
+          "source_2005": 365,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 8,
+          "anchor_valid_cells": 3,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2010,
+      "whole_dated_cells": 77015,
+      "whole_dated_ha": 4813.4375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 203,
+          "anchor_valid_cells": 202,
+          "pre_target_evidence_cells": 173,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 12.6875,
+          "covered_pct": 0.2635850159059923,
+          "outside_ha": 4800.75
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 75846,
+          "anchor_valid_cells": 69798,
+          "pre_target_evidence_cells": 72767,
+          "prior_registered_event_cells": 406,
+          "covered_ha": 4740.375,
+          "covered_pct": 98.48211387392067,
+          "outside_ha": 73.0625
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 76885,
+          "anchor_valid_cells": 70757,
+          "pre_target_evidence_cells": 73806,
+          "prior_registered_event_cells": 406,
+          "covered_ha": 4805.3125,
+          "covered_pct": 99.83120171395183,
+          "outside_ha": 8.125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 203,
+          "anchor_valid_cells": 202,
+          "strictly_pre_target_evidence_cells": 173,
+          "source_2000": 0,
+          "source_2005": 173,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 1167,
+          "anchor_valid_cells": 1095,
+          "strictly_pre_target_evidence_cells": 999,
+          "source_2000": 17,
+          "source_2005": 982,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 74476,
+          "anchor_valid_cells": 68501,
+          "strictly_pre_target_evidence_cells": 71595,
+          "source_2000": 1143,
+          "source_2005": 70452,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 857,
+          "anchor_valid_cells": 810,
+          "strictly_pre_target_evidence_cells": 780,
+          "source_2000": 23,
+          "source_2005": 757,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 304,
+          "anchor_valid_cells": 265,
+          "strictly_pre_target_evidence_cells": 259,
+          "source_2000": 3,
+          "source_2005": 256,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 8,
+          "anchor_valid_cells": 3,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2011,
+      "whole_dated_cells": 51717,
+      "whole_dated_ha": 3232.3125,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 94,
+          "anchor_valid_cells": 94,
+          "pre_target_evidence_cells": 86,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 5.875,
+          "covered_pct": 0.1817584159947406,
+          "outside_ha": 3226.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 50973,
+          "anchor_valid_cells": 47245,
+          "pre_target_evidence_cells": 49054,
+          "prior_registered_event_cells": 379,
+          "covered_ha": 3185.8125,
+          "covered_pct": 98.56140147340334,
+          "outside_ha": 46.5
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 51652,
+          "anchor_valid_cells": 47870,
+          "pre_target_evidence_cells": 49733,
+          "prior_registered_event_cells": 382,
+          "covered_ha": 3228.25,
+          "covered_pct": 99.87431598893981,
+          "outside_ha": 4.0625
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 94,
+          "anchor_valid_cells": 94,
+          "strictly_pre_target_evidence_cells": 86,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 86
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 624,
+          "anchor_valid_cells": 589,
+          "strictly_pre_target_evidence_cells": 551,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 551
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 50255,
+          "anchor_valid_cells": 46562,
+          "strictly_pre_target_evidence_cells": 48417,
+          "source_2000": 2,
+          "source_2005": 12,
+          "source_2010": 48403
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 557,
+          "anchor_valid_cells": 525,
+          "strictly_pre_target_evidence_cells": 518,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 517
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 187,
+          "anchor_valid_cells": 163,
+          "strictly_pre_target_evidence_cells": 161,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 161
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2012,
+      "whole_dated_cells": 41614,
+      "whole_dated_ha": 2600.875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 85,
+          "anchor_valid_cells": 85,
+          "pre_target_evidence_cells": 77,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 5.3125,
+          "covered_pct": 0.2042581823424809,
+          "outside_ha": 2595.5625
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 41015,
+          "anchor_valid_cells": 37619,
+          "pre_target_evidence_cells": 39397,
+          "prior_registered_event_cells": 371,
+          "covered_ha": 2563.4375,
+          "covered_pct": 98.56058057384534,
+          "outside_ha": 37.4375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 41555,
+          "anchor_valid_cells": 38105,
+          "pre_target_evidence_cells": 39937,
+          "prior_registered_event_cells": 374,
+          "covered_ha": 2597.1875,
+          "covered_pct": 99.85822079107993,
+          "outside_ha": 3.6875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 85,
+          "anchor_valid_cells": 85,
+          "strictly_pre_target_evidence_cells": 77,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 77
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 496,
+          "anchor_valid_cells": 467,
+          "strictly_pre_target_evidence_cells": 436,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 436
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 40434,
+          "anchor_valid_cells": 37067,
+          "strictly_pre_target_evidence_cells": 38884,
+          "source_2000": 2,
+          "source_2005": 11,
+          "source_2010": 38871
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 447,
+          "anchor_valid_cells": 415,
+          "strictly_pre_target_evidence_cells": 413,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 412
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 152,
+          "anchor_valid_cells": 128,
+          "strictly_pre_target_evidence_cells": 127,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 127
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2013,
+      "whole_dated_cells": 25959,
+      "whole_dated_ha": 1622.4375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 81,
+          "anchor_valid_cells": 81,
+          "pre_target_evidence_cells": 73,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 5.0625,
+          "covered_pct": 0.3120305096498324,
+          "outside_ha": 1617.375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 25658,
+          "anchor_valid_cells": 24164,
+          "pre_target_evidence_cells": 24589,
+          "prior_registered_event_cells": 112,
+          "covered_ha": 1603.625,
+          "covered_pct": 98.84047921722717,
+          "outside_ha": 18.8125
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 25913,
+          "anchor_valid_cells": 24388,
+          "pre_target_evidence_cells": 24844,
+          "prior_registered_event_cells": 113,
+          "covered_ha": 1619.5625,
+          "covered_pct": 99.822797488347,
+          "outside_ha": 2.875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 81,
+          "anchor_valid_cells": 81,
+          "strictly_pre_target_evidence_cells": 73,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 73
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 314,
+          "anchor_valid_cells": 301,
+          "strictly_pre_target_evidence_cells": 279,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 279
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 25263,
+          "anchor_valid_cells": 23782,
+          "strictly_pre_target_evidence_cells": 24237,
+          "source_2000": 1,
+          "source_2005": 6,
+          "source_2010": 24230
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 206,
+          "anchor_valid_cells": 186,
+          "strictly_pre_target_evidence_cells": 179,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 179
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 95,
+          "anchor_valid_cells": 83,
+          "strictly_pre_target_evidence_cells": 76,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 76
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2014,
+      "whole_dated_cells": 13079,
+      "whole_dated_ha": 817.4375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 5,
+          "anchor_valid_cells": 5,
+          "pre_target_evidence_cells": 3,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.3125,
+          "covered_pct": 0.038229222417616025,
+          "outside_ha": 817.125
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 12904,
+          "anchor_valid_cells": 11916,
+          "pre_target_evidence_cells": 12355,
+          "prior_registered_event_cells": 56,
+          "covered_ha": 806.5,
+          "covered_pct": 98.66197721538344,
+          "outside_ha": 10.9375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 13059,
+          "anchor_valid_cells": 12043,
+          "pre_target_evidence_cells": 12510,
+          "prior_registered_event_cells": 57,
+          "covered_ha": 816.1875,
+          "covered_pct": 99.84708311032954,
+          "outside_ha": 1.25
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 5,
+          "anchor_valid_cells": 5,
+          "strictly_pre_target_evidence_cells": 3,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 3
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 152,
+          "anchor_valid_cells": 143,
+          "strictly_pre_target_evidence_cells": 133,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 133
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 12747,
+          "anchor_valid_cells": 11768,
+          "strictly_pre_target_evidence_cells": 12219,
+          "source_2000": 1,
+          "source_2005": 5,
+          "source_2010": 12213
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 123,
+          "anchor_valid_cells": 104,
+          "strictly_pre_target_evidence_cells": 110,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 110
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 52,
+          "anchor_valid_cells": 42,
+          "strictly_pre_target_evidence_cells": 45,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 45
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2015,
+      "target_year": 2015,
+      "whole_dated_cells": 0,
+      "whole_dated_ha": 0.0,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 0,
+          "anchor_valid_cells": 0,
+          "pre_target_evidence_cells": 0,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.0,
+          "covered_pct": null,
+          "outside_ha": 0.0
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 0,
+          "anchor_valid_cells": 0,
+          "pre_target_evidence_cells": 0,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.0,
+          "covered_pct": null,
+          "outside_ha": 0.0
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 0,
+          "anchor_valid_cells": 0,
+          "pre_target_evidence_cells": 0,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.0,
+          "covered_pct": null,
+          "outside_ha": 0.0
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2003,
+      "whole_dated_cells": 218878,
+      "whole_dated_ha": 13679.875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 11752,
+          "anchor_valid_cells": 11752,
+          "pre_target_evidence_cells": 10844,
+          "prior_registered_event_cells": 3,
+          "covered_ha": 734.5,
+          "covered_pct": 5.369201107466259,
+          "outside_ha": 12945.375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 214489,
+          "anchor_valid_cells": 214489,
+          "pre_target_evidence_cells": 204318,
+          "prior_registered_event_cells": 257,
+          "covered_ha": 13405.5625,
+          "covered_pct": 97.99477334405468,
+          "outside_ha": 274.3125
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 218486,
+          "anchor_valid_cells": 218486,
+          "pre_target_evidence_cells": 208315,
+          "prior_registered_event_cells": 257,
+          "covered_ha": 13655.375,
+          "covered_pct": 99.82090479627921,
+          "outside_ha": 24.5
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 11752,
+          "anchor_valid_cells": 11752,
+          "strictly_pre_target_evidence_cells": 10844,
+          "source_2000": 10844,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 22746,
+          "anchor_valid_cells": 22746,
+          "strictly_pre_target_evidence_cells": 21364,
+          "source_2000": 21364,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 179991,
+          "anchor_valid_cells": 179991,
+          "strictly_pre_target_evidence_cells": 172110,
+          "source_2000": 172110,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 2607,
+          "anchor_valid_cells": 2607,
+          "strictly_pre_target_evidence_cells": 2408,
+          "source_2000": 2408,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1771,
+          "anchor_valid_cells": 1771,
+          "strictly_pre_target_evidence_cells": 1589,
+          "source_2000": 1589,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 11,
+          "anchor_valid_cells": 11,
+          "strictly_pre_target_evidence_cells": 4,
+          "source_2000": 4,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2004,
+      "whole_dated_cells": 204672,
+      "whole_dated_ha": 12792.0,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 11193,
+          "anchor_valid_cells": 11193,
+          "pre_target_evidence_cells": 10295,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 699.5625,
+          "covered_pct": 5.46875,
+          "outside_ha": 12092.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 200576,
+          "anchor_valid_cells": 200576,
+          "pre_target_evidence_cells": 190684,
+          "prior_registered_event_cells": 358,
+          "covered_ha": 12536.0,
+          "covered_pct": 97.99874921826141,
+          "outside_ha": 256.0
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 204296,
+          "anchor_valid_cells": 204296,
+          "pre_target_evidence_cells": 194404,
+          "prior_registered_event_cells": 358,
+          "covered_ha": 12768.5,
+          "covered_pct": 99.81629143214509,
+          "outside_ha": 23.5
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 11193,
+          "anchor_valid_cells": 11193,
+          "strictly_pre_target_evidence_cells": 10295,
+          "source_2000": 10295,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 19016,
+          "anchor_valid_cells": 19016,
+          "strictly_pre_target_evidence_cells": 17787,
+          "source_2000": 17787,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 170367,
+          "anchor_valid_cells": 170367,
+          "strictly_pre_target_evidence_cells": 162602,
+          "source_2000": 162602,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 2495,
+          "anchor_valid_cells": 2495,
+          "strictly_pre_target_evidence_cells": 2302,
+          "source_2000": 2302,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1590,
+          "anchor_valid_cells": 1590,
+          "strictly_pre_target_evidence_cells": 1418,
+          "source_2000": 1418,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 11,
+          "anchor_valid_cells": 11,
+          "strictly_pre_target_evidence_cells": 4,
+          "source_2000": 4,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2005,
+      "whole_dated_cells": 194175,
+      "whole_dated_ha": 12135.9375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 10888,
+          "anchor_valid_cells": 10888,
+          "pre_target_evidence_cells": 9996,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 680.5,
+          "covered_pct": 5.607312990858762,
+          "outside_ha": 11455.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 190336,
+          "anchor_valid_cells": 190336,
+          "pre_target_evidence_cells": 180587,
+          "prior_registered_event_cells": 389,
+          "covered_ha": 11896.0,
+          "covered_pct": 98.02291747135317,
+          "outside_ha": 239.9375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 193809,
+          "anchor_valid_cells": 193809,
+          "pre_target_evidence_cells": 184060,
+          "prior_registered_event_cells": 389,
+          "covered_ha": 12113.0625,
+          "covered_pct": 99.8115102356122,
+          "outside_ha": 22.875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 10888,
+          "anchor_valid_cells": 10888,
+          "strictly_pre_target_evidence_cells": 9996,
+          "source_2000": 9996,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 15934,
+          "anchor_valid_cells": 15934,
+          "strictly_pre_target_evidence_cells": 14762,
+          "source_2000": 14762,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 163514,
+          "anchor_valid_cells": 163514,
+          "strictly_pre_target_evidence_cells": 155829,
+          "source_2000": 155829,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 2407,
+          "anchor_valid_cells": 2407,
+          "strictly_pre_target_evidence_cells": 2215,
+          "source_2000": 2215,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1421,
+          "anchor_valid_cells": 1421,
+          "strictly_pre_target_evidence_cells": 1258,
+          "source_2000": 1258,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 11,
+          "anchor_valid_cells": 11,
+          "strictly_pre_target_evidence_cells": 4,
+          "source_2000": 4,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2006,
+      "whole_dated_cells": 177824,
+      "whole_dated_ha": 11114.0,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 10140,
+          "anchor_valid_cells": 10140,
+          "pre_target_evidence_cells": 9461,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 633.75,
+          "covered_pct": 5.702267410473277,
+          "outside_ha": 10480.25
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 174529,
+          "anchor_valid_cells": 174529,
+          "pre_target_evidence_cells": 168545,
+          "prior_registered_event_cells": 463,
+          "covered_ha": 10908.0625,
+          "covered_pct": 98.14704426849019,
+          "outside_ha": 205.9375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 177563,
+          "anchor_valid_cells": 177563,
+          "pre_target_evidence_cells": 171579,
+          "prior_registered_event_cells": 464,
+          "covered_ha": 11097.6875,
+          "covered_pct": 99.85322566132805,
+          "outside_ha": 16.3125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 10140,
+          "anchor_valid_cells": 10140,
+          "strictly_pre_target_evidence_cells": 9461,
+          "source_2000": 3,
+          "source_2005": 9458,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 11901,
+          "anchor_valid_cells": 11901,
+          "strictly_pre_target_evidence_cells": 11173,
+          "source_2000": 46,
+          "source_2005": 11127,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 152488,
+          "anchor_valid_cells": 152488,
+          "strictly_pre_target_evidence_cells": 147911,
+          "source_2000": 1500,
+          "source_2005": 146411,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 2121,
+          "anchor_valid_cells": 2121,
+          "strictly_pre_target_evidence_cells": 1981,
+          "source_2000": 57,
+          "source_2005": 1924,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 1164,
+          "anchor_valid_cells": 1164,
+          "strictly_pre_target_evidence_cells": 1053,
+          "source_2000": 21,
+          "source_2005": 1032,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 10,
+          "anchor_valid_cells": 10,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2007,
+      "whole_dated_cells": 163743,
+      "whole_dated_ha": 10233.9375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 9544,
+          "anchor_valid_cells": 9544,
+          "pre_target_evidence_cells": 8872,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 596.5,
+          "covered_pct": 5.82864611006272,
+          "outside_ha": 9637.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 160753,
+          "anchor_valid_cells": 160753,
+          "pre_target_evidence_cells": 154850,
+          "prior_registered_event_cells": 505,
+          "covered_ha": 10047.0625,
+          "covered_pct": 98.17396774213249,
+          "outside_ha": 186.875
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 163493,
+          "anchor_valid_cells": 163493,
+          "pre_target_evidence_cells": 157590,
+          "prior_registered_event_cells": 506,
+          "covered_ha": 10218.3125,
+          "covered_pct": 99.8473217175696,
+          "outside_ha": 15.625
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 9544,
+          "anchor_valid_cells": 9544,
+          "strictly_pre_target_evidence_cells": 8872,
+          "source_2000": 3,
+          "source_2005": 8869,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 8584,
+          "anchor_valid_cells": 8584,
+          "strictly_pre_target_evidence_cells": 7877,
+          "source_2000": 42,
+          "source_2005": 7835,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 142625,
+          "anchor_valid_cells": 142625,
+          "strictly_pre_target_evidence_cells": 138101,
+          "source_2000": 1481,
+          "source_2005": 136620,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1997,
+          "anchor_valid_cells": 1997,
+          "strictly_pre_target_evidence_cells": 1861,
+          "source_2000": 57,
+          "source_2005": 1804,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 983,
+          "anchor_valid_cells": 983,
+          "strictly_pre_target_evidence_cells": 879,
+          "source_2000": 18,
+          "source_2005": 861,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 10,
+          "anchor_valid_cells": 10,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2008,
+      "whole_dated_cells": 147982,
+      "whole_dated_ha": 9248.875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 9089,
+          "anchor_valid_cells": 9089,
+          "pre_target_evidence_cells": 8442,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 568.0625,
+          "covered_pct": 6.1419632117419685,
+          "outside_ha": 8680.8125
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 145417,
+          "anchor_valid_cells": 145417,
+          "pre_target_evidence_cells": 139724,
+          "prior_registered_event_cells": 537,
+          "covered_ha": 9088.5625,
+          "covered_pct": 98.2666810828344,
+          "outside_ha": 160.3125
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 147753,
+          "anchor_valid_cells": 147753,
+          "pre_target_evidence_cells": 142060,
+          "prior_registered_event_cells": 538,
+          "covered_ha": 9234.5625,
+          "covered_pct": 99.84525144950061,
+          "outside_ha": 14.3125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 9089,
+          "anchor_valid_cells": 9089,
+          "strictly_pre_target_evidence_cells": 8442,
+          "source_2000": 3,
+          "source_2005": 8439,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 5274,
+          "anchor_valid_cells": 5274,
+          "strictly_pre_target_evidence_cells": 4659,
+          "source_2000": 38,
+          "source_2005": 4621,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 131054,
+          "anchor_valid_cells": 131054,
+          "strictly_pre_target_evidence_cells": 126623,
+          "source_2000": 1461,
+          "source_2005": 125162,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1818,
+          "anchor_valid_cells": 1818,
+          "strictly_pre_target_evidence_cells": 1693,
+          "source_2000": 48,
+          "source_2005": 1645,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 737,
+          "anchor_valid_cells": 737,
+          "strictly_pre_target_evidence_cells": 643,
+          "source_2000": 16,
+          "source_2005": 627,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 10,
+          "anchor_valid_cells": 10,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2009,
+      "whole_dated_cells": 134083,
+      "whole_dated_ha": 8380.1875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8463,
+          "anchor_valid_cells": 8463,
+          "pre_target_evidence_cells": 7821,
+          "prior_registered_event_cells": 5,
+          "covered_ha": 528.9375,
+          "covered_pct": 6.311762117494387,
+          "outside_ha": 7851.25
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 131838,
+          "anchor_valid_cells": 131838,
+          "pre_target_evidence_cells": 126285,
+          "prior_registered_event_cells": 521,
+          "covered_ha": 8239.875,
+          "covered_pct": 98.3256639544163,
+          "outside_ha": 140.3125
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 133868,
+          "anchor_valid_cells": 133868,
+          "pre_target_evidence_cells": 128315,
+          "prior_registered_event_cells": 521,
+          "covered_ha": 8366.75,
+          "covered_pct": 99.83965155910892,
+          "outside_ha": 13.4375
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8463,
+          "anchor_valid_cells": 8463,
+          "strictly_pre_target_evidence_cells": 7821,
+          "source_2000": 3,
+          "source_2005": 7818,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 3399,
+          "anchor_valid_cells": 3399,
+          "strictly_pre_target_evidence_cells": 2820,
+          "source_2000": 33,
+          "source_2005": 2787,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 119976,
+          "anchor_valid_cells": 119976,
+          "strictly_pre_target_evidence_cells": 115644,
+          "source_2000": 1454,
+          "source_2005": 114190,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1665,
+          "anchor_valid_cells": 1665,
+          "strictly_pre_target_evidence_cells": 1545,
+          "source_2000": 44,
+          "source_2005": 1501,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 570,
+          "anchor_valid_cells": 570,
+          "strictly_pre_target_evidence_cells": 485,
+          "source_2000": 15,
+          "source_2005": 470,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 10,
+          "anchor_valid_cells": 10,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2010,
+      "whole_dated_cells": 115947,
+      "whole_dated_ha": 7246.6875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8391,
+          "anchor_valid_cells": 8391,
+          "pre_target_evidence_cells": 7751,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 524.4375,
+          "covered_pct": 7.236927216745582,
+          "outside_ha": 6722.25
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 114220,
+          "anchor_valid_cells": 114220,
+          "pre_target_evidence_cells": 109047,
+          "prior_registered_event_cells": 473,
+          "covered_ha": 7138.75,
+          "covered_pct": 98.51052636118226,
+          "outside_ha": 107.9375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 115745,
+          "anchor_valid_cells": 115745,
+          "pre_target_evidence_cells": 110572,
+          "prior_registered_event_cells": 473,
+          "covered_ha": 7234.0625,
+          "covered_pct": 99.82578246957662,
+          "outside_ha": 12.625
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8391,
+          "anchor_valid_cells": 8391,
+          "strictly_pre_target_evidence_cells": 7751,
+          "source_2000": 3,
+          "source_2005": 7748,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 2855,
+          "anchor_valid_cells": 2855,
+          "strictly_pre_target_evidence_cells": 2319,
+          "source_2000": 29,
+          "source_2005": 2290,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 102974,
+          "anchor_valid_cells": 102974,
+          "strictly_pre_target_evidence_cells": 98977,
+          "source_2000": 1364,
+          "source_2005": 97613,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 1272,
+          "anchor_valid_cells": 1272,
+          "strictly_pre_target_evidence_cells": 1158,
+          "source_2000": 31,
+          "source_2005": 1127,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 445,
+          "anchor_valid_cells": 445,
+          "strictly_pre_target_evidence_cells": 367,
+          "source_2000": 6,
+          "source_2005": 361,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 10,
+          "anchor_valid_cells": 10,
+          "strictly_pre_target_evidence_cells": 6,
+          "source_2000": 0,
+          "source_2005": 6,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2011,
+      "whole_dated_cells": 90671,
+      "whole_dated_ha": 5666.9375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8282,
+          "anchor_valid_cells": 8282,
+          "pre_target_evidence_cells": 7664,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 517.625,
+          "covered_pct": 9.134122266215218,
+          "outside_ha": 5149.3125
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 89368,
+          "anchor_valid_cells": 89368,
+          "pre_target_evidence_cells": 85388,
+          "prior_registered_event_cells": 467,
+          "covered_ha": 5585.5,
+          "covered_pct": 98.56293633024892,
+          "outside_ha": 81.4375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 90535,
+          "anchor_valid_cells": 90535,
+          "pre_target_evidence_cells": 86555,
+          "prior_registered_event_cells": 472,
+          "covered_ha": 5658.4375,
+          "covered_pct": 99.85000716877502,
+          "outside_ha": 8.5
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8282,
+          "anchor_valid_cells": 8282,
+          "strictly_pre_target_evidence_cells": 7664,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 7664
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 2312,
+          "anchor_valid_cells": 2312,
+          "strictly_pre_target_evidence_cells": 1876,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 1871
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 78774,
+          "anchor_valid_cells": 78774,
+          "strictly_pre_target_evidence_cells": 75848,
+          "source_2000": 7,
+          "source_2005": 40,
+          "source_2010": 75801
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 973,
+          "anchor_valid_cells": 973,
+          "strictly_pre_target_evidence_cells": 897,
+          "source_2000": 1,
+          "source_2005": 5,
+          "source_2010": 891
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 328,
+          "anchor_valid_cells": 328,
+          "strictly_pre_target_evidence_cells": 270,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 269
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 2,
+          "anchor_valid_cells": 2,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2012,
+      "whole_dated_cells": 80568,
+      "whole_dated_ha": 5035.5,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8273,
+          "anchor_valid_cells": 8273,
+          "pre_target_evidence_cells": 7655,
+          "prior_registered_event_cells": 4,
+          "covered_ha": 517.0625,
+          "covered_pct": 10.268344752258962,
+          "outside_ha": 4518.4375
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 79410,
+          "anchor_valid_cells": 79410,
+          "pre_target_evidence_cells": 75731,
+          "prior_registered_event_cells": 459,
+          "covered_ha": 4963.125,
+          "covered_pct": 98.56270479594876,
+          "outside_ha": 72.375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 80438,
+          "anchor_valid_cells": 80438,
+          "pre_target_evidence_cells": 76759,
+          "prior_registered_event_cells": 464,
+          "covered_ha": 5027.375,
+          "covered_pct": 99.8386456161255,
+          "outside_ha": 8.125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8273,
+          "anchor_valid_cells": 8273,
+          "strictly_pre_target_evidence_cells": 7655,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 7655
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 2184,
+          "anchor_valid_cells": 2184,
+          "strictly_pre_target_evidence_cells": 1761,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 1756
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 68953,
+          "anchor_valid_cells": 68953,
+          "strictly_pre_target_evidence_cells": 66315,
+          "source_2000": 7,
+          "source_2005": 39,
+          "source_2010": 66269
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 863,
+          "anchor_valid_cells": 863,
+          "strictly_pre_target_evidence_cells": 792,
+          "source_2000": 1,
+          "source_2005": 5,
+          "source_2010": 786
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 293,
+          "anchor_valid_cells": 293,
+          "strictly_pre_target_evidence_cells": 236,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 235
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 2,
+          "anchor_valid_cells": 2,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2013,
+      "whole_dated_cells": 64914,
+      "whole_dated_ha": 4057.125,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8269,
+          "anchor_valid_cells": 8269,
+          "pre_target_evidence_cells": 7651,
+          "prior_registered_event_cells": 1,
+          "covered_ha": 516.8125,
+          "covered_pct": 12.738392334473303,
+          "outside_ha": 3540.3125
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 64054,
+          "anchor_valid_cells": 64054,
+          "pre_target_evidence_cells": 60923,
+          "prior_registered_event_cells": 201,
+          "covered_ha": 4003.375,
+          "covered_pct": 98.67517022522107,
+          "outside_ha": 53.75
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 64797,
+          "anchor_valid_cells": 64797,
+          "pre_target_evidence_cells": 61666,
+          "prior_registered_event_cells": 204,
+          "covered_ha": 4049.8125,
+          "covered_pct": 99.81976153064053,
+          "outside_ha": 7.3125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8269,
+          "anchor_valid_cells": 8269,
+          "strictly_pre_target_evidence_cells": 7651,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 7651
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 2002,
+          "anchor_valid_cells": 2002,
+          "strictly_pre_target_evidence_cells": 1604,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 1599
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 53783,
+          "anchor_valid_cells": 53783,
+          "strictly_pre_target_evidence_cells": 51668,
+          "source_2000": 6,
+          "source_2005": 34,
+          "source_2010": 51628
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 622,
+          "anchor_valid_cells": 622,
+          "strictly_pre_target_evidence_cells": 558,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 553
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 236,
+          "anchor_valid_cells": 236,
+          "strictly_pre_target_evidence_cells": 185,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 184
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 2,
+          "anchor_valid_cells": 2,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2014,
+      "whole_dated_cells": 52034,
+      "whole_dated_ha": 3252.125,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8193,
+          "anchor_valid_cells": 8193,
+          "pre_target_evidence_cells": 7581,
+          "prior_registered_event_cells": 1,
+          "covered_ha": 512.0625,
+          "covered_pct": 15.74547411307991,
+          "outside_ha": 2740.0625
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 51300,
+          "anchor_valid_cells": 51300,
+          "pre_target_evidence_cells": 48689,
+          "prior_registered_event_cells": 145,
+          "covered_ha": 3206.25,
+          "covered_pct": 98.58938386439635,
+          "outside_ha": 45.875
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 51943,
+          "anchor_valid_cells": 51943,
+          "pre_target_evidence_cells": 49332,
+          "prior_registered_event_cells": 148,
+          "covered_ha": 3246.4375,
+          "covered_pct": 99.82511434831072,
+          "outside_ha": 5.6875
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8193,
+          "anchor_valid_cells": 8193,
+          "strictly_pre_target_evidence_cells": 7581,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 7581
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 1840,
+          "anchor_valid_cells": 1840,
+          "strictly_pre_target_evidence_cells": 1458,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 1453
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 41267,
+          "anchor_valid_cells": 41267,
+          "strictly_pre_target_evidence_cells": 39650,
+          "source_2000": 6,
+          "source_2005": 33,
+          "source_2010": 39611
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 539,
+          "anchor_valid_cells": 539,
+          "strictly_pre_target_evidence_cells": 489,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 484
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 193,
+          "anchor_valid_cells": 193,
+          "strictly_pre_target_evidence_cells": 154,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 153
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 2,
+          "anchor_valid_cells": 2,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2015,
+      "whole_dated_cells": 38975,
+      "whole_dated_ha": 2435.9375,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8188,
+          "anchor_valid_cells": 8188,
+          "pre_target_evidence_cells": 7578,
+          "prior_registered_event_cells": 1,
+          "covered_ha": 511.75,
+          "covered_pct": 21.008338678640154,
+          "outside_ha": 1924.1875
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 38416,
+          "anchor_valid_cells": 38416,
+          "pre_target_evidence_cells": 36334,
+          "prior_registered_event_cells": 109,
+          "covered_ha": 2401.0,
+          "covered_pct": 98.56574727389352,
+          "outside_ha": 34.9375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 38904,
+          "anchor_valid_cells": 38904,
+          "pre_target_evidence_cells": 36822,
+          "prior_registered_event_cells": 111,
+          "covered_ha": 2431.5,
+          "covered_pct": 99.81783194355356,
+          "outside_ha": 4.4375
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8188,
+          "anchor_valid_cells": 8188,
+          "strictly_pre_target_evidence_cells": 7578,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 7578
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 1688,
+          "anchor_valid_cells": 1688,
+          "strictly_pre_target_evidence_cells": 1325,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 1320
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 28540,
+          "anchor_valid_cells": 28540,
+          "strictly_pre_target_evidence_cells": 27431,
+          "source_2000": 5,
+          "source_2005": 28,
+          "source_2010": 27398
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 416,
+          "anchor_valid_cells": 416,
+          "strictly_pre_target_evidence_cells": 379,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 374
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 141,
+          "anchor_valid_cells": 141,
+          "strictly_pre_target_evidence_cells": 109,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 108
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 2,
+          "anchor_valid_cells": 2,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2016,
+      "whole_dated_cells": 26970,
+      "whole_dated_ha": 1685.625,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 8127,
+          "anchor_valid_cells": 8127,
+          "pre_target_evidence_cells": 7523,
+          "prior_registered_event_cells": 1,
+          "covered_ha": 507.9375,
+          "covered_pct": 30.133481646273637,
+          "outside_ha": 1177.6875
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 26646,
+          "anchor_valid_cells": 26646,
+          "pre_target_evidence_cells": 25195,
+          "prior_registered_event_cells": 88,
+          "covered_ha": 1665.375,
+          "covered_pct": 98.79866518353727,
+          "outside_ha": 20.25
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 26932,
+          "anchor_valid_cells": 26932,
+          "pre_target_evidence_cells": 25481,
+          "prior_registered_event_cells": 89,
+          "covered_ha": 1683.25,
+          "covered_pct": 99.85910270671116,
+          "outside_ha": 2.375
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 8127,
+          "anchor_valid_cells": 8127,
+          "strictly_pre_target_evidence_cells": 7523,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 7523
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 1492,
+          "anchor_valid_cells": 1492,
+          "strictly_pre_target_evidence_cells": 1161,
+          "source_2000": 1,
+          "source_2005": 4,
+          "source_2010": 1156
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 17027,
+          "anchor_valid_cells": 17027,
+          "strictly_pre_target_evidence_cells": 16511,
+          "source_2000": 3,
+          "source_2005": 17,
+          "source_2010": 16491
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 239,
+          "anchor_valid_cells": 239,
+          "strictly_pre_target_evidence_cells": 221,
+          "source_2000": 0,
+          "source_2005": 3,
+          "source_2010": 218
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 85,
+          "anchor_valid_cells": 85,
+          "strictly_pre_target_evidence_cells": 65,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 65
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2017,
+      "whole_dated_cells": 13454,
+      "whole_dated_ha": 840.875,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 7069,
+          "anchor_valid_cells": 7069,
+          "pre_target_evidence_cells": 6567,
+          "prior_registered_event_cells": 1,
+          "covered_ha": 441.8125,
+          "covered_pct": 52.541994945741045,
+          "outside_ha": 399.0625
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 13327,
+          "anchor_valid_cells": 13327,
+          "pre_target_evidence_cells": 12377,
+          "prior_registered_event_cells": 16,
+          "covered_ha": 832.9375,
+          "covered_pct": 99.05604281254645,
+          "outside_ha": 7.9375
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 13436,
+          "anchor_valid_cells": 13436,
+          "pre_target_evidence_cells": 12486,
+          "prior_registered_event_cells": 16,
+          "covered_ha": 839.75,
+          "covered_pct": 99.86621079232943,
+          "outside_ha": 1.125
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 7069,
+          "anchor_valid_cells": 7069,
+          "strictly_pre_target_evidence_cells": 6567,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 6567
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 885,
+          "anchor_valid_cells": 885,
+          "strictly_pre_target_evidence_cells": 659,
+          "source_2000": 0,
+          "source_2005": 3,
+          "source_2010": 656
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 5373,
+          "anchor_valid_cells": 5373,
+          "strictly_pre_target_evidence_cells": 5151,
+          "source_2000": 3,
+          "source_2005": 16,
+          "source_2010": 5132
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 99,
+          "anchor_valid_cells": 99,
+          "strictly_pre_target_evidence_cells": 90,
+          "source_2000": 0,
+          "source_2005": 1,
+          "source_2010": 89
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 28,
+          "anchor_valid_cells": 28,
+          "strictly_pre_target_evidence_cells": 19,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 19
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    },
+    {
+      "anchor": 2018,
+      "target_year": 2018,
+      "whole_dated_cells": 0,
+      "whole_dated_ha": 0.0,
+      "scenarios": [
+        {
+          "scenario": "S0",
+          "covered_cells": 0,
+          "anchor_valid_cells": 0,
+          "pre_target_evidence_cells": 0,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.0,
+          "covered_pct": null,
+          "outside_ha": 0.0
+        },
+        {
+          "scenario": "S1",
+          "covered_cells": 0,
+          "anchor_valid_cells": 0,
+          "pre_target_evidence_cells": 0,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.0,
+          "covered_pct": null,
+          "outside_ha": 0.0
+        },
+        {
+          "scenario": "S2",
+          "covered_cells": 0,
+          "anchor_valid_cells": 0,
+          "pre_target_evidence_cells": 0,
+          "prior_registered_event_cells": 0,
+          "covered_ha": 0.0,
+          "covered_pct": null,
+          "outside_ha": 0.0
+        }
+      ],
+      "classes": [
+        {
+          "class": "strict_forest",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_tree_cover",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "temporary_treeless",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "other_land",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "mixed",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "water_majority",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        },
+        {
+          "class": "unknown",
+          "dated_cells": 0,
+          "anchor_valid_cells": 0,
+          "strictly_pre_target_evidence_cells": 0,
+          "source_2000": 0,
+          "source_2005": 0,
+          "source_2010": 0
+        }
+      ]
+    }
+  ]
+}
