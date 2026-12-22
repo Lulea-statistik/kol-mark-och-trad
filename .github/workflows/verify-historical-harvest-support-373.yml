@@ -60,20 +60,104 @@ jobs:
               assert matches_expected_crs(ds.crs,3006) and ds.res==(10.,10.) and ds.count==1
           print("VERIFIED_REAL_NATIVE_NMD2018_BD_10M")
           PY
-      - name: Regenerate genuine 2003-2018 SKS event mask in temporary storage
+      - name: Obtain official SKS harvest polygons and build genuine event mask
         run: |
-          python scripts/fetch_real_harvest_grid_2003_2018.py \
-            --boundary docs/data/lulea_boundary.geojson \
-            --gpkg /tmp/harvest_373_private.gpkg \
-            --grid /tmp/grid_373.tif \
-            --report /tmp/harvest_373_source.json
-          python scripts/build_harvest_timeline_2003_2018.py \
-            --harvest /tmp/harvest_373_private.gpkg \
-            --layer Harvest \
-            --grid /tmp/grid_373.tif \
-            --boundary docs/data/lulea_boundary.geojson \
-            --output /tmp/harvest_373_timeline.tif \
-            --report /tmp/harvest_373_timeline.json
+          # The REST service can be unavailable even while the official file
+          # download service is working. Both routes use Avvdatum, never Arendear.
+          # The downstream PR358/PR372 exact numerical closure remains mandatory.
+          mkdir -p /tmp/sks373
+          if (
+            set -e
+            curl --fail --location --retry 2 --connect-timeout 30 --max-time 120 \
+              https://geodpags.skogsstyrelsen.se/geodataport/feeds/UtfordAvverk.xml \
+              -o /tmp/sks373/feed.xml || exit 1
+            SOURCE_URL=$(python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urljoin,urlparse
+          root=ET.parse('/tmp/sks373/feed.xml').getroot()
+          base='https://geodpags.skogsstyrelsen.se/geodataport/feeds/UtfordAvverk.xml'
+          links={urljoin(base,e.get('href')) for e in root.iter()
+                 if e.tag.rsplit('}',1)[-1]=='link' and e.get('href')
+                 and urlparse(e.get('href')).path.rsplit('/',1)[-1]=='sksUtfordAvverk_gpkg.zip'}
+          if len(links)!=1:
+              raise RuntimeError(f'Expected exactly one official harvest GPKG ZIP, got {links}')
+          url=links.pop()
+          assert urlparse(url).scheme=='https' and urlparse(url).hostname=='geodpags.skogsstyrelsen.se'
+          print(url)
+          PY
+            ) || exit 1
+            test -n "$SOURCE_URL" || exit 1
+            curl --fail --location --retry 2 --retry-max-time 1500 --connect-timeout 30 --max-time 1200 \
+              "$SOURCE_URL" -o /tmp/sks373/source.zip || exit 1
+            sha256sum /tmp/sks373/source.zip
+            python - <<'PY' || exit 1
+          import json,math,shutil
+          from pathlib import Path
+          from zipfile import ZipFile
+          import fiona,rasterio
+          import numpy as np
+          from rasterio.transform import from_origin
+          from shapely.geometry import shape
+          from shapely.ops import transform
+          from pyproj import CRS,Transformer
+          with ZipFile('/tmp/sks373/source.zip') as archive:
+              members=[x for x in archive.namelist() if x.lower().endswith('.gpkg')]
+              if len(members)!=1: raise RuntimeError('Expected exactly one official GPKG')
+              with archive.open(members[0]) as src,open('/tmp/sks373/source.gpkg','wb') as dest:
+                  shutil.copyfileobj(src,dest,1024*1024)
+          candidates=[]
+          for layer in fiona.listlayers('/tmp/sks373/source.gpkg'):
+              with fiona.open('/tmp/sks373/source.gpkg',layer=layer) as ds:
+                  if 'avvdatum' in {k.lower() for k in ds.schema['properties']}:
+                      assert CRS.from_user_input(ds.crs_wkt or ds.crs).to_epsg()==3006
+                      candidates.append(layer)
+          if len(candidates)!=1: raise RuntimeError('Expected one EPSG:3006 Avvdatum layer')
+          Path('/tmp/sks373/layer.txt').write_text(candidates[0])
+          doc=json.loads(Path('docs/data/lulea_boundary.geojson').read_text())
+          assert doc['type']=='FeatureCollection' and len(doc['features'])==1
+          b=shape(doc['features'][0]['geometry'])
+          assert b.is_valid and not b.is_empty and 10<b.bounds[0]<b.bounds[2]<35 and 60<b.bounds[1]<b.bounds[3]<72
+          b=transform(Transformer.from_crs(4326,3006,always_xy=True).transform,b)
+          xmin,ymin,xmax,ymax=b.bounds
+          x0=math.floor(xmin/25)*25;y1=math.ceil(ymax/25)*25
+          width=math.ceil((xmax-x0)/25);height=math.ceil((y1-ymin)/25)
+          assert 0<width*height<=40000000
+          with rasterio.open('/tmp/grid_373.tif','w',driver='GTiff',width=width,height=height,
+                             count=1,dtype='uint8',crs='EPSG:3006',transform=from_origin(x0,y1,25,25),
+                             nodata=0,tiled=True,compress='deflate') as ds:
+              for _,w in ds.block_windows(1):
+                  ds.write(np.ones((int(w.height),int(w.width)),dtype='uint8'),1,window=w)
+          PY
+            python scripts/build_harvest_timeline_2003_2018.py \
+              --harvest /tmp/sks373/source.gpkg --layer "$(cat /tmp/sks373/layer.txt)" \
+              --grid /tmp/grid_373.tif --boundary docs/data/lulea_boundary.geojson \
+              --output /tmp/harvest_373_timeline.tif --report /tmp/harvest_373_timeline.json || exit 1
+            test -s /tmp/harvest_373_timeline.tif || exit 1
+            python - <<'PY' || exit 1
+          import json
+          r=json.load(open('/tmp/harvest_373_timeline.json'))
+          prior=json.load(open('docs/data/avverkning_rutnatsanalys_2003_2018.json'))
+          for k in ('inside_boundary_cells','cells_with_recorded_harvest','cells_in_undated_harvest_polygon','cells_in_more_than_one_recorded_year','rasterized_area_ha_by_year'):
+              if r[k]!=prior[k]: raise RuntimeError(f'Bulk source differs from verified historical footprint: {k}')
+          print('PASS_OFFICIAL_BULK_HISTORICAL_FOOTPRINT')
+          PY
+          ); then
+            echo "SKS_OFFICIAL_GPKG_ROUTE"
+          else
+            echo "Official bulk download unavailable; trying the original REST route"
+            rm -rf /tmp/sks373
+            rm -f /tmp/harvest_373_timeline.tif /tmp/harvest_373_timeline.json
+            python scripts/fetch_real_harvest_grid_2003_2018.py \
+              --boundary docs/data/lulea_boundary.geojson \
+              --gpkg /tmp/harvest_373_private.gpkg \
+              --grid /tmp/grid_373.tif \
+              --report /tmp/harvest_373_source.json
+            python scripts/build_harvest_timeline_2003_2018.py \
+              --harvest /tmp/harvest_373_private.gpkg --layer Harvest \
+              --grid /tmp/grid_373.tif --boundary docs/data/lulea_boundary.geojson \
+              --output /tmp/harvest_373_timeline.tif --report /tmp/harvest_373_timeline.json
+          fi
+          rm -rf /tmp/sks373 /tmp/harvest_373_private.gpkg
       - name: Verify exact event-window support and historical age-volume evidence
         run: |
           PYTHONPATH=scripts python scripts/audit_historical_harvest_support_373.py --raster \
